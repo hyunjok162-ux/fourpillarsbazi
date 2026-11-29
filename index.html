@@ -468,6 +468,40 @@
 
 .fp27-colophon { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 10px; color: #fde68a; line-height: 1.5; text-align: center; }
 
+/* ===== PAID OFFERS ABOVE THE FOLD (directly under the birth form) ===== */
+.paid-top { margin: 18px 0 10px; }
+.paid-top-head { text-align: center; margin-bottom: 12px; }
+.paid-top-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 1.6px; color: var(--gold-light); }
+.paid-top-head h2 { font-size: 17px; font-weight: 900; color: #fff; margin: 3px 0 5px; letter-spacing: -0.2px; line-height: 1.25; }
+.paid-top-head p { font-size: 11.5px; color: var(--muted); margin: 0 auto; line-height: 1.55; max-width: 330px; }
+.paid-top-card { border-radius: 16px; padding: 14px 14px 12px; margin-bottom: 10px; }
+.paid-top-gold { background: linear-gradient(150deg, rgba(245,158,11,0.18), rgba(15,20,36,0.94)); border: 2px solid var(--gold); box-shadow: 0 10px 26px rgba(245,158,11,0.16); }
+.paid-top-green { background: linear-gradient(150deg, rgba(74,222,128,0.14), rgba(15,20,36,0.94)); border: 1.5px solid rgba(74,222,128,0.55); box-shadow: 0 10px 26px rgba(34,197,94,0.12); }
+.pt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.pt-tag { font-size: 8.5px; font-weight: 900; letter-spacing: 1.1px; padding: 3px 7px; border-radius: 20px; white-space: nowrap; }
+.paid-top-gold .pt-tag { color: #fbbf24; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.42); }
+.paid-top-green .pt-tag { color: #86efac; background: rgba(74,222,128,0.14); border: 1px solid rgba(74,222,128,0.38); }
+.pt-price { font-size: 19px; font-weight: 900; white-space: nowrap; letter-spacing: -0.3px; }
+.paid-top-gold .pt-price { color: var(--gold-light); }
+.paid-top-green .pt-price { color: #4ade80; }
+.pt-price em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.pt-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 6px; }
+.pt-list { margin: 0 0 11px; padding-left: 16px; font-size: 10.5px; line-height: 1.7; color: #cbd5e1; }
+.pt-btn { width: 100%; border: none; border-radius: 10px; padding: 12px 10px; font-size: 12.5px; font-weight: 900; cursor: pointer; letter-spacing: 0.1px; }
+.pt-btn-gold { background: linear-gradient(135deg, #ffd700, #f59e0b); color: #14100a; box-shadow: 0 5px 16px rgba(245,158,11,0.28); }
+.pt-btn-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; box-shadow: 0 5px 16px rgba(22,163,74,0.25); }
+.pt-btn:active { transform: translateY(1px); }
+.pt-note { margin-top: 7px; font-size: 9.5px; color: var(--muted); text-align: center; line-height: 1.45; }
+.paid-top-foot { text-align: center; font-size: 9.5px; color: #64748b; margin-top: 4px; }
+
+/* ===== PAID SHELF: the two paid offers sit straight under the pillars table ===== */
+.paid-shelf { margin: 18px 0 8px; }
+.paid-shelf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 10px; }
+.paid-shelf-head h3 { font-size: 13.5px; font-weight: 900; color: var(--gold-light); margin: 0; }
+.paid-shelf-head span { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+.paid-shelf .bundle-box { margin-bottom: 14px; }
+.paid-shelf .card[id="free-tool-preview2027"] { margin-bottom: 0; }
+
 </style>
 <!-- FP27:STYLES:END -->
 
@@ -3501,6 +3535,82 @@ function getDynamicChapters() {
       </div>
     </div>
 
+<!-- FP27:PAIDTOP:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== PAID OFFERS: sit directly under the birth form, hidden once the chart is revealed ===== -->
+<section id="paid-top" class="paid-top" aria-label="Paid readings">
+  <div class="paid-top-head">
+    <span class="paid-top-kicker">TWO ONE-TIME UPGRADES</span>
+    <h2>Your chart is free. Go deeper.</h2>
+    <p>Two full readings, each written from your own four pillars — one-time payment, no subscription.</p>
+  </div>
+
+  <div class="paid-top-card paid-top-gold" id="paid-top-lifetime">
+    <div class="pt-top">
+      <span class="pt-tag">FULL 6-CHAPTER READING</span>
+      <span class="pt-price">$9.99 <em>once</em></span>
+    </div>
+    <div class="pt-title">The complete saju dossier</div>
+    <ul class="pt-list">
+      <li>All 6 chapters · 10 pages</li>
+      <li>10-year cycles, career &amp; wealth, love, health</li>
+      <li>365-day auspicious calendar</li>
+    </ul>
+    <button type="button" class="pt-btn pt-btn-gold" onclick="startCheckout()">Unlock My Full Reading — $9.99</button>
+    <div class="pt-note">30-day refund · opens in this browser after checkout</div>
+  </div>
+
+  <div class="paid-top-card paid-top-green" id="paid-top-2027">
+    <div class="pt-top">
+      <span class="pt-tag">2027 FULL FORECAST</span>
+      <span class="pt-price">$2.99 <em>once</em></span>
+    </div>
+    <div class="pt-title">All twelve months of 2027</div>
+    <ul class="pt-list">
+      <li>Every month scored on your own chart</li>
+      <li>Career, money, love &amp; health windows</li>
+      <li>13-page print-ready PDF</li>
+    </ul>
+    <button type="button" class="pt-btn pt-btn-green" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button>
+    <div class="pt-note">Includes the free 3-page preview once your chart is revealed</div>
+  </div>
+
+  <div class="paid-top-foot">🔒 Secure Gumroad checkout · your birth details stay on this device</div>
+</section>
+
+<script>
+/* The paid shelf lives inside the chart card, so this promo steps aside as soon as
+   the chart is up (and each card hides itself once that reading is owned). */
+(function () {
+  function syncPaidTop() {
+    var top = document.getElementById('paid-top');
+    if (!top) return;
+    var dash = document.getElementById('dashboard-box');
+    var chartUp = !!(dash && dash.style.display && dash.style.display !== 'none');
+    var lifetimeOwned = (typeof hasPaidAccess === 'function') && hasPaidAccess();
+    var owned27 = (typeof has2027Access === 'function') && has2027Access();
+    var lt = document.getElementById('paid-top-lifetime');
+    var t27 = document.getElementById('paid-top-2027');
+    if (lt) lt.style.display = lifetimeOwned ? 'none' : '';
+    if (t27) t27.style.display = owned27 ? 'none' : '';
+    top.style.display = (chartUp || (lifetimeOwned && owned27)) ? 'none' : '';
+  }
+  function boot() {
+    syncPaidTop();
+    var dash = document.getElementById('dashboard-box');
+    if (dash && window.MutationObserver) {
+      new MutationObserver(syncPaidTop).observe(dash, { attributes: true, attributeFilter: ['style'] });
+    }
+  }
+  window.fpPaidTopSync = syncPaidTop;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+<!-- FP27:PAIDTOP:END -->
+
     <!-- Scanning Overlay -->
     <div class="card" id="scan-overlay">
       <div class="scan-spinner"></div>
@@ -3567,6 +3677,176 @@ function getDynamicChapters() {
           <td id="tbl-y-stage"><span class="life-stage-badge">—</span></td>
         </tr>
       </table>
+
+      <!-- PAID SHELF: the two paid offers sit directly under the four-pillar chart,
+           ahead of every free tool; order is $9.99 full reading, then $2.99 2027 forecast. -->
+      <div id="paid-shelf" class="paid-shelf">
+        <div class="paid-shelf-head">
+          <h3>🔓 Unlock the full reading</h3>
+          <span>One-time · no subscription</span>
+        </div>
+
+        <!-- Unified Celestial Grimoire & Dossier with Sanctum Visual -->
+    <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
+      <div class="bundle-tag" style="background: linear-gradient(90deg, #9333ea, #eab308); color: #fff; font-weight: 900; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(234,179,8,0.4);">👑 IN-DEPTH 6-CHAPTER CLASSICAL DOSSIER</div>
+      
+      <!-- Sacred Sanctum & Astrolabe Visual Banner -->
+      <div style="margin: 14px 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,215,0,0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+        <img src="./assets/img_02.jpg" alt="Sacred Astrolabe Sanctum" style="width: 100%; height: auto; display: block;">
+      </div>
+
+      <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Sovereign Grimoire: In-Depth 6-Chapter Sovereign Dossier</h3>
+      <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">An exhaustive personal cosmic book covering all 6 deep chapters in a full 10-page edition: Core Destiny & Five Elements, 10-Year Decades, Career & Wealth Preservation, Love & Spouse Palace, Health Longevity, and 365-Day Auspicious Calendar.</p>
+      
+      <!-- Free sample: one strip of the 365-day calendar -->
+      <div id="fp-sample-box" style="margin: 14px 0 4px; background: rgba(0,0,0,0.4); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 12px 11px; text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px;">
+          <div style="font-size: 10.5px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.6px;">🔎 FREE SAMPLE · 7 DAYS OF THE 365-DAY CALENDAR</div>
+          <div style="font-size: 9px; font-weight: 800; color: #64748b;">TAP A DAY</div>
+        </div>
+        <div id="fp-sample-week" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+          <div style="font-size: 10px; color: #94a3b8; grid-column: 1 / -1;">Building your sample…</div>
+        </div>
+        <div id="fp-sample-detail" style="margin-top: 9px; font-size: 11px; line-height: 1.6; color: #cbd5e1; background: #0f1424; border: 1px solid var(--border); border-radius: 8px; padding: 9px;">Tap any day above to read its day pillar, what it touches in your chart, and the one-line instruction for that day.</div>
+        <div id="fp-sample-note" style="font-size: 9.5px; color: #64748b; margin-top: 7px; line-height: 1.5;">Days are scored against a Day palace and remedy element, exactly as the paid calendar is. The full 365 days, 12 months and month-by-month windows are in the full dossier.</div>
+      </div>
+
+      <div class="bundle-pricing" style="margin: 14px 0 10px 0;">
+        <span class="price-orig" style="font-size: 14px; text-decoration: line-through; color: #64748b;">Regular $29.00</span>
+        <span class="price-now" style="font-size: 28px; color: var(--gold); font-weight: 900;">$9.99</span>
+        <span class="price-save" style="background: rgba(212,175,55,0.2); border: 1px solid var(--gold); color: var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 11px;">EARLY BIRD SPECIAL</span>
+      </div>
+
+      <button class="btn-stripe-pay" id="main-cta-btn" onclick="startCheckout()" style="box-shadow: 0 4px 20px rgba(212,175,55,0.4);">
+        <span id="main-cta-label">Unlock My Full Reading — $9.99</span>
+      </button>
+
+      <!-- Purchase terms, refund and privacy -->
+      <div style="margin: 10px 0 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 12px; text-align: left; font-size: 10.5px; line-height: 1.65; color: #cbd5e1;">
+        <div style="font-weight: 900; color: var(--gold); font-size: 11.5px; margin-bottom: 6px;">US$9.99 · one-time payment (no subscription)</div>
+        <div>✓ <strong>6-Chapter Full Report</strong> — 10 pages generated for your own chart</div>
+        <div>✓ <strong>365-Day Auspicious Calendar</strong> — 12 months starting from today</div>
+        <div>✓ Re-open anytime — access is remembered in this browser, and your receipt carries the access link</div>
+        <div style="margin-top: 5px;">↩ 30-day refund — see <a href="javascript:void(0)" onclick="openPolicyModal('refund')" style="color: var(--gold); text-decoration: underline;">Refund Policy</a> · Questions: <a href="mailto:hyunjok162@gmail.com" style="color: var(--gold); text-decoration: underline;">hyunjok162@gmail.com</a></div>
+        <div style="margin-top: 5px;">🔑 Already bought it? <a href="javascript:void(0)" onclick="openRestoreAccess()" style="color: var(--gold); text-decoration: underline;">Restore access on this device</a></div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); color: #94a3b8; font-size: 10px;">🔒 <strong style="color: #cbd5e1;">Your birth details stay on your device.</strong> All birth date and chart calculations run locally in your browser. Your birth details are never uploaded to or stored on our servers. Anything this site saves in your browser (including your unlock status) can be cleared at any time in your browser settings.</div>
+      </div>
+
+      <div>
+        <button class="btn-preview-sample" onclick="openSampleModal()">
+          <span>📄</span> View Sample Report Preview
+        </button>
+      </div>
+
+      <div class="payment-icons-row">
+        <span>🔒 256-Bit SSL Encrypted</span> · <span>💳 Secure Gumroad checkout · Card / Apple Pay / Google Pay</span> · <span>⚡ Instant Access</span>
+      </div>
+    </div>
+
+
+
+    <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
+    <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+        <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); box-shadow: 0 4px 18px rgba(74, 222, 128, 0.4);">
+          <img src="./assets/img_08.jpg" alt="2027 Chrono Cat" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
+        </div>
+        <div style="flex: 1; min-width: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
+            <span style="font-size: 10.5px; color: #86efac;">3-Page PDF</span>
+          </div>
+          <h3 style="font-size: 17px; color: #fff; margin: 0;">📜 2027 Fire Goat (丁未) Preview</h3>
+        </div>
+      </div>
+      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">2027 brings Yin Fire over Summer Earth (丁未). See how this cosmic climate interacts with your Day Master and download the complete 3-page guide instantly.</p>
+      
+      <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
+        <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
+          <img src="./assets/img_09.jpg" style="width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;">
+        </div>
+        <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
+        <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
+          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 forecast & instant 3-page PDF guide.
+        </div>
+      </div>
+
+      <div id="res-tool-4" style="display: none;">
+        <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
+          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your 2027 Cosmic Key Themes:</div>
+          <div id="tool-2027-theme" style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">Awaiting Birth Date Calibration</div>
+          <div id="tool-2027-desc" style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">Personalized 2027 annual guidance will appear here based on your Day Master and Day Branch.</div>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 222, 128, 0.2); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
+            <div id="tool-2027-best" style="color: #cbd5e1;">🌟 <strong>Best Month:</strong> Calibrating...</div>
+            <div id="tool-2027-caution" style="color: #cbd5e1;">⚠️ <strong>Watch Out:</strong> Calibrating...</div>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <button onclick="download2027PdfInstant()" style="width: 100%; background: linear-gradient(135deg, #16a34a, #15803d); border: none; color: #fff; font-weight: 800; font-size: 13px; padding: 12px 18px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>📥</span> <span>Instant Download 3-Page 2027 PDF Guide</span>
+          </button>
+        </div>
+
+<!-- FP27:UNLOCK:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
+<div id="fp27-locked-panel" class="fp27-unlock">
+  <div class="fp27-unlock-head">
+    <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
+    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
+  </div>
+  <div class="fp27-unlock-title">The three free pages are the hook. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
+  <div class="fp27-compare">
+    <div class="fp27-compare-col">
+      <div class="fp27-compare-k">FREE · 3-PAGE PREVIEW</div>
+      <ul>
+        <li>Your 2027 theme</li>
+        <li>Best month &amp; caution month</li>
+        <li>3-page PDF guide</li>
+        <li>No card needed</li>
+      </ul>
+    </div>
+    <div class="fp27-compare-col full">
+      <div class="fp27-compare-k">FULL · 12-MONTH DOSSIER</div>
+      <ul>
+        <li>Everything in the preview</li>
+        <li>Year overview + 10-year luck pillar</li>
+        <li>All 12 months, solar-term exact</li>
+        <li>Career &amp; money · love · health · power dates</li>
+        <li>2027 power calendar</li>
+        <li>Elemental remedy, colours &amp; habits</li>
+        <li>13-page print-ready PDF</li>
+      </ul>
+    </div>
+  </div>
+  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full Forecast — <span class="fp27-price">US$2.99</span></button>
+  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · a license key arrives on your receipt</div>
+  <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
+</div>
+
+<div id="fp27-open-panel" class="fp27-open" style="display: none;">
+  <div class="fp27-open-k">✓ 2027 FULL FORECAST UNLOCKED ON THIS DEVICE</div>
+  <div class="fp27-open-t">Your twelve months are ready — open the dossier, or take the print-ready PDF.</div>
+  <div class="fp27-open-row">
+    <button type="button" class="primary" onclick="open2027Report()">📖 Open dossier</button>
+    <button type="button" class="secondary" onclick="download2027Dossier()">⬇ 13-page PDF</button>
+  </div>
+  <button type="button" class="fp27-link" onclick="revoke2027Access()">Clear 2027 access on this device</button>
+</div>
+
+<!-- FP27:UNLOCK:END -->
+
+        <div style="text-align: center; margin-top: 14px;">
+          <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
+            ✨ See Your Complete Saju Reading
+          </button>
+        </div>
+      </div>
+    </div>
+
+      </div>
 
       <!-- 5 Elements Weighted Power Scores -->
       <div class="elements-box">
@@ -3732,7 +4012,7 @@ function getDynamicChapters() {
     <!-- 5 FREE CELESTIAL DISCOVERY & VIRAL TOOLS -->
     <!-- ========================================== -->
     <div class="sec-head" style="margin-top: 36px;">
-      <h2 style="color: #38bdf8;">✨ 5 Free Celestial Discovery Tools</h2>
+      <h2 style="color: #38bdf8;">✨ Free Celestial Discovery Tools</h2>
       <span style="color: #94a3b8;">100% Free · Shareable · Instant Insights</span>
     </div>
 
@@ -3997,107 +4277,6 @@ function getDynamicChapters() {
       </div>
     </div>
 
-    <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
-    <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
-        <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); box-shadow: 0 4px 18px rgba(74, 222, 128, 0.4);">
-          <img src="./assets/img_08.jpg" alt="2027 Chrono Cat" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
-        </div>
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">TOOL 4 · 2027 FORECAST</span>
-            <span style="font-size: 10.5px; color: #86efac;">3-Page PDF</span>
-          </div>
-          <h3 style="font-size: 17px; color: #fff; margin: 0;">📜 2027 Fire Goat (丁未) Preview</h3>
-        </div>
-      </div>
-      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">2027 brings Yin Fire over Summer Earth (丁未). See how this cosmic climate interacts with your Day Master and download the complete 3-page guide instantly.</p>
-      
-      <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
-        <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
-          <img src="./assets/img_09.jpg" style="width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;">
-        </div>
-        <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
-        <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
-          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 forecast & instant 3-page PDF guide.
-        </div>
-      </div>
-
-      <div id="res-tool-4" style="display: none;">
-        <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your 2027 Cosmic Key Themes:</div>
-          <div id="tool-2027-theme" style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">Awaiting Birth Date Calibration</div>
-          <div id="tool-2027-desc" style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">Personalized 2027 annual guidance will appear here based on your Day Master and Day Branch.</div>
-          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 222, 128, 0.2); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
-            <div id="tool-2027-best" style="color: #cbd5e1;">🌟 <strong>Best Month:</strong> Calibrating...</div>
-            <div id="tool-2027-caution" style="color: #cbd5e1;">⚠️ <strong>Watch Out:</strong> Calibrating...</div>
-          </div>
-        </div>
-
-        <div style="text-align: center;">
-          <button onclick="download2027PdfInstant()" style="width: 100%; background: linear-gradient(135deg, #16a34a, #15803d); border: none; color: #fff; font-weight: 800; font-size: 13px; padding: 12px 18px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
-            <span>📥</span> <span>Instant Download 3-Page 2027 PDF Guide</span>
-          </button>
-        </div>
-
-<!-- FP27:UNLOCK:START -->
-<!-- (generated from saju_work/src — edit there and re-run build.py) -->
-
-<!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
-<div id="fp27-locked-panel" class="fp27-unlock">
-  <div class="fp27-unlock-head">
-    <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
-    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
-  </div>
-  <div class="fp27-unlock-title">The three free pages are the hook. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
-  <div class="fp27-compare">
-    <div class="fp27-compare-col">
-      <div class="fp27-compare-k">FREE · 3-PAGE PREVIEW</div>
-      <ul>
-        <li>Your 2027 theme</li>
-        <li>Best month &amp; caution month</li>
-        <li>3-page PDF guide</li>
-        <li>No card needed</li>
-      </ul>
-    </div>
-    <div class="fp27-compare-col full">
-      <div class="fp27-compare-k">FULL · 12-MONTH DOSSIER</div>
-      <ul>
-        <li>Everything in the preview</li>
-        <li>Year overview + 10-year luck pillar</li>
-        <li>All 12 months, solar-term exact</li>
-        <li>Career &amp; money · love · health · power dates</li>
-        <li>2027 power calendar</li>
-        <li>Elemental remedy, colours &amp; habits</li>
-        <li>13-page print-ready PDF</li>
-      </ul>
-    </div>
-  </div>
-  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full Forecast — <span class="fp27-price">US$2.99</span></button>
-  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · a license key arrives on your receipt</div>
-  <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
-</div>
-
-<div id="fp27-open-panel" class="fp27-open" style="display: none;">
-  <div class="fp27-open-k">✓ 2027 FULL FORECAST UNLOCKED ON THIS DEVICE</div>
-  <div class="fp27-open-t">Your twelve months are ready — open the dossier, or take the print-ready PDF.</div>
-  <div class="fp27-open-row">
-    <button type="button" class="primary" onclick="open2027Report()">📖 Open dossier</button>
-    <button type="button" class="secondary" onclick="download2027Dossier()">⬇ 13-page PDF</button>
-  </div>
-  <button type="button" class="fp27-link" onclick="revoke2027Access()">Clear 2027 access on this device</button>
-</div>
-
-<!-- FP27:UNLOCK:END -->
-
-        <div style="text-align: center; margin-top: 14px;">
-          <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
-            ✨ See Your Complete Saju Reading
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- Free Tool 5: Five Elements Balance & Daily Remedies -->
     <div class="card" id="free-tool-elements" style="background: linear-gradient(145deg, #231b14, #332619); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
       <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
@@ -4106,7 +4285,7 @@ function getDynamicChapters() {
         </div>
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(251, 191, 36, 0.3);">TOOL 5 · ELEMENTAL BALANCE</span>
+            <span style="background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(251, 191, 36, 0.3);">FREE TOOL · ELEMENTAL BALANCE</span>
             <span style="font-size: 10.5px; color: #fde68a;">Daily Life Care</span>
           </div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">⚖️ Personal Elemental Remedy</h3>
@@ -4149,64 +4328,6 @@ function getDynamicChapters() {
             ✨ See Your Complete Saju Reading
           </button>
         </div>
-      </div>
-    </div>
-
-
-        <!-- Unified Celestial Grimoire & Dossier with Sanctum Visual -->
-    <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
-      <div class="bundle-tag" style="background: linear-gradient(90deg, #9333ea, #eab308); color: #fff; font-weight: 900; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(234,179,8,0.4);">👑 IN-DEPTH 6-CHAPTER CLASSICAL DOSSIER</div>
-      
-      <!-- Sacred Sanctum & Astrolabe Visual Banner -->
-      <div style="margin: 14px 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,215,0,0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
-        <img src="./assets/img_02.jpg" alt="Sacred Astrolabe Sanctum" style="width: 100%; height: auto; display: block;">
-      </div>
-
-      <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Sovereign Grimoire: In-Depth 6-Chapter Sovereign Dossier</h3>
-      <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">An exhaustive personal cosmic book covering all 6 deep chapters in a full 10-page edition: Core Destiny & Five Elements, 10-Year Decades, Career & Wealth Preservation, Love & Spouse Palace, Health Longevity, and 365-Day Auspicious Calendar.</p>
-      
-      <!-- Free sample: one strip of the 365-day calendar -->
-      <div id="fp-sample-box" style="margin: 14px 0 4px; background: rgba(0,0,0,0.4); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 12px 11px; text-align: left;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px;">
-          <div style="font-size: 10.5px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.6px;">🔎 FREE SAMPLE · 7 DAYS OF THE 365-DAY CALENDAR</div>
-          <div style="font-size: 9px; font-weight: 800; color: #64748b;">TAP A DAY</div>
-        </div>
-        <div id="fp-sample-week" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
-          <div style="font-size: 10px; color: #94a3b8; grid-column: 1 / -1;">Building your sample…</div>
-        </div>
-        <div id="fp-sample-detail" style="margin-top: 9px; font-size: 11px; line-height: 1.6; color: #cbd5e1; background: #0f1424; border: 1px solid var(--border); border-radius: 8px; padding: 9px;">Tap any day above to read its day pillar, what it touches in your chart, and the one-line instruction for that day.</div>
-        <div id="fp-sample-note" style="font-size: 9.5px; color: #64748b; margin-top: 7px; line-height: 1.5;">Days are scored against a Day palace and remedy element, exactly as the paid calendar is. The full 365 days, 12 months and month-by-month windows are in the full dossier.</div>
-      </div>
-
-      <div class="bundle-pricing" style="margin: 14px 0 10px 0;">
-        <span class="price-orig" style="font-size: 14px; text-decoration: line-through; color: #64748b;">Regular $29.00</span>
-        <span class="price-now" style="font-size: 28px; color: var(--gold); font-weight: 900;">$9.99</span>
-        <span class="price-save" style="background: rgba(212,175,55,0.2); border: 1px solid var(--gold); color: var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 11px;">EARLY BIRD SPECIAL</span>
-      </div>
-
-      <button class="btn-stripe-pay" id="main-cta-btn" onclick="startCheckout()" style="box-shadow: 0 4px 20px rgba(212,175,55,0.4);">
-        <span id="main-cta-label">Unlock My Full Reading — $9.99</span>
-      </button>
-
-      <!-- Purchase terms, refund and privacy -->
-      <div style="margin: 10px 0 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 12px; text-align: left; font-size: 10.5px; line-height: 1.65; color: #cbd5e1;">
-        <div style="font-weight: 900; color: var(--gold); font-size: 11.5px; margin-bottom: 6px;">US$9.99 · one-time payment (no subscription)</div>
-        <div>✓ <strong>6-Chapter Full Report</strong> — 10 pages generated for your own chart</div>
-        <div>✓ <strong>365-Day Auspicious Calendar</strong> — 12 months starting from today</div>
-        <div>✓ Re-open anytime — access is remembered in this browser, and your receipt carries the access link</div>
-        <div style="margin-top: 5px;">↩ 30-day refund — see <a href="javascript:void(0)" onclick="openPolicyModal('refund')" style="color: var(--gold); text-decoration: underline;">Refund Policy</a> · Questions: <a href="mailto:hyunjok162@gmail.com" style="color: var(--gold); text-decoration: underline;">hyunjok162@gmail.com</a></div>
-        <div style="margin-top: 5px;">🔑 Already bought it? <a href="javascript:void(0)" onclick="openRestoreAccess()" style="color: var(--gold); text-decoration: underline;">Restore access on this device</a></div>
-        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); color: #94a3b8; font-size: 10px;">🔒 <strong style="color: #cbd5e1;">Your birth details stay on your device.</strong> All birth date and chart calculations run locally in your browser. Your birth details are never uploaded to or stored on our servers. Anything this site saves in your browser (including your unlock status) can be cleared at any time in your browser settings.</div>
-      </div>
-
-      <div>
-        <button class="btn-preview-sample" onclick="openSampleModal()">
-          <span>📄</span> View Sample Report Preview
-        </button>
-      </div>
-
-      <div class="payment-icons-row">
-        <span>🔒 256-Bit SSL Encrypted</span> · <span>💳 Secure Gumroad checkout · Card / Apple Pay / Google Pay</span> · <span>⚡ Instant Access</span>
       </div>
     </div>
 
