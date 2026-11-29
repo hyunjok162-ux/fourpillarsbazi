@@ -477,6 +477,18 @@
 .paid-top-card { border-radius: 16px; padding: 14px 14px 12px; margin-bottom: 10px; }
 .paid-top-gold { background: linear-gradient(150deg, rgba(245,158,11,0.18), rgba(15,20,36,0.94)); border: 2px solid var(--gold); box-shadow: 0 10px 26px rgba(245,158,11,0.16); }
 .paid-top-green { background: linear-gradient(150deg, rgba(74,222,128,0.14), rgba(15,20,36,0.94)); border: 1.5px solid rgba(74,222,128,0.55); box-shadow: 0 10px 26px rgba(34,197,94,0.12); }
+
+/* Product art: full-bleed 16:9 banner across the top of each paid card.
+   Negative margins cancel the card padding so the art meets the card border,
+   and the top radius is the border radius minus the border width. */
+.pt-hero { position: relative; margin: -14px -14px 11px; border-radius: 14px 14px 0 0; overflow: hidden; line-height: 0; background: rgba(9, 12, 22, 0.7); }
+.pt-hero picture { display: block; }
+.pt-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 42%; }
+.pt-hero-2027 img { object-position: 50% 50%; }
+.pt-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(15,20,36,0.94), rgba(15,20,36,0)); pointer-events: none; }
+.paid-top-gold .pt-hero { box-shadow: inset 0 0 0 1px rgba(255,215,0,0.4); }
+.paid-top-green .pt-hero { box-shadow: inset 0 0 0 1px rgba(74,222,128,0.34); }
+
 .pt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
 .pt-tag { font-size: 8.5px; font-weight: 900; letter-spacing: 1.1px; padding: 3px 7px; border-radius: 20px; white-space: nowrap; }
 .paid-top-gold .pt-tag { color: #fbbf24; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.42); }
@@ -504,6 +516,10 @@
 
 /* the bundle's floating tag must stay a one-line pill inside the paid shelf */
 .paid-shelf .bundle-tag { white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; font-size: 9.5px; letter-spacing: 0.4px; padding: 3px 10px; }
+
+/* Same art on the 2027 card inside the paid shelf: it has 20px padding and a 1px border. */
+.pt-hero-shelf { margin: -20px -20px 13px; border-radius: 15px 15px 0 0; box-shadow: inset 0 0 0 1px rgba(74,222,128,0.3); }
+.pt-hero-shelf::after { background: linear-gradient(to top, rgba(24,34,28,0.94), rgba(24,34,28,0)); }
 
 </style>
 <!-- FP27:STYLES:END -->
@@ -3550,6 +3566,9 @@ function getDynamicChapters() {
   </div>
 
   <div class="paid-top-card paid-top-gold" id="paid-top-lifetime">
+    <div class="pt-hero">
+      <img src="./assets/img_02.jpg" alt="Celestial cat reading an illuminated saju scroll under an astrolabe">
+    </div>
     <div class="pt-top">
       <span class="pt-tag">FULL 6-CHAPTER READING</span>
       <span class="pt-price">$9.99 <em>once</em></span>
@@ -3565,6 +3584,12 @@ function getDynamicChapters() {
   </div>
 
   <div class="paid-top-card paid-top-green" id="paid-top-2027">
+    <div class="pt-hero pt-hero-2027">
+      <picture>
+        <source srcset="./assets/2027-cover.webp" type="image/webp">
+        <img src="./assets/2027-cover.jpg" alt="2027 gold astrolabe cover — Year of the Fire Goat">
+      </picture>
+    </div>
     <div class="pt-top">
       <span class="pt-tag">2027 FULL FORECAST</span>
       <span class="pt-price">$2.99 <em>once</em></span>
@@ -3750,10 +3775,13 @@ function getDynamicChapters() {
 
     <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
     <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+      <div class="pt-hero pt-hero-shelf pt-hero-2027">
+        <picture>
+          <source srcset="./assets/2027-cover.webp" type="image/webp">
+          <img src="./assets/2027-cover.jpg" alt="2027 gold astrolabe cover — Year of the Fire Goat">
+        </picture>
+      </div>
       <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
-        <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); box-shadow: 0 4px 18px rgba(74, 222, 128, 0.4);">
-          <img src="./assets/img_08.jpg" alt="2027 Chrono Cat" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
-        </div>
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
             <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
