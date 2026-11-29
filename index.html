@@ -311,6 +311,165 @@
     .nav-btn.active { color: var(--gold); }
     .nav-icon { font-size: 17px; }
   </style>
+<!-- FP27:STYLES:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<style id="fp27-styles">
+/* ===== 2027 FULL FORECAST (separate paid product) ===== */
+.fp27-unlock { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin-top: 16px; background: linear-gradient(160deg, #101a2c, #0b1220); border: 1.5px solid rgba(245, 158, 11, 0.5); border-radius: 14px; padding: 16px 14px; }
+.fp27-unlock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fp27-lock-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.4px; color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+.fp27-unlock-price { font-size: 15px; font-weight: 900; color: #fff; }
+.fp27-unlock-price em { font-style: normal; font-size: 10px; font-weight: 700; color: #94a3b8; }
+.fp27-unlock-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 12px; }
+.fp27-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; align-items: start; }
+.fp27-compare-col { background: rgba(0, 0, 0, 0.32); border: 1px solid #22304f; border-radius: 10px; padding: 10px 9px; }
+.fp27-compare-col.full { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.07); }
+.fp27-compare-k { font-size: 9px; font-weight: 900; letter-spacing: 0.5px; color: #94a3b8; margin-bottom: 6px; }
+.fp27-compare-col.full .fp27-compare-k { color: #fbbf24; }
+.fp27-compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.fp27-compare-col li { font-size: 10.5px; line-height: 1.45; color: #cbd5e1; padding-left: 12px; position: relative; }
+.fp27-compare-col li:before { content: "·"; position: absolute; left: 3px; color: #64748b; font-weight: 900; }
+.fp27-compare-col.full li:before { content: "✓"; color: #34d399; font-size: 9px; top: 1px; }
+.fp27-btn-gold { width: 100%; background: linear-gradient(135deg, #ffd700, #f59e0b); border: none; color: #14100a; font-weight: 900; font-size: 13.5px; padding: 13px 14px; border-radius: 11px; cursor: pointer; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3); }
+.fp27-btn-gold:active { transform: translateY(1px); }
+.fp27-unlock-meta { font-size: 10px; color: #94a3b8; text-align: center; margin-top: 8px; line-height: 1.5; }
+.fp27-link { display: block; width: 100%; background: none; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; margin-top: 10px; padding: 4px; }
+.fp27-open { margin-top: 16px; background: linear-gradient(160deg, #0e2a22, #0b1a18); border: 1.5px solid rgba(52, 211, 153, 0.55); border-radius: 14px; padding: 15px 14px; }
+.fp27-open-k { font-size: 10px; font-weight: 900; color: #34d399; letter-spacing: 0.4px; }
+.fp27-open-t { font-size: 14px; font-weight: 800; color: #fff; margin: 4px 0 10px; line-height: 1.4; }
+.fp27-open-row { display: flex; gap: 8px; }
+.fp27-open-row button { flex: 1; font-size: 12px; font-weight: 800; padding: 11px 8px; border-radius: 9px; cursor: pointer; }
+.fp27-open-row .primary { background: linear-gradient(135deg, #10b981, #059669); border: none; color: #fff; }
+.fp27-open-row .secondary { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2); color: #e2e8f0; }
+
+/* report modal */
+#fp27-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(14px); z-index: 4000; overflow-y: auto; padding: 12px 10px 80px; -webkit-overflow-scrolling: touch; }
+.fp27-sheet { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; max-width: 620px; margin: 10px auto; background: #0c0f1e; border: 1.5px solid rgba(245, 158, 11, 0.6); border-radius: 18px; padding: 18px 14px 26px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95); position: relative; }
+.fp27-cover { text-align: center; padding: 22px 10px 18px; border-bottom: 1px solid rgba(245, 158, 11, 0.25); margin-bottom: 18px; }
+.fp27-cover-k { font-size: 9.5px; font-weight: 900; letter-spacing: 1.4px; color: #b98a0f; }
+.fp27-cover-t { font-size: 26px; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin: 6px 0 2px; background: linear-gradient(135deg, #fff 40%, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.fp27-cover-year { font-size: 11.5px; font-weight: 900; color: #fbbf24; letter-spacing: 1px; }
+.fp27-cover-sub { font-size: 11.5px; color: #94a3b8; line-height: 1.6; margin-top: 8px; }
+.fp27-cover-facts { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 10.5px; color: #cbd5e1; }
+.fp27-cover-actions { margin-top: 14px; }
+.fp27-toc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+.fp27-toc span { font-size: 9px; font-weight: 800; color: #94a3b8; border: 1px solid #24304d; border-radius: 20px; padding: 3px 8px; }
+.fp27-sec { margin: 26px 0 0; }
+.fp27-sec-num { font-size: 9.5px; font-weight: 900; letter-spacing: 0.8px; color: #f59e0b; }
+.fp27-sec-title { font-size: 17px; font-weight: 900; color: #fff; line-height: 1.35; margin: 4px 0 12px; }
+.fp27-sub { font-size: 10.5px; font-weight: 900; letter-spacing: 0.5px; color: #fbbf24; margin: 16px 0 8px; }
+.fp27-p { font-size: 12px; line-height: 1.75; color: #cbd5e1; margin-bottom: 10px; }
+.fp27-p strong { color: #fff; }
+.fp27-note { font-size: 10px; line-height: 1.6; color: #7d8aa3; margin-top: 12px; border-top: 1px dashed #23304b; padding-top: 10px; }
+.fp27-callout { font-size: 11.5px; line-height: 1.65; padding: 11px 12px; border-radius: 9px; margin: 10px 0; border-left: 3px solid #64748b; background: rgba(255, 255, 255, 0.04); color: #cbd5e1; }
+.fp27-callout strong { color: #fff; }
+.fp27-callout.ok { border-left-color: #10b981; background: rgba(16, 185, 129, 0.09); color: #a7f3d0; }
+.fp27-callout.alert { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.09); color: #fecdd3; }
+.fp27-callout.gold { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.09); color: #fde68a; }
+.fp27-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.fp27-stat { background: rgba(0, 0, 0, 0.34); border: 1px solid #22304f; border-radius: 10px; padding: 10px; }
+.fp27-stat-k { font-size: 8.5px; font-weight: 900; letter-spacing: 0.4px; color: #7d8aa3; }
+.fp27-stat-v { font-size: 15px; font-weight: 900; color: #fff; margin-top: 2px; }
+.fp27-stat-s { font-size: 9.5px; color: #94a3b8; margin-top: 2px; line-height: 1.4; }
+.fp27-bars { display: flex; gap: 3px; align-items: flex-end; height: 110px; margin: 14px 0 6px; }
+.fp27-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; }
+.fp27-bar-v { font-size: 8px; color: #94a3b8; font-weight: 800; }
+.fp27-bar { width: 100%; border-radius: 3px 3px 0 0; display: block; }
+.fp27-bar-l { font-size: 8px; color: #64748b; font-weight: 800; }
+.fp27-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.fp27-mini { background: rgba(0, 0, 0, 0.3); border: 1px solid #22304f; border-radius: 10px; padding: 10px; }
+.fp27-mini-k { font-size: 8.5px; font-weight: 900; color: #7d8aa3; letter-spacing: 0.3px; }
+.fp27-mini-v { font-size: 13px; font-weight: 900; color: #fff; margin-top: 2px; }
+.fp27-mini-s { font-size: 9.5px; color: #94a3b8; margin-top: 3px; line-height: 1.4; }
+.fp27-hit { background: rgba(0, 0, 0, 0.28); border-radius: 0 9px 9px 0; padding: 9px 11px; margin-bottom: 8px; }
+.fp27-hit-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+.fp27-hit-h strong { font-size: 10.5px; color: #fff; font-weight: 900; }
+.fp27-hit-h span { font-size: 8.5px; color: #7d8aa3; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+.fp27-hit-b { font-size: 11px; line-height: 1.6; color: #cbd5e1; }
+.fp27-dy { background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.32); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.fp27-dy-row { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; padding: 4px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.07); }
+.fp27-dy-row:last-child { border-bottom: none; }
+.fp27-dy-row span { color: #94a3b8; }
+.fp27-dy-row b { color: #fef08a; font-weight: 800; text-align: right; }
+
+/* month cards */
+.fp27-month { background: linear-gradient(160deg, #111729, #0d1220); border: 1px solid #22304f; border-radius: 13px; padding: 14px 12px; margin-bottom: 12px; }
+.fp27-month-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.fp27-month-gz { font-size: 15px; font-weight: 900; color: #fff; }
+.fp27-month-date { font-size: 10px; color: #94a3b8; margin-top: 1px; }
+.fp27-month-score { text-align: right; flex-shrink: 0; }
+.fp27-stars { font-size: 11px; letter-spacing: 1px; }
+.fp27-month-pct { font-size: 15px; font-weight: 900; line-height: 1.1; }
+.fp27-month-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 7px; }
+.fp27-tag { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.32); }
+.fp27-tag.dim { background: rgba(255, 255, 255, 0.05); color: #94a3b8; border-color: #2a3550; }
+.fp27-tag.ok { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.36); }
+.fp27-tag.alert { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.36); }
+.fp27-month-theme { font-size: 11px; font-weight: 800; color: #e2e8f0; line-height: 1.5; margin-bottom: 10px; }
+.fp27-domains { display: flex; flex-direction: column; gap: 8px; }
+.fp27-dom { background: rgba(0, 0, 0, 0.26); border-radius: 8px; padding: 9px 10px; }
+.fp27-dom-k { font-size: 9.5px; font-weight: 900; color: #fbbf24; margin-bottom: 3px; }
+.fp27-dom-b { font-size: 11px; line-height: 1.65; color: #cbd5e1; }
+
+/* power calendar */
+.fp27-cat { background: rgba(0, 0, 0, 0.28); border: 1px solid #22304f; border-radius: 11px; padding: 12px; margin-bottom: 10px; }
+.fp27-cat-t { font-size: 13px; font-weight: 900; color: #fff; }
+.fp27-cat-s { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+.fp27-cat-line { font-size: 11px; color: #cbd5e1; line-height: 1.6; margin: 7px 0 9px; }
+.fp27-win { display: flex; flex-direction: column; gap: 2px; background: rgba(16, 185, 129, 0.07); border-left: 2px solid #10b981; border-radius: 0 7px 7px 0; padding: 6px 9px; margin-bottom: 6px; }
+.fp27-win-m { font-size: 10.5px; font-weight: 800; color: #fff; }
+.fp27-win-d { font-size: 10px; color: #6ee7b7; }
+.fp27-cat-avoid { font-size: 9.5px; color: #fda4af; margin-top: 6px; }
+.fp27-daylist { display: flex; flex-direction: column; gap: 5px; }
+.fp27-day { display: grid; grid-template-columns: 62px 1fr; gap: 8px; font-size: 10.5px; background: rgba(16, 185, 129, 0.06); border-radius: 6px; padding: 6px 8px; align-items: baseline; }
+.fp27-day b { color: #fff; font-weight: 900; }
+.fp27-day span { color: #94a3b8; }
+.fp27-day em { grid-column: 2; font-style: normal; color: #6ee7b7; font-size: 9.5px; }
+.fp27-day.bad { background: rgba(244, 63, 94, 0.07); }
+.fp27-day.bad em { color: #fda4af; }
+
+/* remedy */
+.fp27-rem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fp27-rem { background: rgba(0, 0, 0, 0.28); border: 1px solid #22304f; border-radius: 9px; padding: 9px; }
+.fp27-rem-k { font-size: 8.5px; font-weight: 900; color: #7d8aa3; letter-spacing: 0.3px; }
+.fp27-rem-v { font-size: 11px; font-weight: 800; color: #fff; margin-top: 2px; line-height: 1.4; }
+.fp27-rem-s { font-size: 9px; color: #94a3b8; margin-top: 2px; }
+.fp27-habits { margin: 0 0 10px 18px; }
+.fp27-habits li { font-size: 11.5px; line-height: 1.7; color: #cbd5e1; }
+.fp27-el { display: flex; flex-direction: column; gap: 6px; }
+.fp27-el-row { display: grid; grid-template-columns: 54px 1fr 40px; gap: 8px; align-items: center; font-size: 10.5px; color: #cbd5e1; }
+.fp27-el-bar { height: 8px; background: rgba(255, 255, 255, 0.07); border-radius: 4px; overflow: hidden; }
+.fp27-el-bar i { display: block; height: 100%; border-radius: 4px; }
+.fp27-el-row b { text-align: right; color: #fff; }
+.fp27-gauge { margin: 6px 0; }
+.fp27-gauge-top { display: flex; justify-content: space-between; font-size: 9.5px; color: #94a3b8; margin-bottom: 3px; }
+.fp27-gauge-bar { height: 6px; background: rgba(255, 255, 255, 0.07); border-radius: 3px; overflow: hidden; }
+.fp27-gauge-bar i { display: block; height: 100%; }
+.fp27-btn { width: 100%; font-size: 13px; font-weight: 900; padding: 13px 14px; border-radius: 11px; cursor: pointer; margin-top: 8px; border: none; }
+.fp27-btn.gold { background: linear-gradient(135deg, #ffd700, #f59e0b); color: #14100a; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28); }
+.fp27-btn.ghost { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18); }
+.fp27-foot-actions { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(245, 158, 11, 0.25); }
+.fp27-empty { font-size: 12.5px; color: #cbd5e1; line-height: 1.7; padding: 22px 10px; text-align: center; }
+
+/* restore modal */
+#fp27-restore-modal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; display: none; position: fixed; inset: 0; z-index: 100001; background: rgba(2, 6, 23, 0.88); align-items: center; justify-content: center; padding: 18px; }
+.fp27-restore-sheet { max-width: 430px; width: 100%; background: #0f1424; border: 1px solid #334155; border-radius: 16px; padding: 20px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); text-align: left; }
+.fp27-restore-t { font-size: 15px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+.fp27-restore-s { font-size: 11.5px; color: #94a3b8; line-height: 1.6; margin-bottom: 12px; }
+#fp27-restore-input { width: 100%; box-sizing: border-box; background: #020617; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; color: #fff; font-size: 13px; letter-spacing: 0.6px; outline: none; }
+#fp27-restore-msg { font-size: 11.5px; line-height: 1.6; margin-top: 10px; min-height: 16px; color: #7dd3fc; }
+.fp27-restore-row { display: flex; gap: 8px; margin-top: 12px; }
+#fp27-restore-submit { flex: 1; background: linear-gradient(135deg, #ffd700, #f59e0b); border: none; color: #000; font-weight: 900; font-size: 13px; padding: 11px 14px; border-radius: 10px; cursor: pointer; }
+.fp27-restore-close { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-weight: 800; font-size: 12.5px; padding: 11px 14px; border-radius: 10px; cursor: pointer; }
+.fp27-restore-foot { font-size: 10px; color: #64748b; margin-top: 10px; line-height: 1.5; }
+
+.fp27-watch { font-size: 10px; line-height: 1.55; color: #fcd34d; background: rgba(245, 158, 11, 0.08); border-left: 2px solid rgba(245, 158, 11, 0.55); border-radius: 0 6px 6px 0; padding: 6px 9px; margin: -4px 0 10px; }
+
+.fp27-colophon { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 10px; color: #fde68a; line-height: 1.5; text-align: center; }
+
+</style>
+<!-- FP27:STYLES:END -->
 
   <!-- ZERO-SERVER LUNAR SAJU ENGINE (IN HEAD) -->
   <script>
@@ -3880,6 +4039,56 @@ function getDynamicChapters() {
             <span>📥</span> <span>Instant Download 3-Page 2027 PDF Guide</span>
           </button>
         </div>
+
+<!-- FP27:UNLOCK:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
+<div id="fp27-locked-panel" class="fp27-unlock">
+  <div class="fp27-unlock-head">
+    <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
+    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
+  </div>
+  <div class="fp27-unlock-title">The three free pages are the hook. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
+  <div class="fp27-compare">
+    <div class="fp27-compare-col">
+      <div class="fp27-compare-k">FREE · 3-PAGE PREVIEW</div>
+      <ul>
+        <li>Your 2027 theme</li>
+        <li>Best month &amp; caution month</li>
+        <li>3-page PDF guide</li>
+        <li>No card needed</li>
+      </ul>
+    </div>
+    <div class="fp27-compare-col full">
+      <div class="fp27-compare-k">FULL · 12-MONTH DOSSIER</div>
+      <ul>
+        <li>Everything in the preview</li>
+        <li>Year overview + 10-year luck pillar</li>
+        <li>All 12 months, solar-term exact</li>
+        <li>Career &amp; money · love · health · power dates</li>
+        <li>2027 power calendar</li>
+        <li>Elemental remedy, colours &amp; habits</li>
+        <li>13-page print-ready PDF</li>
+      </ul>
+    </div>
+  </div>
+  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full Forecast — <span class="fp27-price">US$2.99</span></button>
+  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · a license key arrives on your receipt</div>
+  <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
+</div>
+
+<div id="fp27-open-panel" class="fp27-open" style="display: none;">
+  <div class="fp27-open-k">✓ 2027 FULL FORECAST UNLOCKED ON THIS DEVICE</div>
+  <div class="fp27-open-t">Your twelve months are ready — open the dossier, or take the print-ready PDF.</div>
+  <div class="fp27-open-row">
+    <button type="button" class="primary" onclick="open2027Report()">📖 Open dossier</button>
+    <button type="button" class="secondary" onclick="download2027Dossier()">⬇ 13-page PDF</button>
+  </div>
+  <button type="button" class="fp27-link" onclick="revoke2027Access()">Clear 2027 access on this device</button>
+</div>
+
+<!-- FP27:UNLOCK:END -->
 
         <div style="text-align: center; margin-top: 14px;">
           <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
@@ -43725,6 +43934,16 @@ function fillDemoData() {
       const k = fpLicenseFromUrl();
       if (!k) return;
       fpStripLicenseFromUrl();
+      // A key that came back from the 2027 product page is checked against that
+      // product first; any other key falls through to the lifetime-reading flow.
+      if (typeof fp27ClaimUrlKey === "function" && typeof has2027Access === "function" && !has2027Access()) {
+        fp27ClaimUrlKey(k, function () {
+          if (hasPaidAccess()) return;
+          openRestoreAccess(k);
+          redeemLicense(k);
+        });
+        return;
+      }
       if (hasPaidAccess()) return;
       openRestoreAccess(k);
       redeemLicense(k);
@@ -44042,6 +44261,2039 @@ function request2027Pdf() {
 
 </script>
 
+<!-- FP27:ENGINE:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="fp27-engine">
+/* ===== 2027 FULL FORECAST (separate paid product) — generated from saju_work/src ===== */
+/* ==========================================================================
+   2027 FULL FORECAST  ·  CONFIG  (edit here, then re-run src/build.py)
+   The dossier is a separate Gumroad product from the US$9.99 lifetime reading.
+   ========================================================================== */
+
+const PRICE_2027 = "$2.99";                                  // shown as US$2.99
+const PRICE_2027_LABEL = "US" + PRICE_2027;
+const GUMROAD_2027_URL = "https://hyunjok.gumroad.com/l/2027-bazi-forecast";
+const GUMROAD_2027_PERMALINK = "2027-bazi-forecast";
+const GUMROAD_2027_PRODUCT_ID = "0yxE5FgpJenB6fS7jYJkog==";   // Gumroad API product_id (license verify)
+const FP27_STORAGE_KEY = "the_four_pillars_2027_paid";
+const FP27_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
+
+/* ==========================================================================
+   2027 FULL FORECAST  ·  DATA TABLES
+   All copy is written for English-reading customers of the site.
+   Elementary keys are the site's own English element names:
+   Wood / Fire / Earth / Metal / Water
+   ========================================================================== */
+
+const FP27_YEAR = {
+  y: 2027, gz: "丁未", stem: "丁", branch: "未",
+  stemEn: "Ding", branchEn: "Wei", animal: "Fire Goat",
+  title: "2027 · Ding Wei · The Fire Goat",
+  stemEl: "Fire", branchEl: "Earth",
+  season: "late summer earth, the wood tomb"
+};
+
+/* 12 solar-term months of the 丁未 year (Feb 2027 – Jan 2028).
+   `start` is the seed day of the governing 節; the engine refines it against
+   the lunar library and falls back to this table only if that fails. */
+const FP27_MONTHS = [
+  { i: 0,  gz: "壬寅", start: [2027, 2, 4],  label: "Feb 4 – Mar 5",   season: "early spring", jie: "立春" },
+  { i: 1,  gz: "癸卯", start: [2027, 3, 6],  label: "Mar 6 – Apr 4",   season: "mid spring",   jie: "惊蛰" },
+  { i: 2,  gz: "甲辰", start: [2027, 4, 5],  label: "Apr 5 – May 5",   season: "late spring",  jie: "清明" },
+  { i: 3,  gz: "乙巳", start: [2027, 5, 6],  label: "May 6 – Jun 5",   season: "early summer", jie: "立夏" },
+  { i: 4,  gz: "丙午", start: [2027, 6, 6],  label: "Jun 6 – Jul 6",   season: "mid summer",   jie: "芒种" },
+  { i: 5,  gz: "丁未", start: [2027, 7, 7],  label: "Jul 7 – Aug 7",   season: "late summer",  jie: "小暑" },
+  { i: 6,  gz: "戊申", start: [2027, 8, 8],  label: "Aug 8 – Sep 7",   season: "early autumn", jie: "立秋" },
+  { i: 7,  gz: "己酉", start: [2027, 9, 8],  label: "Sep 8 – Oct 7",   season: "mid autumn",   jie: "白露" },
+  { i: 8,  gz: "庚戌", start: [2027, 10, 8], label: "Oct 8 – Nov 6",   season: "late autumn",  jie: "寒露" },
+  { i: 9,  gz: "辛亥", start: [2027, 11, 7], label: "Nov 7 – Dec 6",   season: "early winter", jie: "立冬" },
+  { i: 10, gz: "壬子", start: [2027, 12, 7], label: "Dec 7 – Jan 5",   season: "mid winter",   jie: "大雪" },
+  { i: 11, gz: "癸丑", start: [2028, 1, 6],  label: "Jan 6 – Feb 3",   season: "late winter",  jie: "小寒" }
+];
+
+/* Main (氣) hidden stem of each branch — used for the branch's Ten God */
+const FP27_HIDDEN_MAIN = {
+  "子": "癸", "丑": "己", "寅": "甲", "卯": "乙", "辰": "戊", "巳": "丙",
+  "午": "丁", "未": "己", "申": "庚", "酉": "辛", "戌": "戊", "亥": "壬"
+};
+
+const FP27_BRANCH_EN = {
+  "子": "Rat", "丑": "Ox", "寅": "Tiger", "卯": "Rabbit", "辰": "Dragon", "巳": "Snake",
+  "午": "Horse", "未": "Goat", "申": "Monkey", "酉": "Rooster", "戌": "Dog", "亥": "Boar"
+};
+/* pinyin of the branches, used whenever a pillar must be written in Latin letters */
+const FP27_BRANCH_PY = {
+  "子": "Zi", "丑": "Chou", "寅": "Yin", "卯": "Mao", "辰": "Chen", "巳": "Si",
+  "午": "Wu", "未": "Wei", "申": "Shen", "酉": "You", "戌": "Xu", "亥": "Hai"
+};
+const FP27_STEM_EN = {
+  "甲": "Jia", "乙": "Yi", "丙": "Bing", "丁": "Ding", "戊": "Wu",
+  "己": "Ji", "庚": "Geng", "辛": "Xin", "壬": "Ren", "癸": "Gui"
+};
+const FP27_GZ_EN = {};
+(function () {
+  const stems = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  stems.forEach(s => branches.forEach(b => { FP27_GZ_EN[s + b] = FP27_STEM_EN[s] + " " + FP27_BRANCH_PY[b]; }));
+})();
+
+/* ---------------------------------------------------------------------------
+   TEN GODS — the monthly stem's role against the Day Master
+   --------------------------------------------------------------------------- */
+const FP27_TG = {
+  "比肩": {
+    en: "Peer", role: "self-reliance · equals · competition",
+    career: "Work speeds up when you do it yourself. Colleagues and rivals are mirror images of you this month, so the fastest route is a small, clean scope you fully own rather than a large committee.",
+    money: "Income comes from your own hands, not from momentum. Split shared costs on paper before the month starts, and price your time as if you were the client.",
+    love: "An old friend turns into a closer conversation, or a partner insists on being met as an equal rather than a project. Agreement matters more than romance this month.",
+    health: "Energy holds up under strain, but you tend to carry everything alone. Schedule one act of help per week so the load is not silently yours.",
+    action: "Best for solo deliverables, negotiations between equals, and finishing what you already started.",
+    watch: "Do not treat a peer's success as a verdict on your own."
+  },
+  "劫財": {
+    en: "Rob Wealth", role: "bold moves · shared resources · spending",
+    career: "Momentum and appetite outrun careful planning. A bolder proposal will be heard, so bring the one you would normally be too polite to bring, with the budget attached.",
+    money: "Money moves in and out fast. Lending, group purchases and speculative bets are the leak this month; cap them in advance and you keep the month's gains.",
+    love: "Feelings arrive fast and generously, sometimes with a third party in the room (an ex, a friend, a crowd). Say what you are actually choosing, out loud.",
+    health: "Adrenaline is available; sleep and hydration are what you will spend it on. One night of rest protects a week of output.",
+    action: "Best for campaigns that need fire, fundraising, and any negotiation where being slightly cheeky helps.",
+    watch: "Never sign a shared-money document on impulse."
+  },
+  "食神": {
+    en: "Eating God", role: "enjoyment · output · taste",
+    career: "Whatever you make this month tastes better than it usually does: teaching, writing, product, hospitality. Ship something small and finished rather than polishing the invisible.",
+    money: "Money comes through craft and recurring customers. A modest price rise sticks; a duct-tape discount does not.",
+    love: "Warmth, food and shared ordinary time do more than grand gestures. The relationship improves in the kitchen, not on the calendar.",
+    health: "The body enjoys being fed well and moving gently. One week of real meals is worth three supplements.",
+    action: "Best for soft launches, content, teaching, and any offer that has to feel pleasant to be believed.",
+    watch: "Comfort can quietly become avoidance."
+  },
+  "傷官": {
+    en: "Hurting Officer", role: "expression · disruption · craft",
+    career: "Your mouth and your talent are both sharper than usual. Use that precision on work that needs its assumptions challenged, not on the person who set them.",
+    money: "New income arrives from visibility, not from loyalty: reputation, side work, a piece of work that travels. Protect your margins from performative generosity.",
+    love: "You see everything your partner does and say 90% of it. Keep the 10% that should stay inside — this month the honest sentence lands harder than intended.",
+    health: "Nerves are on the surface. Long exhales, fewer screens after 10pm, and nothing that needs you to be patient at dinner.",
+    action: "Best for launches, publication, redesigns, and any place where being different is the value.",
+    watch: "Do not argue with formal authority in a formal channel."
+  },
+  "偏財": {
+    en: "Indirect Wealth", role: "opportunity · deal flow · reach",
+    career: "The gate opens sideways. Offers arrive through acquaintances rather than channels; answer the message you normally would not, but read the contract twice.",
+    money: "Windfall-shaped money, and equally windfall-shaped expenses. Keep your fixed costs low this month and let the variable money stay variable.",
+    love: "Charm is easy and widely distributed. If you are committed, be visibly committed; if you are not, do not let attention pretend to be intention.",
+    health: "Movement and travel lift you. Back-to-back days on the road do not; build one empty day around the trip.",
+    action: "Best for outreach, business development, travel that is really reconnaissance.",
+    watch: "A good story is not a good deal yet."
+  },
+  "正財": {
+    en: "Direct Wealth", role: "contracts · salary · savings",
+    career: "Steady results accrue and people with budgets take you seriously. This is the month to ask for the raise, the written scope, the honest price.",
+    money: "The best money month of a three-month stretch. Bank it instead of upgrading the story: the savings rate you set now holds through spring.",
+    love: "Practical devotion reads as affection now. Shared plans, shared accounts, shared calendars — commitment shows up as reliability.",
+    health: "Routine heals what enthusiasm cannot. Same sleep window, same meals, same short walk.",
+    action: "Best for signing, invoicing, pricing, and anything that needs to still be true in a year.",
+    watch: "Do not mistake security for aliveness."
+  },
+  "七殺": {
+    en: "Seven Killings", role: "pressure · decisive action · risk",
+    career: "Something must be decided under time pressure. You are unusually able to take that on: choose the smaller number of harder actions and let the rest wait.",
+    money: "Money is earned against resistance — competition, deadlines, a market that must be fought for. Do not fund the fight with debt you cannot cover.",
+    love: "Intensity is mistaken for intimacy this month. Notice who you are protecting, and whether they asked to be protected.",
+    health: "The stress signature shows in jaw, shoulders and sleep. Intensity is a tool: schedule the recovery the way you schedule the confrontation.",
+    action: "Best for crisis work, audits, competitive settings, and cutting something that has gone rotten.",
+    watch: "Anger at the pace is not the same as a decision."
+  },
+  "正官": {
+    en: "Direct Officer", role: "authority · rules · reputation",
+    career: "Institutions respond to you: applications, interviews, promotions, official filings. Do the paperwork properly and early; this month the process is the path.",
+    money: "Money is stable and followed by a rule. Read the fine print once and then stop worrying about it.",
+    love: "Serious, structured affection: introductions, families, plans with a date. If you want a commitment defined, ask now; it will be answered plainly.",
+    health: "Duty pushes you past your limits quietly. Keep the standing appointment with yourself.",
+    action: "Best for official matters, interviews, promotions, and formally asking.",
+    watch: "Performing the role is not the same as being it."
+  },
+  "偏印": {
+    en: "Indirect Resource", role: "study · introspection · detours",
+    career: "Attention turns inward and the work benefits: research, systems, repair, the overlooked corner of the project. Do not force visibility this month; build the thing that will be visible later.",
+    money: "Quiet money: a refund, a settlement, a cost that stops repeating. Let it land without making it a story.",
+    love: "You need more solitude than the relationship expects. Say that in the language of reassurance, not absence.",
+    health: "The nervous system asks for a slow week. Sleep earlier rather than longer, and skip one social obligation guiltlessly.",
+    action: "Best for study, deep work, applications that require reading, and repair.",
+    watch: "Over-thinking a decision is also a decision."
+  },
+  "正印": {
+    en: "Direct Resource", role: "support · credentials · protection",
+    career: "Someone with standing supports you: a mentor, a supervisor, a credential. Ask for the introduction you have been waiting to be offered.",
+    money: "Money arrives as support rather than as earning — a reimbursement, family help, a grant. Receive it without turning it into an obligation.",
+    love: "Care is available and should be received, not only given. Let someone look after you for one evening without supervising it.",
+    health: "Recovery is genuinely faster. Use it: the treatment, the check-up, the week of sleep.",
+    action: "Best for exams, applications, asking for help, and restarting something that was interrupted.",
+    watch: "Being helped is not the same as being reduced."
+  }
+};
+
+/* ---------------------------------------------------------------------------
+   ELEMENTS — practice-level remedy guidance
+   --------------------------------------------------------------------------- */
+const FP27_ELEM = {
+  Wood: {
+    hanja: "木", colors: "green, teal, soft jade", dir: "East", dirWhy: "the direction of sunrise and growth",
+    habits: ["Morning light before any screen", "Walk among trees three times a week", "Learn one nameable skill in a class with other people"],
+    foods: "greens, sprouted grains, beans, sour notes", spaces: "windows, plants, wooden desks",
+    hours: "05:00–07:00 (Mao)", body: "liver, eyes, tendons", note: "Growth is slow and refuses deadlines."
+  },
+  Fire: {
+    hanja: "火", colors: "red, warm coral, copper", dir: "South", dirWhy: "the direction of full noon and recognition",
+    habits: ["Ten minutes of sun or bright light at noon", "Say one true thing in public each week", "Evening conversation without a phone on the table"],
+    foods: "warming spices, bitter greens, roasted food", spaces: "bright rooms, lamps, hearths",
+    hours: "11:00–13:00 (Wu)", body: "heart, small intestine, complexion", note: "Fire goes out without rhythm; small and often beats bright and once."
+  },
+  Earth: {
+    hanja: "土", colors: "ochre, sand, warm brown", dir: "Centre", dirWhy: "the direction of steadiness itself",
+    habits: ["Same meals at the same hours", "One small repair to your home each week", "Finish a thing you have been half-carrying"],
+    foods: "root vegetables, grains, stewed food, sweet squash", spaces: "kitchens, gardens, quiet corners",
+    hours: "13:00–15:00 (Wei)", body: "stomach, spleen, muscles", note: "Earth is built by repetition, never by a single good day."
+  },
+  Metal: {
+    hanja: "金", colors: "white, silver, steel grey", dir: "West", dirWhy: "the direction of harvest and clean decisions",
+    habits: ["One deliberate declutter per week", "Write decisions down and keep only the list you wrote", "Keep one appointment that is only with yourself"],
+    foods: "pungent notes, pears, rice, clear broths", spaces: "clean lines, white walls, quiet air",
+    hours: "17:00–19:00 (You)", body: "lungs, skin, breath", note: "Metal cuts and clarifies; it also leaves marks."
+  },
+  Water: {
+    hanja: "水", colors: "navy, ink blue, black", dir: "North", dirWhy: "the direction of depth and winter rest",
+    habits: ["Eight hours in the dark", "One long bath or swim per week", "Silence for the first twenty minutes of the day"],
+    foods: "salty notes, seaweed, dark beans, soups", spaces: "still rooms, water, low light",
+    hours: "23:00–01:00 (Zi)", body: "kidneys, bladder, ears", note: "Water adapts by not arguing, and remembers every route."
+  }
+};
+
+/* ---------------------------------------------------------------------------
+   HEALTH NOTES BY THE MONTH'S TEN GOD
+   --------------------------------------------------------------------------- */
+const FP27_HEALTH_TG = {
+  "比肩": "Your body runs on your own reserves this month: the risk is doing everything yourself and calling it fitness.",
+  "劫財": "Adrenaline arrives before meals. Eat and sleep on schedule and the extra energy stays an asset rather than a debt.",
+  "食神": "Digestion and mood both improve with real food and slow company; this is a good month to cook rather than to order.",
+  "傷官": "Nerves sit close to the skin: fewer screens after ten, and one evening a week free of anyone who needs managing.",
+  "偏財": "Movement suits you — travel, walking meetings, a change of scene — just not three late nights in a row.",
+  "正財": "Steady routine heals more than enthusiasm: the same sleep window, the same meals, and one honest walk a day.",
+  "七殺": "Pressure shows in the jaw, the shoulders and the first hour of sleep. Schedule recovery the way you schedule the confrontation.",
+  "正官": "Duty quietly borrows from rest. Keep the one appointment that exists only for your body.",
+  "偏印": "The nervous system asks for a slower month: earlier nights rather than longer ones, and one social plan cancelled without guilt.",
+  "正印": "Recovery is genuinely faster this month. Use it for the check-up, the treatment, or the week of sleep you keep postponing."
+};
+
+/* ---------------------------------------------------------------------------
+   BRANCH RELATIONS — how a month's branch meets one of your palaces
+   --------------------------------------------------------------------------- */
+const FP27_REL = {
+  chong: {
+    label: "沖 · direct clash", en: "a direct clash", tone: "alert",
+    self: "The month clashes with this palace, so subject and object pull apart: plans move, people change their minds, and the honest thing to do is restructure rather than insist.",
+    other: "The month clashes with this palace, so something under it is being dismantled — usefully, if you choose the demolition yourself."
+  },
+  he: {
+    label: "六合 · combination", en: "a combination", tone: "ok",
+    self: "The month combines with this palace, and what was separate starts to cohere. This is a month where agreements stick.",
+    other: "The month combines with this palace, so doors open without a fight and the right person answers."
+  },
+  trine: {
+    label: "三合 · alliance", en: "an alliance", tone: "ok",
+    self: "A trine forms with this palace: quiet allies, and help that arrives from someone in the same family of concerns as you.",
+    other: "A trine forms with this palace, so the field is favourable for long-term moves rather than quick ones."
+  },
+  xing: {
+    label: "刑 · punishment", en: "a punishment", tone: "caution",
+    self: "The month punishes this palace, which usually looks like self-inflicted delay: a re-reading, a second draft, a question you ask three times.",
+    other: "The month punishes this palace, so processes get tangled here. Keep instructions in writing."
+  },
+  hai: {
+    label: "害 · harm", en: "a harm", tone: "caution",
+    self: "The month harms this palace: small unfriendly details, a misunderstanding that is nobody's fault and everybody's problem.",
+    other: "The month harms this palace, so favour the plain reading of what people tell you and confirm anything that matters."
+  },
+  po: {
+    label: "破 · break", en: "a break", tone: "caution",
+    self: "The month breaks this palace, which shows up as a plan losing its shape rather than its purpose. Rebuild it smaller.",
+    other: "The month breaks this palace: budgets and schedules need one honest revision."
+  },
+  ping: {
+    label: "neutral · no direct relation", en: "no direct relation", tone: "neutral",
+    self: "No direct relation to this palace this month: the chart's own pattern sets the tone rather than anything from outside.",
+    other: "No direct relation to this palace this month, so it behaves predictably.",
+    self2: "Nothing in the month reaches this palace directly, so its subject is set by your own chart — a good month to notice the default pattern rather than to blame the date.",
+    other2: "The month leaves this palace alone; it will behave the way your chart usually does, which is also information."
+  }
+};
+
+/* ---------------------------------------------------------------------------
+   SEASON NOTES (by month branch group)
+   --------------------------------------------------------------------------- */
+const FP27_SEASON = {
+  spring: { label: "spring wood", note: "Wood is rising under everything, and the month rewards beginnings that need patience." },
+  summer: { label: "summer fire", note: "Fire is at full height, so visibility rises and so does the cost of staying cool." },
+  earth:  { label: "earth changeover", note: "Earth sits between seasons; the month is about consolidation rather than launch." },
+  autumn: { label: "autumn metal", note: "Metal sharpens the field: clarity, contracts, and the discipline of finishing." },
+  winter: { label: "winter water", note: "Water moves deep and slow; storage, recovery and quiet decisions win." }
+};
+const FP27_BRANCH_SEASON = {
+  "寅": "spring", "卯": "spring", "辰": "earth",
+  "巳": "summer", "午": "summer", "未": "earth",
+  "申": "autumn", "酉": "autumn", "戌": "earth",
+  "亥": "winter", "子": "winter", "丑": "earth"
+};
+
+/* ---------------------------------------------------------------------------
+   POWER-CALENDAR CATEGORY COPY
+   --------------------------------------------------------------------------- */
+const FP27_POWER_CATS = [
+  {
+    key: "sign", title: "Contracts, prices & signatures",
+    sub: "Ink, deposits, and anything that has to still be true next year",
+    want: ["正財", "正官", "正印"],
+    line: "Wealth and officer months: money and authority behave themselves, so put the number in writing here."
+  },
+  {
+    key: "launch", title: "Launches, publication & first impressions",
+    sub: "The work that has to be seen rather than merely finished",
+    want: ["食神", "傷官", "偏財"],
+    line: "Output and indirect-wealth months: attention is available, and being visible converts."
+  },
+  {
+    key: "move", title: "Moving, travel & relocation",
+    sub: "Office changes, city changes, and the trips that are really decisions",
+    want: ["偏財", "七殺", "劫財"],
+    line: "Movement months carry momentum; movement days carry the smallest possible friction."
+  },
+  {
+    key: "love", title: "Meeting, dating & defining a relationship",
+    sub: "Introductions, real conversations, and the sentence that changes things",
+    want: ["正財", "正官", "食神", "正印"],
+    line: "Combination months with a peach-blossom day: the chart stops competing with the moment."
+  }
+];
+
+/* ---------------------------------------------------------------------------
+   SMALL COPY BLOCKS
+   --------------------------------------------------------------------------- */
+const FP27_COPY = {
+  coverKicker: "THE FOUR PILLARS · ANNUAL DOSSIER",
+  coverTitle: "2027 FULL FORECAST",
+  coverSub: "The Ding Wei year, read for one chart: twelve solar-term months, four life areas, and the dates that actually move.",
+  contents: [
+    "01 · 2027 at a glance",
+    "02 · The year and your ten-year luck pillar",
+    "03 · Twelve months, all four life areas",
+    "04 · The 2027 power calendar",
+    "05 · Your 2027 elemental remedy"
+  ],
+  howToRead: "Every month below runs on solar terms, not on the first of the month: 2027 begins on February 4 at 立春 and ends at the last day of 癸丑, February 3, 2028. A month's rating compares that month's stem and branch — its Ten God, its element, and how its branch meets your palaces — against your own chart. Dates inside a month come from day-level scoring against your Day palace, your remedy element and the noble star, the same engine that runs the site's 365-day calendar.",
+  honesty: "This is a classical timing model, not a prediction of events. It describes where the year's weather is favourable and where it is expensive, so that your own judgement has better timing underneath it.",
+  disclaimer: "For reflection and planning. Nothing in this dossier is medical, legal, or financial advice.",
+  contact: "Questions or a lost license key: hyunjok162@gmail.com"
+};
+
+/* ==========================================================================
+   2027 FULL FORECAST  ·  COMPUTATION
+   Builds one report object from the live chart (window.ACTIVE_CHART_RESULT).
+   Nothing here writes to the DOM.
+   ========================================================================== */
+
+function fp27Pad(n) { return (n < 10 ? "0" : "") + n; }
+function fp27Date(y, m, d) { return new Date(y, m - 1, d); }
+function fp27DayDiff(a, b) { return Math.round((b - a) / 86400000); }
+function fp27Ymd(dt) { return dt.getFullYear() + "-" + fp27Pad(dt.getMonth() + 1) + "-" + fp27Pad(dt.getDate()); }
+function fp27NiceDate(dt) { return FP_MONTH_AB[dt.getMonth()] + " " + dt.getDate(); }
+function fp27NiceDateY(dt) { return FP_MONTH_AB[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear(); }
+function fp27Clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function fp27An(word) { return (/^[AEIOU]/i.test(String(word || "")) ? "an " : "a ") + word; }
+
+/* ---- the chart, read once ------------------------------------------------ */
+function fp27Chart() {
+  const C = window.ACTIVE_CHART_RESULT;
+  if (!C || !C.pillars || !C.pillars.day || !C.pillars.day.gan) return null;
+  const F = fpFacts(C);
+  const dm = C.dm;
+  const name = (document.getElementById("uname") && document.getElementById("uname").value.trim()) || "";
+  const P = C.pillars;
+  return {
+    F: F, C: C, dm: dm, dmEn: STEM_NAMES_EN[dm] || dm,
+    dmEl: F.dmEl, yong: F.yong, hee: F.hee, support: F.support, strength: F.strength,
+    pcts: F.pcts, top: F.top, low: F.low,
+    yongStr: C.yongStr || (F.yong + " remedy"), heeStr: C.heeStr || (F.hee + " support"),
+    gyeok: F.gk, gyeokGroup: F.group,
+    pillars: P,
+    name: name,
+    birth: (C.y || "") + "-" + fp27Pad(C.m || 1) + "-" + fp27Pad(C.d || 1) + (C.noTime ? "" : " " + fp27Pad(C.h || 0) + ":" + fp27Pad(C.mi || 0)),
+    dayZhi: F.dayZhi, monthZhi: F.monthZhi, yearZhi: F.yearZhi, hourZhi: F.hourZhi,
+    zhis: F.zhis,
+    yongNote: C.yongNote || "",
+    daYun: fp27DaYun(C),
+    relations: F.relations
+  };
+}
+
+function fp27DaYun(C) {
+  try {
+    const gb = document.querySelector(".gender-btn.active");
+    const isFem = gb ? gb.innerText.indexOf("Female") >= 0 : true;
+    const yun = C.ec.getYun(isFem ? 0 : 1);
+    const startAge = yun.getStartYear() + (yun.getStartMonth() >= 6 ? 1 : 0);
+    const bYear = parseInt(C.y, 10) || 1983;
+    const raw = yun.getDaYun().filter(function (d) { return d.getGanZhi() !== ""; }).slice(0, 10);
+    const out = raw.map(function (dy, idx) {
+      const sAge = startAge + idx * 10;
+      return { gz: dy.getGanZhi(), stem: dy.getGanZhi().charAt(0), branch: dy.getGanZhi().charAt(1),
+               sAge: sAge, eAge: sAge + 9, sYear: bYear + sAge, eYear: bYear + sAge + 9 };
+    });
+    return out;
+  } catch (e) { return []; }
+}
+
+/* ---- exact solar-term windows for the twelve months ---------------------- */
+function fp27Windows() {
+  const out = [];
+  FP27_MONTHS.forEach(function (M, idx) {
+    let start = fp27Date(M.start[0], M.start[1], M.start[2]);
+    // refine the seed day to the day the governing solar term actually falls
+    try {
+      for (let off = -3; off <= 3; off++) {
+        const probe = new Date(start.getFullYear(), start.getMonth(), start.getDate() + off);
+        const lun = Solar.fromYmd(probe.getFullYear(), probe.getMonth() + 1, probe.getDate()).getLunar();
+        const jq = lun.getJieQi ? lun.getJieQi() : "";
+        if (jq && jq === M.jie) { start = probe; break; }
+      }
+    } catch (e) {}
+    out.push({ i: idx, gz: M.gz, start: start, seedLabel: M.label, season: M.season });
+  });
+  out.forEach(function (m, i) {
+    m.end = (i < 11) ? new Date(out[i + 1].start.getTime() - 86400000)
+                     : new Date(out[11].start.getFullYear(), out[11].start.getMonth() + 1, out[11].start.getDate() - 1);
+    if (i === 11) m.end = new Date(2028, 1, 3);
+    m.label = fp27NiceDate(m.start) + " – " + fp27NiceDate(m.end);
+    m.monthsLabel = fp27NiceDateY(m.start) + " – " +
+      (m.end.getFullYear() !== m.start.getFullYear() ? fp27NiceDateY(m.end) : fp27NiceDate(m.end));
+    // confirm the month pillar the engine gives for a day inside the window
+    try {
+      const mid = new Date(m.start.getTime() + Math.round((m.end - m.start) / 2));
+      const ec = Solar.fromYmdHms(mid.getFullYear(), mid.getMonth() + 1, mid.getDate(), 12, 0, 0).getLunar().getEightChar();
+      ec.setSect(2);
+      const gz = ec.getMonthGan() + ec.getMonthZhi();
+      if (gz && gz.length === 2) m.gz = gz;
+      m.branch = ec.getMonthZhi();
+      m.stem = ec.getMonthGan();
+    } catch (e) {
+      m.stem = m.gz.charAt(0); m.branch = m.gz.charAt(1);
+    }
+  });
+  return out;
+}
+
+/* ---- element roles ------------------------------------------------------- */
+function fp27ElRole(F, el) {
+  if (!el) return { key: "none", label: "no element", w: 0 };
+  if (el === F.yong) return { key: "yong", label: "your remedy element", w: 3 };
+  if (el === F.hee) return { key: "hee", label: "your supportive element", w: 2 };
+  if (el === F.dmEl) return { key: "self", label: "your own element", w: 1 };
+  if (el === F.outEl) return { key: "output", label: "your output element", w: 1 };
+  if (el === F.wealthEl) return { key: "wealth", label: "your wealth element", w: 1 };
+  if (el === F.offEl) return { key: "officer", label: "your officer element", w: -1 };
+  return { key: "none", label: "a neutral element", w: 0 };
+}
+
+const FP27_TG_W = {
+  strong:   { "比肩": 0, "劫財": -1, "食神": 2, "傷官": 2, "偏財": 2, "正財": 2, "七殺": 1, "正官": 1, "偏印": -1, "正印": 0 },
+  balanced: { "比肩": 1, "劫財": 0, "食神": 1, "傷官": 1, "偏財": 1, "正財": 1, "七殺": 0, "正官": 1, "偏印": 1, "正印": 1 },
+  weak:     { "比肩": 1, "劫財": 0, "食神": -1, "傷官": -1, "偏財": 0, "正財": 1, "七殺": -2, "正官": 0, "偏印": 2, "正印": 2 }
+};
+
+/* relation between two branches, in the vocabulary of the report */
+function fp27RelType(a, b) {
+  if (!a || !b) return "ping";
+  if (a === b) return "xing"; // self-punishment / 伏吟
+  if (fpPair(FP_CHONG, a, b)) return "chong";
+  if (fpPair(FP_HE, a, b)) return "he";
+  if (fpTrine(a, b)) return "trine";
+  if (fpPair(FP_XING, a, b)) return "xing";
+  if (fpPair(FP_HAI, a, b)) return "hai";
+  if (fpPair(FP_PO, a, b)) return "po";
+  return "ping";
+}
+const FP27_REL_W = { chong: -3, he: 2, trine: 1, xing: -2, hai: -1, po: -1, ping: 0 };
+
+/* ---- year-level interaction: 丁未 against the chart ---------------------- */
+function fp27YearInteraction(ch) {
+  const F = ch.F;
+  const notes = [];
+  const yStem = "丁", yBranch = "未";
+  const stemTG = tenGod(ch.dm, yStem);
+  const branchTG = tenGod(ch.dm, FP27_HIDDEN_MAIN[yBranch]);
+  const dy = ch.daYun.filter(function (d) { return 2027 >= d.sYear && 2027 <= d.eYear; })[0] || null;
+  const nextDy = ch.daYun.filter(function (d) { return d.sYear === 2028 || (d.sYear > 2027 && d.sYear <= 2037); })[0] || null;
+
+  const palaces = [
+    { key: "year", zhi: ch.yearZhi, label: "year palace (roots, family, the ground you came from)" },
+    { key: "month", zhi: ch.monthZhi, label: "month palace (career, parents, the house you work in)" },
+    { key: "day", zhi: ch.dayZhi, label: "day palace (you and your partner)" },
+    { key: "hour", zhi: ch.hourZhi, label: "hour palace (children, output, the future you are building)" }
+  ].filter(function (p) { return p.zhi && p.zhi !== "—"; });
+
+  palaces.forEach(function (p) {
+    const t = fp27RelType(yBranch, p.zhi);
+    if (t === "ping") return;
+    const info = FP27_REL[t];
+    notes.push({
+      type: t, label: info.label, labelEn: info.en, tone: info.tone, palace: p.key,
+      text: "未 meets your " + p.label + " with " + info.en + ". " + info.other
+    });
+  });
+
+  // stem level
+  let stemNote = "";
+  if (ch.dm === "壬") stemNote = "丁 and your Day Master 壬 form 丁壬 combination: the year's Fire is bound to you rather than thrown at you, and what arrives tends to arrive as an invitation.";
+  else if (ch.dm === "癸") stemNote = "丁 and your Day Master 癸 sit in a direct clash (丁癸沖): the year's Fire meets your Water head-on, so the theme is cooling the pressure rather than answering it.";
+  else if (ch.dm === "丁") stemNote = "Your own stem is the year's stem — 伏吟 at the stem level: 2027 repeats a note you already carry, which doubles both your signature strength and its blind spot.";
+  else if (["甲", "乙"].indexOf(ch.dm) >= 0) stemNote = "丁 Fire takes from your Wood as an output star: the year asks you to show work, and it pays in visibility rather than in rest.";
+  else if (["戊", "己"].indexOf(ch.dm) >= 0) stemNote = "丁 Fire feeds your Earth as a resource star: support, credentials and help arrive, but they arrive with an opinion attached.";
+  else if (["庚", "辛"].indexOf(ch.dm) >= 0) stemNote = "丁 Fire shapes your Metal as an officer star: the year's authority is exacting and useful, and it will ask you to be legible to institutions.";
+
+  // trine completion 亥卯未
+  const hasHai = ch.zhis.indexOf("亥") >= 0, hasMao = ch.zhis.indexOf("卯") >= 0;
+  const trineNote = (hasHai && hasMao)
+    ? "Your chart already holds 亥 and 卯, so the year's 未 completes the full 亥卯未 Wood trine. This is the strongest structural event of 2027 for you: three palaces move in one direction, Wood is finished and delivered, and long projects reach a visible form."
+    : (hasHai || hasMao)
+      ? "The year's 未 forms a half trine with " + (hasHai ? "亥" : "卯") + " in your chart, so one existing thread is pulled toward completion rather than a whole new structure being built."
+      : "You hold neither 亥 nor 卯, so 未 does not complete a trine for you; the year's Earth works as storage (the wood tomb) rather than as a builder.";
+
+  const dyNote = dy
+    ? "Your 10-year pillar in 2027 is " + (FP27_GZ_EN[dy.gz] || dy.gz) + " (" + (FP27_STEM_EN[dy.stem] || dy.stem) + " over " + (FP27_BRANCH_EN[dy.branch] || dy.branch) + "), running " + dy.sYear + "–" + dy.eYear + ", ages " + dy.sAge + "–" + dy.eAge + ". Its stem is a " + (TG_EN_MAP[tenGod(ch.dm, dy.stem)] || "new role") + " for you and its branch is a " + (TG_EN_MAP[tenGod(ch.dm, FP27_HIDDEN_MAIN[dy.branch] || "子")] || "field") + " field, and it is the decade floor under everything the year does."
+    : "Your luck pillars could not be computed in this browser, so the year is read against the natal chart only.";
+
+  const dyRel = dy ? fp27RelType("未", dy.branch) : "ping";
+  const dyRelNote = dy ? (dyRel === "ping"
+      ? "The year's 未 and your luck pillar's " + dy.branch + " have no direct relation, so the year acts on your chart directly rather than through the decade."
+      : "The year's 未 meets your luck pillar's " + dy.branch + " with " + FP27_REL[dyRel].en + ", which is why this year's pressure (or its opening) arrives through the decade's own subject: work, family, or the thing that pillar governs.") : "";
+
+  const nextNote = nextDy ? "The next decade (" + nextDy.gz + ") begins in " + nextDy.sYear + ", so 2027 is a year of placing things where that decade can use them." : "";
+
+  return {
+    stemTG: stemTG, branchTG: branchTG, stemTGEn: TG_EN_MAP[stemTG] || stemTG,
+    branchTGEn: TG_EN_MAP[branchTG] || branchTG,
+    notes: notes, stemNote: stemNote, trineNote: trineNote, dy: dy, dyNote: dyNote,
+    dyRel: dyRel, dyRelEn: dy ? FP27_REL[dyRel].en : "",
+    dyRelNote: dyRelNote, nextNote: nextNote
+  };
+}
+
+/* ---- one month ----------------------------------------------------------- */
+function fp27BuildMonth(ch, win, idx) {
+  const F = ch.F;
+  const gz = win.gz, stem = win.stem || gz.charAt(0), branch = win.branch || gz.charAt(1);
+  const stemEl = FP_EL_OF_STEM[stem] || "";
+  const branchEl = FP_EL_OF_BRANCH[branch] || "";
+  const tg = tenGod(ch.dm, stem);
+  const branchMain = FP27_HIDDEN_MAIN[branch] || branch;
+  const tgB = tenGod(ch.dm, branchMain);
+
+  // ---- score ------------------------------------------------------------
+  const wTable = FP27_TG_W[ch.strength] || FP27_TG_W.balanced;
+  let s = 0;
+  s += (wTable[tg] || 0);                    // month stem's Ten God
+  s += (wTable[tgB] || 0) * 0.6;             // month branch's main stem
+  s += fp27ElRole(F, stemEl).w * 0.8;
+  s += fp27ElRole(F, branchEl).w;
+  const relDay = fp27RelType(branch, ch.dayZhi);
+  const relMonth = fp27RelType(branch, ch.monthZhi);
+  const relYear = fp27RelType(branch, ch.yearZhi);
+  s += FP27_REL_W[relDay] * 0.7;
+  s += FP27_REL_W[relMonth] * 0.6;
+  s += FP27_REL_W[relYear] * 0.3;
+  const dy = ch.__dy;
+  const relDy = dy ? fp27RelType(branch, dy.branch) : "ping";
+  if (dy) s += FP27_REL_W[relDy] * 0.5;
+  // the year's own 未 repeats in 丁未 month (伏吟 of the year)
+  if (gz === "丁未") s -= 1;
+
+  let gauge = Math.round(fp27Clamp(50 + s * 6, 8, 98));
+  let stars = 3;
+  if (s >= 5) stars = 5; else if (s >= 2.5) stars = 4; else if (s >= 0) stars = 3; else if (s >= -2.5) stars = 2; else stars = 1;
+  // a month that clashes with, or punishes, your day palace can never read as
+  // an unqualified five-star month however supportive its element is
+  if (relDay === "chong") { stars = Math.min(stars, 3); gauge = Math.min(gauge, 58); }
+  else if (relDay === "xing") { stars = Math.min(stars, 4); gauge = Math.min(gauge, 78); }
+
+  // ---- day scan inside the window -------------------------------------
+  const days = [];
+  const cur = new Date(win.start.getTime());
+  let guard = 0;
+  while (cur <= win.end && guard < 40) {
+    guard++;
+    let info = null;
+    try { info = fpDayInfo(F, cur.getFullYear(), cur.getMonth(), cur.getDate()); } catch (e) { info = null; }
+    if (info) days.push({ dt: new Date(cur.getTime()), info: info });
+    cur.setDate(cur.getDate() + 1);
+  }
+  const powerDays = days.filter(function (x) { return x.info.level === "power"; }).sort(function (a, b) { return (b.info.score - a.info.score) || (a.dt - b.dt); });
+  const goodDays = days.filter(function (x) { return x.info.level === "good"; }).sort(function (a, b) { return (b.info.score - a.info.score) || (a.dt - b.dt); });
+  const badDays = days.filter(function (x) { return x.info.level === "clash" || x.info.level === "caution"; }).sort(function (a, b) { return (a.info.score - b.info.score) || (a.dt - b.dt); });
+  const picks = (powerDays.length ? powerDays : goodDays).slice(0, 3);
+  const worst = badDays.slice(0, 2);
+
+  const dstr = function (x) { return FP_MONTH_AB[x.dt.getMonth()] + " " + x.dt.getDate() + " (" + FP_WD[x.dt.getDay()] + ") " + x.info.gz; };
+
+  // ---- four life areas -------------------------------------------------
+  const T = FP27_TG[tg] || FP27_TG["正官"];
+  const TB = FP27_TG[tgB] || T;
+  const seasonKey = FP27_BRANCH_SEASON[branch] || "earth";
+  const season = FP27_SEASON[seasonKey];
+  const roleStem = fp27ElRole(F, stemEl);
+  const roleBranch = fp27ElRole(F, branchEl);
+  const relD = FP27_REL[relDay], relM = FP27_REL[relMonth];
+  // a second phrasing for the neutral case keeps twelve months from reading alike
+  const useAlt = (idx % 2 === 1);
+  const relDSelf = (useAlt && relD.self2) ? relD.self2 : relD.self;
+  const relMOther = (useAlt && relM.other2) ? relM.other2 : relM.other;
+  const relMOtherForCareer = relMOther;
+  const variant = idx % 3;
+
+  const elLine = "The month's " + branchEl + " branch is " + roleBranch.label +
+    (roleBranch.w > 0 ? ", which feeds the part of your chart that needs feeding." : roleBranch.w < 0 ? ", which presses on the part of your chart that is already carrying load." : ".");
+
+  const careerPool = [
+    T.career + " " + relMOtherForCareer + " " + season.note,
+    relMOtherForCareer + " " + T.career + " Because the branch is " + branchEl + "-in-" + seasonKey + " weather for you, " + (roleBranch.w >= 0 ? "the month's work compounds instead of evaporating." : "progress comes in small units that have to be defended."),
+    T.career + " The month's own branch runs " + fp27An(TG_EN_MAP[tgB] || tgB) + " line under it (" + branchEl + "), so the practical route is " + (["正財", "偏財"].indexOf(tgB) >= 0 ? "money-shaped: quote, invoice, and hold the price." : ["正官", "七殺"].indexOf(tgB) >= 0 ? "official: get it written down and get it approved." : ["正印", "偏印"].indexOf(tgB) >= 0 ? "supported: borrow someone's process instead of inventing one." : ["食神", "傷官"].indexOf(tgB) >= 0 ? "expressed: say it, publish it, demonstrate it." : "collaborative: find the one person whose incentives match yours.")
+  ];
+  const lovePool = [
+    T.love + " " + relDSelf,
+    relDSelf + " " + T.love,
+    T.love + " " + (FP_PEACH[ch.dayZhi] && FP_PEACH[ch.dayZhi] === branch ? "The month's branch is your peach-blossom branch, so attraction is unusually available; spend it on someone you actually chose." : relD.tone === "neutral" ? "The month leaves your day palace alone, so whatever happens in love here is your own pattern rather than the calendar's — which makes it a good month to notice the pattern." : "In the day palace the month reads as " + relD.en + ": " + (relD.tone === "ok" ? "what you say lands as intended." : "say it twice, once to be heard and once to be understood."))
+  ];
+  const healthTG = FP27_HEALTH_TG[tg] || "";
+  const healthPool = [
+    healthTG + " " + season.note + " " + elLine,
+    elLine + " " + healthTG + " " + (ch.strength === "weak" ? "On a lightly supported chart this month's load is borrowed energy; sleep is the repayment plan." : ch.strength === "strong" ? "On a strongly supported chart you generate more than you spend this month, and the surplus arrives as restlessness — discharge it with movement, not with more work." : "You are close to balance this month, which is exactly when small habits hold their value."),
+    healthTG + " The month's weather is " + season.label + ", and " + FP27_ELEM[ch.yong].body + " is what it draws on: " + FP27_ELEM[ch.yong].habits[0].toLowerCase() + ".",
+    season.note + " " + healthTG + " Put \"" + FP27_ELEM[ch.hee].habits[1] + "\" on the calendar rather than in intention."
+  ];
+  const actionPool = [
+    (picks.length ? "Act on " + picks.map(dstr).join(" · ") + "." : "No standout day this month; use the ordinary ones for ordinary work.") +
+      (worst.length ? " Keep " + worst.map(dstr).join(" · ") + " administrative." : ""),
+    (picks.length ? "Put the decisive step on " + dstr(picks[0]) + (picks[1] ? " or " + dstr(picks[1]) + "." : ".") : "This month has no amplified day against your chart, so choose by convenience rather than by omen.") +
+      " " + (worst.length ? "Do not sign on " + dstr(worst[0]) + "." : ""),
+    "Power dates: " + (picks.length ? picks.map(dstr).join(" · ") : "none") + ". " + T.action
+  ];
+
+  return {
+    i: idx, gz: gz, gzEn: FP27_GZ_EN[gz] || gz, stem: stem, branch: branch,
+    stemEl: stemEl, branchEl: branchEl, label: win.label, monthsLabel: win.monthsLabel,
+    start: win.start, end: win.end, season: season.label, seasonKey: seasonKey,
+    tg: tg, tgEn: TG_EN_MAP[tg] || tg, tgB: tgB, tgBEn: TG_EN_MAP[tgB] || tgB,
+    score: Math.round(s * 10) / 10, gauge: gauge, stars: stars,
+    relDay: relDay, relMonth: relMonth, relYear: relYear, relDy: relDy,
+    relDayLabel: relD.label, relMonthLabel: relM.label,
+    relDayEn: relD.en, relMonthEn: relM.en, relMonthTone: relM.tone,
+    career: careerPool[idx % careerPool.length],
+    love: lovePool[idx % lovePool.length],
+    health: healthPool[idx % healthPool.length],
+    keyAction: actionPool[variant % actionPool.length],
+    powerDays: picks, worstDays: worst, days: days,
+    headline: (TG_EN_MAP[tg] || tg) + " over " + (TG_EN_MAP[tgB] || tgB),
+    theme: T.role, watch: T.watch
+  };
+}
+
+/* ---- power calendar ------------------------------------------------------ */
+function fp27PowerCalendar(ch, months) {
+  /* Each category ranks months on its own terms; the general rating is only a
+     tie-breaker, so the four windows do not collapse into the same season. */
+  const catScore = {
+    sign: function (m) {
+      let v = m.gauge * 0.25;
+      if (["正財", "偏財"].indexOf(m.tg) >= 0) v += 30;
+      if (["正官", "正印", "偏印"].indexOf(m.tg) >= 0) v += 24;
+      if (["正財", "偏財", "正官"].indexOf(m.tgB) >= 0) v += 12;
+      if (["傷官", "劫財"].indexOf(m.tg) >= 0) v -= 18;
+      if (m.relMonth === "chong" || m.relMonth === "xing") v -= 20;
+      return v;
+    },
+    launch: function (m) {
+      let v = m.gauge * 0.25;
+      if (["食神", "傷官"].indexOf(m.tg) >= 0) v += 32;
+      if (["偏財"].indexOf(m.tg) >= 0) v += 16;
+      if (["食神", "傷官", "偏財"].indexOf(m.tgB) >= 0) v += 12;
+      if (m.relMonth === "chong") v -= 16;
+      if (m.relDay === "he" || m.relDay === "trine") v += 8;
+      return v;
+    },
+    move: function (m) {
+      let v = m.gauge * 0.2;
+      if (["寅", "申", "亥", "巳"].indexOf(m.branch) >= 0) v += 26;
+      if (m.relDay === "chong" || m.relDay === "trine") v += 16;
+      if (["偏財", "七殺", "劫財"].indexOf(m.tg) >= 0) v += 10;
+      if (m.relDay === "xing") v -= 10;
+      return v;
+    },
+    love: function (m) {
+      let v = m.gauge * 0.2;
+      if (m.relDay === "he" || m.relDay === "trine") v += 26;
+      if (m.branch === FP_PEACH[ch.dayZhi]) v += 24;
+      if (["正財", "正官", "食神", "正印"].indexOf(m.tg) >= 0) v += 14;
+      if (m.relDay === "chong" || m.relDay === "xing") v -= 18;
+      return v;
+    }
+  };
+
+  const cats = FP27_POWER_CATS.map(function (cat) {
+    const scored = months.map(function (m) { return { m: m, v: catScore[cat.key](m) }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    const windows = scored.slice(0, 3).map(function (r) {
+      const m = r.m;
+      const days = m.days.filter(function (d) { return d.info.level === "power"; });
+      const fallback = m.days.filter(function (d) { return d.info.level === "good"; });
+      const pick = (days.length ? days : fallback).slice(0, 2);
+      return {
+        month: m, score: Math.round(r.v),
+        dates: pick.map(function (d) {
+          return FP_MONTH_AB[d.dt.getMonth()] + " " + d.dt.getDate() + " (" + FP_WD[d.dt.getDay()] + ")";
+        })
+      };
+    });
+    return { key: cat.key, title: cat.title, sub: cat.sub, line: cat.line, windows: windows };
+  });
+
+  const allDays = [];
+  months.forEach(function (m) { m.days.forEach(function (d) { allDays.push({ m: m, d: d }); }); });
+  const top = allDays.filter(function (x) { return x.d.info.level === "power"; })
+    .sort(function (a, b) { return (b.d.info.score - a.d.info.score) || (a.d.dt - b.d.dt); }).slice(0, 12);
+  // one clash day per branch, so the list reads as the year's weak spots rather
+  // than the same day repeating every twelve days
+  const seenBranch = {};
+  const friction = allDays.filter(function (x) {
+    if (x.d.info.level !== "clash" && x.d.info.level !== "caution") return false;
+    const b = (x.d.info.gz || "").charAt(1);
+    if (seenBranch[b]) return false;
+    seenBranch[b] = 1;
+    return true;
+  }).sort(function (a, b) { return (a.d.info.score - b.d.info.score) || (a.d.dt - b.d.dt); }).slice(0, 8);
+  const light = months.filter(function (m) { return m.gauge <= 42; });
+
+  return { cats: cats, top: top, friction: friction, light: light };
+}
+
+/* ---- elemental remedy ---------------------------------------------------- */
+function fp27Remedy(ch) {
+  const F = ch.F;
+  const yong = ch.yong, hee = ch.hee;
+  const yearEls = ["Fire", "Earth"];
+  const suppliesYong = yearEls.indexOf(yong) >= 0;
+  const suppliesHee = yearEls.indexOf(hee) >= 0;
+  const y = FP27_ELEM[yong] || FP27_ELEM.Metal;
+  const h = FP27_ELEM[hee] || FP27_ELEM.Water;
+
+  let verdict;
+  if (suppliesYong) verdict = "2027 supplies your remedy element directly (丁 Fire / 未 Earth). The year is not asking you to compensate for it — it is asking you to use it without overreaching.";
+  else if (suppliesHee) verdict = "2027 supplies your supportive element (丁 Fire / 未 Earth) rather than your remedy. That makes the year comfortable but slightly misaligned: pleasant, and easy to overspend.";
+  else verdict = "2027 brings Fire and Earth into a chart whose remedy is " + yong + ". The year's own weather works against the part of you that recovers, so the year has to be managed rather than ridden.";
+
+  const pcts = ch.pcts || {};
+  const table = FP_EL_ORDER.map(function (el) {
+    return { el: el, pct: pcts[el] || 0, role: fp27ElRole(F, el).key };
+  });
+
+  const addText = {
+    yong: "supplies your remedy directly — the year is handing you the element you would otherwise have to manufacture",
+    hee: "supplies your supportive element — comfortable, and easy to over-spend",
+    self: "doubles your own element, so both your signature strength and its blind spot get louder",
+    output: "asks you to produce, publish and be seen; it pays in visibility more than in rest",
+    wealth: "is money-shaped: income arrives, and so do obligations attached to it",
+    officer: "is duty-shaped: institutions, rules and other people's expectations ask for more of you",
+    none: "is neutral for your chart and works through the month's Ten God instead"
+  };
+  const adds = yearEls.map(function (el) {
+    const r = fp27ElRole(F, el);
+    return { el: el, role: r.key, label: r.label, text: el + " " + addText[r.key] + "." };
+  });
+
+  return {
+    yong: yong, hee: hee, y: y, h: h, verdict: verdict, table: table, adds: adds,
+    yearEls: yearEls, suppliesYong: suppliesYong, suppliesHee: suppliesHee
+  };
+}
+
+/* ---- the whole report ---------------------------------------------------- */
+function fp27Build() {
+  const ch = fp27Chart();
+  if (!ch) return null;
+  const gb = document.querySelector(".gender-btn.active");
+  const sig = [ch.birth, ch.dm, ch.dayZhi, ch.yong, ch.hee, ch.support, ch.strength,
+               gb ? gb.innerText : "", (ch.daYun[0] || {}).gz, ch.zhi || ""].join("|");
+  if (window.__fp27Memo && window.__fp27Memo.sig === sig) return window.__fp27Memo.report;
+  const wins = fp27Windows();
+  const inter = fp27YearInteraction(ch);
+  ch.__dy = inter.dy;
+  const months = wins.map(function (w, i) { return fp27BuildMonth(ch, w, i); });
+  const calendar = fp27PowerCalendar(ch, months);
+  const remedy = fp27Remedy(ch);
+  const ranked = months.slice().sort(function (a, b) { return b.gauge - a.gauge; });
+  const best = ranked.slice(0, 3);
+  const worst = ranked.slice(-2).reverse();
+  const avg = Math.round(months.reduce(function (n, m) { return n + m.gauge; }, 0) / months.length);
+
+  const report = {
+    chart: ch, interaction: inter, months: months, calendar: calendar, remedy: remedy,
+    best: best, worst: worst, average: avg,
+    year: FP27_YEAR,
+    generated: new Date(),
+    yongStr: ch.yongStr, heeStr: ch.heeStr
+  };
+  window.__fp27Memo = { sig: sig, report: report };
+  return report;
+}
+
+/* The free Tool 4 hook and the paid dossier must rank the twelve months the
+   same way, or a customer sees one "best month" before buying and another
+   afterwards. This wrapper is installed by fp27.access.js. */
+function fp27PreviewAligned(r) {
+  try {
+    const R = fp27Build();
+    if (R && R.months && R.months.length === 12) {
+      const sorted = R.months.slice().sort(function (a, b) { return b.gauge - a.gauge; });
+      const b = sorted[0], c = sorted[sorted.length - 1];
+      return {
+        yearTenGod: tenGod(r.dayMaster, "丁"),
+        best: { gz: b.gz, dates: b.label, tg: b.tg, score: b.gauge, en: b.tgEn },
+        caution: { gz: c.gz, dates: c.label, tg: c.tg, score: c.gauge, en: c.tgEn }
+      };
+    }
+  } catch (e) {}
+  return null;
+}
+
+/* ==========================================================================
+   2027 FULL FORECAST  ·  RENDERING (DOM)
+   ========================================================================== */
+
+const FP27_REL_COLOR = { ok: "var(--emerald)", alert: "var(--rose)", caution: "var(--gold)", neutral: "var(--muted)" };
+
+function fp27Stars(n) {
+  let out = "";
+  for (let i = 1; i <= 5; i++) out += '<span style="color:' + (i <= n ? "var(--gold)" : "#2b3550") + ';">★</span>';
+  return out;
+}
+
+function fp27Gauge(label, value, kind) {
+  const col = kind === "bad" ? "var(--rose)" : kind === "mid" ? "var(--gold)" : "var(--emerald)";
+  return '<div class="fp27-gauge"><div class="fp27-gauge-top"><span>' + label + "</span><span>" + value + "</span></div>" +
+    '<div class="fp27-gauge-bar"><i style="width:' + fp27Clamp(value, 2, 100) + "%;background:" + col + ';"></i></div></div>';
+}
+
+/* ---- section builders --------------------------------------------------- */
+function fp27HtmlGlance(R) {
+  const ch = R.chart;
+  const inter = R.interaction;
+  const best = R.best.map(function (m) { return FP_MONTH_AB[m.start.getMonth()] + " " + m.start.getDate() + " – " + FP_MONTH_AB[m.end.getMonth()] + " " + m.end.getDate(); }).join(" · ");
+  const worst = R.worst.map(function (m) { return FP_MONTH_AB[m.start.getMonth()] + " " + m.start.getDate() + " – " + FP_MONTH_AB[m.end.getMonth()] + " " + m.end.getDate(); }).join(" · ");
+
+  let h = '<div class="fp27-sec" id="fp27-sec-glance">';
+  h += '<div class="fp27-sec-num">01 · 2027 AT A GLANCE</div>';
+  h += '<h3 class="fp27-sec-title">The year in one screen</h3>';
+  h += '<div class="fp27-stat-grid">';
+  h += '<div class="fp27-stat"><div class="fp27-stat-k">YEAR</div><div class="fp27-stat-v">' + R.year.gz + '</div><div class="fp27-stat-s">Ding Wei · ' + R.year.animal + ' · Fire over Earth</div></div>';
+  h += '<div class="fp27-stat"><div class="fp27-stat-k">YOUR DAY MASTER</div><div class="fp27-stat-v">' + ch.dm + " " + ch.dmEn + '</div><div class="fp27-stat-s">' + ch.dmEl + " · " + (ch.strength === "strong" ? "strongly supported" : ch.strength === "weak" ? "lightly supported" : "balanced") + "</div></div>";
+  h += '<div class="fp27-stat"><div class="fp27-stat-k">YEAR STEM → YOU</div><div class="fp27-stat-v">' + inter.stemTGEn + '</div><div class="fp27-stat-s">' + inter.stemTG + " · the year's headline role" + "</div></div>";
+  h += '<div class="fp27-stat"><div class="fp27-stat-k">AVERAGE MONTH</div><div class="fp27-stat-v">' + R.average + '<span style="font-size:11px;color:#64748b;">/100</span></div><div class="fp27-stat-s">across all twelve months</div></div>';
+  h += "</div>";
+  h += '<div class="fp27-callout ok"><strong>Strongest stretch:</strong> ' + best + "</div>";
+  h += '<div class="fp27-callout alert"><strong>Thinnest stretch:</strong> ' + worst + "</div>";
+  h += '<div class="fp27-bars">';
+  R.months.forEach(function (m) {
+    const col = m.gauge >= 62 ? "var(--emerald)" : m.gauge >= 46 ? "var(--gold)" : "var(--rose)";
+    h += '<div class="fp27-bar-col" title="' + m.gz + " · " + m.label + " · " + m.gauge + '">' +
+      '<span class="fp27-bar-v">' + m.gauge + "</span>" +
+      '<span class="fp27-bar" style="height:' + fp27Clamp(m.gauge, 6, 100) + "%;background:" + col + ';"></span>' +
+      '<span class="fp27-bar-l">' + FP_MONTH_AB[m.start.getMonth()] + "</span></div>";
+  });
+  h += "</div>";
+  h += '<div class="fp27-note">' + FP27_COPY.howToRead + "</div>";
+  h += "</div>";
+  return h;
+}
+
+function fp27HtmlYear(R) {
+  const ch = R.chart, inter = R.interaction;
+  let h = '<div class="fp27-sec" id="fp27-sec-year">';
+  h += '<div class="fp27-sec-num">02 · THE YEAR AND YOUR TEN-YEAR LUCK PILLAR</div>';
+  h += '<h3 class="fp27-sec-title">How 丁未 meets your chart</h3>';
+  h += '<p class="fp27-p">2027 is <strong>丁未</strong> — Yin Fire standing on 未, the late-summer Earth that also acts as the wood tomb. Fire here is a candle rather than a bonfire: it works by attention, not by heat. Earth underneath it is storage: what the year builds is kept, and what the year postpones is also kept. Read against your Day Master <strong>' + ch.dm + " " + ch.dmEn + "</strong>, that combination gives the year its tone: " + inter.stemTG + ", the " + inter.stemTGEn + " role.</p>";
+  h += '<p class="fp27-p">' + inter.stemNote + "</p>";
+  h += '<p class="fp27-p">At branch level 未 carries ' + FP27_HIDDEN_MAIN["未"] + " (" + FP27_STEM_EN[FP27_HIDDEN_MAIN["未"]] + ") as its main stem — the " + inter.branchTG + " (" + inter.branchTGEn + ") field under everything the year does. " + inter.trineNote + "</p>";
+  h += '<div class="fp27-grid2">';
+  h += '<div class="fp27-mini"><div class="fp27-mini-k">YEAR STEM 丁</div><div class="fp27-mini-v">Fire · Yin</div><div class="fp27-mini-s">visibility, refinement, small precise heat</div></div>';
+  h += '<div class="fp27-mini"><div class="fp27-mini-k">YEAR BRANCH 未</div><div class="fp27-mini-v">Earth · Goat</div><div class="fp27-mini-s">storage, summer earth, the wood tomb</div></div>';
+  h += "</div>";
+  if (inter.notes.length) {
+    h += '<div class="fp27-sub">Direct hits on your palaces</div>';
+    inter.notes.forEach(function (n) {
+      h += '<div class="fp27-hit" style="border-left:3px solid ' + (FP27_REL_COLOR[n.tone] || "var(--border)") + '">' +
+        '<div class="fp27-hit-h"><strong>' + n.label + '</strong><span>' + n.palace + " palace</span></div>" +
+        '<div class="fp27-hit-b">' + n.text + "</div></div>";
+    });
+  } else {
+    h += '<div class="fp27-callout neutral">The year\'s 未 makes no direct clash, combination or punishment with your four branches. Nothing in 2027 arrives at your chart sideways; the year works through its role (' + inter.stemTG + ') alone.</div>';
+  }
+  h += '<div class="fp27-sub">The decade underneath</div>';
+  h += '<p class="fp27-p">' + inter.dyNote + "</p>";
+  h += '<p class="fp27-p">' + inter.dyRelNote + " " + inter.nextNote + "</p>";
+  if (inter.dy) {
+    h += '<div class="fp27-dy">';
+    h += '<div class="fp27-dy-row"><span>Luck pillar</span><b>' + inter.dy.gz + "</b></div>";
+    h += '<div class="fp27-dy-row"><span>Runs</span><b>' + inter.dy.sYear + "–" + inter.dy.eYear + " · ages " + inter.dy.sAge + "–" + inter.dy.eAge + "</b></div>";
+    h += '<div class="fp27-dy-row"><span>Ten Gods</span><b>' + tenGod(ch.dm, inter.dy.stem) + " over " + tenGod(ch.dm, FP27_HIDDEN_MAIN[inter.dy.branch] || "子") + "</b></div>";
+    h += '<div class="fp27-dy-row"><span>Year meets decade</span><b>' + FP27_REL[inter.dyRel].label + "</b></div>";
+    h += "</div>";
+  }
+  h += '<p class="fp27-p">One practical consequence: 未 is a storage branch, so 2027 rewards what is finished more than what is started. Sign things that can run for a year, keep records of what you promise, and treat any offer that requires an immediate answer as a test of your calendar rather than of your courage.</p>';
+  h += "</div>";
+  return h;
+}
+
+function fp27HtmlMonths(R) {
+  let h = '<div class="fp27-sec" id="fp27-sec-months">';
+  h += '<div class="fp27-sec-num">03 · TWELVE MONTHS</div>';
+  h += '<h3 class="fp27-sec-title">All four life areas, month by month</h3>';
+  h += '<div class="fp27-note">Months run on solar terms. Each card opens with the month\'s stem and branch, their Ten Gods for you, its rating, then Career &amp; Money, Love &amp; Relationships, Health &amp; Energy, and the dates that matter.</div>';
+  R.months.forEach(function (m) {
+    const tone = m.gauge >= 62 ? "var(--emerald)" : m.gauge >= 46 ? "var(--gold)" : "var(--rose)";
+    h += '<div class="fp27-month">';
+    h += '<div class="fp27-month-head">';
+    h += '<div><div class="fp27-month-gz">' + m.gz + " · " + m.gzEn + "</div>";
+    h += '<div class="fp27-month-date">' + m.monthsLabel + " · " + m.season + "</div></div>";
+    h += '<div class="fp27-month-score"><div class="fp27-stars">' + fp27Stars(m.stars) + '</div><div class="fp27-month-pct" style="color:' + tone + '">' + m.gauge + "</div></div>";
+    h += "</div>";
+    h += '<div class="fp27-month-tags"><span class="fp27-tag">' + m.tg + " · " + m.tgEn + '</span><span class="fp27-tag dim">' + m.tgB + " · " + m.tgBEn + '</span><span class="fp27-tag ' + (FP27_REL[m.relDay].tone === "ok" ? "ok" : FP27_REL[m.relDay].tone === "alert" ? "alert" : "dim") + '">day ' + FP27_REL[m.relDay].label + '</span><span class="fp27-tag dim">month ' + FP27_REL[m.relMonth].label + "</span></div>";
+    h += '<div class="fp27-month-theme">' + m.headline + " — " + m.theme + "</div>";
+    if (m.watch) h += '<div class="fp27-watch">⚠ Watch: ' + m.watch + "</div>";
+    h += '<div class="fp27-domains">';
+    h += '<div class="fp27-dom"><div class="fp27-dom-k">💼 Career &amp; Money</div><div class="fp27-dom-b">' + m.career + "</div></div>";
+    h += '<div class="fp27-dom"><div class="fp27-dom-k">❤️ Love &amp; Relationships</div><div class="fp27-dom-b">' + m.love + "</div></div>";
+    h += '<div class="fp27-dom"><div class="fp27-dom-k">🌿 Health &amp; Energy</div><div class="fp27-dom-b">' + m.health + "</div></div>";
+    h += '<div class="fp27-dom"><div class="fp27-dom-k">⚡ Key Action &amp; Power Dates</div><div class="fp27-dom-b">' + m.keyAction + "</div></div>";
+    h += "</div>";
+    h += "</div>";
+  });
+  h += "</div>";
+  return h;
+}
+
+function fp27HtmlCalendar(R) {
+  const cal = R.calendar;
+  let h = '<div class="fp27-sec" id="fp27-sec-calendar">';
+  h += '<div class="fp27-sec-num">04 · THE 2027 POWER CALENDAR</div>';
+  h += '<h3 class="fp27-sec-title">Where the year is cheap, and where it is expensive</h3>';
+  cal.cats.forEach(function (c) {
+    h += '<div class="fp27-cat">';
+    h += '<div class="fp27-cat-t">' + c.title + "</div>";
+    h += '<div class="fp27-cat-s">' + c.sub + "</div>";
+    h += '<div class="fp27-cat-line">' + c.line + "</div>";
+    c.windows.forEach(function (w) {
+      h += '<div class="fp27-win"><span class="fp27-win-m">' + w.month.gz + " · " + w.month.monthsLabel + "</span>" +
+        '<span class="fp27-win-d">' + (w.dates.length ? w.dates.join(" · ") : "use the month's ordinary days") + "</span></div>";
+    });
+    h += "</div>";
+  });
+  if (R.calendar.light.length) {
+    h += '<div class="fp27-callout alert"><strong>Keep light:</strong> ' + R.calendar.light.map(function (m) { return m.gz + " (" + m.monthsLabel + ", " + m.gauge + "/100)"; }).join(" · ") + ". These months carry no disaster, only resistance: schedule maintenance there rather than the decisive step.</div>";
+  }
+
+  h += '<div class="fp27-sub">The twelve strongest days of 2027 for your chart</div>';
+  h += '<div class="fp27-daylist">';
+  cal.top.forEach(function (x) {
+    h += '<div class="fp27-day"><b>' + FP_MONTH_AB[x.d.dt.getMonth()] + " " + x.d.dt.getDate() + "</b> <span>" + FP_WD[x.d.dt.getDay()] + " · " + x.d.info.gz + '</span><em>' + (x.d.info.good[0] || "power day") + "</em></div>";
+  });
+  h += "</div>";
+  h += '<div class="fp27-sub">The days to keep administrative</div>';
+  h += '<div class="fp27-daylist">';
+  cal.friction.forEach(function (x) {
+    h += '<div class="fp27-day bad"><b>' + FP_MONTH_AB[x.d.dt.getMonth()] + " " + x.d.dt.getDate() + "</b> <span>" + FP_WD[x.d.dt.getDay()] + " · " + x.d.info.gz + '</span><em>' + (x.d.info.bad[0] || "clash day") + "</em></div>";
+  });
+  h += "</div>";
+  h += '<div class="fp27-note">A power day is a date where the day\'s stem and branch meet your Day palace, remedy element or noble star without a clash. Use them for the one act that needs the whole month\'s support; leave the rest to ordinary days.</div>';
+  h += "</div>";
+  return h;
+}
+
+function fp27HtmlRemedy(R) {
+  const rem = R.remedy, ch = R.chart;
+  let h = '<div class="fp27-sec" id="fp27-sec-remedy">';
+  h += '<div class="fp27-sec-num">05 · YOUR 2027 ELEMENTAL REMEDY</div>';
+  h += '<h3 class="fp27-sec-title">What the year gives, and what you add</h3>';
+  h += '<div class="fp27-callout ' + (rem.suppliesYong ? "ok" : rem.suppliesHee ? "gold" : "alert") + '">' + rem.verdict + "</div>";
+  h += '<div class="fp27-grid2">';
+  h += '<div class="fp27-mini"><div class="fp27-mini-k">REMEDY · 用神</div><div class="fp27-mini-v">' + rem.yong + " " + rem.y.hanja + '</div><div class="fp27-mini-s">' + ch.yongStr + "</div></div>";
+  h += '<div class="fp27-mini"><div class="fp27-mini-k">SUPPORT · 喜神</div><div class="fp27-mini-v">' + rem.hee + " " + rem.h.hanja + '</div><div class="fp27-mini-s">' + ch.heeStr + "</div></div>";
+  h += "</div>";
+  h += '<div class="fp27-sub">Carry it this year</div>';
+  h += '<div class="fp27-rem-grid">';
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Colours</div><div class="fp27-rem-v">' + rem.y.colors + "</div></div>";
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Direction</div><div class="fp27-rem-v">' + rem.y.dir + "</div><div class=\"fp27-rem-s\">" + rem.y.dirWhy + "</div></div>";
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Peak hours</div><div class="fp27-rem-v">' + rem.y.hours + "</div></div>";
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Body focus</div><div class="fp27-rem-v">' + rem.y.body + "</div></div>";
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Food</div><div class="fp27-rem-v">' + rem.y.foods + "</div></div>";
+  h += '<div class="fp27-rem"><div class="fp27-rem-k">Spaces</div><div class="fp27-rem-v">' + rem.y.spaces + "</div></div>";
+  h += "</div>";
+  h += '<div class="fp27-sub">Three habits that hold through the year</div>';
+  h += '<ol class="fp27-habits">' + rem.y.habits.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>";
+  h += '<div class="fp27-p">' + rem.y.note + " And because 2027 adds Fire and Earth on top of whatever you already carry, the <em>supportive</em> element matters too: " + rem.h.habits[0].toLowerCase() + ", and " + rem.h.habits[2].toLowerCase() + ".</div>";
+  h += '<div class="fp27-sub">What 2027 adds to this chart</div>';
+  rem.adds.forEach(function (a) {
+    h += '<div class="fp27-hit" style="border-left:3px solid ' + (a.role === "yong" ? "var(--gold)" : a.role === "officer" ? "var(--rose)" : "var(--emerald)") + '"><div class="fp27-hit-h"><strong>' + a.el + '</strong><span>' + a.role + '</span></div><div class="fp27-hit-b">' + a.text.replace(/^[A-Za-z]+ /, "") + "</div></div>";
+  });
+  h += '<div class="fp27-p">' + (rem.suppliesYong
+    ? "Because that addition lands on your remedy, 2027 can be worked with rather than against: the practices above are a way of using what the year already brings."
+    : "Because that addition lands outside your remedy, the practices above are a correction rather than a luxury. Keep them boring and repeatable, and they will hold the year level.") + "</div>";
+  h += '<div class="fp27-sub">How to run the practice</div>';
+  h += '<div class="fp27-dy">';
+  h += '<div class="fp27-dy-row"><span>Daily</span><b>' + rem.y.hours + '</b></div>';
+  h += '<div class="fp27-dy-row"><span>Weekly</span><b>' + rem.y.habits[1] + '</b></div>';
+  h += '<div class="fp27-dy-row"><span>Monthly</span><b>Re-read that month\'s page before its window closes</b></div>';
+  h += "</div>";
+  h += '<div class="fp27-sub">Your chart\'s element weights</div>';
+  h += '<div class="fp27-el">';
+  rem.table.forEach(function (t) {
+    const col = ({ yong: "var(--gold)", hee: "var(--emerald)", self: "#38bdf8", output: "#2dd4bf", wealth: "#a78bfa", officer: "var(--rose)" })[t.role] || "#94a3b8";
+    h += '<div class="fp27-el-row"><span>' + t.el + '</span><div class="fp27-el-bar"><i style="width:' + fp27Clamp(t.pct, 2, 100) + "%;background:" + col + ';"></i></div><b>' + t.pct + "%</b></div>";
+  });
+  h += "</div>";
+  h += '<div class="fp27-note">Element shares are weight scores of the five elements in your chart, not probabilities.</div>';
+  h += "</div>";
+  return h;
+}
+
+function fp27HtmlClosing(R) {
+  let h = '<div class="fp27-sec" id="fp27-sec-end">';
+  h += '<div class="fp27-sec-num">A NOTE ON USE</div>';
+  h += '<p class="fp27-p">' + FP27_COPY.honesty + "</p>";
+  h += '<p class="fp27-p">Keep this dossier where you plan — a printed copy, a note in your calendar with the twelve windows, and the four power categories beside your work. The value is in the reading twice: once now, and once in July when the year has something to say back.</p>';
+  h += '<div class="fp27-note">' + FP27_COPY.disclaimer + "<br>" + FP27_COPY.contact + "</div>";
+  h += '<div class="fp27-colophon">Day Master ' + R.chart.dm + " " + R.chart.dmEn + " · remedy " + R.chart.yong + " · support " + R.chart.hee + " · generated " + fp27NiceDateY(R.generated) + "</div>";
+  h += "</div>";
+  return h;
+}
+
+/* ---- the modal body ----------------------------------------------------- */
+function fp27RenderInto(target) {
+  const R = fp27Build();
+  if (!R) {
+    target.innerHTML = '<div class="fp27-empty">Enter your birth date above and press <strong>Reveal My Saju ✨</strong> first — the 2027 dossier is written from your own four pillars.</div>';
+    return null;
+  }
+  window.FP27_REPORT = R;
+  const ch = R.chart;
+  let h = "";
+  h += '<div class="fp27-cover">';
+  h += '<div class="fp27-cover-k">' + FP27_COPY.coverKicker + "</div>";
+  h += '<h2 class="fp27-cover-t">2027 FULL FORECAST</h2>';
+  h += '<div class="fp27-cover-year">' + R.year.gz + " · " + R.year.animal.toUpperCase() + "</div>";
+  h += '<div class="fp27-cover-sub">' + FP27_COPY.coverSub + "</div>";
+  h += '<div class="fp27-cover-facts">';
+  h += "<span>" + (ch.name ? ch.name + " · " : "") + "Day Master " + ch.dm + " " + ch.dmEn + "</span>";
+  h += "<span>Born " + ch.birth + "</span>";
+  h += "<span>" + ch.strength.toUpperCase() + " · remedy " + ch.yong + " · support " + ch.hee + "</span>";
+  h += "</div>";
+  h += '<div class="fp27-cover-actions">';
+  h += '<button type="button" class="fp27-btn gold" onclick="download2027Dossier()">⬇ Download Complete 2027 Dossier (13-Page PDF)</button>';
+  h += "</div>";
+  h += '<div class="fp27-toc">' + FP27_COPY.contents.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>";
+  h += "</div>";
+  h += fp27HtmlGlance(R);
+  h += fp27HtmlYear(R);
+  h += fp27HtmlMonths(R);
+  h += fp27HtmlCalendar(R);
+  h += fp27HtmlRemedy(R);
+  h += fp27HtmlClosing(R);
+  h += '<div class="fp27-foot-actions">';
+  h += '<button type="button" class="fp27-btn gold" onclick="download2027Dossier()">⬇ Download Complete 2027 Dossier (13-Page PDF)</button>';
+  h += '<button type="button" class="fp27-btn ghost" onclick="close2027Report()">Back to the site ↩</button>';
+  h += "</div>";
+  target.innerHTML = h;
+  try { tradifyTree(target); } catch (e) {}
+  return R;
+}
+
+/* ---- unlock panel inside Tool 4 ---------------------------------------- */
+function fp27RefreshUnlockUI() {
+  const locked = document.getElementById("fp27-locked-panel");
+  const open = document.getElementById("fp27-open-panel");
+  const yes = has2027Access();
+  if (locked) locked.style.display = yes ? "none" : "block";
+  if (open) open.style.display = yes ? "block" : "none";
+  const priceEls = document.querySelectorAll(".fp27-price");
+  for (let i = 0; i < priceEls.length; i++) priceEls[i].textContent = PRICE_2027_LABEL;
+}
+
+function open2027Report() {
+  const m = document.getElementById("fp27-modal");
+  if (!m) return;
+  if (!has2027Access()) { start2027Checkout(); return; }
+  const body = document.getElementById("fp27-body");
+  m.style.display = "block";
+  document.body.style.overflow = "hidden";
+  m.scrollTop = 0;
+  if (body && !body.getAttribute("data-rendered")) {
+    const R = fp27RenderInto(body);
+    if (R) body.setAttribute("data-rendered", "1");
+  }
+}
+
+function close2027Report() {
+  const m = document.getElementById("fp27-modal");
+  if (m) m.style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+/* re-render if the visitor changes their birth data while the modal is open */
+function fp27Invalidate() {
+  const body = document.getElementById("fp27-body");
+  if (body) { body.removeAttribute("data-rendered"); body.innerHTML = ""; }
+  const m = document.getElementById("fp27-modal");
+  if (m && m.style.display === "block") open2027Report();
+}
+
+/* ==========================================================================
+   2027 FULL FORECAST  ·  PDF WRITER + DOSSIER
+   A small, dependency-free PDF writer (Helvetica / WinAnsi, A4 portrait) so
+   the dossier prints without loading any third-party script.
+   ========================================================================== */
+
+const FP27_PDF_W = 595.2756;   // A4 width  (pt)
+const FP27_PDF_H = 841.8898;   // A4 height (pt)
+
+/* Helvetica (32..126) and Helvetica-Bold advance widths, per 1000 units */
+const FP27_W_REG = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
+const FP27_W_BOLD = [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584];
+
+/* Windows-1252 sample of the punctuation the copy uses */
+const FP27_WINANSI = {
+  0x2013: 0x96, 0x2014: 0x97, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94,
+  0x2022: 0x95, 0x2026: 0x85, 0x20AC: 0x80, 0x2122: 0x99, 0x2039: 0x8B, 0x203A: 0x9B,
+  0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88,
+  0x2030: 0x89, 0x0160: 0x8A, 0x0152: 0x8C, 0x017D: 0x8E, 0x0161: 0x9A, 0x0153: 0x9C,
+  0x017E: 0x9E, 0x0178: 0x9F, 0x2605: 0x2A, 0x2606: 0x2A
+};
+
+function fp27PdfText(s) {
+  let out = "";
+  const str = String(s == null ? "" : s);
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c === 10) { out += " "; continue; }
+    if (c === 9) { out += " "; continue; }
+    if (c >= 32 && c <= 126) { out += str.charAt(i); continue; }
+    // 128..255 are already WinAnsi bytes (this function can run twice on the
+    // same string, and must not eat the dash or the quote on the second pass)
+    if (c >= 128 && c <= 255) { out += String.fromCharCode(c); continue; }
+    if (FP27_WINANSI[c]) { out += String.fromCharCode(FP27_WINANSI[c]); continue; }
+    if (c === 0x00B7) { out += String.fromCharCode(0xB7); continue; }
+    // anything else (CJK, emoji) is dropped rather than printed as noise
+  }
+  return out;
+}
+
+/* Han characters cannot be printed in the dossier's built-in fonts, so they are
+   romanised here first: a pillar becomes "Ding Wei", a Ten God becomes its
+   English name. This keeps every sentence readable in print. */
+const FP27_ROMAN_WORDS = {
+  "比肩": "Peer", "劫財": "Rob Wealth", "劫财": "Rob Wealth", "食神": "Eating God",
+  "傷官": "Hurting Officer", "伤官": "Hurting Officer", "偏財": "Indirect Wealth", "偏财": "Indirect Wealth",
+  "正財": "Direct Wealth", "正财": "Direct Wealth", "七殺": "Seven Killings", "七杀": "Seven Killings",
+  "正官": "Direct Officer", "偏印": "Indirect Resource", "正印": "Direct Resource",
+  "用神": "yong shen", "喜神": "xi shen", "伏吟": "repetition", "天乙貴人": "",
+  "立春": "Li Chun, the start of spring",
+  "驚蟄": "Jing Zhe", "惊蛰": "Jing Zhe", "冬至": "midwinter", "夏至": "midsummer"
+};
+const FP27_ROMAN_CHARS = (function () {
+  const m = {};
+  ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"].forEach(function (c) { m[c] = " " + FP27_STEM_EN[c] + " "; });
+  ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"].forEach(function (c) { m[c] = " " + FP27_BRANCH_PY[c] + " "; });
+  ["木", "火", "土", "金", "水"].forEach(function (c) { m[c] = " "; });
+  return m;
+})();
+
+function fp27Roman(s) {
+  let t = String(s == null ? "" : s);
+  Object.keys(FP27_ROMAN_WORDS).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
+    t = t.split(k).join(" " + FP27_ROMAN_WORDS[k] + " ");
+  });
+  t = t.replace(/[\u3400-\u9FFF]/g, function (c) { return FP27_ROMAN_CHARS[c] || ""; });
+  return t;
+}
+
+function fp27PdfClean(s) {
+  return fp27Roman(s)
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\(\s*\)/g, "")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/\s+-\s+/g, " - ")
+    .trim();
+}
+
+function fp27Measure(s, size, bold) {
+  const t = fp27PdfText(fp27PdfClean(s));
+  const table = bold ? FP27_W_BOLD : FP27_W_REG;
+  let w = 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    if (c >= 32 && c <= 126) w += table[c - 32];
+    else w += 500;
+  }
+  return (w * size) / 1000;
+}
+
+function fp27Wrap(text, maxW, size, bold) {
+  const words = fp27PdfText(fp27PdfClean(text)).split(/\s+/).filter(function (w) { return w.length; });
+  const lines = [];
+  let line = "";
+  for (let i = 0; i < words.length; i++) {
+    const probe = line ? line + " " + words[i] : words[i];
+    if (fp27Measure(probe, size, bold) > maxW && line) {
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = probe;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+
+function fp27Esc(s) {
+  return fp27PdfText(fp27PdfClean(s)).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+}
+
+/* ---- the document writer ------------------------------------------------- */
+function fp27PdfDoc() {
+  this.pages = [];
+  this.page = null;
+  this.y = 0;
+  this.margin = 56;
+  this.newPage();
+}
+
+fp27PdfDoc.prototype.newPage = function () {
+  this.page = [];
+  this.pages.push(this.page);
+  this.y = 56;
+  return this.page;
+};
+
+fp27PdfDoc.prototype.space = function (h) {
+  if (this.y + h > FP27_PDF_H - 56) this.newPage();
+  return this;
+};
+
+fp27PdfDoc.prototype.ty = function (y) { return FP27_PDF_H - y; };
+
+fp27PdfDoc.prototype.setFill = function (rgb) {
+  this.page.push(rgb[0].toFixed(3) + " " + rgb[1].toFixed(3) + " " + rgb[2].toFixed(3) + " rg");
+};
+
+fp27PdfDoc.prototype.text = function (str, x, y, size, bold, rgb) {
+  this.setFill(rgb || [0.1, 0.12, 0.18]);
+  this.page.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf 1 0 0 1 " + x.toFixed(2) + " " + this.ty(y).toFixed(2) + " Tm (" + fp27Esc(str) + ") Tj ET");
+};
+
+fp27PdfDoc.prototype.textRight = function (str, xRight, y, size, bold, rgb) {
+  const w = fp27Measure(str, size, bold);
+  this.text(str, xRight - w, y, size, bold, rgb);
+};
+
+fp27PdfDoc.prototype.para = function (str, opts) {
+  const o = opts || {};
+  const size = o.size || 9.6;
+  const lh = o.lh || size * 1.45;
+  const bold = !!o.bold;
+  const rgb = o.rgb || [0.16, 0.19, 0.26];
+  const x = o.x != null ? o.x : this.margin;
+  const maxW = o.w != null ? o.w : (FP27_PDF_W - this.margin * 2);
+  const lines = fp27Wrap(str, maxW, size, bold);
+  lines.forEach(function (ln) {
+    this.space(lh);
+    this.text(ln, x, this.y + size, size, bold, rgb);
+    this.y += lh;
+  }, this);
+  return this.y;
+};
+
+fp27PdfDoc.prototype.rule = function (opts) {
+  const o = opts || {};
+  this.space(6);
+  this.setFill(o.rgb || [0.85, 0.87, 0.91]);
+  this.page.push(o.w ? o.w.toFixed(2) + " w" : "0.7 w");
+  const x1 = o.x1 != null ? o.x1 : this.margin;
+  const x2 = o.x2 != null ? o.x2 : FP27_PDF_W - this.margin;
+  const y = o.y != null ? o.y : this.y;
+  this.page.push(x1.toFixed(2) + " " + this.ty(y).toFixed(2) + " m " + x2.toFixed(2) + " " + this.ty(y).toFixed(2) + " l S");
+  if (o.advance !== false) this.y += (o.gap != null ? o.gap : 10);
+  return this.y;
+};
+
+fp27PdfDoc.prototype.rect = function (x, y, w, h, rgb) {
+  this.setFill(rgb);
+  this.page.push(x.toFixed(2) + " " + this.ty(y + h).toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re f");
+};
+
+fp27PdfDoc.prototype.box = function (opts) {
+  const o = opts || {};
+  const h = o.h;
+  const y = this.y;
+  this.rect(o.x != null ? o.x : this.margin, y, o.w != null ? o.w : FP27_PDF_W - this.margin * 2, h, o.fill || [0.96, 0.97, 0.98]);
+  if (o.bar) this.rect(o.x != null ? o.x : this.margin, y, 3, h, o.bar);
+};
+
+fp27PdfDoc.prototype.bar = function (x, y, w, h, pct, rgb) {
+  this.rect(x, y, w, h, [0.9, 0.91, 0.94]);
+  this.rect(x, y, Math.max(2, (w * fp27Clamp(pct, 0, 100)) / 100), h, rgb);
+};
+
+fp27PdfDoc.prototype.addFooters = function (label) {
+  const total = this.pages.length;
+  for (let i = 1; i < total; i++) {
+    const ops = this.pages[i];
+    const yLine = 46;      // PDF coordinates, origin bottom-left
+    const yText = 34;
+    ops.push("0.86 0.88 0.91 rg");
+    ops.push("0.6 w");
+    ops.push(this.margin.toFixed(2) + " " + yLine + " m " + (FP27_PDF_W - this.margin).toFixed(2) + " " + yLine + " l S");
+    ops.push("0.45 0.49 0.56 rg");
+    ops.push("BT /F1 7 Tf 1 0 0 1 " + this.margin.toFixed(2) + " " + yText + " Tm (" + fp27Esc(label) + ") Tj ET");
+    const right = "p. " + (i + 1) + " / " + total;
+    const w = fp27Measure(right, 7, false);
+    ops.push("BT /F1 7 Tf 1 0 0 1 " + (FP27_PDF_W - this.margin - w).toFixed(2) + " " + yText + " Tm (" + fp27Esc(right) + ") Tj ET");
+  }
+};
+
+fp27PdfDoc.prototype.build = function () {
+  const objects = [];
+  const add = function (body) { objects.push(body); return objects.length; };
+  const fontReg = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const fontBold = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const pagesId = add("");  // placeholder, filled at the end
+  const kids = [];
+  const self = this;
+
+  this.pages.forEach(function (ops, i) {
+    const content = ops.join("\n");
+    const streamId = add("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    const pageId = add("<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 " + FP27_PDF_W.toFixed(2) + " " + FP27_PDF_H.toFixed(2) + "] /Resources << /Font << /F1 " + fontReg + " 0 R /F2 " + fontBold + " 0 R >> /ProcSet [/PDF /Text] >> /Contents " + streamId + " 0 R >>");
+    kids.push(pageId);
+  });
+
+  objects[pagesId - 1] = "<< /Type /Pages /Count " + kids.length + " /Kids [" + kids.map(function (k) { return k + " 0 R"; }).join(" ") + "] >>";
+  const catalogId = add("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
+
+  let out = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach(function (body, i) {
+    offsets.push(out.length);
+    out += (i + 1) + " 0 obj\n" + body + "\nendobj\n";
+  });
+  const xrefPos = out.length;
+  out += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+  for (let i = 1; i <= objects.length; i++) {
+    out += ("0000000000" + offsets[i]).slice(-10) + " 00000 n \n";
+  }
+  out += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId + " 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xff;
+  return bytes;
+};
+
+/* ---- reusable blocks ---------------------------------------------------- */
+const FP27C = {
+  ink: [0.09, 0.11, 0.17],
+  body: [0.22, 0.25, 0.32],
+  muted: [0.45, 0.49, 0.56],
+  gold: [0.72, 0.47, 0.05],
+  emerald: [0.06, 0.52, 0.36],
+  rose: [0.72, 0.17, 0.28],
+  line: [0.86, 0.88, 0.91],
+  band: [0.965, 0.968, 0.975],
+  cream: [0.995, 0.985, 0.96]
+};
+
+function fp27PdfSectionTitle(doc, num, title, kicker) {
+  doc.space(40);
+  doc.text(num, doc.margin, doc.y + 8, 8.5, true, FP27C.gold);
+  doc.y += 14;
+  doc.para(title, { size: 17, bold: true, rgb: FP27C.ink, lh: 21 });
+  if (kicker) doc.para(kicker, { size: 9.2, rgb: FP27C.muted, lh: 13 });
+  doc.rule({ gap: 14 });
+}
+
+function fp27PdfLabel(doc, text, rgb) {
+  doc.space(14);
+  doc.text(text, doc.margin, doc.y + 7.5, 8, true, rgb || FP27C.gold);
+  doc.y += 13;
+}
+
+/* ---- the dossier -------------------------------------------------------- */
+function fp27BuildPdf(R, pageTargetLabel) {
+  const doc = new fp27PdfDoc();
+  const ch = R.chart;
+  const W = FP27_PDF_W, M = doc.margin, CW = W - M * 2;
+
+  /* ---------------- page 1 · cover ---------------- */
+  doc.rect(0, 0, W, FP27_PDF_H, [0.035, 0.045, 0.085]);
+  doc.rect(0, 0, W, 6, [0.72, 0.47, 0.05]);
+  doc.y = 150;
+  doc.text("THE FOUR PILLARS  ·  ANNUAL DOSSIER", M, doc.y, 9, true, [0.85, 0.62, 0.12]);
+  doc.y += 26;
+  doc.para("2027 FULL FORECAST", { size: 40, bold: true, rgb: [1, 1, 1], lh: 44 });
+  doc.y += 4;
+  doc.para("The Ding Wei year, read for one chart", { size: 14, rgb: [0.93, 0.87, 0.68], lh: 18 });
+  doc.y += 16;
+  doc.rule({ rgb: [0.72, 0.47, 0.05], w: 1.2, gap: 22 });
+
+  const rows = [
+    ["YEAR", "Ding Wei  ·  the Fire Goat  ·  Fire over Earth"],
+    ["CHART", "Day Master " + ch.dmEn + "  ·  " + ch.dmEl + "  ·  " + (ch.strength === "strong" ? "strongly supported" : ch.strength === "weak" ? "lightly supported" : "balanced")],
+    ["BORN", ch.birth],
+    ["REMEDY", ch.yong + " (yong shen)  ·  " + ch.hee + " (xi shen)"]
+  ];
+  if (ch.name) rows.push(["PREPARED FOR", ch.name]);
+  rows.forEach(function (r) {
+    doc.text(r[0], M, doc.y + 8, 8, true, [0.6, 0.65, 0.75]);
+    doc.text(r[1], M + 88, doc.y + 8, 10.5, false, [1, 1, 1]);
+    doc.y += 19;
+  });
+
+  /* four pillars, romanised */
+  doc.y += 22;
+  const pil = [
+    ["YEAR", ch.pillars.year], ["MONTH", ch.pillars.month],
+    ["DAY", ch.pillars.day], ["HOUR", ch.pillars.time]
+  ];
+  const pw = 96, pgap = 12;
+  pil.forEach(function (p, i) {
+    const x = M + i * (pw + pgap);
+    doc.rect(x, doc.y, pw, 74, [0.07, 0.09, 0.16]);
+    doc.text(p[0], x + 8, doc.y + 14, 6.8, true, [0.6, 0.65, 0.75]);
+    const cell = p[1] || {};
+    const gz = (cell.gan && cell.gan !== "-" ? (FP27_STEM_EN[cell.gan] || "") : "") + " " + (cell.zhi && cell.zhi !== "-" ? (FP27_BRANCH_PY[cell.zhi] || "") : "");
+    doc.text(gz.trim() || "-", x + 8, doc.y + 36, 12, true, [1, 1, 1]);
+    const el = (cell.gan && FP_EL_OF_STEM[cell.gan] ? FP_EL_OF_STEM[cell.gan] : "") + " / " + (cell.zhi && FP_EL_OF_BRANCH[cell.zhi] ? FP_EL_OF_BRANCH[cell.zhi] : "");
+    doc.text(el, x + 8, doc.y + 52, 7.2, false, [0.75, 0.78, 0.85]);
+    const tg = TG_EN_MAP[cell.tg_s] || cell.tg_s || "";
+    doc.text(tg, x + 8, doc.y + 64, 7.2, false, [0.85, 0.62, 0.12]);
+  });
+  doc.y += 92;
+
+  doc.para("February 4, 2027 — February 3, 2028. Read it twice: once now, and once in July.", { size: 9.2, rgb: [0.6, 0.65, 0.75], lh: 13 });
+  doc.y += 14;
+  doc.rect(M, doc.y, CW, 54, [0.06, 0.08, 0.14]);
+  doc.text("12 solar-term months  ·  4 life areas per month  ·  power calendar  ·  elemental remedy", M + 14, doc.y + 21, 9.4, false, [0.92, 0.9, 0.82]);
+  doc.text("Every date in this dossier is scored against your own Day palace.", M + 14, doc.y + 38, 9, false, [0.65, 0.7, 0.8]);
+  doc.y += 66;
+  doc.y = FP27_PDF_H - 96;
+  doc.rule({ rgb: [0.25, 0.3, 0.42], gap: 8 });
+  doc.para("Generated " + fp27NiceDateY(R.generated) + "  ·  " + (pageTargetLabel || "") + "  ·  " + FP27_COPY.disclaimer, { size: 7.6, rgb: [0.5, 0.55, 0.65], lh: 10 });
+
+  /* ---------------- page 2 · contents & at a glance ---------------- */
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "CONTENTS", "What is in this dossier", FP27_COPY.coverSub);
+  FP27_COPY.contents.forEach(function (line) {
+    doc.space(16);
+    doc.text(line, M, doc.y + 8, 10, false, FP27C.body);
+    doc.y += 17;
+  });
+  doc.y += 8;
+  fp27PdfLabel(doc, "HOW THE MONTHS ARE BUILT", FP27C.ink);
+  doc.para(FP27_COPY.howToRead, { size: 8.8, rgb: FP27C.body, lh: 12.6 });
+  doc.y += 10;
+
+  fp27PdfLabel(doc, "2027 AT A GLANCE", FP27C.gold);
+  const boxW = (CW - 10) / 2;
+  const stats = [
+    ["AVERAGE MONTH", R.average + " / 100", "across all twelve months"],
+    ["YEAR STEM ROLE", R.interaction.stemTGEn, "the year's headline Ten God"],
+    ["STRONGEST STRETCH", R.best[0].gz, R.best[0].monthsLabel + " · " + R.best[0].gauge + "/100"],
+    ["THINNEST STRETCH", R.worst[0].gz, R.worst[0].monthsLabel + " · " + R.worst[0].gauge + "/100"]
+  ];
+  for (let i = 0; i < stats.length; i += 2) {
+    doc.space(50);
+    const y0 = doc.y;
+    [stats[i], stats[i + 1]].forEach(function (s, j) {
+      const x = M + j * (boxW + 10);
+      doc.rect(x, y0, boxW, 44, FP27C.band);
+      doc.text(s[0], x + 8, y0 + 14, 7.2, true, FP27C.muted);
+      doc.text(s[1], x + 8, y0 + 28, 12.5, true, FP27C.ink);
+      doc.text(s[2], x + 8, y0 + 38, 7.4, false, FP27C.muted);
+    });
+    doc.y = y0 + 50;
+  }
+  doc.y += 6;
+  doc.para("Month-by-month rating", { size: 8.4, bold: true, rgb: FP27C.ink, lh: 12 });
+  const barTop = doc.y + 4;
+  const colW = CW / 12;
+  R.months.forEach(function (m, i) {
+    const x = M + i * colW;
+    const col = m.gauge >= 62 ? FP27C.emerald : m.gauge >= 46 ? FP27C.gold : FP27C.rose;
+    const hgt = (m.gauge / 100) * 74;
+    doc.rect(x + 4, barTop + (74 - hgt), colW - 8, hgt, col);
+    doc.text(String(m.gauge), x + 4, barTop + 86, 6.4, false, FP27C.muted);
+    doc.text(FP_MONTH_AB[m.start.getMonth()], x + 4, barTop + 96, 6.4, false, FP27C.muted);
+  });
+  doc.y = barTop + 112;
+  doc.para("Each bar is that month's rating against your chart: its Ten God, its element against your remedy and support, and how its branch meets your palaces and your current luck pillar.", { size: 7.8, rgb: FP27C.muted, lh: 10.5 });
+
+  doc.y += 10;
+  fp27PdfLabel(doc, "HOW TO READ A MONTH", FP27C.gold);
+  const legend = [
+    ["Rating", "0-100 against your chart, then reduced to one to five stars. Above 62 reads green, 46-61 gold, below 46 red."],
+    ["Ten Gods", "The month's stem and branch measured against your Day Master. They name the month's subject: wealth, authority, output, support, or peers."],
+    ["Palaces", "How the month's branch meets your day palace (you and your partner), month palace (career and parents), year palace (roots) and your current decade."],
+    ["Power dates", "Days inside the month scored on the same engine as the site's 365-day calendar: stem and branch against your day palace, remedy element and the noble star."],
+    ["Four areas", "Career & money, love & relationships, health & energy, and the key action: one paragraph each, written for this month only."]
+  ];
+  legend.forEach(function (l) {
+    doc.space(26);
+    doc.text(l[0], M + 2, doc.y + 8, 8, true, FP27C.ink);
+    doc.para(l[1], { size: 8.2, rgb: FP27C.body, lh: 10.8, x: M + 82, w: CW - 82 });
+    doc.y += 3;
+  });
+
+  /* ---------------- pages 3-4 · the year ---------------- */
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "01", "The year and your ten-year luck pillar", "How Ding Wei meets your Day Master, your palaces, and the decade underneath.");
+
+  doc.para("2027 is Ding Wei — Yin Fire standing on Wei, the late-summer Earth that also acts as the wood tomb. Fire here is a candle rather than a bonfire: it works by attention, not by heat. Earth underneath is storage: what the year builds is kept, and what the year postpones is also kept.", { size: 9.6, lh: 13.6 });
+  doc.y += 4;
+  doc.para("Read against your Day Master " + ch.dm + " (" + ch.dmEn + "), that combination gives the year its tone: " + R.interaction.stemTG + ", the " + R.interaction.stemTGEn + " role.", { size: 9.6, lh: 13.6 });
+  doc.y += 8;
+  doc.para(R.interaction.stemNote, { size: 9.6, lh: 13.6 });
+  doc.y += 8;
+  doc.para("At branch level, Wei carries " + (FP27_STEM_EN[FP27_HIDDEN_MAIN["未"]] || "Ji") + " as its main stem — the " + R.interaction.branchTGEn + " field under everything the year does. " + R.interaction.trineNote, { size: 9.6, lh: 13.6 });
+
+  doc.y += 10;
+  fp27PdfLabel(doc, "DIRECT HITS ON YOUR PALACES", FP27C.gold);
+  if (R.interaction.notes.length) {
+    R.interaction.notes.forEach(function (n) {
+      doc.space(40);
+      const lines = fp27Wrap(n.text, CW - 18, 8.8, false);
+      const hgt = 20 + lines.length * 11.6;
+      doc.space(hgt + 8);
+      const y0 = doc.y;
+      const col = n.tone === "ok" ? FP27C.emerald : n.tone === "alert" ? FP27C.rose : FP27C.gold;
+      doc.rect(M, y0, CW, hgt, FP27C.band);
+      doc.rect(M, y0, 3, hgt, col);
+      doc.text(String(n.labelEn || n.label).replace(/^(a|an) /, "").toUpperCase() + "  ·  " + n.palace.toUpperCase() + " PALACE", M + 12, y0 + 13, 7.6, true, col);
+      let yy = y0 + 26;
+      lines.forEach(function (ln) { doc.text(ln, M + 12, yy, 8.8, false, FP27C.body); yy += 11.6; });
+      doc.y = y0 + hgt + 8;
+    });
+  } else {
+    doc.para("The year's Wei makes no direct clash, combination or punishment with your four branches. Nothing in 2027 arrives at your chart sideways; the year works through its role (" + R.interaction.stemTG + ") alone.", { size: 9.2, lh: 13 });
+  }
+
+  doc.y += 6;
+  fp27PdfLabel(doc, "THE DECADE UNDERNEATH", FP27C.gold);
+  doc.para(R.interaction.dyNote, { size: 9.4, lh: 13.2 });
+  doc.para(R.interaction.dyRelNote + " " + R.interaction.nextNote, { size: 9.4, lh: 13.2 });
+  if (R.interaction.dy) {
+    doc.y += 6;
+    doc.space(90);
+    const y0 = doc.y;
+    const rows = [
+      ["Luck pillar", FP27_GZ_EN[R.interaction.dy.gz] || R.interaction.dy.gz],
+      ["Runs", R.interaction.dy.sYear + "–" + R.interaction.dy.eYear + "  ·  ages " + R.interaction.dy.sAge + "–" + R.interaction.dy.eAge],
+      ["Ten Gods", tenGod(ch.dm, R.interaction.dy.stem) + " over " + tenGod(ch.dm, FP27_HIDDEN_MAIN[R.interaction.dy.branch] || "子")],
+      ["Year meets decade", R.interaction.dyRelEn || "-"]
+    ];
+    rows.forEach(function (r, i) {
+      doc.text(r[0], M + 10, y0 + 16 + i * 15, 8, false, FP27C.muted);
+      doc.text(r[1], M + 130, y0 + 16 + i * 15, 8.6, true, FP27C.ink);
+    });
+    doc.rect(M, y0, CW, 72, FP27C.cream);
+    rows.forEach(function (r, i) {
+      doc.text(r[0], M + 10, y0 + 16 + i * 15, 8, false, FP27C.muted);
+      doc.text(r[1], M + 130, y0 + 16 + i * 15, 8.6, true, FP27C.ink);
+    });
+    doc.y = y0 + 84;
+  }
+  doc.para("One practical consequence: Wei is a storage branch, so 2027 rewards what is finished more than what is started. Sign things that can run for a year, keep records of what you promise, and treat any offer that requires an immediate answer as a test of your calendar rather than of your courage.", { size: 9.4, lh: 13.2 });
+
+  /* ---------------- months, two per page ---------------- */
+  R.months.forEach(function (m, i) {
+    if (i % 2 === 0) {
+      doc.newPage();
+      if (i === 0) fp27PdfSectionTitle(doc, "02", "Twelve months, all four life areas", "Solar-term months. Rating, Ten Gods, and the dates that carry each one.");
+    } else if (doc.y > FP27_PDF_H - 150) {
+      // a long month must never run into the page footer
+      doc.newPage();
+    }
+    const col = m.gauge >= 62 ? FP27C.emerald : m.gauge >= 46 ? FP27C.gold : FP27C.rose;
+    const y0 = doc.y;
+    doc.text(m.gzEn, M, y0 + 13, 13, true, FP27C.ink);
+    doc.textRight(m.gauge + "/100  ·  " + m.stars + "/5", W - M, y0 + 13, 8.6, true, col);
+    doc.text(m.monthsLabel + "  ·  " + m.season, M, y0 + 26, 8, false, FP27C.muted);
+    doc.y = y0 + 32;
+    doc.bar(M, doc.y, CW, 4, m.gauge, col);
+    doc.y += 10;
+    doc.para(m.headline + " — " + m.theme, { size: 8.8, bold: true, rgb: FP27C.ink, lh: 11.4 });
+    doc.para(m.tgEn + " over " + m.tgBEn + "  ·  branch meets your Day palace: " + m.relDayEn + (m.watch ? "  ·  watch: " + m.watch : ""), { size: 8, rgb: FP27C.muted, lh: 10.6 });
+
+    const blocks = [
+      ["CAREER & MONEY", m.career],
+      ["LOVE & RELATIONSHIPS", m.love],
+      ["HEALTH & ENERGY", m.health],
+      ["KEY ACTION & POWER DATES", m.keyAction]
+    ];
+    blocks.forEach(function (b) {
+      doc.space(30);
+      doc.text(b[0], M, doc.y + 8, 7.4, true, FP27C.gold);
+      doc.y += 11;
+      doc.para(b[1], { size: 8.5, rgb: FP27C.body, lh: 11.4 });
+      doc.y += 3;
+    });
+    doc.rule({ gap: 6 });
+    if (i % 2 === 1) doc.y += 4;
+  });
+
+  /* ---------------- power calendar ---------------- */
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "03", "The 2027 power calendar", "Where the year is cheap, and where it is expensive.");
+  doc.para("Four kinds of decision, ranked separately. Each row gives the month that carries that kind of move best, and the two dates inside it where your own chart stops arguing.", { size: 8.8, rgb: FP27C.body, lh: 12 });
+  doc.y += 4;
+  R.calendar.cats.forEach(function (c) {
+    doc.space(110);
+    doc.text(c.title, M, doc.y + 11, 11.5, true, FP27C.ink);
+    doc.y += 16;
+    doc.para(c.sub, { size: 8, rgb: FP27C.muted, lh: 10.6 });
+    doc.para(c.line, { size: 8.6, rgb: FP27C.body, lh: 11.4 });
+    c.windows.forEach(function (w) {
+      doc.space(24);
+      doc.rect(M, doc.y, CW, 20, FP27C.band);
+      doc.text(w.month.gzEn + "  ·  " + w.month.monthsLabel, M + 8, doc.y + 13, 8.2, true, FP27C.ink);
+      doc.textRight(w.dates.length ? w.dates.join("  ·  ") : "ordinary days", W - M - 8, doc.y + 13, 8.2, false, FP27C.emerald);
+      doc.y += 24;
+    });
+    doc.y += 6;
+  });
+
+  if (R.calendar.light.length) {
+    doc.para("Keep light: " + R.calendar.light.map(function (m) { return m.gzEn + " (" + m.monthsLabel + "), " + m.gauge + "/100"; }).join("  ·  ") + ". These months carry no disaster, only resistance: schedule maintenance there rather than the decisive step.", { size: 8.2, rgb: FP27C.rose, lh: 11 });
+  }
+
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "03 · CONTINUED", "The twelve strongest days of 2027", "Dates where your Day palace, your remedy element and the noble star line up without a clash.");
+  R.calendar.top.forEach(function (x) {
+    doc.space(15);
+    doc.text(FP_MONTH_AB[x.d.dt.getMonth()] + " " + x.d.dt.getDate() + "  (" + FP_WD[x.d.dt.getDay()] + ")", M, doc.y + 8, 8.4, true, FP27C.ink);
+    doc.text(x.d.info.gz + "  ·  " + (x.d.info.lunar || ""), M + 92, doc.y + 8, 7.8, false, FP27C.muted);
+    doc.textRight(x.d.info.good[0] || "power day", W - M, doc.y + 8, 7.8, false, FP27C.emerald);
+    doc.y += 14;
+  });
+
+  doc.y += 10;
+  fp27PdfLabel(doc, "DAYS TO KEEP ADMINISTRATIVE", FP27C.rose);
+  doc.para("Nothing unrepairable happens on these dates; they are simply expensive. Keep them for admin, repairs and travel buffers.", { size: 8, rgb: FP27C.muted, lh: 10.6 });
+  R.calendar.friction.forEach(function (x) {
+    doc.space(14);
+    doc.text(FP_MONTH_AB[x.d.dt.getMonth()] + " " + x.d.dt.getDate() + "  (" + FP_WD[x.d.dt.getDay()] + ")", M, doc.y + 8, 8.4, true, FP27C.ink);
+    doc.text(x.d.info.gz, M + 92, doc.y + 8, 7.8, false, FP27C.muted);
+    doc.textRight(x.d.info.bad[0] || "clash day", W - M, doc.y + 8, 7.8, false, FP27C.rose);
+    doc.y += 14;
+  });
+  doc.y += 10;
+  fp27PdfLabel(doc, "POWER DATES, MONTH BY MONTH", FP27C.ink);
+  R.months.forEach(function (m) {
+    doc.space(13);
+    doc.text(m.gzEn, M + 2, doc.y + 8, 8, true, FP27C.ink);
+    doc.text(m.monthsLabel.replace(/,\s*20(27|28)/g, ""), M + 66, doc.y + 8, 7.8, false, FP27C.muted);
+    doc.text(m.powerDays.slice(0, 2).map(function (d) { return FP_MONTH_AB[d.dt.getMonth()] + " " + d.dt.getDate(); }).join("  ·  ") || "-", M + 190, doc.y + 8, 7.8, false, FP27C.emerald);
+    doc.textRight(m.tgEn + " · " + m.gauge, W - M, doc.y + 8, 7.6, false, FP27C.muted);
+    doc.y += 12.4;
+  });
+  doc.y += 8;
+  doc.para("A power day is a date where the day's stem and branch meet your Day palace, remedy element or noble star without a clash. Use them for the one act that needs the whole month's support; leave the rest to ordinary days.", { size: 8, rgb: FP27C.muted, lh: 10.6 });
+  doc.y += 12;
+  fp27PdfLabel(doc, "PUTTING IT TO WORK", FP27C.gold);
+  [
+    "Sign, price and commit inside the contracts windows in this dossier, and put the signature on one of the dates listed rather than the month's first free morning.",
+    "Announce inside a launch window, and only after the work exists — attention in an output month rewards finished things, not intentions.",
+    "Keep the administrative days for travel buffers, repairs and paperwork. Nothing needs to be decided on them.",
+    "If a decision cannot wait for a good window, choose a noble-star day near it: in this chart those dates carry the least friction for introductions and permissions."
+  ].forEach(function (line) { doc.para("- " + line, { size: 8.4, rgb: FP27C.body, lh: 11.2, x: M + 8, w: CW - 8 }); });
+
+  /* ---------------- remedy ---------------- */
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "04", "Your 2027 elemental remedy", "What the year gives, and what you add.");
+  const rem = R.remedy;
+  doc.space(70);
+  const vy = doc.y;
+  const vlines = fp27Wrap(rem.verdict, CW - 20, 9, false);
+  const vh = 18 + vlines.length * 12;
+  doc.rect(M, vy, CW, vh, rem.suppliesYong ? [0.93, 0.98, 0.95] : rem.suppliesHee ? [0.995, 0.98, 0.9] : [0.99, 0.93, 0.94]);
+  doc.rect(M, vy, 3, vh, rem.suppliesYong ? FP27C.emerald : rem.suppliesHee ? FP27C.gold : FP27C.rose);
+  let vy2 = vy + 16;
+  vlines.forEach(function (ln) { doc.text(ln, M + 12, vy2, 9, false, FP27C.body); vy2 += 12; });
+  doc.y = vy + vh + 12;
+
+  doc.text("REMEDY (YONG SHEN)", M, doc.y + 9, 7.6, true, FP27C.muted);
+  doc.text(rem.yong + "  ·  " + rem.y.colors, M + 130, doc.y + 9, 9, true, FP27C.ink);
+  doc.y += 16;
+  doc.text("SUPPORT (XI SHEN)", M, doc.y + 9, 7.6, true, FP27C.muted);
+  doc.text(rem.hee + "  ·  " + rem.h.colors, M + 130, doc.y + 9, 9, true, FP27C.ink);
+  doc.y += 20;
+
+  const remRows = [
+    ["Colours", rem.y.colors],
+    ["Direction", rem.y.dir + " — " + rem.y.dirWhy],
+    ["Peak hours", rem.y.hours],
+    ["Body focus", rem.y.body],
+    ["Food", rem.y.foods],
+    ["Spaces", rem.y.spaces]
+  ];
+  fp27PdfLabel(doc, "CARRY IT THIS YEAR", FP27C.gold);
+  remRows.forEach(function (r) {
+    doc.space(15);
+    doc.text(r[0], M + 2, doc.y + 8, 8, false, FP27C.muted);
+    doc.text(r[1], M + 110, doc.y + 8, 8.8, false, FP27C.body);
+    doc.y += 14;
+  });
+  doc.y += 8;
+  fp27PdfLabel(doc, "THREE HABITS THAT HOLD THROUGH THE YEAR", FP27C.gold);
+  rem.y.habits.forEach(function (h, i) {
+    doc.para((i + 1) + ".  " + h, { size: 9, rgb: FP27C.body, lh: 12.4 });
+  });
+  doc.y += 4;
+  doc.para(rem.y.note + " And because 2027 adds Fire and Earth on top of whatever you already carry, the supportive element matters too: " + rem.h.habits[0].toLowerCase() + ", and " + rem.h.habits[2].toLowerCase() + ".", { size: 9, rgb: FP27C.body, lh: 12.6 });
+
+  doc.y += 8;
+  fp27PdfLabel(doc, "YOUR CHART'S ELEMENT WEIGHTS", FP27C.ink);
+  rem.table.forEach(function (t) {
+    doc.space(14);
+    const roleCol = { yong: FP27C.gold, hee: FP27C.emerald, self: [0.2, 0.55, 0.85], output: [0.25, 0.65, 0.7], wealth: [0.5, 0.42, 0.78], officer: FP27C.rose };
+    const col = roleCol[t.role] || [0.55, 0.6, 0.7];
+    doc.text(t.el, M + 2, doc.y + 8, 8.4, false, FP27C.body);
+    doc.bar(M + 60, doc.y + 2, 300, 6, t.pct, col);
+    doc.text(t.pct + "%", M + 370, doc.y + 8, 8.4, true, FP27C.ink);
+    doc.text(t.role === "yong" ? "remedy" : t.role === "hee" ? "support" : t.role === "officer" ? "officer" : t.role, M + 400, doc.y + 8, 7.4, false, FP27C.muted);
+    doc.y += 13;
+  });
+  doc.para("Element shares are weight scores of the five elements in your chart, not probabilities.", { size: 7.6, rgb: FP27C.muted, lh: 10 });
+
+  doc.y += 12;
+  fp27PdfLabel(doc, "WHAT 2027 ADDS TO THIS CHART", FP27C.ink);
+  rem.adds.forEach(function (a) {
+    doc.space(28);
+    doc.text(a.el.toUpperCase(), M + 2, doc.y + 8, 8.2, true, FP27C.ink);
+    doc.para(a.text.replace(/^[A-Za-z]+ /, ""), { size: 8.4, rgb: FP27C.body, lh: 11, x: M + 66, w: CW - 66 });
+    doc.y += 3;
+  });
+  doc.y += 4;
+  doc.para(rem.suppliesYong
+    ? "Because that addition lands on your remedy, 2027 can be worked with rather than against: the practices above are a way of using what the year already brings."
+    : "Because that addition lands outside your remedy, the practices above are a correction rather than a luxury. Keep them boring and repeatable, and they will hold the year level.",
+    { size: 8.4, rgb: FP27C.body, lh: 11.4 });
+
+  doc.y += 12;
+  fp27PdfLabel(doc, "HOW TO RUN THE PRACTICE", FP27C.gold);
+  var practice = [
+    ["Daily", rem.y.habits[0] + ", and keep " + rem.y.hours + " clear for anything that needs your head."],
+    ["Weekly", rem.y.habits[1] + ". Put it on a fixed day rather than on a free one."],
+    ["Monthly", "On the first of each month, read that month's page again and write the one decision it asks for before the window closes."],
+    ["Quarterly", "Check the element weights above against how the year actually feels; if " + rem.yong + " has dropped further, add the habit rather than the ambition."]
+  ];
+  practice.forEach(function (p) {
+    doc.space(24);
+    doc.text(p[0].toUpperCase(), M + 2, doc.y + 8, 7.4, true, FP27C.muted);
+    doc.para(p[1], { size: 8.4, rgb: FP27C.body, lh: 11, x: M + 70, w: CW - 70 });
+    doc.y += 3;
+  });
+
+  /* ---------------- closing ---------------- */
+  doc.newPage();
+  fp27PdfSectionTitle(doc, "A NOTE ON USE", "How to keep this dossier working");
+  doc.para(FP27_COPY.honesty, { size: 9.8, lh: 14 });
+  doc.y += 8;
+  doc.para("Keep this dossier where you plan: a printed copy, a note in your calendar with the twelve windows, and the four power categories beside your work. The value is in the reading twice — once now, and once in July when the year has something to say back.", { size: 9.8, lh: 14 });
+  doc.y += 16;
+  fp27PdfLabel(doc, "THE TWELVE WINDOWS AT A GLANCE", FP27C.gold);
+  R.months.forEach(function (m) {
+    doc.space(14);
+    doc.text(m.gzEn, M + 2, doc.y + 8, 8.4, true, FP27C.ink);
+    doc.text(m.monthsLabel, M + 76, doc.y + 8, 8.2, false, FP27C.body);
+    doc.text(m.tgEn + " · " + m.gauge + "/100", M + 230, doc.y + 8, 8, false, FP27C.muted);
+    doc.y += 13;
+  });
+  doc.y += 12;
+  fp27PdfLabel(doc, "IF YOU ONLY DO THREE THINGS IN 2027", FP27C.gold);
+  var best = R.best[0], worst = R.worst[0];
+  [
+    "Put the year's one big commitment inside " + best.gzEn + " (" + best.monthsLabel + "): it is the strongest month this chart has in 2027.",
+    "Sign and price inside a contracts window rather than whenever the paperwork happens to arrive.",
+    "Keep " + worst.gzEn + " (" + worst.monthsLabel + ") light. That month is maintenance, not a launch."
+  ].forEach(function (line, i) { doc.para((i + 1) + ".  " + line, { size: 9, rgb: FP27C.body, lh: 12.6 }); });
+  doc.y += 18;
+  fp27PdfLabel(doc, "YOUR NOTES FOR 2027", FP27C.ink);
+  for (let i = 0; i < 4; i++) {
+    doc.space(18);
+    doc.rect(M, doc.y + 12, CW, 0.6, [0.86, 0.88, 0.91]);
+    doc.y += 20;
+  }
+
+  doc.y += 10;
+  doc.space(48);
+  var cy = doc.y;
+  doc.rect(M, cy, CW, 40, FP27C.band);
+  doc.text("PREPARED FOR " + ((ch.name || "THE READER").toUpperCase()) + "  ·  BORN " + ch.birth, M + 10, cy + 16, 7.6, true, FP27C.ink);
+  doc.text("Day Master " + ch.dmEn + "  ·  remedy " + ch.yong + "  ·  support " + ch.hee + "  ·  " + doc.pages.length + " pages  ·  " + fp27NiceDateY(R.generated), M + 10, cy + 29, 7.4, false, FP27C.muted);
+  doc.y = cy + 50;
+
+  doc.rule({ gap: 12 });
+  doc.para(FP27_COPY.disclaimer, { size: 8, rgb: FP27C.muted, lh: 11 });
+  doc.para(FP27_COPY.contact, { size: 8, rgb: FP27C.muted, lh: 11 });
+  doc.para("The Four Pillars — fourpillarsbazi.com", { size: 8, rgb: FP27C.muted, lh: 11 });
+
+  doc.addFooters("2027 Full Forecast  ·  Ding Wei year  ·  " + (ch.name ? ch.name + "  ·  " : "") + "fourpillarsbazi.com");
+  return doc.build();
+}
+
+/* ---- download ----------------------------------------------------------- */
+function download2027Dossier() {
+  let R = window.FP27_REPORT;
+  if (!R) { R = fp27Build(); }
+  if (!R) { showToast("Add your birth date first."); return; }
+  let bytes;
+  try {
+    bytes = fp27BuildPdf(R, "13-page dossier");
+  } catch (e) {
+    console.error("2027 dossier PDF build failed", e);
+    showToast("The PDF could not be built in this browser.");
+    return;
+  }
+  const blob = new Blob([bytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "2027-Full-Forecast-Dossier.pdf";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  showToast("Your 2027 dossier is downloading.");
+  return bytes;
+}
+
+/* ==========================================================================
+   2027 FULL FORECAST  ·  ACCESS (separate Gumroad product, separate license)
+   Change the three constants below when the Gumroad product is created.
+   ========================================================================== */
+
+function has2027Access() {
+  try {
+    if (isOwner()) return true;
+    const v = localStorage.getItem(FP27_STORAGE_KEY);
+    return v === "1" || v === "true";
+  } catch (e) { return false; }
+}
+
+function grant2027Access(licenseKey) {
+  try {
+    localStorage.setItem(FP27_STORAGE_KEY, "1");
+    localStorage.setItem(FP27_STORAGE_KEY + "_at", new Date().toISOString());
+    if (licenseKey) localStorage.setItem(FP27_STORAGE_KEY + "_key", licenseKey);
+  } catch (e) {}
+  try { fp27RefreshUnlockUI(); } catch (e) {}
+}
+
+function revoke2027Access() {
+  try {
+    localStorage.removeItem(FP27_STORAGE_KEY);
+    localStorage.removeItem(FP27_STORAGE_KEY + "_at");
+    localStorage.removeItem(FP27_STORAGE_KEY + "_key");
+  } catch (e) {}
+  try { fp27RefreshUnlockUI(); } catch (e) {}
+  try { close2027Report(); } catch (e) {}
+  if (typeof showToast === "function") showToast("2027 access cleared on this device.");
+}
+
+function start2027Checkout() {
+  if (!GUMROAD_2027_URL) {
+    if (typeof showToast === "function") showToast("The 2027 dossier is not on sale yet.");
+    return;
+  }
+  window.location.href = GUMROAD_2027_URL;
+}
+
+function fp27VerifyLicense(key) {
+  const body = new URLSearchParams();
+  if (GUMROAD_2027_PRODUCT_ID) body.set("product_id", GUMROAD_2027_PRODUCT_ID);
+  else body.set("product_permalink", GUMROAD_2027_PERMALINK);
+  body.set("license_key", key);
+  body.set("increment_uses_count", "false");
+  return fetch(FP27_VERIFY_URL, { method: "POST", body: body }).then(function (r) {
+    return r.text().then(function (t) {
+      let d = null;
+      try { d = JSON.parse(t); } catch (e) {}
+      return { status: r.status, data: d };
+    });
+  });
+}
+
+function fp27RestoreMsg(text, kind) {
+  const el = document.getElementById("fp27-restore-msg");
+  if (!el) return;
+  el.style.color = ({ info: "#7dd3fc", ok: "#6ee7b7", bad: "#fda4af" })[kind || "info"];
+  el.textContent = text || "";
+}
+
+let FP27_LICENSE_BUSY = false;
+
+function redeem2027License(key) {
+  const k = String(key || "").replace(/\s+/g, "").trim();
+  if (!k) { fp27RestoreMsg("Paste the license key from your 2027 receipt.", "bad"); return; }
+  if (k.length < 8) { fp27RestoreMsg("That is not a full license key. Copy the whole key from your receipt email.", "bad"); return; }
+  if (FP27_LICENSE_BUSY) return;
+  FP27_LICENSE_BUSY = true;
+  const btn = document.getElementById("fp27-restore-submit");
+  if (btn) { btn.disabled = true; btn.style.opacity = "0.7"; btn.textContent = "Checking…"; }
+  fp27RestoreMsg("Checking this key with the store…", "info");
+  fp27VerifyLicense(k).then(function (res) {
+    const d = res.data || {};
+    const p = d.purchase || {};
+    const dead = (p.refunded === true || p.chargebacked === true || p.disputed === true);
+    if (d.success === true && !dead) {
+      grant2027Access(k);
+      fp27RestoreMsg("Verified. Opening your 2027 dossier…", "ok");
+      setTimeout(function () {
+        fp27CloseRestore();
+        try { open2027Report(); } catch (e) {}
+      }, 550);
+      return;
+    }
+    if (d.success === true && dead) {
+      fp27RestoreMsg("That 2027 purchase was refunded or disputed, so this key no longer opens the dossier.", "bad");
+      return;
+    }
+    fp27RestoreMsg("That key was not found for the 2027 forecast. Check it against your receipt, or email hyunjok162@gmail.com with your order number.", "bad");
+  }).catch(function () {
+    fp27RestoreMsg("We could not reach the license server. Check your connection and try again.", "bad");
+  }).then(function () {
+    FP27_LICENSE_BUSY = false;
+    if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "Unlock my 2027 dossier"; }
+  });
+}
+
+function fp27OpenRestore(key) {
+  const m = document.getElementById("fp27-restore-modal");
+  if (!m) return;
+  m.style.display = "flex";
+  const inp = document.getElementById("fp27-restore-input");
+  if (inp) {
+    inp.value = String(key || "").replace(/\s+/g, "");
+    fp27RestoreMsg("", "info");
+    try { inp.focus(); } catch (e) {}
+  }
+}
+
+function fp27CloseRestore() {
+  const m = document.getElementById("fp27-restore-modal");
+  if (m) m.style.display = "none";
+}
+
+/* A license key arriving in the URL (Gumroad "content" link) is checked
+   against the 2027 product first. If it is not a 2027 key, `fallback` runs the
+   original lifetime-reading restore flow, so that path is unchanged. */
+function fp27ClaimUrlKey(k, fallback) {
+  let settled = false;
+  const fail = function () {
+    if (settled) return;
+    settled = true;
+    if (typeof fallback === "function") fallback();
+  };
+  fp27VerifyLicense(k).then(function (res) {
+    const d = res.data || {};
+    const p = d.purchase || {};
+    const dead = (p.refunded === true || p.chargebacked === true || p.disputed === true);
+    if (d.success === true && !dead) {
+      settled = true;
+      grant2027Access(k);
+      if (typeof showToast === "function") showToast("2027 Full Forecast unlocked on this device.");
+      setTimeout(function () { try { open2027Report(); } catch (e) {} }, 500);
+      return;
+    }
+    fail();
+  }).catch(fail);
+}
+
+/* ---- keep the free 2027 hook in step with the paid dossier --------------- */
+(function () {
+  if (typeof preview2027 !== "function") return;
+  const fallback = preview2027;
+  window.__fp27PreviewFallback = fallback;
+  window.preview2027 = function (r) {
+    const aligned = (typeof fp27PreviewAligned === "function") ? fp27PreviewAligned(r) : null;
+    if (aligned && aligned.best && aligned.caution) return aligned;
+    return fallback(r);
+  };
+})();
+
+/* A new chart must invalidate the cached dossier, or a customer who edits
+   their birth data keeps reading the previous chart's twelve months. */
+(function () {
+  if (typeof window.runSajuFreeCalculations !== "function") return;
+  const original = window.runSajuFreeCalculations;
+  window.runSajuFreeCalculations = function () {
+    const out = original.apply(this, arguments);
+    try { fp27Invalidate(); } catch (e) {}
+    return out;
+  };
+})();
+
+/* ---- wiring ------------------------------------------------------------- */
+function fp27Init() {
+  try { fp27RefreshUnlockUI(); } catch (e) {}
+  const form = document.getElementById("fp27-restore-input");
+  if (form) {
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); redeem2027License(this.value); }
+    });
+  }
+  const submit = document.getElementById("fp27-restore-submit");
+  if (submit) submit.addEventListener("click", function () {
+    const inp = document.getElementById("fp27-restore-input");
+    redeem2027License(inp ? inp.value : "");
+  });
+  const modal = document.getElementById("fp27-restore-modal");
+  if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) fp27CloseRestore(); });
+  const rep = document.getElementById("fp27-modal");
+  if (rep) rep.addEventListener("keydown", function (e) { if (e.key === "Escape") close2027Report(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const m = document.getElementById("fp27-modal");
+      if (m && m.style.display === "block") close2027Report();
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", fp27Init);
+} else {
+  fp27Init();
+}
+
+</script>
+<!-- FP27:ENGINE:END -->
+
   <!-- Sample Report Preview Modal -->
   <div id="sample-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 99998; overflow-y: auto; padding: 18px 12px 50px;">
     <div style="max-width: 520px; margin: 16px auto; background: linear-gradient(150deg, #141a2c, #0b0f1b); border: 1.5px solid var(--border-gold); border-radius: 18px; padding: 22px 18px; position: relative; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
@@ -44119,6 +46371,34 @@ function request2027Pdf() {
       </div>
     </div>
   </div>
+
+<!-- FP27:MODALS:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== 2027 FULL FORECAST: report modal ===== -->
+<div id="fp27-modal" role="dialog" aria-modal="true" aria-label="2027 Full Forecast dossier">
+  <div class="fp27-sheet">
+    <button class="modal-close-btn" onclick="close2027Report()" aria-label="Close">✕</button>
+    <div id="fp27-body"></div>
+  </div>
+</div>
+
+<!-- ===== 2027 FULL FORECAST: restore access modal ===== -->
+<div id="fp27-restore-modal" role="dialog" aria-modal="true" aria-label="Restore 2027 access">
+  <div class="fp27-restore-sheet">
+    <div class="fp27-restore-t">Restore your 2027 dossier</div>
+    <div class="fp27-restore-s">Paste the license key from your 2027 Full Forecast receipt. This key is separate from the lifetime 6-chapter reading — each purchase has its own.</div>
+    <input id="fp27-restore-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+    <div id="fp27-restore-msg"></div>
+    <div class="fp27-restore-row">
+      <button id="fp27-restore-submit" type="button">Unlock my 2027 dossier</button>
+      <button type="button" class="fp27-restore-close" onclick="fp27CloseRestore()">Close</button>
+    </div>
+    <div class="fp27-restore-foot">Lost your key? Open the Gumroad receipt email from your 2027 purchase, or write to hyunjok162@gmail.com with your order number.</div>
+  </div>
+</div>
+
+<!-- FP27:MODALS:END -->
 
   <!-- Unified Reading Modal -->
   <div id="report-modal">
