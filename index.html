@@ -3378,6 +3378,179 @@ function getDynamicChapters() {
 }
 
 </script>
+<!-- FP27:MASTER:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="master-gate">
+/* ==========================================================================
+   MASTER PASS  ·  the owner's private all-access link
+   One secret token typed into the address bar opens every paid reading on
+   this device:
+
+     ?master=<token>   (or #master=<token>)
+         - US$9.99 In-Depth 6-Chapter Reading + 365-day calendar
+         - US$2.99 2027 Full Forecast
+         - US$1.99 Love Red Flag & Green Flag
+         - US$1.99 Wealth DNA Archetype
+
+     ?master=off
+         - clears all four again and returns this device to the visitor view
+
+   Only the token's SHA-256 digest is stored in this file, so the page source
+   never carries the link itself. The token is stripped from the address bar
+   the moment it is read, so a screenshot, a screen recording or a shared tab
+   never shows it. The four unlock flags are the same localStorage keys the
+   Gumroad checkout writes, so the owner sees exactly what a paying reader
+   sees (no owner badge, no admin banner).
+   ========================================================================== */
+
+var FP_MASTER_SHA256 = "ce73084e77790c91b23adb43d569eb129a8746baf023475275a5e9e8eba7e831";
+
+var FP_MASTER_KEYS = [
+  "the_four_pillars_paid",        /* US$9.99 reading: 6 chapters + 365-day calendar */
+  "the_four_pillars_2027_paid",   /* US$2.99 2027 Full Forecast */
+  "the_four_pillars_love_paid",   /* US$1.99 Love Red Flag & Green Flag */
+  "the_four_pillars_wealth_paid"  /* US$1.99 Wealth DNA Archetype */
+];
+
+function fpMasterParam() {
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has("master")) return { value: u.searchParams.get("master"), inHash: false };
+    var h = String(u.hash || "").replace(/^#/, "");
+    if (h) {
+      var hp = new URLSearchParams(h);
+      if (hp.has("master")) return { value: hp.get("master"), inHash: true };
+    }
+  } catch (e) {}
+  return null;
+}
+
+/* Remove ?master=… (or #master=…) from the address bar without reloading. */
+function fpMasterStripUrl() {
+  var clean = window.location.pathname;
+  try {
+    var u = new URL(window.location.href);
+    u.searchParams.delete("master");
+    var h = String(u.hash || "").replace(/^#/, "");
+    if (h) {
+      var hp = new URLSearchParams(h);
+      if (hp.has("master")) {
+        hp.delete("master");
+        var rest = hp.toString();
+        u.hash = rest ? "#" + rest : "";
+      }
+    }
+    clean = u.pathname + (u.search || "") + (u.hash || "");
+  } catch (e) {}
+  try { window.history.replaceState({}, "", clean); } catch (e2) {}
+}
+
+function fpMasterSha256(text) {
+  try {
+    var c = window.crypto;
+    if (!c || !c.subtle || typeof c.subtle.digest !== "function") {
+      return Promise.reject(new Error("Web Crypto unavailable"));
+    }
+    var bytes = new TextEncoder().encode(String(text));
+    return c.subtle.digest("SHA-256", bytes).then(function (buf) {
+      var b = new Uint8Array(buf), hex = "";
+      for (var i = 0; i < b.length; i++) hex += ("0" + b[i].toString(16)).slice(-2);
+      return hex;
+    });
+  } catch (e) {
+    return Promise.reject(e);
+  }
+}
+
+function fpMasterGrant() {
+  var at = new Date().toISOString();
+  for (var i = 0; i < FP_MASTER_KEYS.length; i++) {
+    try {
+      localStorage.setItem(FP_MASTER_KEYS[i], "1");
+      localStorage.setItem(FP_MASTER_KEYS[i] + "_at", at);
+    } catch (e) {}
+  }
+}
+
+function fpMasterRevoke() {
+  for (var i = 0; i < FP_MASTER_KEYS.length; i++) {
+    try {
+      localStorage.removeItem(FP_MASTER_KEYS[i]);
+      localStorage.removeItem(FP_MASTER_KEYS[i] + "_at");
+      localStorage.removeItem(FP_MASTER_KEYS[i] + "_key");
+    } catch (e) {}
+  }
+}
+
+/* The four product UIs each own their own refresh; call all of them. */
+function fpMasterRefreshUI() {
+  try { if (typeof checkPaidStatus === "function") checkPaidStatus(); } catch (e) {}
+  try { if (typeof checkOwnerStatus === "function") checkOwnerStatus(); } catch (e) {}
+  try { if (typeof fp27RefreshUnlockUI === "function") fp27RefreshUnlockUI(); } catch (e) {}
+  try { if (typeof fpvRefreshAll === "function") fpvRefreshAll(); } catch (e) {}
+  try {
+    if (typeof fpvApplyGate === "function") { fpvApplyGate("love"); fpvApplyGate("wealth"); }
+  } catch (e) {}
+}
+
+/* Locking must not leave an open report on screen. */
+function fpMasterLockUI() {
+  try { if (typeof close2027Report === "function") close2027Report(); } catch (e) {}
+  try { if (typeof closeModal === "function") closeModal(); } catch (e) {}
+  try { if (typeof closeSampleModal === "function") closeSampleModal(); } catch (e) {}
+  fpMasterRefreshUI();
+}
+
+function fpMasterWhenReady(fn) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { try { fn(); } catch (e) {} });
+  } else {
+    try { fn(); } catch (e) {}
+  }
+}
+
+function fpMasterRun() {
+  var p = fpMasterParam();
+  if (!p) return;
+  var value = String(p.value == null ? "" : p.value).trim();
+
+  /* Clean the address bar first: the rest happens with nothing left to expose. */
+  fpMasterStripUrl();
+
+  if (value === "off") {
+    fpMasterRevoke();
+    var unlock = function () {
+      fpMasterLockUI();
+      if (typeof showToast === "function") showToast("Master pass off — this device is back to the visitor view.");
+    };
+    fpMasterWhenReady(unlock);
+    window.addEventListener("load", unlock);
+    setTimeout(unlock, 600);
+    return;
+  }
+
+  if (!value) return;
+
+  fpMasterSha256(value).then(function (hex) {
+    if (!hex || hex !== FP_MASTER_SHA256) return;   /* wrong token: nothing changes */
+    fpMasterGrant();
+    var apply = function () { fpMasterRefreshUI(); };
+    fpMasterWhenReady(apply);
+    window.addEventListener("load", apply);
+    setTimeout(apply, 500);
+  }).catch(function () {
+    /* No Web Crypto (an insecure origin): fail closed, leave the site locked. */
+  });
+}
+
+/* Runs on load, and again if a master link is typed into the address bar of a
+   page that is already open (a fragment change does not reload the page). */
+fpMasterRun();
+window.addEventListener("hashchange", fpMasterRun);
+
+</script>
+<!-- FP27:MASTER:END -->
 </head>
 
 <body>
