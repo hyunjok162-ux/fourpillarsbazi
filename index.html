@@ -51988,7 +51988,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     xing:  "it repeats from inside a system — paperwork, rules, obligations — and the same issue returns in a new form",
     po:    "a settled plan gives way at a joint, usually where a third party hands something over",
     hai:   "it is unspoken sensitivity rather than open conflict, and what is left unsaid is what costs you",
-    selfxing: "it turns inward: perfectionism with no external target"
+    selfxing: "it turns inward, so the friction is perfectionism with no external target"
   };
   var REL_HANJA = { chong: "沖", xing: "刑", po: "破", hai: "害", selfxing: "自刑" };
   var POS_SHORT = { year: "roots", month: "career", day: "private life", hour: "later life" };
@@ -52060,9 +52060,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         (d ? d.trait : "the excess has nowhere to go") + ".";
     }
 
+    /* the remedy element is absent from the chart altogether */
+    if (yPct === 0) {
+      return yong + " is at 0% — the element this chart has none of — and " + dom[0] + " at " + dom[1] +
+        "% goes unchecked: " + (d ? d.trait : "the excess has nowhere to go") + ".";
+    }
+
     var em = (d && d.back) ? d.back : "taking over the chart";
     var line = dom[0] + " at " + dom[1] + "% rules your chart; " + yong +
-      (yPct != null ? " at only " + yPct + "%" : "") + " is what keeps it from " + em;
+      (yPct != null ? " at " + yPct + "%" : "") + " is what keeps it from " + em;
     line += d ? " — so " + d.trait + "." : ".";
     return line;
   }
