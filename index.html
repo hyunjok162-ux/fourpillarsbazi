@@ -565,20 +565,18 @@
 .fpv-head span { font-size: 10.5px; display: block; line-height: 1.5; }
 
 .fpv-tool { background: linear-gradient(145deg, #0f172a, #1b1630); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 16px; padding: 18px 16px; margin-bottom: 20px; }
-.fpv-paid { border-color: rgba(251, 113, 133, 0.4); background: linear-gradient(150deg, #1a1024, #0d1120); }
+.fpv-paid { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(150deg, #1c1626, #0d1120); box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.1); }
 .fpv-tool-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
-.fpv-tool-art { flex-shrink: 0; width: 56px; height: 56px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.fpv-tool-art { flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35); }
+.fpv-tool-art img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
 .fpv-tool-title { flex: 1; min-width: 0; }
 .fpv-tool-title h3 { font-size: 17px; font-weight: 900; color: #fff; margin: 3px 0 4px; line-height: 1.25; }
 .fpv-tool-title p { font-size: 11.5px; color: #94a3b8; line-height: 1.5; margin: 0; }
 .fpv-tool-badge { display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: 0.8px; color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); padding: 2px 8px; border-radius: 20px; }
-.fpv-tool-badge.paid { color: #fda4af; border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.12); }
-.fpv-tool-badge.paid-green { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.42); background: rgba(52, 211, 153, 0.1); }
-.fpv-tool-price { font-size: 12px; font-weight: 900; color: #fda4af; white-space: nowrap; margin-left: auto; text-align: right; }
-.fpv-tool-price.green { color: #6ee7b7; }
+.fpv-tool-badge.paid { color: #fcd34d; border-color: rgba(245, 158, 11, 0.6); background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.14)); box-shadow: 0 0 10px rgba(245, 158, 11, 0.12); }
 
 .fpv-pending { text-align: center; padding: 22px 14px; background: rgba(0, 0, 0, 0.3); border-radius: 12px; border: 1px dashed rgba(245, 158, 11, 0.3); }
-.fpv-pending-ico { font-size: 24px; margin-bottom: 6px; }
+.fpv-pending-ico { width: 34px; height: 34px; margin: 0 auto 9px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(245, 158, 11, 0.45); background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.02)); box-shadow: 0 0 14px rgba(245, 158, 11, 0.16); font-size: 13px; line-height: 1; color: #fbbf24; }
 .fpv-pending-t { font-size: 13px; font-weight: 800; color: #fbbf24; }
 .fpv-pending-s { font-size: 11px; color: #94a3b8; margin-top: 5px; line-height: 1.5; }
 
@@ -5192,18 +5190,18 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL A · CELEBRITY MATCH ============================ -->
 <div class="card fpv-tool" id="free-tool-celeb">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art" style="background: linear-gradient(135deg, #f472b6, #8b5cf6);">💘</div>
+    <div class="fpv-tool-art"><img src="./assets/icon_celeb_match.webp" alt="Two golden cats facing each other under a crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge" style="color:#f9a8d4; border-color:rgba(244,114,182,0.4); background:rgba(244,114,182,0.12);">FREE TOOL · FANDOM FRIENDSHIP</div>
+      <div class="fpv-tool-badge">FREE TOOL · FANDOM FRIENDSHIP</div>
       <h3>Celebrity BaZi Match</h3>
       <p>Your day pillar — the animal of the day you were born — against sixteen public birth dates. Not the birth-year zodiac. No photos, no gossip, just the classical comparison.</p>
     </div>
   </div>
 
   <div id="celeb-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">🌌</div>
+    <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
-    <div class="fpv-pending-s">Enter your birth date above and reveal your chart — sixteen public birth dates are waiting to be compared with yours.</div>
+    <div class="fpv-pending-s">Enter your birth date above — sixteen public birth dates are waiting to be compared with yours.</div>
   </div>
 
   <div id="celeb-result" style="display: none;">
@@ -5242,16 +5240,16 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL B · SPIRIT CAT TAROT ============================ -->
 <div class="card fpv-tool" id="free-tool-spiritcat">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art" style="background: linear-gradient(135deg, #a78bfa, #22d3ee);">🐱</div>
+    <div class="fpv-tool-art"><img src="./assets/icon_spirit_cat.webp" alt="Black guardian cat sitting inside a golden crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge" style="color:#c4b5fd; border-color:rgba(167,139,250,0.4); background:rgba(167,139,250,0.12);">FREE TOOL · PINTEREST-READY</div>
+      <div class="fpv-tool-badge">FREE TOOL · PINTEREST-READY</div>
       <h3>Spirit Cat · Guardian Tarot Card</h3>
       <p>Your day stem is the animal's temperament; your birth month is its colour. Saved as a 2:3 tarot card.</p>
     </div>
   </div>
 
   <div id="cat-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">🔮</div>
+    <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Reveal your chart to meet the animal that has been walking beside it.</div>
   </div>
@@ -5279,17 +5277,16 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL C · LOVE 199 ============================ -->
 <div class="card fpv-tool fpv-paid" id="free-tool-love199">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art" style="background: linear-gradient(135deg, #fb7185, #ec4899);">🚩</div>
+    <div class="fpv-tool-art"><img src="./assets/icon_love_flags.webp" alt="Golden chalice between a red rose and a green rose" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
       <h3>Love Red Flag &amp; Green Flag</h3>
       <p>Six deep sections read from your spouse palace, your spouse star and your conflict instinct.</p>
     </div>
-    <div class="fpv-tool-price" id="love-badge">US$1.99 · ONE-TIME</div>
   </div>
 
   <div id="love-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">💘</div>
+    <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Reveal your chart to see your love archetype, your green flags and the one pattern behind the blur.</div>
   </div>
@@ -5313,17 +5310,16 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL D · WEALTH 199 ============================ -->
 <div class="card fpv-tool fpv-paid" id="free-tool-wealth199">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art" style="background: linear-gradient(135deg, #34d399, #10b981);">💸</div>
+    <div class="fpv-tool-art"><img src="./assets/icon_wealth_dna.webp" alt="Golden coin amulet shining inside a celestial star compass" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge paid-green">US$1.99 · ONE-TIME</div>
+      <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
       <h3>Wealth DNA Archetype</h3>
       <p>Your money structure, your three real leaks, the channel that fits and the 2027 windows.</p>
     </div>
-    <div class="fpv-tool-price green" id="wealth-badge">US$1.99 · ONE-TIME</div>
   </div>
 
   <div id="wealth-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">💸</div>
+    <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Reveal your chart to see your Wealth DNA type, your earning structure and the leak behind the blur.</div>
   </div>
