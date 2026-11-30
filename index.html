@@ -1118,6 +1118,40 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
   .fp-conv-breakout .paid-shelf-head h3 { font-size: 15px; }
 }
 
+/* --- 5b. the two paid choices, as two compact cards --------------------- */
+.fp-conv-compare .fp-conv-colhead { margin-bottom: 8px; }
+.paid-choice {
+  border-radius: 16px;
+  padding: 15px 14px 13px;
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.10), rgba(15, 20, 36, 0.94));
+  border: 1.5px solid rgba(245, 158, 11, 0.42);
+}
+.paid-choice.green {
+  background: linear-gradient(155deg, rgba(74, 222, 128, 0.10), rgba(15, 20, 36, 0.94));
+  border-color: rgba(74, 222, 128, 0.40);
+}
+.paid-choice .pc-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #94a3b8; }
+.paid-choice .pc-title { font-size: 17px; font-weight: 900; color: #fff; line-height: 1.25; margin: 3px 0 9px; }
+.paid-choice .pc-price { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 11px; }
+.paid-choice .pc-price s { font-size: 12px; color: #64748b; }
+.paid-choice .pc-price b { font-size: 27px; font-weight: 900; color: var(--gold-light); line-height: 1; }
+.paid-choice.green .pc-price b { color: #4ade80; }
+.paid-choice .pc-price em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #94a3b8; }
+.paid-choice .pc-list { list-style: none; margin: 0 0 13px; padding: 0; }
+.paid-choice .pc-list li { position: relative; padding-left: 15px; margin-bottom: 5px; font-size: 11.5px; line-height: 1.5; color: #cbd5e1; }
+.paid-choice .pc-list li:before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: #f59e0b; }
+.paid-choice.green .pc-list li:before { color: #4ade80; }
+.paid-choice .pc-list li b { color: #fff; font-weight: 800; }
+.paid-choice .pc-btn { width: 100%; border: none; border-radius: 11px; padding: 13px 12px; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+.paid-choice .pc-btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32); }
+.paid-choice .pc-btn.green { background: linear-gradient(135deg, #22c55e, #15803d); color: #04140a; box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28); }
+.paid-choice .pc-note { margin-top: 8px; text-align: center; font-size: 10px; line-height: 1.5; color: #94a3b8; }
+.paid-choice .pc-links { margin-top: 6px; text-align: center; font-size: 10px; line-height: 1.6; color: #94a3b8; }
+.paid-choice .pc-links a { color: var(--gold-light); text-decoration: underline; cursor: pointer; }
+.paid-choice.green .pc-links a { color: #86efac; }
+.paid-choice #fp-sample-box { margin: 14px 0 0; }
+.paid-shelf-foot { margin-top: 12px; text-align: center; font-size: 9.5px; color: #64748b; }
+
 </style>
 <!-- FP27:FPCONVCSS:END -->
 
@@ -2026,7 +2060,7 @@ function openSampleModal() {
         '<div style="font-size:10.5px; font-weight:800; color:var(--gold); letter-spacing:0.5px;">' + m.tag + "</div>" +
         '<h3 style="font-size:15px; color:#fff; margin:3px 0 6px; line-height:1.35;">' + m.title + "</h3>" +
         '<p style="font-size:12px; line-height:1.65; color:#cbd5e1; margin:0;">' + plainExcerpt(m.body, 560) + "</p>" +
-        '<div style="font-size:10.5px; color:#94a3b8; margin-top:6px;">Preview only — the full volume continues in the Complete Sovereign Dossier.</div>' +
+        '<div style="font-size:10.5px; color:#94a3b8; margin-top:6px;">Preview only — the full chapter continues in the 6-Chapter Full Reading.</div>' +
         "</div>";
     }
   } else {
@@ -2095,7 +2129,7 @@ function showWaitlistDone(v, offlineNote) {
     msg.style.display = "block";
     msg.innerHTML = '<div style="font-size:34px; margin:6px 0;">✅</div>' +
       '<div style="font-size:14px; font-weight:900; color:#86efac; margin-bottom:6px;">You are on the VIP list</div>' +
-      '<p style="font-size:12.5px; color:#e2e8f0; line-height:1.6;">We will write to <strong>' + email.replace(/[<>&]/g, "") + "</strong> the moment the Complete Sovereign Dossier opens, with the early-access price before it goes public.</p>" +
+      '<p style="font-size:12.5px; color:#e2e8f0; line-height:1.6;">We will write to <strong>' + email.replace(/[<>&]/g, "") + "</strong> the moment the 6-Chapter Full Reading opens, with the early-access price before it goes public.</p>" +
       (offlineNote ? '<p style="font-size:11px; color:#fbbf24; line-height:1.5; margin-top:8px;">Saved on this device. The server copy could not be reached right now.</p>' : "");
   }
 }
@@ -2478,10 +2512,10 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
       "傷官格": "refining passionate expressive brilliance into recognized mastery and enduring public legacy.",
       "食神格": "channeling deep artistic craft and communicative warmth into sustainable livelihood and natural abundance.",
       "正印格": "absorbing profound scholarly insight and ethical mentorship to elevate and protect your community.",
-      "偏印格": "synthesizing specialized research, strategic foresight, and intuitive breakthrough into sovereign independence.",
+      "偏印格": "synthesizing specialized research, strategic foresight, and intuitive breakthrough into independent work.",
       "建祿格": "anchoring fierce self-reliance into autonomous enterprise, executive peer leadership, and unshakeable self-determination.",
-      "月劫格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and sovereign victory.",
-      "陽刃格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and sovereign victory."
+      "月劫格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and winning on your own terms.",
+      "陽刃格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and winning on your own terms."
     };
     // The five elements read as five roommates: who is loudest, what rescues
     // you, and what you keep forgetting to refill.
@@ -3640,8 +3674,8 @@ const FP_WHY_STRUCT = {
   shishen: "Eating God is the easy, generous version of output: craft, hospitality, food, art, and the kind of work that makes ordinary days better. This chart produces steadily rather than explosively, and its risk is being so pleasant that nobody pays it properly.",
   zhengyin: "Direct Resource is the classical seal: legitimacy, teaching, care and the trust of institutions. This chart absorbs what a culture knows and becomes the person others consult. Its risk is the perpetual student — more qualification, less billing.",
   pianyin: "Indirect Resource is the mind that learns sideways: the unusual method, the esoteric source, the diagnosis nobody else made. This chart works best alone with a problem that resists the official answer, and it protects itself with preparation.",
-  jianlu: "Established Lu is sovereignty: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
-  bijian: "Established Lu is sovereignty: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
+  jianlu: "Established Lu is self-reliance: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
+  bijian: "Established Lu is self-reliance: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
   yangren: "Yang Blade is the structure of the competitor: intensity turned outward, nerve held under pressure, and a will that does not negotiate with fatigue. It wins contests and it fights the wrong ones.",
   yuejie: "Monthly Rob Wealth is the structure of shared ground. Peers, siblings and partners are part of the machine, which makes this chart strong in company and exposed in contracts that were never written.",
   jiecai: "Monthly Rob Wealth is the structure of shared ground. Peers, siblings and partners are part of the machine, which makes this chart strong in company and exposed in contracts that were never written."
@@ -3652,7 +3686,7 @@ const FP_WHY = {
   wealth: "A wealth structure makes money a native language. These charts read price, margin and timing the way other people read weather. Direct Wealth (正財) compounds one channel patiently; Indirect Wealth (偏財) runs several and accepts the odd windfall. Both carry the same classical warning — 財多身弱, money outrunning the self — so this structure is judged by what it keeps, not by what it earns.",
   output: "An output structure is a production engine. Eating God (食神) makes things generously and steadily; Hurting Officer (傷官) breaks the form and shines. The classical texts prize this structure and warn that it spends the self: every output drains the Day Master. Back it with Resource and pay it in Wealth, or the talent runs on your reserves.",
   resource: "A resource structure is built on what gets absorbed: learning, credentials, protection and institutional trust. Direct Resource (正印) is the seal — legitimacy, teaching, care. Indirect Resource (偏印) is the esoteric mind that learns sideways. The strength is depth. The risk is insulation: knowing more, doing less, and being valued as a library instead of paid as a producer.",
-  peer: "A peer structure (建祿 or 陽刃) is sovereignty. The chart stands on its own ground with nothing between effort and reward, which is why classical readers call it the self-made structure — and why they give the same warning every time. 比劫 competing for the same resources means partners, siblings and peers can dilute what you build. Written terms matter here more than in any other structure."
+  peer: "A peer structure (建祿 or 陽刃) has no middleman: the chart stands on its own ground with nothing between effort and reward, which is why classical readers call it the self-made structure — and why they give the same warning every time. 比劫 competing for the same resources means partners, siblings and peers can dilute what you build. Written terms matter here more than in any other structure."
 };
 
 const FP_MANIFEST = {
@@ -4434,12 +4468,12 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <!-- Mystical Cat Sorceress Visual Artwork -->
       <div style="max-width: 250px; margin: 10px auto 14px; border-radius: 18px; overflow: hidden; position: relative; border: 2px solid rgba(255, 215, 0, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 20px rgba(168,85,247,0.35);">
         <div style="max-height: 220px; overflow: hidden;">
-          <img src="./assets/img_01.webp" alt="The Celestial Cat Sorceress" style="width: 100%; height: auto; display: block; object-fit: cover; object-position: center 20%;">
+          <img src="./assets/img_01.webp" alt="The Cat Oracle" style="width: 100%; height: auto; display: block; object-fit: cover; object-position: center 20%;">
         </div>
         <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(0deg, rgba(7,3,18,0.96) 20%, rgba(7,3,18,0.6) 70%, transparent 100%); padding: 10px 12px 6px; text-align: center;">
-          <div style="font-size: 9.5px; font-weight: 800; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px;">SACRED CELESTIAL ALCHEMY</div>
+          <div style="font-size: 9.5px; font-weight: 800; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px;">CLASSICAL FOUR PILLARS · PLAIN ENGLISH</div>
           <div style="font-size: 11.5px; font-weight: 800; color: #ffffff; margin-top: 2px; line-height: 1.3;">
-            "Awaken the Five Elements & Master Your Destiny."
+            "Who you are, in five elements."
           </div>
         </div>
       </div>
@@ -4458,7 +4492,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <div style="font-size: 10.5px; line-height: 1.6; color: #cbd5e1;">• Your 4 pillars &amp; five-element weights<br>• Day Master &amp; structure summary<br>• All 5 discovery tools<br>• 2027 yearly preview</div>
       </div>
       <div style="background: linear-gradient(150deg, rgba(245,158,11,0.16), rgba(15,20,36,0.9)); border: 2px solid var(--gold); border-radius: 12px; padding: 11px 10px;">
-        <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: var(--gold);">FULL DOSSIER · US$9.99 ONCE</div>
+        <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: var(--gold);">FULL READING · US$9.99 ONCE</div>
         <div style="font-size: 12.5px; font-weight: 900; color: #fff; margin: 3px 0 6px; line-height: 1.3;">6-Chapter Full Reading</div>
         <div style="font-size: 10.5px; line-height: 1.6; color: #e2e8f0;">• All 6 chapters (10 pages) for your chart<br>• Interactive 365-day auspicious calendar<br>• Career, love, health &amp; timing<br>• Reopen anytime from this browser</div>
       </div>
@@ -4480,7 +4514,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
     <!-- Paid Customer Full-Access Banner ($9.99 edition) -->
     <div class="paid-quick-pass" id="paid-banner" style="display: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18)); border: 2px solid #10b981; border-radius: 14px; padding: 16px 14px; text-align: center; margin: 12px 0 16px; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);">
-      <div style="font-size: 11px; font-weight: 900; color: #6ee7b7; letter-spacing: 1px;">🔓 FULL DOSSIER UNLOCKED · US$9.99 EDITION</div>
+      <div style="font-size: 11px; font-weight: 900; color: #6ee7b7; letter-spacing: 1px;">🔓 FULL READING UNLOCKED · US$9.99</div>
       <div style="font-size: 12.5px; color: #fff; margin: 6px 0 12px; font-weight: 700; line-height: 1.5;">Thank you — your purchase is active on this device. All 6 chapters (10 pages) and the 365-day calendar are open to you.</div>
       <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
         <button onclick="openFullDossier()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 13.5px; font-weight: 900; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
@@ -4729,11 +4763,11 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           </div>
           <div>Certificate Clock: <strong id="clock-display" class="lsb-val">-- : --</strong> ➔ True Solar Time: <strong id="solar-display" style="color: var(--gold);">-- : --</strong></div>
           <div>Solar Double-Hour: <strong id="hour-pillar-name" class="lsb-val">-- : -- (Enter birth time)</strong></div>
-          <div class="hours-collapsible" onclick="toggleHoursTable()">▼ View All 12 Celestial Solar Double-Hours Table</div>
+          <div class="hours-collapsible" onclick="toggleHoursTable()">▼ View All 12 Solar Double-Hours</div>
           
           <table class="hours-table" id="hours-table">
             <thead>
-              <tr><th>Celestial Branch</th><th>True Solar Range</th><th id="hours-table-header">Calculated Hour Pillar (時柱)</th></tr>
+              <tr><th>Earthly Branch</th><th>True Solar Range</th><th id="hours-table-header">Calculated Hour Pillar (時柱)</th></tr>
             </thead>
             <tbody id="hours-table-body">
               <tr><td>Rat Hour (子)</td><td>23:00 – 01:00</td><td class="hour-stem-cell">—</td></tr>
@@ -4809,13 +4843,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
   <div class="paid-top-card paid-top-gold" id="paid-top-lifetime">
     <div class="pt-hero">
-      <img src="./assets/img_02.jpg" alt="Celestial cat reading an illuminated saju scroll under an astrolabe">
+      <img src="./assets/img_02.jpg" alt="Cat Oracle reading an illuminated saju scroll under an astrolabe">
     </div>
     <div class="pt-top">
       <span class="pt-tag">FULL 6-CHAPTER READING</span>
       <span class="pt-price">$9.99 <em>once</em></span>
     </div>
-    <div class="pt-title">The complete saju dossier</div>
+    <div class="pt-title">Your whole chart, in plain English</div>
     <ul class="pt-list">
       <li>All 6 chapters · 10 pages</li>
       <li>10-year cycles, career &amp; wealth, love, health</li>
@@ -4918,7 +4952,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
       <!-- Solar Calibrated Four Pillars Table with 12 Life Stages -->
       <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 12px 0 6px;">
-        <h3 style="font-size: 13px; color: #fff;">The 4 Celestial Pillars & 12 Life Stages</h3>
+        <h3 style="font-size: 13px; color: #fff;">The Four Pillars &amp; 12 Life Stages</h3>
         <span style="font-size: 10px; color: var(--gold);">Calculated from Day Master 壬 (Yang Water)</span>
       </div>
       <table class="pillar-table">
@@ -5033,31 +5067,37 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div>
       </div>
 
-      <!-- 10-Year Daewun Timeline Scrollbar -->
+      <!-- ===== THE ONE PAID CHOICE =============================================
+           Two products, two prices, two buttons, one decision. Every other block
+           that used to sell them points here: the free chart and its diagnosis
+           above, then this, then the free tools below. -->
       <div id="paid-shelf" class="paid-shelf fp-conv-breakout">
         <div class="paid-shelf-head">
-          <h3>🔓 Unlock the full reading</h3>
-          <span>One-time · no subscription</span>
+          <h3>Choose your reading</h3>
+          <span>One payment each · no subscription</span>
         </div>
 
-        <!-- THE TWO PAID OFFERS, SIDE BY SIDE — $9.99 lifetime first, then
-             $2.99 for 2027 alone. Stacked on a phone, two columns on a desk. -->
         <div class="fp-conv-compare" id="fp-conv-compare">
-        <div class="fp-conv-col best" id="fp-conv-col-lifetime">
-          <div class="fp-conv-colhead"><b>$9.99 · LIFETIME DOSSIER</b><span>BEST VALUE</span></div>
 
-        <!-- Unified Celestial Grimoire & Dossier with Sanctum Visual -->
-    <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
-      <div class="bundle-tag" style="background: linear-gradient(90deg, #9333ea, #eab308); color: #fff; font-weight: 900; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(234,179,8,0.4);">👑 YOUR 6-CHAPTER DEEP DIVE</div>
-      
-      <!-- Sacred Sanctum & Astrolabe Visual Banner -->
-      <div style="margin: 14px 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,215,0,0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
-        <img src="./assets/img_02.jpg" alt="Sacred Astrolabe Sanctum" style="width: 100%; height: auto; display: block;">
-      </div>
+          <div class="fp-conv-col best" id="fp-conv-col-lifetime">
+            <div class="fp-conv-colhead"><b>$9.99 · ALL SIX CHAPTERS</b><span>BEST VALUE</span></div>
 
-      <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Cat Oracle Dossier: Your 6-Chapter Deep Dive</h3>
-      <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">Your whole chart in one 10-page read: who you are and what you are made of, your ten-year cycles, career and money, love and the spouse palace, health, and a 365-day calendar of good days.</p>
-      
+            <div class="paid-choice" id="paid-choice-lifetime">
+              <div class="pc-kicker">Your whole chart, in plain English</div>
+              <div class="pc-title">The 6-Chapter Full Reading</div>
+              <div class="pc-price"><s>$29</s> <b>$9.99</b> <em>one-time</em></div>
+              <ul class="pc-list">
+                <li><b>1 · You</b> — Day Master, structure, five elements</li>
+                <li><b>2 · Timing</b> — ten-year cycles and the years ahead</li>
+                <li><b>3 · Money</b> — career, wealth and how you hold it</li>
+                <li><b>4 · Love</b> — spouse palace, boundaries, timing</li>
+                <li><b>5 · Health</b> — the element you need, and the habits</li>
+                <li><b>6 · Calendar</b> — 365 days scored on your own chart</li>
+              </ul>
+              <button type="button" class="pc-btn gold" id="main-cta-btn" onclick="startCheckout()"><span id="main-cta-label">Unlock My Full Reading — $9.99</span></button>
+              <div class="pc-note">10 pages · <a href="javascript:void(0)" onclick="openPolicyModal('refund')" style="color: #94a3b8; text-decoration: underline;">30-day refund</a> · card, Apple Pay or Google Pay</div>
+              <div class="pc-links"><a href="javascript:void(0)" onclick="openSampleModal()">See a sample page</a> · <a href="javascript:void(0)" onclick="openRestoreAccess()">Already bought it?</a></div>
+
       <!-- Free sample: one strip of the 365-day calendar -->
       <div id="fp-sample-box" style="margin: 14px 0 4px; background: rgba(0,0,0,0.4); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 12px 11px; text-align: left;">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px;">
@@ -5068,153 +5108,59 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           <div style="font-size: 10px; color: #94a3b8; grid-column: 1 / -1;">Building your sample…</div>
         </div>
         <div id="fp-sample-detail" style="margin-top: 9px; font-size: 11px; line-height: 1.6; color: #cbd5e1; background: #0f1424; border: 1px solid var(--border); border-radius: 8px; padding: 9px;">Tap any day above to read its day pillar, what it touches in your chart, and the one-line instruction for that day.</div>
-        <div id="fp-sample-note" style="font-size: 9.5px; color: #64748b; margin-top: 7px; line-height: 1.5;">Days are scored against a Day palace and remedy element, exactly as the paid calendar is. The full 365 days, 12 months and month-by-month windows are in the full dossier.</div>
+        <div id="fp-sample-note" style="font-size: 9.5px; color: #64748b; margin-top: 7px; line-height: 1.5;">Days are scored against a Day palace and remedy element, exactly as the paid calendar is. The full 365 days, 12 months and month-by-month windows are in the full reading.</div>
       </div>
-
-      <div class="bundle-pricing" style="margin: 14px 0 10px 0;">
-        <span class="price-orig" style="font-size: 14px; text-decoration: line-through; color: #64748b;">Regular $29.00</span>
-        <span class="price-now" style="font-size: 28px; color: var(--gold); font-weight: 900;">$9.99</span>
-        <span class="price-save" style="background: rgba(212,175,55,0.2); border: 1px solid var(--gold); color: var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 11px;">EARLY BIRD SPECIAL</span>
-      </div>
-
-      <button class="btn-stripe-pay" id="main-cta-btn" onclick="startCheckout()" style="box-shadow: 0 4px 20px rgba(212,175,55,0.4);">
-        <span id="main-cta-label">Unlock My Full Reading — $9.99</span>
-      </button>
-
-      <!-- Purchase terms, refund and privacy -->
-      <div style="margin: 10px 0 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 12px; text-align: left; font-size: 10.5px; line-height: 1.65; color: #cbd5e1;">
-        <div style="font-weight: 900; color: var(--gold); font-size: 11.5px; margin-bottom: 6px;">US$9.99 · one-time payment (no subscription)</div>
-        <div>✓ <strong>6-Chapter Full Report</strong> — 10 pages generated for your own chart</div>
-        <div>✓ <strong>365-Day Auspicious Calendar</strong> — 12 months starting from today</div>
-        <div>✓ Re-open anytime — access is remembered in this browser, and your receipt carries the access link</div>
-        <div style="margin-top: 5px;">↩ 30-day refund — see <a href="javascript:void(0)" onclick="openPolicyModal('refund')" style="color: var(--gold); text-decoration: underline;">Refund Policy</a> · Questions: <a href="mailto:hyunjok162@gmail.com" style="color: var(--gold); text-decoration: underline;">hyunjok162@gmail.com</a></div>
-        <div style="margin-top: 5px;">🔑 Already bought it? <a href="javascript:void(0)" onclick="openRestoreAccess()" style="color: var(--gold); text-decoration: underline;">Restore access on this device</a></div>
-        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); color: #94a3b8; font-size: 10px;">🔒 <strong style="color: #cbd5e1;">Your birth details stay on your device.</strong> All birth date and chart calculations run locally in your browser. Your birth details are never uploaded to or stored on our servers. Anything this site saves in your browser (including your unlock status) can be cleared at any time in your browser settings.</div>
-      </div>
-
-      <div>
-        <button class="btn-preview-sample" onclick="openSampleModal()">
-          <span>📄</span> View Sample Report Preview
-        </button>
-      </div>
-
-      <div class="payment-icons-row">
-        <span>🔒 256-Bit SSL Encrypted</span> · <span>💳 Secure Gumroad checkout · Card / Apple Pay / Google Pay</span> · <span>⚡ Instant Access</span>
-      </div>
-    </div>
-
-
-
-        </div><!-- /fp-conv-col-lifetime -->
-
-        <div class="fp-conv-col" id="fp-conv-col-2027">
-          <div class="fp-conv-colhead"><b>$2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
-
-    <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
-    <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-      <div class="pt-hero pt-hero-shelf pt-hero-2027">
-        <picture>
-          <source srcset="./assets/2027-cover.webp" type="image/webp">
-          <img src="./assets/2027-cover.jpg" alt="2027 gold astrolabe cover — Year of the Fire Goat">
-        </picture>
-      </div>
-      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
-            <span style="font-size: 10.5px; color: #86efac;">FREE TEASER</span>
+            </div>
           </div>
-          <h3 style="font-size: 17px; color: #fff; margin: 0;">🎬 2027 Trailer: Fire Goat Energy (丁未)</h3>
-        </div>
-      </div>
-      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">Picture the heat turned up and the volume with it: 2027 is Yin Fire over summer Earth (丁未) — fast sparks, loud opportunities, and a few months where hiding in the corner stops working. Your theme and your two key months are free. The rest of the year is in the dossier.</p>
-      
-      <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
-        <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
-          <img src="./assets/img_09.jpg" style="width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;">
-        </div>
-        <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
-        <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
-          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 theme, your best month and the month to watch.
-        </div>
-      </div>
 
-      <div id="res-tool-4" style="display: none;">
-        <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your trailer in one line:</div>
-          <div id="tool-2027-theme" style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">Awaiting Birth Date Calibration</div>
-          <div id="tool-2027-desc" style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">Personalized 2027 annual guidance will appear here based on your Day Master and Day Branch.</div>
-          <div id="tool-2027-beats" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
-          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 222, 128, 0.2); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
-            <div id="tool-2027-best" style="color: #cbd5e1;">🌟 <strong>Best Month:</strong> Calibrating...</div>
-            <div id="tool-2027-caution" style="color: #cbd5e1;">⚠️ <strong>Watch Out:</strong> Calibrating...</div>
+          <div class="fp-conv-col" id="fp-conv-col-2027">
+            <div class="fp-conv-colhead"><b>$2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
+
+            <div class="paid-choice green" id="paid-choice-2027">
+              <div class="pc-kicker">Twelve months, scored on your chart</div>
+              <div class="pc-title">2027 Full Forecast</div>
+              <div class="pc-price"><b>$2.99</b> <em>one-time</em></div>
+              <ul class="pc-list">
+                <li>All 12 months, solar-term exact</li>
+                <li>Career, money, love and health windows</li>
+                <li>The dates to sign — and the months to sign nothing</li>
+                <li>13-page print-ready PDF</li>
+              </ul>
+              <button type="button" class="pc-btn green" id="paid-choice-2027-btn" onclick="start2027Checkout()">Unlock 2027 — $2.99</button>
+              <div class="pc-note">One payment · opens here right after checkout</div>
+              <div class="pc-links"><a href="javascript:void(0)" onclick="fpConvJump('2027')">Read the free 2027 teaser ↓</a> · <a href="javascript:void(0)" onclick="fp27OpenRestore()">Already bought it?</a></div>
+            </div>
           </div>
+
         </div>
 
-        <!-- The free 3-page PDF download is retired: the web teaser above is the
-             free taste, and the single US$2.99 CTA below is the only way deeper. -->
-        <div class="fp-conv-teaser" style="text-align: center; color: #86efac; font-size: 11.5px;">Cliffhanger: the exact months where your luck spikes — and the ones where you guard your wallet — are waiting inside your full 2027 forecast.</div>
-
-<!-- FP27:UNLOCK:START -->
-<!-- (generated from saju_work/src — edit there and re-run build.py) -->
-
-<!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
-<div id="fp27-locked-panel" class="fp27-unlock">
-  <div class="fp27-unlock-head">
-    <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
-    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
-  </div>
-  <div class="fp27-unlock-title">Your 2027 theme and the two month names are free. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
-  <div class="fp27-compare">
-    <div class="fp27-compare-col">
-      <div class="fp27-compare-k">FREE · 2027 TEASER</div>
-      <ul>
-        <li>Your 2027 theme</li>
-        <li>Best month &amp; caution month (names only)</li>
-        <li>No card needed</li>
-      </ul>
-    </div>
-    <div class="fp27-compare-col full">
-      <div class="fp27-compare-k">FULL · 12-MONTH DOSSIER</div>
-      <ul>
-        <li>Everything in the preview</li>
-        <li>Year overview + 10-year luck pillar</li>
-        <li>All 12 months, solar-term exact</li>
-        <li>Career &amp; money · love · health · power dates</li>
-        <li>2027 power calendar</li>
-        <li>Elemental remedy, colours &amp; habits</li>
-        <li>13-page print-ready PDF</li>
-      </ul>
-    </div>
-  </div>
-  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full 13-Page PDF &amp; 12-Month Calendar — <span class="fp27-price">US$2.99</span></button>
-  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · opens here and unlocks right after payment</div>
-  <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
-</div>
-
-<div id="fp27-open-panel" class="fp27-open" style="display: none;">
-  <div class="fp27-open-k">✓ 2027 FULL FORECAST UNLOCKED ON THIS DEVICE</div>
-  <div class="fp27-open-t">Your twelve months are ready — open the dossier, or take the print-ready PDF.</div>
-  <div class="fp27-open-row">
-    <button type="button" class="primary" onclick="open2027Report()">📖 Open dossier</button>
-    <button type="button" class="secondary" onclick="download2027Dossier()">⬇ 13-page PDF</button>
-  </div>
-  <button type="button" class="fp27-link" onclick="revoke2027Access()">Clear 2027 access on this device</button>
-</div>
-
-<!-- FP27:UNLOCK:END -->
-
-        <div style="text-align: center; margin-top: 14px;">
-          <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
-            ✨ See Your Complete Saju Reading
-          </button>
-        </div>
+        <div class="paid-shelf-foot">🔒 Secure Gumroad checkout · your birth date never leaves this browser</div>
       </div>
-    </div>
-        </div><!-- /fp-conv-col-2027 -->
-        </div><!-- /fp-conv-compare -->
 
-      </div>
+      <script>
+/* The shelf's two buttons stay honest: checkPaidStatus already relabels the
+   $9.99 one (main-cta-btn); this does the same for the $2.99 card and for the
+   closing button at the end of the contents, so an owner or a buyer always
+   sees "open", never "buy" something they own. */
+function fpShelfSync() {
+  var own27 = false, paid = false;
+  try { own27 = (typeof has2027Access === "function") && has2027Access(); } catch (e) {}
+  try { paid = (typeof isPaidCustomer === "function") && isPaidCustomer(); } catch (e) {}
+  var b27 = document.getElementById("paid-choice-2027-btn");
+  if (b27) {
+    b27.innerHTML = own27 ? "📖 Open my 2027 forecast" : "Unlock 2027 — $2.99";
+    b27.setAttribute("onclick", own27 ? "open2027Report()" : "start2027Checkout()");
+  }
+  var c = document.getElementById("fp-contents-cta-btn");
+  if (c) {
+    c.innerHTML = paid ? "📖 Open My Full 10-Page Report ➔" : "Unlock My Full Reading — $9.99";
+    c.setAttribute("onclick", paid ? "openFullDossier()" : "startCheckout()");
+  }
+}
+window.fpShelfSync = fpShelfSync;
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fpShelfSync);
+else fpShelfSync();
+      </script>
 
 
     </div>
@@ -5225,10 +5171,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
 
     <!-- ========================================== -->
-    <!-- 5 FREE CELESTIAL DISCOVERY & VIRAL TOOLS -->
+    <!-- FREE DISCOVERY &amp; VIRAL TOOLS -->
     <!-- ========================================== -->
     <div class="sec-head" style="margin-top: 36px;">
-      <h2 style="color: #38bdf8;">✨ Free Celestial Discovery Tools</h2>
+      <h2 style="color: #38bdf8;">✨ Free Discovery Tools</h2>
       <span style="color: #94a3b8;">100% Free · Shareable · Instant Insights</span>
     </div>
 
@@ -5462,7 +5408,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           <!-- conversion hook: the free card ends with one line that leads on -->
           <div class="fp-conv-hook violet" id="pastlife-hook">
             <div class="fp-conv-hook-q" id="pastlife-hook-q">This unfinished lesson has a due date — and it lands inside your next luck cycle.</div>
-            <button type="button" class="fp-conv-hook-btn" onclick="fpConvJump('dossier')">Open 6-Chapter Full Dossier ($9.99)</button>
+            <button type="button" class="fp-conv-hook-btn" onclick="fpConvJump('dossier')">Open the 6-Chapter Full Reading ($9.99)</button>
           </div>
         </div><!-- /res-tool-2 -->
         </div><!-- /free-tool-pastlife -->
@@ -5528,6 +5474,81 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 }
 </style>
 
+    <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
+    <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+      <div class="pt-hero pt-hero-shelf pt-hero-2027">
+        <picture>
+          <source srcset="./assets/2027-cover.webp" type="image/webp">
+          <img src="./assets/2027-cover.jpg" alt="2027 gold astrolabe cover — Year of the Fire Goat">
+        </picture>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+        <div style="flex: 1; min-width: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
+            <span style="font-size: 10.5px; color: #86efac;">FREE TEASER</span>
+          </div>
+          <h3 style="font-size: 17px; color: #fff; margin: 0;">🎬 2027 Trailer: Fire Goat Energy (丁未)</h3>
+        </div>
+      </div>
+      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">Picture the heat turned up and the volume with it: 2027 is Yin Fire over summer Earth (丁未) — fast sparks, loud opportunities, and a few months where hiding in the corner stops working. Your theme and your two key months are free. The rest of the year is in the full forecast.</p>
+      
+      <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
+        <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
+          <img src="./assets/img_09.jpg" style="width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;">
+        </div>
+        <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
+        <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
+          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 theme, your best month and the month to watch.
+        </div>
+      </div>
+
+      <div id="res-tool-4" style="display: none;">
+        <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
+          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your trailer in one line:</div>
+          <div id="tool-2027-theme" style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">Awaiting Birth Date Calibration</div>
+          <div id="tool-2027-desc" style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">Personalized 2027 annual guidance will appear here based on your Day Master and Day Branch.</div>
+          <div id="tool-2027-beats" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 222, 128, 0.2); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
+            <div id="tool-2027-best" style="color: #cbd5e1;">🌟 <strong>Best Month:</strong> Calibrating...</div>
+            <div id="tool-2027-caution" style="color: #cbd5e1;">⚠️ <strong>Watch Out:</strong> Calibrating...</div>
+          </div>
+        </div>
+
+        <!-- The free 3-page PDF download is retired: the web teaser above is the
+             free taste, and the single US$2.99 CTA below is the only way deeper. -->
+        <div class="fp-conv-teaser" style="text-align: center; color: #86efac; font-size: 11.5px;">Cliffhanger: the exact months where your luck spikes — and the ones where you guard your wallet — are waiting inside your full 2027 forecast.</div>
+
+<!-- FP27:UNLOCK:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
+<div id="fp27-locked-panel" class="fp27-unlock">
+  <div class="fp27-unlock-head">
+    <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
+    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
+  </div>
+  <div class="fp27-unlock-title">Your 2027 theme and the two month names are free. The forecast is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
+  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full 13-Page PDF &amp; 12-Month Calendar — <span class="fp27-price">US$2.99</span></button>
+  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · opens here and unlocks right after payment</div>
+  <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
+</div>
+
+<div id="fp27-open-panel" class="fp27-open" style="display: none;">
+  <div class="fp27-open-k">✓ 2027 FULL FORECAST UNLOCKED ON THIS DEVICE</div>
+  <div class="fp27-open-t">Your twelve months are ready — open the forecast, or take the print-ready PDF.</div>
+  <div class="fp27-open-row">
+    <button type="button" class="primary" onclick="open2027Report()">📖 Open my forecast</button>
+    <button type="button" class="secondary" onclick="download2027Dossier()">⬇ 13-page PDF</button>
+  </div>
+  <button type="button" class="fp27-link" onclick="revoke2027Access()">Clear 2027 access on this device</button>
+</div>
+
+<!-- FP27:UNLOCK:END -->
+
+      </div>
+    </div>
+
       <div class="card" id="free-tool-compat" style="background: linear-gradient(145deg, #1f1220, #2d1830); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
       <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 10px;">
         <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #fb7185, #f43f5e); box-shadow: 0 4px 18px rgba(244, 63, 94, 0.4);">
@@ -5586,12 +5607,6 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
             🔗 Copy Link
           </button>
         </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 14px;">
-        <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
-          ✨ See Your Complete Saju Reading
-        </button>
       </div>
     </div>
 
@@ -5732,7 +5747,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- FP27:FPVTOOLS:END -->
   </div><!-- /unified-tools-section -->
 
-    <!-- In-Depth 6-Chapter Sovereign Dossier Chapters -->
+    <!-- What is inside the 6-Chapter Full Reading -->
     <div class="timeline-wrap">
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
           <h4 style="font-size: 12.5px; color: #fff;">10-Year Major Luck Cycles (大運 Timeline)</h4>
@@ -5792,8 +5807,8 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       </div>
 
     <div class="sec-head" style="margin-top: 36px;">
-      <h2 style="color: var(--gold);">📚 Complete Sovereign Dossier (6 Specialized Volumes)</h2>
-      <span style="color: var(--gold);">All 6 Chapters Included in the US$9.99 Full Suite</span>
+      <h2 style="color: var(--gold);">📚 What's Inside the 6-Chapter Full Reading</h2>
+      <span style="color: var(--gold);">Six chapters · 10 pages · US$9.99 once</span>
     </div>
 
     <div class="engines-grid">
@@ -5801,13 +5816,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(1)">
         <div class="engine-top">
           <span class="engine-badge eb-gold">1️⃣ CORE ENGINE</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">🏛️ 1. Core Destiny Analyzer</div>
         <div class="engine-desc" id="dyn-card-1-desc">Your Day Master, your structure (格), your elemental constitution and any classical star patterns — read from your exact birth moment.</div>
         <div class="engine-foot">
           <span id="dyn-card-1-sub" style="font-size: 11px; color: var(--muted);">Day Master & Structure Analysis</span>
-          <span class="engine-btn">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn">Open chapter ➔</span>
         </div>
       </div>
 
@@ -5815,13 +5830,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(2)">
         <div class="engine-top">
           <span class="engine-badge eb-cyan">2️⃣ 10-YEAR CYCLE</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">⏳ 2. 10-Year Life Cycles & Annual Luck</div>
         <div class="engine-desc" id="dyn-card-2-desc">Ten-year major cycles with the epoch you are in now, a 2026–2031 annual timeline and a twelve-month heatmap.</div>
         <div class="engine-foot">
           <span id="dyn-card-2-sub" style="font-size: 11px; color: var(--muted);">Decadal Epoch & Annual Guide</span>
-          <span class="engine-btn" style="background: var(--cyan);">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn" style="background: var(--cyan);">Open chapter ➔</span>
         </div>
       </div>
 
@@ -5829,13 +5844,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(3)">
         <div class="engine-top">
           <span class="engine-badge eb-gold">3️⃣ WEALTH OPTIMIZER</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">💰 3. Career & Wealth Engine</div>
         <div class="engine-desc" id="dyn-card-3-desc">Career and money built on your own structure: which element carries your wealth, how it is held, and the fields that suit you.</div>
         <div class="engine-foot">
           <span id="dyn-card-3-sub" style="font-size: 11px; color: var(--muted);">Wealth Element & Asset Preservation</span>
-          <span class="engine-btn">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn">Open chapter ➔</span>
         </div>
       </div>
 
@@ -5843,13 +5858,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(4)">
         <div class="engine-top">
           <span class="engine-badge eb-rose">4️⃣ LOVE & CHEMISTRY</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">❤️ 4. Love & Relationship Matrix</div>
         <div class="engine-desc" id="dyn-card-4-desc">Your spouse palace (Day branch): partner dynamics, family boundaries and the timing that favours commitment.</div>
         <div class="engine-foot">
           <span id="dyn-card-4-sub" style="font-size: 11px; color: var(--muted);">Spouse Palace & Boundary Protocols</span>
-          <span class="engine-btn" style="background: var(--rose); color: #fff;">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn" style="background: var(--rose); color: #fff;">Open chapter ➔</span>
         </div>
       </div>
 
@@ -5857,13 +5872,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(5)">
         <div class="engine-top">
           <span class="engine-badge eb-emerald">5️⃣ HEALTH BLUEPRINT</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">🌿 5. Health & Vitality Blueprint</div>
         <div class="engine-desc" id="dyn-card-5-desc">Seasonal and constitutional care: the element your chart needs, the one it lacks, and the daily habits that supply it.</div>
         <div class="engine-foot">
           <span id="dyn-card-5-sub" style="font-size: 11px; color: var(--muted);">Constitutional Harmony & Longevity</span>
-          <span class="engine-btn" style="background: var(--emerald); color: #000;">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn" style="background: var(--emerald); color: #000;">Open chapter ➔</span>
         </div>
       </div>
 
@@ -5871,16 +5886,24 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <div class="engine-card" onclick="handleEngineClick(6)">
         <div class="engine-top">
           <span class="engine-badge eb-purple">6️⃣ AUSPICIOUS DATES</span>
-          <span style="font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(212,175,55,0.15); padding: 2px 7px; border-radius: 4px;">INCLUDED IN US$9.99 SUITE</span>
+          
         </div>
         <div class="engine-title">🗓️ 6. Auspicious Dates & Timing Selector</div>
         <div class="engine-desc" id="dyn-card-6-desc">A live 365-day calendar of power days and clash-free windows, filtered by your own four branches.</div>
         <div class="engine-foot">
           <span id="dyn-card-6-sub" style="font-size: 11px; color: var(--muted);">Interactive 365-Day Calendar Engine</span>
-          <span class="engine-btn" style="background: var(--purple); color: #fff;">🔓 In the Full Dossier ➔</span>
+          <span class="engine-btn" style="background: var(--purple); color: #fff;">Open chapter ➔</span>
         </div>
       </div>
     </div>
+
+      <!-- the close of the paid path: one button, at the end of the contents -->
+      <div id="fp-contents-cta" style="margin: 16px 0 6px; padding: 15px 14px; border-radius: 14px; background: linear-gradient(150deg, rgba(245,158,11,0.14), rgba(15,20,36,0.95)); border: 1.5px solid rgba(245,158,11,0.45); text-align: center;">
+        <div style="font-size: 13px; font-weight: 900; color: #fff; line-height: 1.45;">All six chapters, 10 pages, written from your chart.</div>
+        <div style="font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.5;">US$9.99 once · 30-day refund · no subscription</div>
+        <button type="button" id="fp-contents-cta-btn" onclick="startCheckout()" style="margin-top: 11px; width: 100%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-size: 13.5px; font-weight: 900; padding: 13px; border: none; border-radius: 10px; cursor: pointer;">Unlock My Full Reading — $9.99</button>
+        <div style="font-size: 10.5px; color: #64748b; margin-top: 8px;">Just want one year? <a href="javascript:void(0)" onclick="fpConvJump('2027')" style="color: #4ade80; text-decoration: underline;">The 2027 forecast is US$2.99</a></div>
+      </div>
 
     <!-- Trust & Legal Compliance Footer -->
     
@@ -5910,14 +5933,14 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <p style="margin-top: 8px; font-size: 10.5px; line-height: 1.6; color: #94a3b8;">Free Four Pillars chart &amp; summary · Full 6-chapter reading + 365-day calendar US$9.99 one-time (no subscription) · 30-day refund · <a href="mailto:hyunjok162@gmail.com" style="color: #94a3b8; text-decoration: underline;">hyunjok162@gmail.com</a></p>
       <p style="margin-top: 6px; font-size: 10px; color: #64748b;"><a href="javascript:void(0)" onclick="promptAdminLogin()" style="color: #64748b; text-decoration: none;">Owner access</a></p>
       <p><strong>Disclaimer:</strong> The Four Pillars system, algorithms, and cosmic interpretations are provided strictly for entertainment, personal insight, and self-reflection purposes. They do not constitute licensed medical, legal, psychological, or financial advice. All life decisions remain the sole responsibility of the user.</p>
-      <p style="margin-top: 8px;">© 2026 The Four Pillars Celestial Intelligence. All rights reserved.</p>
+      <p style="margin-top: 8px;">© 2026 The Four Pillars. All rights reserved.</p>
     </footer>
 
   <!-- Unified Reading Modal -->
   <div id="report-modal">
     <div class="modal-sheet">
       <button class="modal-close-btn" onclick="closeModal()">✕</button>
-      <div id="modal-tag" class="modal-tag">✨ SPECIALIZED ASTROLOGICAL DOSSIER</div>
+      <div id="modal-tag" class="modal-tag">✨ YOUR READING</div>
       <h2 id="modal-title" class="modal-title">Engine Reading</h2>
       
       <div id="modal-content-area" style="margin-top: 14px;">
@@ -9345,9 +9368,9 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       "yong_str": "Metal Resource (庚金 印星 用神)",
       "h_desc": "Hour Pillar (庚子 · Yang Metal Rat · Imperial Peak 帝旺): Governed by Yang Metal (庚) upon the Rat (子). The Rat branch provides the powerful <strong>Imperial Peak (帝旺)</strong> to Day Master 壬, dramatically restoring your core stamina. Water expands to 25%, creating a profound subterranean reservoir beneath your public Direct Officer responsibilities.",
       "s1_4": "You were born in the summer Goat month (未). In your chart with the 庚子 hour, Day Master 壬 finds its pinnacle energetic station in <strong>Rat (子 · 帝旺)</strong>, while Yang Metal (庚) sits prominently in the Hour Stem. Earth is balanced at <strong>47%</strong>, Water expands to <strong>25%</strong>, and Metal stands at <strong>12%</strong>.<br><br>• <strong>Verdict:</strong> Delicate Day Master with Powerful Water Reservoir (身弱 · 時支 帝旺 득의).<br>• <strong>What this means in daily reality:</strong> Unlike other configurations, you have deep internal stamina, composure, and emotional self-containment. You absorb administrative stress with remarkable stoicism. Your primary watchpoint is the subtle tension of 子未 원진 (Rat-Goat Friction) between your private sanctuary and organizational politics.",
-      "ch2_3": "• <strong>2026 (丙午 Fire Horse · Age 43):</strong> The annual Horse (午) directly clashes with your birth hour Rat (子午沖)! A major year of spatial, organizational, or structural reallocation in your private work base.<br>• <strong>2027 (丁未 Fire Goat · Age 44):</strong> Direct Wealth + Direct Officer. Rat-Goat friction highlights the need for explicit boundary management.<br>• <strong>2028 (戊申 Earth Monkey · Age 45):</strong> 申子辰 Water Harmony activates, significantly amplifying your professional influence.<br>• <strong>2029 (己酉 Earth Rooster · Age 46):</strong> Direct Officer + Pure Metal Resource. Highest institutional standing.<br>• <strong>2030 (庚戌 Metal Dog · Age 47):</strong> Dual Metal Resource shields your private wealth vaults.<br>• <strong>2031 (辛亥 Metal Boar · Age 48):</strong> Peak fluid resilience and sovereign autonomy.",
+      "ch2_3": "• <strong>2026 (丙午 Fire Horse · Age 43):</strong> The annual Horse (午) directly clashes with your birth hour Rat (子午沖)! A major year of spatial, organizational, or structural reallocation in your private work base.<br>• <strong>2027 (丁未 Fire Goat · Age 44):</strong> Direct Wealth + Direct Officer. Rat-Goat friction highlights the need for explicit boundary management.<br>• <strong>2028 (戊申 Earth Monkey · Age 45):</strong> 申子辰 Water Harmony activates, significantly amplifying your professional influence.<br>• <strong>2029 (己酉 Earth Rooster · Age 46):</strong> Direct Officer + Pure Metal Resource. Highest institutional standing.<br>• <strong>2030 (庚戌 Metal Dog · Age 47):</strong> Dual Metal Resource shields your private wealth vaults.<br>• <strong>2031 (辛亥 Metal Boar · Age 48):</strong> Peak fluid resilience and independence.",
       "ch3_2": "In your chart with the 庚子 Hour, Water core stamina reaches <strong>25%</strong> with <strong>12% Metal</strong>. You accumulate wealth through long-term institutional governance, high-level intelligence management, and protected intellectual property vaults.",
-      "ch4_2_spec": "<strong>The Imperial Peak & Private Independence Factor:</strong> With Rat (子 · 帝旺) in your hour, you preserve an unshakeable private autonomy. A partner must respect your sovereign personal space and intellectual privacy.",
+      "ch4_2_spec": "<strong>The Imperial Peak & Private Independence Factor:</strong> With Rat (子 · 帝旺) in your hour, you preserve an unshakeable private autonomy. A partner has to respect your private space and your thinking.",
       "ch5_spec": "• <strong>Horse Cycles (午月 · June & 午 Years):</strong> Triggers direct 子午 Clash with your hour pillar, requiring cardiovascular monitoring and deliberate pacing during summer heat."
     }
   },
@@ -18525,9 +18548,9 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       "arch_sub": "Yang Water (壬) · Direct Officer Structure · <strong>亥卯未 Three Wood Trine & 天乙貴人</strong>",
       "const_str": "Delicate with Powerful Output (身弱 · 食傷制殺 · 亥卯未 木局)",
       "yong_str": "Metal Resource & Water (印星·比劫 用神)",
-      "h_desc": "Hour Pillar (癸卯 · Yin Water Rabbit · Dormancy 死): Governed by Yin Water (癸) upon the Rabbit (卯). 卯 is your sacred <strong>Heavenly Nobleman Star (天乙貴人)</strong> and forms a complete <strong>Three Wood Trine (亥卯未 三合木局)</strong> with your Year and Month branches! Wood (Output) surges to 52%, turning your chart into a powerful 食傷制殺 (Creative Problem-Solving Resolving Authority) architecture.",
+      "h_desc": "Hour Pillar (癸卯 · Yin Water Rabbit · Dormancy 死): Governed by Yin Water (癸) upon the Rabbit (卯). 卯 is your <strong>Heavenly Nobleman Star (天乙貴人)</strong> and forms a complete <strong>Three Wood Trine (亥卯未 三合木局)</strong> with your Year and Month branches! Wood (Output) surges to 52%, turning your chart into a powerful 食傷制殺 (Creative Problem-Solving Resolving Authority) architecture.",
       "s1_4": "You were born in the summer Goat month (未). In your chart with the 癸卯 hour, the branches form a complete <strong>Three Wood Harmony Trine (亥卯未 木局)</strong>! This causes Wood (Output/Expression) to surge to <strong>52%</strong> while Earth stands at <strong>23%</strong> and Water at <strong>19%</strong>.<br><br>• <strong>Verdict:</strong> Delicate Day Master with Dominant Output (身弱 · 食傷過多 · 食傷制殺).<br>• <strong>What this means in daily reality:</strong> You have exceptional intuitive articulation, strategic brilliance, and creative design talent. You naturally challenge inefficient bureaucracy. However, with visible Metal at only 2%, heavy cognitive output can drain your physical reserves. Metal (Formal Credentials and structured research) protects you from exhaustion.",
-      "ch2_3": "• <strong>2026 (丙午 Fire Horse · Age 43):</strong> Fire Wealth draws upon your strong Wood Output (식신생재). Commercial opportunities arise, but ensure contracts are signed before commencing execution.<br>• <strong>2027 (丁未 Fire Goat · Age 44):</strong> Direct Wealth + Direct Officer. 丁壬 combination with Day Master while 未 reinforces the Wood Trine. Strong professional consolidation.<br>• <strong>2028 (戊申 Earth Monkey · Age 45):</strong> Metal enters through Monkey (申). Generates water source while balancing excessive wood output.<br>• <strong>2029 (己酉 Earth Rooster · Age 46):</strong> Pure Metal Resource (酉) clashes with hour 卯 (卯酉충). Structural transition in creative projects.<br>• <strong>2030 (庚戌 Metal Dog · Age 47):</strong> Yang Metal (庚) emerges to shield Day Master; 卯戌 Six Harmony consolidates assets.<br>• <strong>2031 (辛亥 Metal Boar · Age 48):</strong> Direct Resource + Thriving Root. Complete sovereign mastery.",
+      "ch2_3": "• <strong>2026 (丙午 Fire Horse · Age 43):</strong> Fire Wealth draws upon your strong Wood Output (식신생재). Commercial opportunities arise, but ensure contracts are signed before commencing execution.<br>• <strong>2027 (丁未 Fire Goat · Age 44):</strong> Direct Wealth + Direct Officer. 丁壬 combination with Day Master while 未 reinforces the Wood Trine. Strong professional consolidation.<br>• <strong>2028 (戊申 Earth Monkey · Age 45):</strong> Metal enters through Monkey (申). Generates water source while balancing excessive wood output.<br>• <strong>2029 (己酉 Earth Rooster · Age 46):</strong> Pure Metal Resource (酉) clashes with hour 卯 (卯酉충). Structural transition in creative projects.<br>• <strong>2030 (庚戌 Metal Dog · Age 47):</strong> Yang Metal (庚) emerges to shield Day Master; 卯戌 Six Harmony consolidates assets.<br>• <strong>2031 (辛亥 Metal Boar · Age 48):</strong> Direct Resource + Thriving Root. Complete mastery.",
       "ch3_2": "In your chart with the 癸卯 Hour, Wood (Output) surges to <strong>52%</strong>, continuously converting your knowledge into tangible intellectual property. Wealth is generated through specialized advisory, strategic content, curriculum architecture, and creative systems rather than passive administration.",
       "ch4_2_spec": "<strong>The Heavenly Nobleman & Direct Speech Factor:</strong> With Rabbit (卯) as your Heavenly Nobleman and Output dominating, you hold strong intellectual independence and clear verbal boundaries. You will not tolerate authoritarian partners.",
       "ch5_spec": "• <strong>Rooster Cycles (酉月 · September & 酉 Years):</strong> The celestial Rooster creates a direct 卯酉 Clash with your hour pillar Rabbit, requiring vocal rest and nervous system grounding."
@@ -44742,6 +44765,15 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
     let curData = masterData["庚戌"];
 
     function handleEngineClick(num) {
+      /* a paid reader opens the chapter; a visitor is taken to the closing
+         button right below, never dropped into a payment overlay by surprise */
+      if (!isPaidCustomer()) {
+        const cta = document.getElementById('fp-contents-cta') || document.getElementById('paid-shelf');
+        if (cta && cta.scrollIntoView) {
+          try { cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+          return;
+        }
+      }
       openModule(num);
     }
 
@@ -44843,7 +44875,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         } else if (curDM === "癸") {
           txt.innerHTML = "<strong>2027 Strategic Guidance (丁未 Fire Goat · 偏財 Indirect Wealth & 七殺):</strong> High-stakes strategic pivot. Commercial leverage expands across unconventional networks. Enforce tight contractual boundaries.";
         } else {
-          txt.innerHTML = "<strong>2027 Strategic Guidance (丁未 Fire Goat · 丁壬合 Direct Wealth Union):</strong> Celestial harmony (丁壬合) stabilizing long-term assets, executive legitimacy, and prestigious organizational alliances.";
+          txt.innerHTML = "<strong>2027 Strategic Guidance (丁未 Fire Goat · 丁壬合 Direct Wealth Union):</strong> The 丁壬 union (丁壬合) stabilizing long-term assets, executive legitimacy, and prestigious organizational alliances.";
         }
       }
     }
@@ -44995,7 +45027,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         "EVALUATING TRUE HOUR PILLAR FORMULA (五鼠遁)...",
         "MAPPING TEN GODS, BRANCH RELATIONS & SEASONAL BALANCE...",
         "CALCULATING YOUR FOUR PILLARS & FIVE ELEMENTS...",
-        "SYNTHESIZING IN-DEPTH 6-CHAPTER CLASSICAL DOSSIER..."
+        "OPENING YOUR IN-DEPTH 6-CHAPTER READING..."
       ];
       let i = 0;
       const timer = setInterval(() => {
@@ -45178,7 +45210,7 @@ function fillDemoData() {
     const pillar = document.getElementById('tool-dp-code')?.innerText || "Water Dog (壬戌)";
     const archetype = document.getElementById('tool-dp-name')?.innerText || "The Ocean Guardian";
     const shareUrl = getShareUrl();
-    const shareText = `🌊 My Korean Saju Celestial Archetype: ${archetype} (${pillar}).\nDiscover your true day pillar & cosmic blueprint free:`;
+    const shareText = `🌊 My Korean Saju archetype: ${archetype} (${pillar}).\nDiscover your true day pillar & cosmic blueprint free:`;
     
     if (navigator.share) {
       navigator.share({
@@ -45261,7 +45293,7 @@ function fillDemoData() {
     
     if (navigator.share) {
       navigator.share({
-        title: `Our Celestial Saju Compatibility: ${score}/100`,
+        title: `Our Saju compatibility: ${score}/100`,
         text: `${shareText}\n${shareUrl}`,
         url: shareUrl
       }).catch(err => {
@@ -45326,7 +45358,7 @@ function fillDemoData() {
       if (typeof window.fpCalInit === "function") { window.fpCalInit(); }
     }
 
-    /* READ IN-DEPTH 6-CHAPTER CLASSICAL DOSSIER (FREE OWNER PASS) */
+    /* READ IN-DEPTH 6-CHAPTER READING (FREE OWNER PASS) */
     // Owner vs Visitor Authentication (single definition below)
     // Second getDynamicChapters removed
     // Owner mode opens only from the secret entered in promptAdminLogin().
@@ -45682,7 +45714,8 @@ function fillDemoData() {
       if (CHECKOUT_URL) {
         const payBtn = document.getElementById('paywall-pay-btn');
         if (payBtn) payBtn.style.display = 'block';
-        document.querySelectorAll('.engine-btn').forEach(function (b) { b.innerHTML = '🔓 Unlock — US$9.99 ➔'; });
+        document.querySelectorAll('.engine-btn').forEach(function (b) { b.innerHTML = paid ? 'Open chapter ➔' : 'In the full reading ↓'; });
+        try { if (typeof fpShelfSync === 'function') fpShelfSync(); } catch (e) {}
       }
     }
 
@@ -45816,7 +45849,7 @@ function fillDemoData() {
       // Simulate successful payment
       grantPaidAccess();
       closePaywall();
-      alert('Payment confirmed! Unlocking your In-Depth 6-Chapter Sovereign Dossier.');
+      alert('Payment confirmed! Unlocking your In-Depth 6-Chapter Reading.');
       renderFullUnlockedDossier();
     }
 
@@ -46131,7 +46164,7 @@ function fillDemoData() {
     function renderFullUnlockedDossier() {
       const modules = getDynamicChapters();
       const C = window.ACTIVE_CHART_RESULT || {};
-      document.getElementById('modal-title').innerText = FPK("👑 In-Depth 6-Chapter Sovereign Dossier (Full Reading)", "👑 6장 심층 마스터 리포트 (전체 읽기)");
+      document.getElementById('modal-title').innerText = FPK("👑 In-Depth 6-Chapter Reading", "👑 6장 심층 마스터 리포트 (전체 읽기)");
       document.getElementById('modal-tag').innerText = FPK("✨ COMPLETE MASTER EDITION · UNRESTRICTED ACCESS", "✨ 완전판 마스터 에디션 · 무제한 열람");
 
       /* Chapter 6 holds the calendar as its second section. Give the calendar its
@@ -46258,7 +46291,7 @@ function runQuickCompat() {
   gradeEl.innerText = grade;
 
   if (score >= 80) {
-    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">✦ Celestial Harmony Bond ✦</span>';
+    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">✦ Harmony Bond ✦</span>';
     descEl.innerText = "A rare and profound alignment. Your celestial pillars connect across multiple axes, fostering immediate recognition, mutual respect, and effortless depth.";
   } else if (score >= 65) {
     badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">✦ Dynamic Attraction ✦</span>';
@@ -46637,7 +46670,7 @@ const FP27_POWER_CATS = [
    SMALL COPY BLOCKS
    --------------------------------------------------------------------------- */
 const FP27_COPY = {
-  coverKicker: "THE FOUR PILLARS · ANNUAL DOSSIER",
+  coverKicker: "THE FOUR PILLARS · ANNUAL FORECAST",
   coverTitle: "2027 FULL FORECAST",
   coverSub: "The Ding Wei year, read for one chart: twelve solar-term months, four life areas, and the dates that actually move.",
   contents: [
@@ -46649,7 +46682,7 @@ const FP27_COPY = {
   ],
   howToRead: "Every month below runs on solar terms, not on the first of the month: 2027 begins on February 4 at 立春 and ends at the last day of 癸丑, February 3, 2028. A month's rating compares that month's stem and branch — its Ten God, its element, and how its branch meets your palaces — against your own chart. Dates inside a month come from day-level scoring against your Day palace, your remedy element and the noble star, the same engine that runs the site's 365-day calendar.",
   honesty: "This is a classical timing model, not a prediction of events. It describes where the year's weather is favourable and where it is expensive, so that your own judgement has better timing underneath it.",
-  disclaimer: "For reflection and planning. Nothing in this dossier is medical, legal, or financial advice.",
+  disclaimer: "For reflection and planning. Nothing in this forecast is medical, legal, or financial advice.",
   contact: "Questions or a lost license key: hyunjok162@gmail.com"
 };
 
@@ -47390,6 +47423,7 @@ function fp27RefreshUnlockUI() {
   if (open) open.style.display = yes ? "block" : "none";
   const priceEls = document.querySelectorAll(".fp27-price");
   for (let i = 0; i < priceEls.length; i++) priceEls[i].textContent = PRICE_2027_LABEL;
+  try { if (typeof fpShelfSync === "function") fpShelfSync(); } catch (e) {}
 }
 
 function open2027Report() {
@@ -47710,7 +47744,7 @@ function fp27BuildPdf(R, pageTargetLabel) {
   doc.rect(0, 0, W, FP27_PDF_H, [0.035, 0.045, 0.085]);
   doc.rect(0, 0, W, 6, [0.72, 0.47, 0.05]);
   doc.y = 150;
-  doc.text("THE FOUR PILLARS  ·  ANNUAL DOSSIER", M, doc.y, 9, true, [0.85, 0.62, 0.12]);
+  doc.text("THE FOUR PILLARS  ·  ANNUAL FORECAST", M, doc.y, 9, true, [0.85, 0.62, 0.12]);
   doc.y += 26;
   doc.para("2027 FULL FORECAST", { size: 40, bold: true, rgb: [1, 1, 1], lh: 44 });
   doc.y += 4;
@@ -50667,7 +50701,7 @@ if (document.readyState === "loading") {
     <div style="max-width: 520px; margin: 16px auto; background: linear-gradient(150deg, #141a2c, #0b0f1b); border: 1.5px solid var(--border-gold); border-radius: 18px; padding: 22px 18px; position: relative; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
       <button onclick="closeSampleModal()" aria-label="Close" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">✕</button>
       <h2 style="font-size: 19px; color: #fff; font-weight: 900; margin-bottom: 2px;">📄 Sample Report Preview</h2>
-      <div style="font-size: 11px; color: var(--muted);">The Complete Sovereign Dossier · 6 volumes</div>
+      <div style="font-size: 11px; color: var(--muted);">The 6-Chapter Full Reading · 6 chapters</div>
       <div id="sample-modal-content" style="margin-top: 14px;"></div>
       <button onclick="closeSampleModal(); openFullDossier();" style="width: 100%; margin-top: 6px; background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; font-weight: 900; font-size: 13px; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;">🔓 Unlock My Full Reading — US$9.99 ➔</button>
       <button onclick="closeSampleModal()" style="width: 100%; margin-top: 8px; background: rgba(255,255,255,0.08); color: #cbd5e1; font-weight: 700; font-size: 12px; padding: 11px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;">Back to Main Portal ↩</button>
@@ -50681,7 +50715,7 @@ if (document.readyState === "loading") {
       <div style="font-size: 34px; margin-bottom: 8px;">👑</div>
       <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 10.5px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">LAUNCHING SOON · VIP EARLY ACCESS</span>
       <h2 style="font-size: 18px; color: #fff; margin: 12px 0 8px; font-weight: 900;">Join the VIP Early Access List</h2>
-      <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 10px;">Be first to open the Complete Sovereign Dossier (6 volumes) when checkout goes live — and keep the early-access price.</p>
+      <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 10px;">Be first to open the 6-Chapter Full Reading when checkout goes live — and keep the early-access price.</p>
       <p style="font-size: 11.5px; color: var(--gold); font-weight: 800; line-height: 1.6; margin-bottom: 16px;">Early-access price: US$9.99 one-time (no subscription) · 6 chapters + 365-day calendar</p>
 
       <form id='waitlist-form' method='POST' name='waitlist' onsubmit='return submitWaitlist(event)' style='display: block; text-align: left;'>
@@ -50711,13 +50745,13 @@ if (document.readyState === "loading") {
       <div style="font-size: 36px; margin-bottom: 10px;">👑</div>
       <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">LAUNCHING SOON · PRIVATE BETA</span>
       
-      <h2 style="font-size: 19px; color: #fff; margin-top: 12px; margin-bottom: 8px; font-weight: 900;">In-Depth 6-Chapter Sovereign Dossier</h2>
+      <h2 style="font-size: 19px; color: #fff; margin-top: 12px; margin-bottom: 8px; font-weight: 900;">In-Depth 6-Chapter Reading</h2>
       <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px;">
-        Our exhaustive personal cosmic grimoire (six chapters across ten pages) is currently undergoing final calibration with classical Eastern metaphysics lineages.
+        Six chapters across ten pages, built from your own chart and written in plain English.
       </p>
 
       <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.2); border-radius: 12px; padding: 14px; text-align: left; margin-bottom: 20px; font-size: 12px; line-height: 1.65; color: #e2e8f0;">
-        <div style="font-weight: 800; color: var(--gold); margin-bottom: 6px;">Included in the Upcoming Sovereign Suite:</div>
+        <div style="font-weight: 800; color: var(--gold); margin-bottom: 6px;">What the reading covers:</div>
         <div>✓ <strong>Vol 1:</strong> Core Destiny & Five Elements Deep Analysis</div>
         <div>✓ <strong>Vol 2:</strong> 10-Year Luck Cycle Timeline (2025–2034)</div>
         <div>✓ <strong>Vol 3:</strong> Career & Wealth Preservation Blueprint</div>
@@ -50792,7 +50826,7 @@ if (document.readyState === "loading") {
   <div id="report-modal">
     <div class="modal-sheet">
       <button class="modal-close-btn" onclick="closeModal()">✕</button>
-      <div id="modal-tag" class="modal-tag">✨ SPECIALIZED ASTROLOGICAL DOSSIER</div>
+      <div id="modal-tag" class="modal-tag">✨ YOUR READING</div>
       <h2 id="modal-title" class="modal-title">Engine Reading</h2>
       
       <div id="modal-content-area" style="margin-top: 14px;">
@@ -50814,7 +50848,7 @@ if (document.readyState === "loading") {
     const PAST_LIFE_DATA = {"disclaimer": "A playful story inspired by the structure of your birth chart.", "share_template": "In a past life, I was {title}. Who were you?", "locked_teaser": "When does this lesson finally resolve? See your current 10-year cycle in your Complete Saju Reading.", "modifiers": {"Fearless": "You carried a rare stamp of command. When others hesitated, the decision fell to you, and you made it.", "Mystic": "A quiet, spiritual light followed you. You saw meaning where others saw only the ordinary.", "Famous": "People were drawn to you wherever you went. Your name traveled further than you did.", "Wandering": "You were never meant to stay in one place. Roads, rivers and horizons kept calling your name.", "Blessed": "Help always appeared at the right moment. Fortune had a habit of standing beside you."}, "carried": {"zhengguan": "a deep sense of fairness, and the instinct to bring order where there is chaos.", "qisha": "courage under pressure, and the strength to protect others when it matters most.", "zhengyin": "a love of learning, and a calm presence that others lean on.", "pianyin": "an unusual mind that sees what others miss.", "shishen": "the gift of making life richer, and the people around you happier.", "shangguan": "raw talent, and the courage to say what others won't.", "zhengcai": "patience, reliability, and a talent for building things that last.", "piancai": "an appetite for adventure and an eye for opportunity.", "jianlu": "self-reliance, and the strength to stand on your own.", "yangren": "boldness, and the will to win when the odds are against you."}, "lesson": {"\u7532": "you still try to carry the whole forest alone. Let others grow beside you.", "\u4e59": "you still bend to keep everyone happy. Your own direction matters too.", "\u4e19": "you still shine for everyone else. Keep some of that warmth for yourself.", "\u4e01": "you still burn late into the night for others. Your light needs rest to last.", "\u620a": "you still hold everything up. Mountains are allowed to rest too.", "\u5df1": "you still nurture everyone but yourself.", "\u5e9a": "you still fight battles that are no longer yours.", "\u8f9b": "you still demand perfection, most of all from yourself.", "\u58ec": "you still go where you're needed rather than where you want to flow.", "\u7678": "you still keep your deepest feelings hidden, even from those who love you."}, "jobs": {"zhengguan": {"\u7532": {"name": "Founding Lawgiver", "story": "When your people had no laws, they came to you. You stood beneath an old oak and wrote the first rules they would live by, simple enough for a child and fair enough for a king. Centuries later, people still followed those laws without knowing your name.\n"}, "\u4e59": {"name": "Royal Envoy", "story": "You were sent where armies could not go. With a soft voice and a sharper mind, you turned enemies into allies across a single dinner table. Two wars never happened because of you, and no history book ever recorded why.\n"}, "\u4e19": {"name": "Herald of the Crown", "story": "Your voice opened every royal festival and carried every decree to the farthest square. People trusted the news because it came from you. When you spoke, even the market fell silent.\n"}, "\u4e01": {"name": "Keeper of the Royal Seal", "story": "Every law, treaty and pardon passed through your hands before it became real. You worked by candlelight, reading each line twice. Kings came and went; the seal and its keeper did not.\n"}, "\u620a": {"name": "High Judge", "story": "People traveled for weeks to stand before you, because your court was the one place where rich and poor weighed the same. You spoke rarely and decided slowly. Once you ruled, no one questioned it.\n"}, "\u5df1": {"name": "Steward of the Royal Household", "story": "Nothing in the palace moved without you: the kitchens, the guests, the secrets. You knew who needed comfort and who needed watching. The royal family slept soundly because you rarely did.\n"}, "\u5e9a": {"name": "Captain of the Royal Guard", "story": "You stood closest to the throne, sworn to protect it with your life. Your discipline was legendary, and so was your loyalty. In twenty years of service, no blade ever reached the one you guarded.\n"}, "\u8f9b": {"name": "Master of Ceremonies", "story": "Coronations, royal weddings, the welcoming of foreign kings: every detail was yours. You knew where each guest should stand and which cup each should hold. Under your eye, a single evening could seal an alliance.\n"}, "\u58ec": {"name": "Royal Inspector", "story": "You traveled in disguise from town to town, carrying a sealed letter from the crown. You listened more than you spoke, uncovered what others hid, and answered to no one but the throne. When a corrupt official was finally exposed, the town never learned it was the quiet traveler at the inn.\n"}, "\u7678": {"name": "Royal Cipher Keeper", "story": "Every secret message of the kingdom was written in a code only you could read. You lived quietly, spoke little, and remembered everything. Twice, a single letter you decoded at midnight saved the realm.\n"}}, "qisha": {"\u7532": {"name": "Frontier Commander", "story": "You led settlers and soldiers into wild lands no map had named. You built the first walls with your own hands and kept them standing through hard winters. A whole province exists because you refused to turn back.\n"}, "\u4e59": {"name": "Master Spy", "story": "You could become anyone: a servant, a merchant, a guest of honor. You slipped through enemy courts like a vine through stone. Your real name was known to only one person, and that person was the king.\n"}, "\u4e19": {"name": "Banner Bearer of the Army", "story": "You carried the colors at the front of every charge. As long as your banner could be seen, the army believed it could win. Soldiers told their grandchildren about the day you held the hill alone.\n"}, "\u4e01": {"name": "Night Watch Captain", "story": "When the city slept, you walked its walls with a lantern. You knew every alley, every shadow, every sound that didn't belong. Thieves feared your light; children grew up safe under it.\n"}, "\u620a": {"name": "Fortress Guardian", "story": "Your fortress sat on the only pass into the kingdom. Armies came and broke against your walls like waves against a cliff. You held the gate for thirty years, and it never fell.\n"}, "\u5df1": {"name": "Trainer of Knights", "story": "Young nobles arrived at your training yard spoiled and soft, and left as warriors. You were strict, patient, and secretly proud of every one of them. Half the heroes of your age learned to stand from you.\n"}, "\u5e9a": {"name": "Knight Commander", "story": "You led the order's finest knights into battles that songs still remember. You never asked your soldiers to do anything you would not do first. When you raised your sword, hundreds moved as one.\n"}, "\u8f9b": {"name": "Royal Archer", "story": "Your arrow could split a ribbon at two hundred paces. You won the king's tournament three years running, then served as his silent shield. One perfect shot, at the right moment, ended a rebellion.\n"}, "\u58ec": {"name": "Admiral of the Fleet", "story": "You commanded a hundred ships across stormy seas. You read the wind like a letter and the enemy like an open book. Your greatest victory came from a maneuver no one had ever dared to try.\n"}, "\u7678": {"name": "Shadow Guard of the Queen", "story": "No one at court ever noticed you, and that was the point. You stood in every shadow near the queen, unseen and always ready. Three assassins tried; none of them reached her.\n"}}, "zhengyin": {"\u7532": {"name": "Founder of a Great Academy", "story": "You gathered scattered scholars and built a place where anyone with a curious mind could learn. Your academy outlived kingdoms. Its first rule, carved over the gate, was one you wrote: \"Ask everything.\"\n"}, "\u4e59": {"name": "Translator of Lost Languages", "story": "You unlocked words no one had read for a thousand years. Through you, forgotten poems and laws spoke again. Ancient stones still carry your notes in their margins.\n"}, "\u4e19": {"name": "Teacher of Princes", "story": "You taught the heirs of the throne to read, to reason, and to be kind. Your lessons shaped a generation of rulers. When your student became king, his first act was one you had once suggested.\n"}, "\u4e01": {"name": "Illuminated Manuscript Scribe", "story": "In a quiet tower, you copied great books by hand and painted each first letter in gold. One page could take a month. Some of your books survived fires that swallowed whole cities.\n"}, "\u620a": {"name": "Abbot of a Mountain Monastery", "story": "Travelers climbed for days to reach your gate, and none were turned away. You gave shelter to the lost and counsel to the powerful. Your monastery was a calm island in a stormy age.\n"}, "\u5df1": {"name": "Keeper of Ancient Archives", "story": "Every record of the kingdom, every forgotten treaty and family line, lived on your shelves. You always knew exactly where the truth was kept. More than once, a single scroll you found settled a war of claims.\n"}, "\u5e9a": {"name": "Grand Master of a Fighting School", "story": "Your school taught that true strength begins in the mind. Students came for the sword and stayed for the discipline. Your teachings were passed down long after your hall fell quiet.\n"}, "\u8f9b": {"name": "Royal Calligrapher", "story": "Your brush wrote the names on palace gates and the words on royal decrees. Each stroke was balanced, alive and exact. When kings wanted words to last forever, they asked for your hand.\n"}, "\u58ec": {"name": "Court Philosopher", "story": "Rulers came to you when they could not see the way forward. You answered their questions with better questions. Your ideas traveled further than any army of your time.\n"}, "\u7678": {"name": "Temple Oracle", "story": "Pilgrims crossed seas to hear your words in the quiet of the temple. You listened to silence the way others listen to music. What you saw in dreams, kings acted on by morning.\n"}}, "pianyin": {"\u7532": {"name": "Inventor", "story": "Your workshop was full of strange wheels, gears and half-finished dreams. People laughed at your machines until one of them changed how the whole town worked. You were always a century ahead of your time.\n"}, "\u4e59": {"name": "Herbal Healer", "story": "You knew every root and leaf in the forest, and what each one could soothe. People came to your cottage when no one else could help them. You asked for nothing, and your door was never empty.\n"}, "\u4e19": {"name": "Astronomer", "story": "Every clear night, you climbed the tower to map the stars. You predicted an eclipse that made a whole kingdom fall silent in wonder. Sailors crossed oceans using the charts you drew.\n"}, "\u4e01": {"name": "Alchemist", "story": "Behind a locked door, among flames and glass, you searched for the secret of transformation. You never made gold, but you discovered things far more useful. Rumors about your laboratory lasted for centuries.\n"}, "\u620a": {"name": "Hermit Sage", "story": "You left the world behind and lived alone on a mountain. The few who found you came back changed. Kings sent messengers with questions; you answered only the ones worth asking.\n"}, "\u5df1": {"name": "Keeper of Secret Recipes", "story": "Your family guarded formulas for medicines, inks and dyes known to no one else. You passed them on only to those who proved worthy. Entire guilds depended on what you remembered.\n"}, "\u5e9a": {"name": "Siege Engineer", "story": "Where others saw impossible walls, you saw angles and weight. Your machines ended sieges that had lasted for years. Generals argued over whose side you would join.\n"}, "\u8f9b": {"name": "Royal Apothecary", "story": "Every remedy the royal family took came from your shelves. You measured each grain with perfect precision. Your knowledge kept a dynasty well, and your silence kept its secrets.\n"}, "\u58ec": {"name": "Cartographer of Unknown Lands", "story": "You sailed beyond the edge of every map and drew new ones. Coastlines, rivers and mountains first took their shapes from your pen. Explorers carried your maps for generations.\n"}, "\u7678": {"name": "Dream Interpreter", "story": "People brought you their strangest dreams, and you found the meaning hidden in each one. Queens consulted you in secret before great decisions. You understood what the night was trying to say.\n"}}, "shishen": {"\u7532": {"name": "Master of the Royal Gardens", "story": "You turned bare palace grounds into gardens visitors traveled for years to see. Every tree you planted was chosen for the generations who would sit beneath it. Some of them are still growing.\n"}, "\u4e59": {"name": "Perfumer", "story": "You could capture a summer morning in a single bottle. Nobles waited months for one of your scents. People said they could recognize your work across a crowded ballroom.\n"}, "\u4e19": {"name": "Festival Master", "story": "Every great celebration in the land was your creation: lanterns, music, and feasts that lasted for days. You made whole cities forget their worries. People dated their happiest memories by your festivals.\n"}, "\u4e01": {"name": "Beloved Storyteller", "story": "By the fire, every night, the village gathered to hear you. Children stayed up late and old men leaned closer. Your stories were retold so often they became legends of their own.\n"}, "\u620a": {"name": "Vineyard Keeper", "story": "Your hillside vineyard produced the wine served at royal tables. You worked the same soil for decades, patient through every season. Each harvest became a celebration the whole valley joined.\n"}, "\u5df1": {"name": "Palace Master Chef", "story": "Kings judged a feast by whether you had cooked it. You fed emperors and stable boys with the same care. One of your dishes was so loved that it was named after the palace itself.\n"}, "\u5e9a": {"name": "Royal Hunter", "story": "You knew the forests better than anyone alive. When the royal hunt rode out, you led it, and the table that night was full. You took only what was needed, and taught others to do the same.\n"}, "\u8f9b": {"name": "Tea Master", "story": "In your quiet tea room, warlords set down their swords. Every movement of your ceremony was exact and calm. Peace treaties were drafted over the cups you poured.\n"}, "\u58ec": {"name": "Innkeeper of the Crossroads", "story": "Your inn stood where four great roads met. Travelers from every land brought you their stories, and you kept the best ones. Your hearth was where strangers became friends.\n"}, "\u7678": {"name": "Weaver of Tapestries", "story": "Your looms told the history of a kingdom in thread. One tapestry took you seven years to finish. It still hangs in a great hall, and people still stop to look.\n"}}, "shangguan": {"\u7532": {"name": "Rebel Leader", "story": "When the old rulers grew cruel, people looked to you. You spoke truth to power and gave ordinary people courage. The world you left behind was fairer than the one you were born into.\n"}, "\u4e59": {"name": "Court Jester", "story": "You were the only person allowed to mock the king, and you used that freedom wisely. Behind your jokes were truths no one else dared to say. More than one bad decision died at your punchline.\n"}, "\u4e19": {"name": "Star of the Traveling Theatre", "story": "Wherever your wagon stopped, crowds gathered. You could make a village laugh and cry in the same evening. People walked for miles just to see you perform one more time.\n"}, "\u4e01": {"name": "Court Painter", "story": "Your portraits captured not just faces but souls. Kings sat for you, and so did strangers you found fascinating. Your paintings still make people stop and wonder who those faces were.\n"}, "\u620a": {"name": "Master Sculptor", "story": "You turned mountains of stone into figures that seemed to breathe. Your statues guarded city gates and palace halls. People touched them for luck long after your name was forgotten.\n"}, "\u5df1": {"name": "Satirical Playwright", "story": "Your plays made audiences laugh at the powerful, and think on the way home. Officials tried to ban them, and the crowds only grew. Your sharpest lines became everyday sayings.\n"}, "\u5e9a": {"name": "Outlaw Archer", "story": "You lived in the forest and answered to no lord. You took from greedy tax collectors and gave to struggling villages. Ballads about you were sung in every tavern.\n"}, "\u8f9b": {"name": "Royal Jeweler", "story": "The crowns, rings and wedding gifts of royalty came from your workshop. Your settings made ordinary stones look priceless. One necklace you made was traded for a castle.\n"}, "\u58ec": {"name": "Traveling Bard", "story": "You wandered from town to town with a lute and endless songs. You carried news, love stories and legends across the land. Long after you left, people were still singing your songs.\n"}, "\u7678": {"name": "Rebel Poet", "story": "Your poems were passed from hand to hand in secret. They gave words to what everyone felt but no one dared to say. Long after you were gone, your verses were carved into monuments.\n"}}, "zhengcai": {"\u7532": {"name": "Master Architect", "story": "You designed bridges, halls and towers that stood for centuries. Every stone was placed with purpose. Cities grew around the buildings you imagined.\n"}, "\u4e59": {"name": "Master of the Silk Guild", "story": "You oversaw a trade that ran through a hundred cities. Your word could open or close a market. Merchants trusted your contracts more than any king's promise.\n"}, "\u4e19": {"name": "Owner of the Grand Bazaar", "story": "Your bazaar was the brightest, busiest place in the land. Traders from distant countries paid for a stall under your roof. You knew everyone, and everyone knew you.\n"}, "\u4e01": {"name": "Master Glassmaker", "story": "Your furnace turned sand into windows of color and light. Great halls waited years for your work. Your methods were guarded like treasure.\n"}, "\u620a": {"name": "Royal Granary Keeper", "story": "You kept the kingdom's grain stores, and in famine years, you kept the kingdom alive. You planned for disasters others refused to imagine. When the drought came, your granaries were full.\n"}, "\u5df1": {"name": "Lord of a Fertile Estate", "story": "Your lands were the most fruitful in the region, and your people the best fed. You cared for every field and family as your own. Your estate prospered for generations.\n"}, "\u5e9a": {"name": "Master of the Royal Mint", "story": "Every coin in the kingdom bore your mark of quality. You kept the currency strong and honest. Traders across the world trusted a coin because it came from your mint.\n"}, "\u8f9b": {"name": "Royal Treasurer", "story": "You held the keys to the kingdom's wealth and counted every coin twice. Kings came and went, but the treasury stayed balanced. Your ledgers were legendary for their precision.\n"}, "\u58ec": {"name": "Harbor Master", "story": "Every ship that entered the great harbor answered to you. You managed cargo, crews and storms with calm authority. Under your watch, the port became the richest on the coast.\n"}, "\u7678": {"name": "Keeper of the Royal Vault", "story": "Deep beneath the palace, you guarded treasures few eyes had ever seen. Only you knew every lock and every hidden door. Your loyalty was worth more than the gold you protected.\n"}}, "piancai": {"\u7532": {"name": "Explorer", "story": "You set out where no road went, with a compass and a hungry mind. You came back with stories, maps and treasures no one believed until they saw them. New lands still bear the names you gave them.\n"}, "\u4e59": {"name": "Spice Trader", "story": "You crossed deserts and seas to bring rare spices home. Your caravans smelled of cinnamon and adventure. Kingdoms grew rich on the routes you opened.\n"}, "\u4e19": {"name": "Ringmaster of a Grand Circus", "story": "Your circus was the most spectacular show anyone had ever seen: acrobats, fire and music under one great tent. You turned every town you visited into a celebration.\n"}, "\u4e01": {"name": "Collector of Rare Treasures", "story": "Your hall was filled with wonders from every corner of the world. You could tell a real treasure from a fake at a single glance. Kings borrowed from your collection to impress their guests.\n"}, "\u620a": {"name": "Lord of the Silver Mines", "story": "You found silver in mountains everyone else had given up on. Your mines made a whole region prosperous. You took great risks, and you won.\n"}, "\u5df1": {"name": "Breeder of Champion Horses", "story": "Your horses won every race and carried kings into battle. You understood animals better than most people understand each other. A horse from your stables was worth a fortune.\n"}, "\u5e9a": {"name": "Treasure Hunter", "story": "You followed old legends into ruins and caves others feared to enter. More often than not, the legends turned out to be true. Your discoveries filled royal museums.\n"}, "\u8f9b": {"name": "Gem Trader", "story": "You traveled to distant mines and bargained for the rarest stones. Your eye for value had no equal. Jewels you once carried now sit in famous crowns.\n"}, "\u58ec": {"name": "Merchant Captain", "story": "Your ship sailed every ocean, trading goods between worlds that had never met. You were fearless in storms and clever in markets. Every port knew your name.\n"}, "\u7678": {"name": "Night Market Broker", "story": "When the sun went down, your market came alive. You knew who sold what, and who needed what, before they did. Deals made under your lanterns shaped fortunes.\n"}}, "jianlu": {"\u7532": {"name": "Founder of a Free City", "story": "You gathered people who wanted to live without a tyrant, and together you built a city ruled by its own citizens. Its gate bore your words: \"Here, everyone stands on their own feet.\"\n"}, "\u4e59": {"name": "Mountain Guide", "story": "You knew paths through the peaks that appeared on no map. Travelers trusted their lives to you. You never lost a single one.\n"}, "\u4e19": {"name": "Torchbearer of the Games", "story": "At every great competition, you carried the flame that opened the games. You were a champion yourself, chosen for your spirit. The crowd roared the moment your light appeared.\n"}, "\u4e01": {"name": "Lighthouse Keeper", "story": "Alone on a rocky island, you kept the great light burning every night. Countless ships found their way home because of you. You loved the solitude and the stars.\n"}, "\u620a": {"name": "Lord of a Hill Fort", "story": "Your fortress on the hill answered to no king. You protected the villages below with your own strength. People called you the guardian of the valley.\n"}, "\u5df1": {"name": "Keeper of a Hidden Valley", "story": "You lived in a valley known only to a few. You tended its gardens, kept its secrets, and welcomed only those who were lost. Others only dreamed of the paradise you cared for.\n"}, "\u5e9a": {"name": "Master Blacksmith", "story": "Your forge burned day and night. Knights traveled across kingdoms for a blade made by your hands. Your swords never broke.\n"}, "\u8f9b": {"name": "Lone Swordsman", "story": "You wandered the land with only your sword and your code. You helped those who could not defend themselves, then quietly moved on. Stories of you outlived kings.\n"}, "\u58ec": {"name": "Leader of a Desert Caravan", "story": "You led camels and traders across endless sand. You read stars and dunes like a book. Every caravan you led arrived safely.\n"}, "\u7678": {"name": "Wandering Monk", "story": "You walked from temple to temple with nothing but a bowl and peace in your heart. People found calm just by sitting near you. Your simple words changed many lives.\n"}}, "yangren": {"\u7532": {"name": "Chief of a Mountain Clan", "story": "Your clan lived high in the mountains, fierce and free. You led them through feuds, winters and wars. No outsider ever conquered your people.\n"}, "\u4e59": {"name": "Acrobat Champion", "story": "You flew through the air as if gravity had forgotten you. Crowds held their breath at every leap. No one ever matched your daring.\n"}, "\u4e19": {"name": "Gladiator Champion", "story": "You fought in the great arena and never lost. The crowd chanted your name. When you finally won your freedom, you walked out a legend.\n"}, "\u4e01": {"name": "Masked Vigilante", "story": "By day you lived an ordinary life. By night, behind a mask, you fought the wrongs the law ignored. To this day, no one knows who you were.\n"}, "\u620a": {"name": "Mercenary Captain", "story": "Kings hired your company when everything else had failed. You were expensive, loyal to your word, and never lost a battle. Your banner alone could make enemies retreat.\n"}, "\u5df1": {"name": "Bodyguard to a Queen", "story": "You stood beside the queen through plots, wars and long journeys. You would have given your life for her without a second thought. She trusted you more than anyone at court.\n"}, "\u5e9a": {"name": "Warrior of a Hundred Battles", "story": "You fought in more battles than anyone could count, and survived them all. Your scars told stories younger soldiers studied. Your courage became the measure for everyone who came after.\n"}, "\u8f9b": {"name": "Fencing Master", "story": "Your blade moved faster than the eye could follow. Nobles paid a fortune for a single lesson. No duelist in the land could touch you.\n"}, "\u58ec": {"name": "Pirate Captain", "story": "You ruled the seas with a crew loyal only to you. Navies feared you and your sailors loved you. You always shared the treasure fairly.\n"}, "\u7678": {"name": "Phantom Thief", "story": "You stole only from the corrupt and left a single calling card behind. Guards never caught so much as a glimpse of you. The whole city whispered about your next move.\n"}}}};
 
     // Compatibility Harmony Matrix Texts
-    const COMPAT_DATA = {"grades": [{"min": 80, "key": "destined", "name": "Destined Harmony"}, {"min": 65, "key": "strong", "name": "Strong Match"}, {"min": 50, "key": "balanced", "name": "Balanced Match"}, {"min": 0, "key": "growth", "name": "Growth Match"}], "grade_text": {"destined": {"love": "A rare and profound alignment. Your celestial pillars connect across multiple axes, fostering immediate recognition, mutual respect, and effortless depth.\n", "friend": "An unspoken bond where words are barely needed. You elevate each other's natural strengths and provide quiet anchors during life's storms.\n", "work": "An exceptional powerhouse partnership. Your timing and instinct synchronize naturally, turning collective vision into effortless tangible achievement.\n"}, "strong": {"love": "Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.\n", "friend": "The kind of friendship that picks up exactly where it left off, even after months apart. Reliable, honest, and mutually inspiring.\n", "work": "You cover each other's blind spots with precision. Split roles clearly, and this pairing accomplishes what neither could manage alone.\n"}, "balanced": {"love": "A steady, grounding connection built on mutual curiosity and daily rhythm. When communication remains transparent, this relationship deepens into lasting warmth.\n", "friend": "Comfortable company and great shared experiences. You appreciate each other's perspectives without placing heavy demands on one another.\n", "work": "A functional, practical collaboration. Maintain clear project boundaries and timelines to produce consistent, high-quality outcomes together.\n"}, "growth": {"love": "You two run on different rhythms. That is not a verdict; it means this bond grows through conscious understanding rather than passive ease, and such bonds often endure the longest.\n", "friend": "You see the world through completely different lenses. If you embrace the contrast, you offer each other invaluable reality checks and fresh horizons.\n", "work": "Distinct working styles require formal structure and deliberate communication. Focus strictly on common goals to transform friction into creative dynamism.\n"}}, "stem_text": {"combo_\u4e01\u58ec": "\u4e01 and \u58ec form one of the five classical Heavenly Stem unions (\u4e01\u58ec\u5408). Candle and ocean: one brings warmth, the other depth. In Saju this is a bond of mutual attraction, felt quickly and remembered long.\n", "combo_\u7532\u5df1": "\u7532 and \u5df1 form the Earthly Union of Nobility and Growth (\u7532\u5df1\u5408\u571f). A majestic tree rooted in fertile soil: mutual loyalty and enduring trust.\n", "combo_\u4e59\u5e9a": "\u4e59 and \u5e9a form the Righteous Union of Softness and Strength (\u4e59\u5e9a\u5408\u91d1). Delicate vine wrapping around sacred steel: protection and grace in balance.\n", "combo_\u4e19\u8f9b": "\u4e19 and \u8f9b form the Radiant Union of Fire and Gem (\u4e19\u8f9b\u5408\u6c34). Sunlight illuminating a rare crystal: brilliant charisma and inspiring clarity.\n", "combo_\u620a\u7678": "\u620a and \u7678 form the Union of Mountain and Celestial Mist (\u620a\u7678\u5408\u706b). Warm rainfall over a steadfast summit: passion softened by profound stability.\n", "clash_\u4e19\u58ec": "Sun and ocean clash (\u4e19\u58ec\u6c96): radiant, honest, sometimes fiercely blunt. Sparks fly in both directions. Respecting each other's individual space turns fiery friction into brilliant vitality.\n", "clash_\u7532\u5e9a": "Sacred blade and great forest clash (\u7532\u5e9a\u6c96): clear boundaries and high standards. Sharp feedback drives mutual refinement when patience is maintained.\n", "clash_\u4e59\u8f9b": "Delicate flower and needle clash (\u4e59\u8f9b\u6c96): acute sensitivity and high standards. Gentle words and emotional reassurance keep this bond flourishing.\n", "clash_\u4e01\u7678": "Candlelight and rain clash (\u4e01\u7678\u6c96): intuitive shifts and deep emotional currents. Direct communication dispels misunderstandings before they linger.\n", "same": "You share identical elemental roots. There is instant familiarity and shared instincts, though taking turns leading prevents competitive standoffs.\n", "you_feed": "Your celestial element naturally nourishes and supports your partner's core self, creating a generous, supportive energy flow from you to them.\n", "they_feed": "Your partner's core element continually restores and feeds your own, offering you a comforting sanctuary where you can recharge.\n", "you_shape": "Your energy provides discipline, structure, and definition to your partner, helping channel their potential into focused tangible forms.\n", "they_shape": "Your partner brings boundaries and healthy challenges to your world, encouraging you to sharpen your focus and achieve higher mastery.\n"}, "branch_text": {"liuhe": "Your day branches form a Six Harmony (\u516d\u5408), the classic sign of two souls who feel immediately at home together. Daily life is where this pairing shines.\n", "sanhe": "Your pillars join in a Three Harmony synergy (\u4e09\u5408 / \u534a\u5408), creating a shared elemental flow that aligns your life goals, lifestyle habits, and long-term values.\n", "chong": "Your relationship palaces mirror each other in a Dynamic Opposition (\u6c96). High chemistry and electric attraction; giving each other freedom prevents friction.\n", "xing": "A Punishment pattern (\u5211) reminds you both to settle old expectations and communicate clearly. Not a crisis, but an invitation to cultivate patience and clean agreements.\n", "hai": "A Subtle Friction (\u5bb3) points to unspoken sensitivities. Expressing feelings openly ensures small assumptions never turn into silent distance.\n", "yuanjin": "A Karmic Longing (\u5143\u55d4) creates deep emotional fascination accompanied by occasional moodiness. Stepping back when emotions surge preserves the warmth of the connection.\n", "po": "A Restructuring dynamic (\u7834) suggests you both challenge each other's habits, sparking continuous personal reinvention and growth.\n", "same": "You share the same earthly realm. You navigate the physical world with identical pace, sharing unspoken comfort in daily routines and preferences.\n", "none": "A neutral, open dynamic where both partners write their own narrative without inherited astrological baggage.\n"}, "locked_teaser": ["When is your best year together, and which months call for patience? See your timing in the full Compatibility Reading.", "Which of you brings the element the other is missing, and how to activate it.", "Your relationship palace, pillar by pillar, decoded through classical Ziping metaphysics."]};
+    const COMPAT_DATA = {"grades": [{"min": 80, "key": "destined", "name": "Destined Harmony"}, {"min": 65, "key": "strong", "name": "Strong Match"}, {"min": 50, "key": "balanced", "name": "Balanced Match"}, {"min": 0, "key": "growth", "name": "Growth Match"}], "grade_text": {"destined": {"love": "A rare and profound alignment. Your celestial pillars connect across multiple axes, fostering immediate recognition, mutual respect, and effortless depth.\n", "friend": "An unspoken bond where words are barely needed. You elevate each other's natural strengths and provide quiet anchors during life's storms.\n", "work": "An exceptional powerhouse partnership. Your timing and instinct synchronize naturally, turning collective vision into effortless tangible achievement.\n"}, "strong": {"love": "Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.\n", "friend": "The kind of friendship that picks up exactly where it left off, even after months apart. Reliable, honest, and mutually inspiring.\n", "work": "You cover each other's blind spots with precision. Split roles clearly, and this pairing accomplishes what neither could manage alone.\n"}, "balanced": {"love": "A steady, grounding connection built on mutual curiosity and daily rhythm. When communication remains transparent, this relationship deepens into lasting warmth.\n", "friend": "Comfortable company and great shared experiences. You appreciate each other's perspectives without placing heavy demands on one another.\n", "work": "A functional, practical collaboration. Maintain clear project boundaries and timelines to produce consistent, high-quality outcomes together.\n"}, "growth": {"love": "You two run on different rhythms. That is not a verdict; it means this bond grows through conscious understanding rather than passive ease, and such bonds often endure the longest.\n", "friend": "You see the world through completely different lenses. If you embrace the contrast, you offer each other invaluable reality checks and fresh horizons.\n", "work": "Distinct working styles require formal structure and deliberate communication. Focus strictly on common goals to transform friction into creative dynamism.\n"}}, "stem_text": {"combo_\u4e01\u58ec": "\u4e01 and \u58ec form one of the five classical Heavenly Stem unions (\u4e01\u58ec\u5408). Candle and ocean: one brings warmth, the other depth. In Saju this is a bond of mutual attraction, felt quickly and remembered long.\n", "combo_\u7532\u5df1": "\u7532 and \u5df1 form the Earthly Union of Nobility and Growth (\u7532\u5df1\u5408\u571f). A majestic tree rooted in fertile soil: mutual loyalty and enduring trust.\n", "combo_\u4e59\u5e9a": "\u4e59 and \u5e9a form the Righteous Union of Softness and Strength (\u4e59\u5e9a\u5408\u91d1). Delicate vine wrapping around tempered steel: protection and grace in balance.\n", "combo_\u4e19\u8f9b": "\u4e19 and \u8f9b form the Radiant Union of Fire and Gem (\u4e19\u8f9b\u5408\u6c34). Sunlight illuminating a rare crystal: brilliant charisma and inspiring clarity.\n", "combo_\u620a\u7678": "\u620a and \u7678 form the Union of Mountain and Celestial Mist (\u620a\u7678\u5408\u706b). Warm rainfall over a steadfast summit: passion softened by profound stability.\n", "clash_\u4e19\u58ec": "Sun and ocean clash (\u4e19\u58ec\u6c96): radiant, honest, sometimes fiercely blunt. Sparks fly in both directions. Respecting each other's individual space turns fiery friction into brilliant vitality.\n", "clash_\u7532\u5e9a": "Tempered blade and great forest clash (\u7532\u5e9a\u6c96): clear boundaries and high standards. Sharp feedback drives mutual refinement when patience is maintained.\n", "clash_\u4e59\u8f9b": "Delicate flower and needle clash (\u4e59\u8f9b\u6c96): acute sensitivity and high standards. Gentle words and emotional reassurance keep this bond flourishing.\n", "clash_\u4e01\u7678": "Candlelight and rain clash (\u4e01\u7678\u6c96): intuitive shifts and deep emotional currents. Direct communication dispels misunderstandings before they linger.\n", "same": "You share identical elemental roots. There is instant familiarity and shared instincts, though taking turns leading prevents competitive standoffs.\n", "you_feed": "Your celestial element naturally nourishes and supports your partner's core self, creating a generous, supportive energy flow from you to them.\n", "they_feed": "Your partner's core element continually restores and feeds your own, offering you a comforting sanctuary where you can recharge.\n", "you_shape": "Your energy provides discipline, structure, and definition to your partner, helping channel their potential into focused tangible forms.\n", "they_shape": "Your partner brings boundaries and healthy challenges to your world, encouraging you to sharpen your focus and achieve higher mastery.\n"}, "branch_text": {"liuhe": "Your day branches form a Six Harmony (\u516d\u5408), the classic sign of two souls who feel immediately at home together. Daily life is where this pairing shines.\n", "sanhe": "Your pillars join in a Three Harmony synergy (\u4e09\u5408 / \u534a\u5408), creating a shared elemental flow that aligns your life goals, lifestyle habits, and long-term values.\n", "chong": "Your relationship palaces mirror each other in a Dynamic Opposition (\u6c96). High chemistry and electric attraction; giving each other freedom prevents friction.\n", "xing": "A Punishment pattern (\u5211) reminds you both to settle old expectations and communicate clearly. Not a crisis, but an invitation to cultivate patience and clean agreements.\n", "hai": "A Subtle Friction (\u5bb3) points to unspoken sensitivities. Expressing feelings openly ensures small assumptions never turn into silent distance.\n", "yuanjin": "A Karmic Longing (\u5143\u55d4) creates deep emotional fascination accompanied by occasional moodiness. Stepping back when emotions surge preserves the warmth of the connection.\n", "po": "A Restructuring dynamic (\u7834) suggests you both challenge each other's habits, sparking continuous personal reinvention and growth.\n", "same": "You share the same earthly realm. You navigate the physical world with identical pace, sharing unspoken comfort in daily routines and preferences.\n", "none": "A neutral, open dynamic where both partners write their own narrative without inherited astrological baggage.\n"}, "locked_teaser": ["When is your best year together, and which months call for patience? See your timing in the full Compatibility Reading.", "Which of you brings the element the other is missing, and how to activate it.", "Your relationship palace, pillar by pillar, decoded through classical Ziping metaphysics."]};
 
     // Solar Terms (JieQi) cutoffs by month (approx)
     const JIEQI_CUTOFFS = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
@@ -51054,7 +51088,7 @@ if (document.readyState === "loading") {
       const grade = grades.find(g => score >= g.min) || grades[grades.length - 1];
 
       // Badges tailored to relationship mode
-      let badge = "✦ Celestial Dynamics ✦";
+      let badge = "✦ Chart Dynamics ✦";
       if (mode === 'love') {
         if (sRel.startsWith("combo") && (bRel === "liuhe" || bRel === "sanhe")) {
           badge = "✦ Twin Flame Bond (天合地合) ✦";
@@ -51065,7 +51099,7 @@ if (document.readyState === "loading") {
         } else if (bRel === "chong") {
           badge = "⚡ High-Voltage Passion & Friction (對沖) ⚡";
         } else {
-          badge = "✦ Celestial Romance & Chemistry ✦";
+          badge = "✦ Romance & Chemistry ✦";
         }
       } else if (mode === 'friend') {
         if (sRel.startsWith("combo") && (bRel === "liuhe" || bRel === "sanhe")) {
@@ -51177,7 +51211,7 @@ if (document.readyState === "loading") {
       <!-- Duo Results View (Hidden initially) -->
       <div id="duo-result-view" style="display: none;">
         <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid var(--gold); border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px;">
-          <div style="font-size: 11px; color: var(--gold); font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">CELESTIAL DUO BOND</div>
+          <div style="font-size: 11px; color: var(--gold); font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">BAZI DUO BOND</div>
           <div id="duo-result-title" style="font-size: 20px; font-weight: 900; color: #fff; font-family: 'Playfair Display', serif; margin: 6px 0;">The Fated Pair</div>
           <div id="duo-result-line" style="font-size: 12px; font-style: italic; color: #cbd5e1;">Your charts hold a classical bond.</div>
         </div>
@@ -51757,14 +51791,14 @@ if (document.readyState === "loading") {
         title: "🔒 Privacy Policy",
         body: `
           <h3 style="color: var(--gold); font-size: 16px; margin-bottom: 10px;">Zero-Server Data Retention Architecture</h3>
-          <p>At <strong>The Four Pillars</strong>, your spiritual journey and personal sovereignty are sacred. We adhere strictly to global data protection principles (GDPR & CCPA):</p>
+          <p>At <strong>The Four Pillars</strong>, your privacy is yours. We adhere strictly to global data protection principles (GDPR & CCPA):</p>
           <ul style="padding-left: 20px; margin: 12px 0;">
             <li style="margin-bottom: 8px;"><strong>In-Memory Processing:</strong> Your birth date, time, and location are processed strictly in your device's private browser memory. We never save, store, or sell your birth records to external databases.</li>
             <li style="margin-bottom: 8px;"><strong>Local Calculation Only:</strong> Your birth date, birth time, birth city and gender are used only inside this page, in your own browser, to compute your chart, cards and readings. They are never transmitted to, or stored on, any external server — including ours.</li>
             <li style="margin-bottom: 8px;"><strong>Session Storage:</strong> Cached inputs exist only during your active browser tab session (<code>sessionStorage</code>) and are instantly wiped when you close the tab.</li>
             <li style="margin-bottom: 8px;"><strong>Clean URLs:</strong> We never append your birth coordinates to shareable URLs or query parameters.</li>
             <li style="margin-bottom: 8px;"><strong>Purchase access (this browser only):</strong> after a purchase, an unlock flag is saved in your browser's <code>localStorage</code> so your report reopens without entering anything again. It holds no birth data, stays on your device, and can be cleared at any time from your browser settings.</li>
-            <li style="margin-bottom: 8px;"><strong>Payments are handled by Gumroad:</strong> the US$9.99 Complete Sovereign Dossier is sold through our third-party payment provider, <strong>Gumroad</strong> (<a href="https://gumroad.com" target="_blank" rel="noopener" style="color: var(--gold);">gumroad.com</a>). When you buy, your email address and payment details (card or wallet information) are entered on Gumroad's own checkout and processed by Gumroad under its privacy policy and terms; we never see or store your card details.</li>
+            <li style="margin-bottom: 8px;"><strong>Payments are handled by Gumroad:</strong> the US$9.99 6-Chapter Full Reading is sold through our third-party payment provider, <strong>Gumroad</strong> (<a href="https://gumroad.com" target="_blank" rel="noopener" style="color: var(--gold);">gumroad.com</a>). When you buy, your email address and payment details (card or wallet information) are entered on Gumroad's own checkout and processed by Gumroad under its privacy policy and terms; we never see or store your card details.</li>
             <li style="margin-bottom: 8px;"><strong>VIP early-access list (optional):</strong> if you choose to join the launch list, the email address and optional first name you type are sent to and stored by our hosting provider (Netlify) so we can send one launch email. Nothing else is collected, the list is never sold or shared, and you can ask us to delete your entry at any time.</li>
             <li><strong>No Tracking Pixels:</strong> We do not sell tracking profiles to third-party ad brokers.</li>
           </ul>
@@ -51787,9 +51821,9 @@ if (document.readyState === "loading") {
         title: "🛡️ Refund Policy",
         body: `
           <h3 style="color: var(--gold); font-size: 16px; margin-bottom: 10px;">Our Cosmic Guarantee</h3>
-          <p>We pride ourselves on the meticulous depth of our classical calculations. The Complete Sovereign Dossier is a one-time US$9.99 purchase:</p>
+          <p>We pride ourselves on the meticulous depth of our classical calculations. The 6-Chapter Full Reading is a one-time US$9.99 purchase:</p>
           <ul style="padding-left: 20px; margin: 12px 0;">
-            <li style="margin-bottom: 8px;"><strong>30-Day Happiness Guarantee:</strong> If your Complete Sovereign Dossier does not deliver profound personal clarity, simply email support for a full, courteous refund.</li>
+            <li style="margin-bottom: 8px;"><strong>30-Day Happiness Guarantee:</strong> If your 6-Chapter Full Reading does not deliver profound personal clarity, simply email support for a full, courteous refund.</li>
             <li><strong>Free Tools:</strong> All 5 discovery tools (Exposed, Past Life, Compatibility, 2027 PDF, Celebrity BaZi Match) are 100% free with no hidden charges.</li>
           </ul>
         `
@@ -52531,7 +52565,7 @@ function fpxSharePayload(tool) {
   } else if (key === "archetype") {
     url = fpxShareUrl("exposed");
     var a = fpxArchetype();
-    body = "🌊 My Korean Saju Celestial Archetype: " + a.name + " (" + a.code + ").\n"
+    body = "🌊 My Korean Saju archetype: " + a.name + " (" + a.code + ").\n"
          + "Discover your true day pillar & cosmic blueprint free:";
   } else if (key === "compat") {
     url = fpxShareUrl("compat");
@@ -52901,17 +52935,17 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var GATES = {
     circulation: {
       teaser: "Here is exactly how to use it — the hours, the rooms and the routine that keep it working.",
-      badge: "🔒 Unlock Full 6-Chapter Dossier — US$9.99",
+      badge: "🔒 Unlock the 6-Chapter Full Reading — US$9.99",
       title: "The remedy without the routine is just a colour.",
       sub: "Chapter 1 turns this element into a daily and working routine, month by month.",
-      cta: "Unlock Full 6-Chapter Dossier — US$9.99"
+      cta: "Unlock the 6-Chapter Full Reading — US$9.99"
     },
     friction: {
       teaser: "The exact defense, what to put in writing, and the months this pattern flares.",
-      badge: "🔒 $9.99 Full Dossier",
-      title: "Knowing the friction is free. Knowing what to do in those months is the dossier.",
+      badge: "🔒 $9.99 Full Reading",
+      title: "Knowing the friction is free. Knowing what to do in those months is the full reading.",
       sub: "The timing chapter: when it flares, what to sign, what to postpone.",
-      cta: "Unlock Full 6-Chapter Dossier — US$9.99"
+      cta: "Unlock the 6-Chapter Full Reading — US$9.99"
     }
   };
 
@@ -53175,7 +53209,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         '<div class="fp-conv-uni-hook">' + bHook + "</div>" +
       "</div>" +
       '<div class="fp-conv-blurwrap fp-conv-uni-blur"><div class="fp-conv-blur" aria-hidden="true">' + blurHtml + "</div></div>" +
-      '<div class="fp-conv-uni-note">All six chapters open in the <b>US$9.99</b> dossier — ' +
+      '<div class="fp-conv-uni-note">All six chapters open in the <b>US$9.99</b> full reading — ' +
         '<a href="javascript:void(0)" onclick="fpConvJump(\'shelf\')">see options below ↓</a></div>';
   }
 
@@ -53936,7 +53970,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
              "What does your chart reveal? See it free:";
     }
     if (key === "archetype") {
-      return "\uD83C\uDF0A My Korean Saju Celestial Archetype: " + d.ti + (d.cd ? " (" + d.cd + ")" : "") + ".\n" +
+      return "\uD83C\uDF0A My Korean Saju archetype: " + d.ti + (d.cd ? " (" + d.cd + ")" : "") + ".\n" +
              "Discover your own day pillar & cosmic blueprint free:";
     }
     if (key === "compat") {
@@ -53966,7 +54000,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var LABEL = {
     "past-life": "Past Life Oracle",
     "exposed": "Saju Exposes You",
-    "archetype": "Celestial Archetype",
+    "archetype": "Saju Archetype",
     "compat": "Saju Compatibility"
   };
 
