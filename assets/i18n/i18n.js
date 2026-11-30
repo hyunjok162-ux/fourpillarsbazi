@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201c";
+  var V = "20261201d";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" },
@@ -234,7 +234,7 @@
       }
       if (out.indexOf("{") !== -1 && /\{\d+\}/.test(out)) continue;
       out = tidy(out);
-      if (!out) continue;
+      if (!out || badOutput(out)) continue;
       var lead = /^\s*/.exec(raw)[0];
       var trail = /\s*$/.exec(raw)[0];
       return lead + out + trail;
@@ -244,8 +244,24 @@
 
   function tidy(s) {
     s = s.replace(/\s{2,}/g, " ").replace(/\s+([,.;:!?%)\]])/g, "$1").replace(/([(\[])\s+/g, "$1");
-    if (current === "ko") s = koreanParticles(s);
+    if (current === "ko") {
+      s = s.replace(/있은/g, "있는").replace(/없은/g, "없는").replace(/\s+때문에\s+/g, " 때문에 ");
+      s = koreanParticles(s);
+    }
     return s.trim() ? s : "";
+  }
+
+  /* A match is only kept when the result reads as the target language: no long
+     run of untouched English words, and some of the target script present. */
+  var LATIN_RUN = /[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*){4,}/;
+  var SCRIPT = { ko: /[\uac00-\ud7a3]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/, zh: /[\u4e00-\u9fff]/, hi: /[\u0900-\u097f]/ };
+
+  function badOutput(s) {
+    if (!s) return true;
+    var sc = SCRIPT[current];
+    if (!sc) return false;                       // es/fr/de share the Latin script
+    if (LATIN_RUN.test(s)) return true;
+    return !sc.test(s);
   }
 
   /* ---- Korean particles: the slot value decides 은/는, 이/가, 을/를, 과/와 */
@@ -351,8 +367,10 @@
           else outParts.push(parts[s2]);
         }
       }
-      if (hits >= 2 && hits / parts.length >= 0.5) {
-        return lead + outParts.join(current === "zh" || current === "ja" ? "" : " ") + trail;
+      if (hits === parts.length && parts.length > 1) {
+        var joined = outParts.join(current === "zh" || current === "ja" ? "" : " ");
+        if (badOutput(joined)) return null;
+        return lead + joined + trail;
       }
     }
     return null;
