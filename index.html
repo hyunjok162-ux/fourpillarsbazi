@@ -53831,10 +53831,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     total = total || 1;
     var pcts = {};
     var running = 0;
-    EL_ORDER.forEach(function (e, i) {
-      pcts[e] = (i === 0) ? 0 : Math.round((scores[e] / total) * 100);
+    EL_ORDER.forEach(function (e) {
+      pcts[e] = Math.round((scores[e] / total) * 100);
+      running += pcts[e];
     });
-    EL_ORDER.slice(1).forEach(function (e) { running += pcts[e]; });
     var topEl = EL_ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; })[0];
     pcts[topEl] = pcts[topEl] + (100 - running);
 
@@ -53961,10 +53961,16 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (A.strength === "strong" && B.strength === "strong") stay -= 5;
     if (fills.length) stay += 5;
 
+    /* the card's own /100 score is the anchor, so the three gauges never
+       contradict the number printed above them */
+    var shown = parseInt((document.getElementById("compat-score") || {}).textContent, 10);
+    var anchor = (shown >= 20 && shown <= 100) ? shown : 70;
+    function mix(raw) { return clamp(Math.round(raw * 0.45 + anchor * 0.55), 24, 98); }
+    var gAtt = mix(att), gCom = mix(com), gStay = mix(stay);
     var gauges = [
-      { k: "Attraction", v: clamp(Math.round(att), 28, 98), tone: att >= 74 ? "ok" : (att >= 58 ? "mid" : "bad") },
-      { k: "Communication", v: clamp(Math.round(com), 28, 98), tone: com >= 74 ? "ok" : (com >= 58 ? "mid" : "bad") },
-      { k: "Staying power", v: clamp(Math.round(stay), 28, 98), tone: stay >= 74 ? "ok" : (stay >= 58 ? "mid" : "bad") }
+      { k: "Attraction", v: gAtt, tone: gAtt >= 74 ? "ok" : (gAtt >= 58 ? "mid" : "bad") },
+      { k: "Communication", v: gCom, tone: gCom >= 74 ? "ok" : (gCom >= 58 ? "mid" : "bad") },
+      { k: "Staying power", v: gStay, tone: gStay >= 74 ? "ok" : (gStay >= 58 ? "mid" : "bad") }
     ];
 
     return {
@@ -54200,6 +54206,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return {
       num: "4", kicker: "FIVE-ELEMENT BALANCE", title: "Five-element balance between the two charts",
       intro: "The five elements are not personality labels; they are the five ways a person handles pressure. Where one chart is thin and the other is thick, the thick chart quietly runs the thin one.",
+      duelLegend: { a: "you", b: "your " + (R.M.person || "partner") },
       dual: [
         { k: "Wood " + HANJA.Wood, a: A.pcts.Wood, b: B.pcts.Wood },
         { k: "Fire " + HANJA.Fire, a: A.pcts.Fire, b: B.pcts.Fire },
@@ -54447,7 +54454,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     h += '<h3 class="fpv-sec-t">' + esc(s.title) + "</h3>";
     if (s.intro) h += '<p class="fpv-sec-i">' + esc(s.intro) + "</p>";
     if (s.dual) {
-      h += '<div class="fpc-legend"><span class="you">● you</span><span class="them">● your partner</span></div>';
+      var lg = s.duelLegend || { a: "you", b: "your partner" };
+      h += '<div class="fpc-legend"><span class="you">● ' + esc(lg.a) + '</span><span class="them">● ' + esc(lg.b) + "</span></div>";
       h += '<div class="fpc-dual">' + s.dual.map(function (d) {
         return '<div class="fpc-dual-row">' +
           '<div class="fpc-dual-k">' + esc(d.k) + "</div>" +
