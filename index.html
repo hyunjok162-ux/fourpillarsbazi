@@ -5079,12 +5079,12 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
             <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3);">TOOL 3 · INSTANT MATCH</span>
-            <span style="font-size: 10.5px; color: #fda4af;">Quick Check</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #fda4af;">Free preview · <span style="color: #ffd700;">US$1.99</span> full dossier</span>
           </div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">💫 Soul Resonance & Chemistry Matrix</h3>
         </div>
       </div>
-      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date to instantly reveal your celestial compatibility score, harmony badges, and chemistry dynamics.</p>
+      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date for your compatibility score, your couple archetype and the first spark free. The full six-part Couple BaZi dossier — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 — opens with one US$1.99 key.</p>
 
       <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: 800; color: #fb7185; margin-bottom: 6px; text-transform: uppercase;">Partner's Birth Date</div>
@@ -5112,8 +5112,15 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           <div id="compat-grade" style="font-size: 12px; font-weight: 800; color: var(--gold);">Strong Match</div>
         </div>
         <div id="compat-badge" style="display: inline-block; background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin: 6px 0;">✦ Dynamic Attraction ✦</div>
-        <p id="compat-narrative" style="font-size: 12px; color: #fecdd3; line-height: 1.5; margin: 6px 0 10px;">Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.</p>
-        <div id="compat-lock-line" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Want to know the best wedding/commitment year and month-by-month friction calendar? See Chapter 4 in the Complete Sovereign Dossier.</div>
+        <p id="compat-narrative" style="display: none;">Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.</p>
+        <!-- 1. Couple Archetype · 2. First Spark (free) -->
+        <div id="compat-free"></div>
+        <!-- 3-7. the US$1.99 Couple BaZi Dossier: blurred until the license key is redeemed -->
+        <div class="fpv-gate" id="compat-gate" style="margin-top: 16px;">
+          <div class="fpv-gate-body" id="compat-gate-body"></div>
+          <div class="fpv-veil" id="compat-veil" style="display: flex;"></div>
+        </div>
+        <div id="compat-lock-line" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Parts 3–7 of the Couple BaZi Dossier — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — unlock with one US$1.99 license key.</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -53509,6 +53516,1158 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 })();
 </script>
 <!-- FP28:FPSSHARE:BODY:END -->
+<style id="fpc-styles">
+/* ===== TOOL 3 · COUPLE BAZI DOSSIER (US$1.99) =================================
+   The free half is the score, the couple archetype and the first spark.
+   Parts 3-7 are blurred real content behind one unlock card, exactly the way
+   the Love and Wealth readings gate theirs.
+   ========================================================================== */
+#compat-gate .fpv-gate-body { max-height: 214px; opacity: 1; filter: blur(5px); overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
+#compat-gate.is-unlocked .fpv-gate-body { max-height: none; filter: none; opacity: 1; overflow: visible; pointer-events: auto; user-select: text; }
+#compat-gate .fpv-veil { margin-top: 8px; background: linear-gradient(180deg, rgba(8,11,24,0.30) 0%, rgba(8,11,24,0.72) 100%); border-radius: 13px; padding: 10px 8px 6px; }
+#compat-gate .fpv-veil-card { border-color: rgba(244, 63, 94, 0.5); background: linear-gradient(160deg, #1d1020, #0b0f1d); }
+#compat-gate .fpv-veil-k { color: #fda4af; }
+.fpc-free-k { font-size: 9px; font-weight: 900; letter-spacing: 1.2px; color: #fda4af; margin-top: 14px; }
+.fpc-free-title { font-size: 19px; font-weight: 900; color: #fff; line-height: 1.3; margin: 3px 0 6px; }
+.fpc-legend { display: flex; gap: 14px; font-size: 9.5px; font-weight: 800; color: #94a3b8; margin: 8px 0 5px; }
+.fpc-legend .you { color: #ffd700; }
+.fpc-legend .them { color: #c4b5fd; }
+.fpc-dual { display: flex; flex-direction: column; gap: 8px; margin: 0 0 13px; }
+.fpc-dual-row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: center; }
+.fpc-dual-k { font-size: 9.5px; color: #cbd5e1; font-weight: 800; white-space: nowrap; }
+.fpc-dual-bars { display: flex; flex-direction: column; gap: 3px; }
+.fpc-dual-bar { position: relative; height: 8px; background: rgba(255,255,255,0.07); border-radius: 4px; }
+.fpc-dual-bar i { display: block; height: 100%; border-radius: 4px; }
+.fpc-dual-bar.you i { background: linear-gradient(90deg, #ffd700, #f59e0b); }
+.fpc-dual-bar.them i { background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+.fpc-dual-bar b { position: absolute; top: -2px; right: 4px; font-size: 7.5px; font-weight: 800; color: rgba(255,255,255,0.85); }
+</style>
+<script id="fpc-dossier">
+/* ==========================================================================
+   TOOL 3 · SOUL RESONANCE & CHEMISTRY MATRIX — COUPLE BAZI DOSSIER
+   --------------------------------------------------------------------------
+   The free card shows the score, the couple archetype and the first spark.
+   Parts 3 to 7 are a US$1.99 Gumroad product (license key, same verification
+   path as the Love and Wealth readings) and stay blurred until that key is
+   redeemed on this device.
+
+   Every sentence below is assembled from the two charts actually entered:
+   day masters, the five-element percentages of both charts, the heavenly-stem
+   and earthly-branch relations between them, the ten-god weight of each
+   person, and the way the Ding Wei year (2027) reaches both day palaces.
+   Nothing here is a fixed paragraph about a generic couple.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__FPC_READY) return;
+  window.__FPC_READY = true;
+
+  /* ---- the product ------------------------------------------------------- */
+  var FPC_URL = "https://hyunjok.gumroad.com/l/couple-bazi-dossier";
+  var FPC_PERMALINK = "couple-bazi-dossier";
+  var FPC_PRODUCT_ID = "smdg6hXdxcRycUnQMXJ-Aw==";
+  var FPC_STORAGE_KEY = "the_four_pillars_compat_paid";
+  var FPC_LABEL = "Couple Reading";
+  var FPC_NAME = "Couple BaZi Compatibility Dossier";
+  var FPC_PRICE = "US$1.99";
+  var FPC_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
+
+  var EL_ORDER = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  var HANJA = { Wood: "木", Fire: "火", Earth: "土", Metal: "金", Water: "水" };
+  var EL_OF = { "甲": "Wood", "乙": "Wood", "丙": "Fire", "丁": "Fire", "戊": "Earth", "己": "Earth", "庚": "Metal", "辛": "Metal", "壬": "Water", "癸": "Water" };
+  var MAKES = { Wood: "Fire", Fire: "Earth", Earth: "Metal", Metal: "Water", Water: "Wood" };
+  var CTRLS = { Wood: "Earth", Fire: "Metal", Earth: "Water", Metal: "Wood", Water: "Fire" };
+  var RES = { Wood: "Water", Fire: "Wood", Earth: "Fire", Metal: "Earth", Water: "Metal" };
+  var STEM_PY = { "甲": "Jia", "乙": "Yi", "丙": "Bing", "丁": "Ding", "戊": "Wu", "己": "Ji", "庚": "Geng", "辛": "Xin", "壬": "Ren", "癸": "Gui" };
+  var BRANCH_PY = { "子": "Zi", "丑": "Chou", "寅": "Yin", "卯": "Mao", "辰": "Chen", "巳": "Si", "午": "Wu", "未": "Wei", "申": "Shen", "酉": "You", "戌": "Xu", "亥": "Hai" };
+  var BRANCH_EN = { "子": "Rat", "丑": "Ox", "寅": "Tiger", "卯": "Rabbit", "辰": "Dragon", "巳": "Snake", "午": "Horse", "未": "Goat", "申": "Monkey", "酉": "Rooster", "戌": "Dog", "亥": "Boar" };
+
+  /* ---- lexicon per relationship mode ------------------------------------- */
+  var MODES = {
+    love: {
+      rel: "relationship", person: "partner", spark: "attraction", bond: "chemistry",
+      fight: "argument", connect: "closeness", commit: "commitment", collision: "collision"
+    },
+    friend: {
+      rel: "friendship", person: "friend", spark: "instant rapport", bond: "ease",
+      fight: "falling-out", connect: "company", commit: "loyalty", collision: "collision"
+    },
+    work: {
+      rel: "partnership", person: "partner", spark: "professional respect", bond: "working trust",
+      fight: "disagreement", connect: "alignment", commit: "agreement", collision: "collision"
+    }
+  };
+
+  /* ---- day master voices ------------------------------------------------- */
+  var DM = {
+    "甲": {
+      n: "Yang Wood", img: "a tree growing through the thing in its way",
+      close: "builds the relationship by making room for it — plans, logistics, the heavy end of the furniture — and quietly treats being useful as the same thing as being close",
+      strain: "goes rigid: repeats the plan more loudly instead of asking whether the plan is the problem"
+    },
+    "乙": {
+      n: "Yin Wood", img: "a vine that finds the light through a wall",
+      close: "adapts into the shape the other person needs, and notices months later what the shape cost",
+      strain: "bends further and further, until the bend becomes a silent exit"
+    },
+    "丙": {
+      n: "Yang Fire", img: "the sun at noon",
+      close: "loves out loud — fast, generous, visible — and is a little too bright for anyone who needs a season to trust",
+      strain: "flares, then is genuinely surprised that the room remembers the flare"
+    },
+    "丁": {
+      n: "Yin Fire", img: "a candle kept alight in a window",
+      close: "loves in private: one person, one ritual, a heat that is only visible from close range",
+      strain: "goes still and steady while it is actually burning out"
+    },
+    "戊": {
+      n: "Yang Earth", img: "a mountain that does not move",
+      close: "loves by holding still — the one who is still there in year five, and who rarely explains why",
+      strain: "becomes a wall: immovable, and impossible to argue with"
+    },
+    "己": {
+      n: "Yin Earth", img: "a garden the day after rain",
+      close: "loves by noticing — the allergy, the meal, the seat with the good light",
+      strain: "absorbs, tends, and keeps a very accurate private record"
+    },
+    "庚": {
+      n: "Yang Metal", img: "an axe with a clean edge",
+      close: "loves by defending — stands in front of someone long before learning how to sit beside them",
+      strain: "cuts straight to the fact, and the fact lands harder than it needed to"
+    },
+    "辛": {
+      n: "Yin Metal", img: "a polished stone under a lamp",
+      close: "loves selectively, because taste is how they tell whether someone is serious",
+      strain: "corrects the detail, and the detail was never the point"
+    },
+    "壬": {
+      n: "Yang Water", img: "the open sea",
+      close: "loves like weather — wide, generous, and hard to hold in a container with no depth of its own",
+      strain: "widens out into agreement without contact, company without presence"
+    },
+    "癸": {
+      n: "Yin Water", img: "rain that reaches every root",
+      close: "loves in details nobody sees — small discoveries about a person, kept like a private collection",
+      strain: "goes underground, and the conversation resumes three days later, already decided"
+    }
+  };
+
+  /* ---- day branch voices: the daily rhythm, not the personality ---------- */
+  var BRANCH_RHYTHM = {
+    "子": "keeps talking after midnight, and needs the conversation to come before the body",
+    "丑": "moves slowly and means it; a decision made once is not reopened for convenience",
+    "寅": "needs forward motion — a plan, a route, a reason to be admired by whoever they protect",
+    "卯": "will keep the peace for months to avoid one necessary sentence",
+    "辰": "stores a great deal and reveals it on a schedule nobody else can read",
+    "巳": "is magnetic and private, and senses the exact moment to say the thing",
+    "午": "runs hot and public, and can outlast the drama of its own middle",
+    "未": "remembers everything warmly, including some things that should have been released",
+    "申": "tests with wit, because boredom is the real enemy and conflict is not",
+    "酉": "is exacting about how things should look, and criticism arrives dressed as care",
+    "戌": "guards the door — slow to trust, impossible to dislodge, and stores old resentment in the same vault",
+    "亥": "is generous and easy, and leaves a conflict by being pleasant until one day the pleasantness is gone"
+  };
+
+  /* ---- ten-god groups: who they are when it matters ---------------------- */
+  var GROUP = {
+    peer: {
+      stance: "the equal",
+      power: "meets people as a peer and treats authority as something earned conversation by conversation",
+      fight: "will not move first; the standoff turns into a contest of who can wait longer",
+      need: "to be met as an equal rather than managed"
+    },
+    output: {
+      stance: "the narrator",
+      power: "names what everyone was already thinking, and can move a room as easily as cut it",
+      fight: "says one fast accurate sentence, then is genuinely surprised that it landed hard",
+      need: "to be heard as perceptive rather than difficult"
+    },
+    wealth: {
+      stance: "the operator",
+      power: "turns intention into plans, budgets and results, and keeps the practical ledger without being asked",
+      fight: "brings receipts — dates, amounts, and previous incidents",
+      need: "effort to be counted in things that can be counted"
+    },
+    officer: {
+      stance: "the standard-setter",
+      power: "gives the relationship a structure and a direction, and holds the line when holding it is inconvenient",
+      fight: "absorbs, absorbs, then delivers a verdict that sounds final",
+      need: "the rules to be explicit, and to be thanked for holding them"
+    },
+    resource: {
+      stance: "the inside voice",
+      power: "keeps the long view and the private read on people, and influences by interpretation",
+      fight: "withdraws to think, and returns with a conclusion that is already settled",
+      need: "time alone that is not read as rejection"
+    }
+  };
+
+  var GROUP_EN = { peer: "peer star", output: "output star", wealth: "wealth star", officer: "officer star", resource: "resource star" };
+
+  /* ---- archetype titles -------------------------------------------------- */
+  var ARCH = {
+    "Wood|Fire": { t: "The Kindling", l: "one of you supplies the idea and the momentum, the other turns it into something visible and warm" },
+    "Earth|Wood": { t: "The Orchard", l: "one of you pushes for growth, the other insists on ground that will actually bear it" },
+    "Metal|Wood": { t: "The Blade and the Vine", l: "this pair argues about standards far more than about feelings, and the argument is usually about whose standard is being applied" },
+    "Water|Wood": { t: "The Greenhouse", l: "one of you holds the emotional weather, the other converts it into direction" },
+    "Earth|Fire": { t: "The Kiln", l: "the heat of one becomes the patience and the substance of the other" },
+    "Fire|Metal": { t: "The Forge and the Flame", l: "there is real repartee here, and a real risk of keeping score" },
+    "Fire|Water": { t: "The Signal and the Sea", l: "the pull is immediate and the terms are never neutral" },
+    "Earth|Metal": { t: "The Vault", l: "one of you provides the base, the other provides the edge" },
+    "Earth|Water": { t: "The Riverbank", l: "the two of you negotiate constantly, and the negotiation is the relationship" },
+    "Metal|Water": { t: "The Blade and the Rain", l: "one of you sets the standard, the other finds the way around it" }
+  };
+  var ARCH_SAME = {
+    Wood: { t: "The Grove", l: "two of the same instinct, growing in the same direction and competing for the same light" },
+    Fire: { t: "The Two Suns", l: "enormous warmth, and no shade anywhere in the arrangement" },
+    Earth: { t: "The Long Game", l: "nothing here happens quickly, and almost nothing here breaks" },
+    Metal: { t: "The Forge", l: "two blades in the same room: total honesty, and no soft place to land" },
+    Water: { t: "The Two Tides", l: "deep understanding, and a shared talent for never quite saying the thing" }
+  };
+
+  /* ==========================================================================
+     helpers
+     ========================================================================== */
+  function elOf(s) { return EL_OF[s] || "Earth"; }
+  function py(z) { return BRANCH_PY[z] || z; }
+  function enOf(z) { return BRANCH_EN[z] || z; }
+  function pairOf(list, a, b) {
+    if (!a || !b) return false;
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i] === a + b) || (list[i] === b + a)) return true;
+    }
+    return false;
+  }
+  var COMBO = ["甲己", "乙庚", "丙辛", "丁壬", "戊癸"];
+  var SCLASH = ["甲庚", "乙辛", "丙壬", "丁癸"];
+
+  function relType(a, b) {
+    if (!a || !b) return "ping";
+    if (typeof fp27RelType === "function") return fp27RelType(a, b);
+    return "ping";
+  }
+
+  function stemRel(a, b) {
+    if (pairOf(COMBO, a, b)) return "combo";
+    if (pairOf(SCLASH, a, b)) return "clash";
+    var ea = elOf(a), eb = elOf(b);
+    if (ea === eb) return "same";
+    if (MAKES[ea] === eb) return "feed";
+    if (MAKES[eb] === ea) return "feedback";
+    if (CTRLS[ea] === eb) return "shape";
+    if (CTRLS[eb] === ea) return "shaped";
+    return "same";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function pct(v) { return Math.round(v) + "%"; }
+
+  /* ==========================================================================
+     one person, measured the same way for both
+     ========================================================================== */
+  function person(y, m, d, opts) {
+    opts = opts || {};
+    if (!y || !m || !d) return null;
+    var ec = null;
+    try {
+      ec = Solar.fromYmd(y, m, d).getLunar().getEightChar();
+    } catch (e) { ec = null; }
+    if (!ec) return null;
+
+    var pillars = [
+      { k: "year", gan: ec.getYearGan(), zhi: ec.getYearZhi(), hide: ec.getYearHideGan() || [], w: 1 },
+      { k: "month", gan: ec.getMonthGan(), zhi: ec.getMonthZhi(), hide: ec.getMonthHideGan() || [], w: 1.5 },
+      { k: "day", gan: ec.getDayGan(), zhi: ec.getDayZhi(), hide: ec.getDayHideGan() || [], w: 1 }
+    ];
+    if (opts.timeGan && opts.timeZhi && opts.timeGan !== "—" && opts.timeZhi !== "—") {
+      pillars.push({ k: "time", gan: opts.timeGan, zhi: opts.timeZhi, hide: opts.timeHide || [], w: 1 });
+    }
+
+    var dm = pillars[2].gan;
+    var scores = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+    pillars.forEach(function (p) {
+      if (EL_OF[p.gan]) scores[EL_OF[p.gan]] += p.w;
+      var hides = p.hide || [];
+      var ws = hides.length === 1 ? [1] : (hides.length === 2 ? [0.65, 0.35] : [0.6, 0.25, 0.15]);
+      hides.forEach(function (s, j) {
+        if (EL_OF[s]) scores[EL_OF[s]] += (ws[j] || 0.2) * p.w;
+      });
+    });
+    var total = 0;
+    EL_ORDER.forEach(function (e) { total += scores[e]; });
+    total = total || 1;
+    var pcts = {};
+    var running = 0;
+    EL_ORDER.forEach(function (e, i) {
+      pcts[e] = (i === 0) ? 0 : Math.round((scores[e] / total) * 100);
+    });
+    EL_ORDER.slice(1).forEach(function (e) { running += pcts[e]; });
+    var topEl = EL_ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; })[0];
+    pcts[topEl] = pcts[topEl] + (100 - running);
+
+    /* ten gods, weighted the same way */
+    var tg = { "比肩": 0, "劫財": 0, "食神": 0, "傷官": 0, "偏財": 0, "正財": 0, "七殺": 0, "正官": 0, "偏印": 0, "正印": 0 };
+    function addTg(s, wt) {
+      if (!s || s === "—") return;
+      var t = (typeof tenGod === "function") ? tenGod(dm, s) : "比肩";
+      if (tg[t] == null) tg[t] = 0;
+      tg[t] += wt;
+    }
+    pillars.forEach(function (p) {
+      addTg(p.gan, p.w);
+      var hides = p.hide || [];
+      var ws = hides.length === 1 ? [1] : (hides.length === 2 ? [0.65, 0.35] : [0.6, 0.25, 0.15]);
+      hides.forEach(function (s, j) { addTg(s, p.w * (ws[j] || 0.2)); });
+    });
+    var tgTotal = 0;
+    Object.keys(tg).forEach(function (k) { tgTotal += tg[k]; });
+    tgTotal = tgTotal || 1;
+    var groups = {
+      peer: (tg["比肩"] + tg["劫財"]) / tgTotal * 100,
+      output: (tg["食神"] + tg["傷官"]) / tgTotal * 100,
+      wealth: (tg["偏財"] + tg["正財"]) / tgTotal * 100,
+      officer: (tg["七殺"] + tg["正官"]) / tgTotal * 100,
+      resource: (tg["偏印"] + tg["正印"]) / tgTotal * 100
+    };
+    var groupOrder = Object.keys(groups).sort(function (a, b) { return groups[b] - groups[a]; });
+
+    var dmEl = elOf(dm);
+    var support = pcts[dmEl] + pcts[RES[dmEl]];
+
+    return {
+      y: y, m: m, d: d,
+      pillars: pillars,
+      dm: dm, dmEl: dmEl,
+      pcts: pcts,
+      top: topEl,
+      low: EL_ORDER.slice().sort(function (a, b) { return pcts[a] - pcts[b]; })[0],
+      tg: tg, groups: groups, groupOrder: groupOrder,
+      dominant: groupOrder[0],
+      support: support,
+      strength: support >= 55 ? "strong" : (support <= 42 ? "weak" : "balanced"),
+      dayStem: pillars[2].gan, dayZhi: pillars[2].zhi,
+      dayGz: pillars[2].gan + pillars[2].zhi,
+      branches: pillars.map(function (p) { return p.zhi; }),
+      stems: pillars.map(function (p) { return p.gan; }),
+      seasonKey: (typeof FPV_SEASON_KEY !== "undefined" && FPV_SEASON_KEY[pillars[1].zhi]) ? FPV_SEASON_KEY[pillars[1].zhi] : "earth",
+      hasTime: pillars.length === 4
+    };
+  }
+
+  /* ==========================================================================
+     the two charts, read against each other
+     ========================================================================== */
+  function buildReport() {
+    var uY = parseInt((document.getElementById("byear") || {}).value, 10);
+    var uM = parseInt((document.getElementById("bmonth") || {}).value, 10);
+    var uD = parseInt((document.getElementById("bday") || {}).value, 10);
+    if (!uY || !uM || !uD) { uY = 1993; uM = 8; uD = 2; }
+
+    var pY = parseInt((document.getElementById("compat-y") || {}).value || 1993, 10);
+    var pM = parseInt((document.getElementById("compat-m") || {}).value || 3, 10);
+    var pD = parseInt((document.getElementById("compat-d") || {}).value || 24, 10);
+    var mode = (document.getElementById("compat-type") || {}).value || "love";
+    var M = MODES[mode] || MODES.love;
+
+    /* the user's own chart, re-used only when the dates agree */
+    var C = window.ACTIVE_CHART_RESULT;
+    var opts = {};
+    if (C && C.pillars && C.y === uY && C.m === uM && C.d === uD && !C.noTime && C.pillars.time && C.pillars.time.gan && C.pillars.time.gan !== "—") {
+      opts = { timeGan: C.pillars.time.gan, timeZhi: C.pillars.time.zhi, timeHide: C.pillars.time.hide };
+    }
+
+    var A = person(uY, uM, uD, opts);
+    var B = person(pY, pM, pD, {});
+    if (!A || !B) return null;
+
+    var sRel = stemRel(A.dayStem, B.dayStem);
+    var bRel = relType(A.dayZhi, B.dayZhi);
+
+    /* every branch against every branch, across both charts */
+    var cross = [];
+    A.branches.forEach(function (za) {
+      B.branches.forEach(function (zb) {
+        var t = relType(za, zb);
+        if (t !== "ping") cross.push({ a: za, b: zb, t: t });
+      });
+    });
+    function countT(t) { return cross.filter(function (c) { return c.t === t; }).length; }
+    var cHe = countT("he"), cTrine = countT("trine"), cChong = countT("chong");
+    var cXing = countT("xing"), cHai = countT("hai"), cPo = countT("po");
+
+    /* where each chart is thin, and where the other is thick */
+    var fills = [];
+    EL_ORDER.forEach(function (e) {
+      if (B.pcts[e] - A.pcts[e] >= 15) fills.push({ el: e, gap: B.pcts[e] - A.pcts[e], of: A.pcts[e], them: B.pcts[e], from: "them" });
+      if (A.pcts[e] - B.pcts[e] >= 15) fills.push({ el: e, gap: A.pcts[e] - B.pcts[e], of: B.pcts[e], them: A.pcts[e], from: "you" });
+    });
+    fills.sort(function (x, y) { return y.gap - x.gap; });
+
+    var bothHeavy = EL_ORDER.filter(function (e) { return A.pcts[e] >= 26 && B.pcts[e] >= 26; });
+    var bothThin = EL_ORDER.filter(function (e) { return A.pcts[e] <= 8 && B.pcts[e] <= 8; });
+
+    /* gauges */
+    var att = 54;
+    if (sRel === "combo") att += 16; else if (sRel === "clash") att += 8;
+    if (bRel === "he") att += 20; else if (bRel === "trine") att += 15;
+    else if (bRel === "chong") att += 17; else if (bRel === "same") att += 9;
+    else if (bRel === "xing") att += 5; else if (bRel === "po") att += 2;
+    if (A.pcts[MAKES[B.dmEl]] >= 20 || B.pcts[MAKES[A.dmEl]] >= 20) att += 6;
+
+    var com = 56;
+    if (sRel === "feed" || sRel === "feedback") com += 12;
+    if (sRel === "same") com += 14;
+    if (sRel === "clash") com -= 8;
+    if (bRel === "he") com += 8; else if (bRel === "xing") com -= 10; else if (bRel === "hai") com -= 8;
+    com += clamp((A.groups.output + B.groups.output) / 6, -4, 10);
+
+    var stay = 55;
+    if (bRel === "he") stay += 18; else if (bRel === "trine") stay += 14;
+    else if (bRel === "chong") stay -= 12; else if (bRel === "xing") stay -= 8;
+    else if (bRel === "hai") stay -= 6; else if (bRel === "po") stay -= 5; else if (bRel === "same") stay += 6;
+    if (A.strength === "strong" && B.strength === "strong") stay -= 5;
+    if (fills.length) stay += 5;
+
+    var gauges = [
+      { k: "Attraction", v: clamp(Math.round(att), 28, 98), tone: att >= 74 ? "ok" : (att >= 58 ? "mid" : "bad") },
+      { k: "Communication", v: clamp(Math.round(com), 28, 98), tone: com >= 74 ? "ok" : (com >= 58 ? "mid" : "bad") },
+      { k: "Staying power", v: clamp(Math.round(stay), 28, 98), tone: stay >= 74 ? "ok" : (stay >= 58 ? "mid" : "bad") }
+    ];
+
+    return {
+      A: A, B: B, M: M, mode: mode,
+      sRel: sRel, bRel: bRel,
+      cross: cross, cHe: cHe, cTrine: cTrine, cChong: cChong, cXing: cXing, cHai: cHai, cPo: cPo,
+      fills: fills, bothHeavy: bothHeavy, bothThin: bothThin,
+      gauges: gauges
+    };
+  }
+
+  /* ==========================================================================
+     copy · part 1 & 2 (free)
+     ========================================================================== */
+  function archTitle(R) {
+    if (R.sRel === "combo") return "The Matched Set";
+    var ea = R.A.dmEl, eb = R.B.dmEl;
+    if (ea === eb) return (ARCH_SAME[ea] || ARCH_SAME.Earth).t;
+    var k1 = [ea, eb].sort().join("|");
+    var k2 = [eb, ea].sort().join("|");
+    var hit = ARCH[k1] || ARCH[k2];
+    return hit ? hit.t : "The Long Conversation";
+  }
+  function archLine(R) {
+    var ea = R.A.dmEl, eb = R.B.dmEl;
+    if (ea === eb) return (ARCH_SAME[ea] || ARCH_SAME.Earth).l;
+    var k1 = [ea, eb].sort().join("|");
+    var hit = ARCH[k1] || ARCH[[eb, ea].sort().join("|")];
+    return hit ? hit.l : "two different instincts negotiating one shared life";
+  }
+
+  function part1(R) {
+    var A = R.A, B = R.B, M = R.M;
+    var title = archTitle(R);
+    var l1 = "You are " + DM[A.dm].img + "; your " + M.person + " is " + DM[B.dm].img + ". " + archLine(R) + ".";
+    var l2 = "The person you are with " + DM[B.dm].close + " — and you " + DM[A.dm].close + ".";
+    var l3;
+    if (R.sRel === "combo") {
+      l3 = "What decides this " + M.rel + " is not whether the pull is real, because it is; it is whether the two of you can tell the difference between being bound together and being finished.";
+    } else if (R.bRel === "he" || R.bRel === "trine") {
+      l3 = "What decides this " + M.rel + " is the day branch: " + (R.bRel === "he" ? "a 六合 combination" : "a 三合 alliance") + " sits in the two spouse palaces, which is the classical signature of two people whose ordinary days fit.";
+    } else if (R.bRel === "chong") {
+      l3 = "What decides this " + M.rel + " is the day branch: the two spouse palaces are in direct 沖 clash, so everything is felt at full volume — including the parts that would be gentler at half volume.";
+    } else if (R.bRel === "xing") {
+      l3 = "What decides this " + M.rel + " is repetition: the day branches sit in 刑 punishment, which does not break couples — it grinds the same question into them until one of you answers it honestly.";
+    } else {
+      l3 = "What decides this " + M.rel + " is maintenance rather than fate: the two day palaces are not joined or opposed, so the " + M.rel + " is built by what you both do on ordinary days.";
+    }
+    return {
+      title: title,
+      html: '<div class="fpc-free-k">1 · YOUR COUPLE ARCHETYPE</div>' +
+        '<div class="fpc-free-title">' + esc(title) + "</div>" +
+        '<p class="fpc-free-line">' + esc(l1) + "</p>" +
+        '<p class="fpc-free-line">' + esc(l2) + "</p>" +
+        '<p class="fpc-free-line">' + esc(l3) + "</p>"
+    };
+  }
+
+  function sparkLead(R) {
+    var A = R.A, B = R.B, M = R.M;
+    if (R.sRel === "combo") {
+      return "The pull is structural before it is personal: " + A.dayStem + " and " + B.dayStem + " form 天干合, one of the five classical stem marriages, the same pairing that classical texts describe as two people who feel familiar before either has a reason.";
+    }
+    if (R.fills.length && R.fills[0].from === "them") {
+      var f = R.fills[0];
+      return "You are drawn first to " + f.el.toLowerCase() + ", because it is the element your own chart holds least (" + pct(f.of) + ") and your " + M.person + "\u2019s holds most (" + pct(f.them) + "). That is what " + M.spark + " actually feels like: not similarity, but supply.";
+    }
+    if (R.fills.length && R.fills[0].from === "you") {
+      var g = R.fills[0];
+      return "Your " + M.person + " is drawn first to " + g.el.toLowerCase() + ", the element their chart holds least (" + pct(g.of) + ") and yours holds most (" + pct(g.them) + "); you are the supply before you are the person.";
+    }
+    if (R.sRel === "clash") {
+      return "The first spark here is friction in the literal sense: " + A.dayStem + " and " + B.dayStem + " are in 天干沖, so you register each other immediately and cannot quite explain why.";
+    }
+    return "The first spark runs through the day pillars: " + A.dayGz + " meeting " + B.dayGz + " is " + (R.bRel === "ping" ? "an unfixed relation, which is why the beginning felt like a decision rather than a certainty" : "the kind of meeting that is legible on the second day and undeniable on the tenth") + ".";
+  }
+
+  function sparkPeak(R) {
+    var A = R.A, B = R.B;
+    var base = "It peaks in the first three months, for a structural reason: ";
+    if (R.bRel === "he") return base + "the 六合 between your day branches settles almost at once into domestic ease — shared food, shared silence, the feeling of having known each other longer than the calendar says.";
+    if (R.bRel === "trine") return base + "the 三合 pulls you into the same orbit as a group would, with friends, plans and projects arriving together, which makes the early weeks feel like momentum rather than choice.";
+    if (R.bRel === "chong") return base + "the 沖 makes the early weeks unusually intense, because you are seeing each other at full polarisation. It is real, and it is not the whole chart.";
+    if (R.bRel === "xing") return base + "the 刑 keeps returning to the same tender question, so the first weeks feel deeper than they were and slower than they looked.";
+    if (R.bRel === "hai") return base + "the 害 hides the friction inside politeness, so the first weeks are smoother than the " + R.M.rel + " will be.";
+    if (R.bRel === "same") return base + "the shared day branch produces instant recognition, and instant recognition is not the same as fit.";
+    return base + "with no direct joining or opposing force between the day palaces, the early weeks are carried by " + (R.sRel === "combo" ? "the stem combination" : "the difference between your two day masters") + " rather than by the branches.";
+  }
+
+  function part2(R) {
+    return '<div class="fpc-free-k" style="margin-top:14px;">2 · FIRST SPARK &amp; ' + esc(R.mode === "work" ? "WORKING RAPPORT" : (R.mode === "friend" ? "INSTANT RAPPORT" : "ATTRACTION")) + "</div>" +
+      '<p class="fpc-free-line">' + esc(sparkLead(R)) + "</p>" +
+      '<p class="fpc-free-line">' + esc(sparkPeak(R)) + "</p>";
+  }
+
+  /* ==========================================================================
+     copy · part 3
+     ========================================================================== */
+  function seeLine(R) {
+    var A = R.A, B = R.B, M = R.M;
+    var pair = A.dayStem + " and " + B.dayStem;
+    if (R.sRel === "combo") return "To anyone watching, you are a matched set: " + pair + " is a 天干合, and the combination is visible from across a room. The same jokes, the same timing, a conversation that finishes other people\u2019s sentences. People describe you as a unit, and they are not wrong about the surface.";
+    if (R.sRel === "clash") return "To anyone watching, you have an edge: " + pair + " is 天干沖, and the two of you test each other on contact. Friends read it as " + (R.mode === "love" ? "sexual tension or an argument mid-bloom" : "professional intensity") + ", and that reading is not entirely wrong either.";
+    if (R.sRel === "feed") return "To anyone watching, one of you is always slightly ahead: " + A.dmEl + " feeds " + B.dmEl + ", so " + (R.mode === "love" ? "the care flows in one visible direction" : "the support flows in one visible direction") + ". People call it " + (R.mode === "love" ? "devotion" : "generosity") + ". It is also a division of labour that nobody agreed to out loud.";
+    if (R.sRel === "feedback") return "To anyone watching, one of you is always slightly ahead: " + B.dmEl + " feeds " + A.dmEl + ", so the " + (R.mode === "love" ? "care" : "support") + " runs from your " + M.person + " toward you. People call it " + (R.mode === "love" ? "devotion" : "generosity") + ", and it is also a role you can both get stuck in.";
+    if (R.sRel === "shape") return "To anyone watching, there is a visible hierarchy: " + A.dmEl + " controls " + B.dmEl + ", so your " + M.person + " " + (R.mode === "love" ? "accommodates your standards" : "works to your standard") + ". Everyone notices it except the two of you, which is why it lasts.";
+    if (R.sRel === "shaped") return "To anyone watching, there is a visible hierarchy: " + B.dmEl + " controls " + A.dmEl + ", so you " + (R.mode === "love" ? "accommodate your partner\u2019s standards" : "work to your partner\u2019s standard") + ". Everyone notices it except the two of you.";
+    return "To anyone watching, you look like two versions of the same instinct: " + pair + " shares the element " + A.dmEl + ", so your surface reads as agreement before it reads as " + M.bond + ".";
+  }
+
+  function liveLine(R) {
+    var A = R.A, B = R.B;
+    var a = "your " + M_safe(R).person + " " + BRANCH_RHYTHM[B.dayZhi];
+    var me = "you " + BRANCH_RHYTHM[A.dayZhi];
+    if (R.bRel === "he") return "What you actually live inside is the opposite of a performance: " + A.dayZhi + " and " + B.dayZhi + " form 六合 in the spouse palace, the most domestic of the classical combinations. At home, " + me + ", and " + a + ". The two habits are different, and they fit — which is why the " + R.M.rel + " holds up on the days nobody is watching.";
+    if (R.bRel === "trine") return "What you actually live inside is an alliance rather than a merger: " + A.dayZhi + " and " + B.dayZhi + " form a 三合, so you share a direction even when you do not share a mood. At home, " + me + ", and " + a + ". The alliance survives the moods.";
+    if (R.bRel === "chong") return "What you actually live inside is a 沖: " + A.dayZhi + " and " + B.dayZhi + " sit opposite each other in the spouse palace. At home, " + me + ", and " + a + ". These two rhythms do not blend; they alternate, and whoever sets the pace sets the weather.";
+    if (R.bRel === "xing") return "What you actually live inside is 刑: " + A.dayZhi + " and " + B.dayZhi + " punish each other in the spouse palace, which never looks like a disaster and always looks like the same conversation. At home, " + me + ", and " + a + ".";
+    if (R.bRel === "hai") return "What you actually live inside is 害: " + A.dayZhi + " and " + B.dayZhi + " harm each other quietly. At home, " + me + ", and " + a + ". Nothing is wrong, and something is always slightly off — which is harder to name than a fight.";
+    if (R.bRel === "po") return "What you actually live inside is 破: " + A.dayZhi + " and " + B.dayZhi + " break each other at the edges, so plans lose their shape rather than their purpose. At home, " + me + ", and " + a + ".";
+    if (R.bRel === "same") return "What you actually live inside is a mirror: both spouse palaces sit on " + A.dayZhi + ". At home, " + me + ", and " + a + ". Two of the same rhythm either synchronise completely or take turns being the one who is tired of it.";
+    return "What you actually live inside is not fixed by the day branches: " + A.dayZhi + " and " + B.dayZhi + " have no direct relation, so the daily rhythm is negotiated rather than inherited. At home, " + me + ", and " + a + ".";
+  }
+  function M_safe(R) { return R.M || MODES.love; }
+
+  function crossLine(R) {
+    var bits = [];
+    if (R.cHe) bits.push(R.cHe + " combination" + (R.cHe > 1 ? "s" : ""));
+    if (R.cTrine) bits.push(R.cTrine + " trine link" + (R.cTrine > 1 ? "s" : ""));
+    if (R.cChong) bits.push(R.cChong + " clash" + (R.cChong > 1 ? "es" : ""));
+    if (R.cXing) bits.push(R.cXing + " punishment" + (R.cXing > 1 ? "s" : ""));
+    if (R.cHai) bits.push(R.cHai + " harm" + (R.cHai > 1 ? "s" : ""));
+    if (R.cPo) bits.push(R.cPo + " break" + (R.cPo > 1 ? "s" : ""));
+    if (!bits.length) {
+      return "Across all " + (R.A.branches.length + R.B.branches.length) + " branches in the two charts, no branch pairs form a classical relation at all. That is rarer than it sounds, and it means the " + R.M.rel + " does not run on inherited chemistry: everything in it is chosen, repeated, and therefore yours.";
+    }
+    return "The day pillar is only one pair out of many. Reading every branch in both charts against the other (" + (R.A.branches.length + R.B.branches.length) + " branches) gives " + bits.join(", ") + ". The day-pillar relation is the loudest, but it is not the whole wiring — the year and month branches are where family, work and money enter the " + R.M.rel + ".";
+  }
+
+  function gapLine(R) {
+    var A = R.A, B = R.B;
+    var good = (R.bRel === "he" || R.bRel === "trine");
+    var visible = (R.sRel === "combo");
+    if (visible && good) return "Here the two versions agree, which is why this pairing feels unusually easy to explain to other people: what they see is what you get. The risk in a chart like this is not collapse but complacency — nobody notices a small thing going wrong in a room this comfortable.";
+    if (visible && !good) return "Here the two versions part company sharply. The stem combination gives you the public version — warm, legible, obviously together — while the day branch gives you a private version with real friction in it. Couples in this shape are often described from the outside as " + (R.mode === "love" ? "perfect" : "seamless") + " and experience themselves as tiring. The work is not to look less happy; it is to let the friction be visible to at least one other person.";
+    if (!visible && good) return "Here the two versions also part company, in the nicer direction: outsiders see two people with different temperaments and no obvious glue, while the spouse palace says otherwise. That gap is an asset — nothing about this " + R.M.rel + " is being performed, so there is nothing to keep up.";
+    return "Neither the public version nor the private one is flattering by default here: no stem combination to lean on, and a day-branch relation that " + (R.bRel === "chong" ? "opposes rather than joins" : "does not join on its own") + ". That is not a verdict. It means the two of you are the mechanism — the " + R.M.rel + " will look exactly as good as the habits you actually keep.";
+  }
+
+  function part3(R) {
+    var A = R.A, B = R.B;
+    return {
+      num: "3", kicker: "SURFACE CHEMISTRY", title: "Surface chemistry vs. real-life rhythm",
+      intro: "Every couple has two versions: the one other people meet, and the one that exists at eleven at night on an ordinary Tuesday. Your charts describe both, and they are not built from the same material.",
+      items: [
+        { n: "PUBLIC", title: "What other people see", body: seeLine(R) },
+        { n: "PRIVATE", title: "What you actually live inside", body: liveLine(R) },
+        { n: "WIRING", title: "The count across every branch", body: crossLine(R) },
+        { n: "THE GAP", title: "Where the two versions part", body: gapLine(R) }
+      ]
+    };
+  }
+
+  /* ==========================================================================
+     copy · part 4
+     ========================================================================== */
+  function part4(R) {
+    var A = R.A, B = R.B;
+    var items = [];
+    var supplyFromThem = [], supplyFromYou = [];
+    R.fills.forEach(function (f) {
+      if (f.from === "them") supplyFromThem.push(f);
+      else supplyFromYou.push(f);
+    });
+
+    if (supplyFromThem.length) {
+      var f = supplyFromThem[0];
+      items.push({
+        n: "WHAT THEY GIVE",
+        title: f.el + " is the gap your chart does not close",
+        body: "Your chart holds " + pct(f.of) + " " + f.el.toLowerCase() + "; theirs holds " + pct(f.them) + ". In practice that element is the behaviour you borrow rather than generate: " + elementBehaviour(f.el, "borrowed") + " You are not faking it when you do this with them — you are running on their supply, and it will feel easier in their company than it does alone.",
+        note: "This is also why the same behaviour is hard to sustain when they are away for a long stretch."
+      });
+    }
+    if (supplyFromYou.length) {
+      var g = supplyFromYou[0];
+      items.push({
+        n: "WHAT YOU GIVE",
+        title: g.el + " is the element you carry for both of you",
+        body: "You hold " + pct(g.them) + " " + g.el.toLowerCase() + "; your " + R.M.person + " holds " + pct(g.of) + ". You are the one who supplies " + elementBehaviour(g.el, "supplied") + " That is a real contribution and an invisible one, and invisible contributions are the first thing to turn into resentment when they go unmentioned.",
+        note: "Name it once, out loud, early. The naming is what stops the accounting."
+      });
+    }
+    if (!supplyFromThem.length && !supplyFromYou.length) {
+      items.push({
+        n: "BALANCE",
+        title: "Neither chart is starving the other",
+        body: "No element differs by more than fifteen points between you, which is unusual and quietly valuable: neither of you is running on the other\u2019s supply. The flip side is that neither of you is likely to change the other\u2019s defaults — what each of you is, is roughly what each of you will keep being."
+      });
+    }
+
+    if (R.bothHeavy.length) {
+      var h = R.bothHeavy[0];
+      items.push({
+        n: "OVERDONE",
+        title: h + " is the element you both overdo",
+        body: "You hold " + pct(A.pcts[h]) + " and " + pct(B.pcts[h]) + " of the same element. When two charts are heavy in the same place, the excess does not get balanced out — it gets amplified, because each of you reads the other\u2019s excess as normal. " + elementOverdo(h)
+      });
+    } else {
+      items.push({
+        n: "OVERDONE",
+        title: "Your shared excess is smaller than it looks",
+        body: "No single element is above 26% in both charts at once, which means your failures are not structural — they are situational. The thing that goes wrong between you is unlikely to be a permanent imbalance and much more likely to be a bad month met by two tired people."
+      });
+    }
+
+    if (R.bothThin.length) {
+      items.push({
+        n: "THE HOLE",
+        title: R.bothThin.map(function (e) { return e.toLowerCase(); }).join(" and ") + " is missing from both charts",
+        body: "Neither of you holds more than 8% of " + R.bothThin.join(" or ") + ". " + elementMissing(R.bothThin[0]) + " Because neither chart supplies it, nobody in this " + R.M.rel + " will volunteer it — it has to be an explicit arrangement rather than a personality trait one of you happens to have."
+      });
+    } else {
+      items.push({
+        n: "DIVISION",
+        title: "The division of labour this suggests",
+        body: "Your strongest element is " + A.top.toLowerCase() + " (" + pct(A.pcts[A.top]) + ") and your " + R.M.person + "\u2019s is " + B.top.toLowerCase() + " (" + pct(B.pcts[B.top]) + "). Give the " + A.top.toLowerCase() + " work to you and the " + B.top.toLowerCase() + " work to them, and the " + R.M.rel + " stops having the argument it keeps having: " + divisionLine(A.top, B.top) + "."
+      });
+    }
+
+    return {
+      num: "4", kicker: "FIVE-ELEMENT BALANCE", title: "Five-element balance between the two charts",
+      intro: "The five elements are not personality labels; they are the five ways a person handles pressure. Where one chart is thin and the other is thick, the thick chart quietly runs the thin one.",
+      dual: [
+        { k: "Wood " + HANJA.Wood, a: A.pcts.Wood, b: B.pcts.Wood },
+        { k: "Fire " + HANJA.Fire, a: A.pcts.Fire, b: B.pcts.Fire },
+        { k: "Earth " + HANJA.Earth, a: A.pcts.Earth, b: B.pcts.Earth },
+        { k: "Metal " + HANJA.Metal, a: A.pcts.Metal, b: B.pcts.Metal },
+        { k: "Water " + HANJA.Water, a: A.pcts.Water, b: B.pcts.Water }
+      ],
+      items: items
+    };
+  }
+
+  function elementBehaviour(el, kind) {
+    var banks = {
+      Wood: "starting things, extending, growing something past its useful size, and the patience for a long slow build",
+      Fire: "visibility, warmth, saying the thing out loud, and making a room feel like it is going somewhere",
+      Earth: "holding, steadying, the unglamorous maintenance that keeps a shared life from drifting, and the appetite for routine",
+      Metal: "boundaries, standards, endings, saying no on time, and the clean decision that other people avoid",
+      Water: "adapting, reading a situation before acting, rest, and the willingness to not know yet"
+    };
+    return banks[el] || "the behaviour that element stands for";
+  }
+  function elementOverdo(el) {
+    var banks = {
+      Wood: "Two Wood-heavy people both want the plan to be theirs. Expect the calendar to be the battlefield, and expect neither of you to notice you are fighting over it.",
+      Fire: "Two Fire-heavy charts produce enormous warmth and no shade. The " + "argument is never about whether you care; it is about who gets to rest.",
+      Earth: "Two Earth-heavy charts are immovable in the same direction. Nothing breaks, and nothing gets decided either, for months.",
+      Metal: "Two Metal-heavy charts correct each other constantly, and each correction is technically right. The " + "damage is cumulative and invisible.",
+      Water: "Two Water-heavy charts understand each other immediately and commit to nothing, because understanding can substitute for deciding for years."
+    };
+    return banks[el] || "";
+  }
+  function elementMissing(el) {
+    var banks = {
+      Wood: "Wood is the element of initiative and of the future tense.",
+      Fire: "Fire is the element of visibility and of saying the warm thing out loud.",
+      Earth: "Earth is the element of maintenance and of the boring middle of a project.",
+      Metal: "Metal is the element of boundaries and of ending things on time.",
+      Water: "Water is the element of rest and of letting a question stay open."
+    };
+    return banks[el] || "";
+  }
+  function divisionLine(a, b) {
+    var banks = {
+      Wood: "who is allowed to start things",
+      Fire: "who is allowed to be seen",
+      Earth: "who is responsible for the ordinary upkeep",
+      Metal: "who gets to say no and who gets to be the kind one",
+      Water: "who gets to rest without it being a withdrawal"
+    };
+    return banks[a] || ("who carries the " + String(b).toLowerCase() + " load");
+  }
+
+  /* ==========================================================================
+     copy · part 5
+     ========================================================================== */
+  function part5(R) {
+    var A = R.A, B = R.B;
+    var ga = GROUP[A.dominant], gb = GROUP[B.dominant];
+    var lead, follow;
+    var aScore = A.groups.officer + A.groups.peer * 0.9 + A.groups.wealth * 0.5;
+    var bScore = B.groups.officer + B.groups.peer * 0.9 + B.groups.wealth * 0.5;
+    if (aScore >= bScore) { lead = { p: A, g: ga, who: "you" }; follow = { p: B, g: gb, who: "your " + R.M.person }; }
+    else { lead = { p: B, g: gb, who: "your " + R.M.person }; follow = { p: A, g: ga, who: "you" }; }
+
+    var items = [];
+    items.push({
+      n: "WHO STEERS",
+      title: "Direction comes from " + lead.who,
+      body: "Your chart is " + GROUP_EN[A.dominant] + "-dominant (" + Math.round(A.groups[A.dominant]) + "%), your " + R.M.person + "\u2019s is " + GROUP_EN[B.dominant] + "-dominant (" + Math.round(B.groups[B.dominant]) + "%). The steering wheel is not contested in this " + R.M.rel + ": " + lead.who + " " + lead.g.power + ", and " + (lead.who === "you" ? "your " + R.M.person : "you") + " " + follow.g.power + ". The two roles are compatible — and the price is that the follower role will occasionally be experienced as " + (R.mode === "work" ? "being managed rather than consulted" : "being managed rather than met") + "."
+    });
+    items.push({
+      n: "THE UNSPOKEN NEED",
+      title: "What each of you is actually asking for",
+      body: "Under pressure, you ask for " + GROUP[A.dominant].need + ". Your " + R.M.person + " asks for " + GROUP[B.dominant].need + ". These are not the same request, and neither of them sounds like a request at the time — yours arrives as " + (A.dominant === "officer" ? "a standard" : (A.dominant === "output" ? "a diagnosis" : (A.dominant === "wealth" ? "a plan" : (A.dominant === "peer" ? "a refusal" : "a silence")))) + ", theirs as " + (B.dominant === "officer" ? "a standard" : (B.dominant === "output" ? "a diagnosis" : (B.dominant === "wealth" ? "a plan" : (B.dominant === "peer" ? "a refusal" : "a silence")))) + "."
+    });
+
+    var triggerLine;
+    if (R.bRel === "chong") triggerLine = "The trigger is almost never the subject of the fight. With a 沖 between the day palaces, one of you moves and the other experiences it as being pushed.";
+    else if (R.bRel === "xing") triggerLine = "The trigger is old: 刑 between the day palaces means the same small thing keeps re-opening, because it was never the thing.";
+    else if (R.bRel === "hai") triggerLine = "The trigger is a kindness that lands wrong: 害 between the day palaces produces harm inside good manners.";
+    else if (R.bRel === "po") triggerLine = "The trigger is a plan losing its shape: 破 between the day palaces means the " + R.M.fight + " starts as logistics.";
+    else if (R.bRel === "he") triggerLine = "The trigger is silence: 六合 makes the two of you very good at smoothing things over, and a smoothed thing returns.";
+    else triggerLine = "The trigger is drift: with no direct relation between the day palaces, the " + R.M.fight + " starts from a gap nobody closed.";
+
+    var loop = [
+      { k: "TRIGGER", v: triggerLine },
+      { k: "FIRST MOVE", v: "You " + GROUP[A.dominant].fight + "." },
+      { k: "COUNTER", v: "Your " + R.M.person + " " + GROUP[B.dominant].fight + "." },
+      { k: "LANDING", v: landingLine(R) }
+    ];
+
+    items.push({
+      n: "THE LOOP",
+      title: "The shape your " + R.M.fight + "s take",
+      body: "The pattern is stable enough to predict, which is the good news: what is predictable can be interrupted at step two instead of step four."
+    });
+
+    var repair = repairLine(R);
+    items.push({
+      n: "REPAIR",
+      title: "The line that ends it early",
+      body: repair + " It works because it answers the need rather than the accusation: " + GROUP[A.dominant].need + " for you, " + GROUP[B.dominant].need + " for them."
+    });
+
+    return {
+      num: "5", kicker: "POWER & CONFLICT", title: "Power dynamics and conflict style",
+      intro: "Sixty per cent of a couple\u2019s recurring " + R.M.fight + " is not about the subject. It is about which of you is allowed to move first, and what happens to the one who does.",
+      items: items,
+      block: { title: "The four-step loop", steps: loop, lead: "Read it once, then watch for step two next time — step two is the only one either of you controls." }
+    };
+  }
+
+  function landingLine(R) {
+    if (R.bRel === "chong") return "A rupture, then a fast repair, then the same rupture in three weeks. Nothing is left unresolved and nothing is learned.";
+    if (R.bRel === "xing") return "No rupture at all: the " + R.M.fight + " grinds on for days at low volume and ends without a decision, which is why it comes back.";
+    if (R.bRel === "hai") return "It ends politely. One of you apologises for something small, the real thing stays where it was, and the temperature of the " + R.M.rel + " drops half a degree.";
+    if (R.bRel === "po") return "It ends with the plan abandoned rather than the disagreement settled. You both agree to drop it, and neither of you has moved.";
+    if (R.bRel === "he") return "It ends early, with warmth, and with the subject intact. The 六合 will let you make up before you have finished.";
+    if (R.bRel === "same") return "It ends in stalemate between two identical arguments, and the stalemate is comfortable enough that neither of you pushes.";
+    return "It ends by exhaustion rather than resolution: no structural force closes it, so it closes when one of you decides to stop.";
+  }
+
+  function repairLine(R) {
+    var A = R.A, B = R.B;
+    if (R.bRel === "chong") return "\u201cI am not leaving the room, I am leaving the volume.\u201d Say it and then actually go quiet for twenty minutes — with a 沖 between your spouse palaces, the exit reads as abandonment unless the return is stated in advance.";
+    if (R.bRel === "xing") return "\u201cThis is the same question again, so let me answer the real one.\u201d Then name the question, not the incident: 刑 only stops when the underlying question gets a sentence it has never had.";
+    if (R.bRel === "hai") return "\u201cSomething small is wrong and I would rather say it badly than not say it.\u201d The 害 between you survives on things being left unsaid politely.";
+    if (R.bRel === "po") return "\u201cThe plan broke; we did not.\u201d 破 separates the plan from the person, and one of you has to say so out loud before the other can hear it.";
+    if (R.bRel === "he") return "\u201cWe are about to make up too early — five more minutes.\u201d 六合 makes reconciliation easy, and easy reconciliation is how the same subject survives for years.";
+    return "\u201cI am not asking you to agree, I am asking you to tell me what you heard.\u201d With no structural relation between the day palaces, the repair is built from repetition rather than from chemistry.";
+  }
+
+  /* ==========================================================================
+     copy · part 6
+     ========================================================================== */
+  function part6(R) {
+    var A = R.A, B = R.B;
+    var green = [], red = [];
+
+    if (R.sRel === "combo") green.push({ n: "GREEN", title: "The stems are married", body: A.dayStem + " and " + B.dayStem + " form a classical 天干合. Couples with this pairing tend to survive the ordinary erosions — distance, boredom, other people — because the pull does not depend on either of you maintaining it." });
+    if (R.bRel === "he") green.push({ n: "GREEN", title: "The daily rhythm fits", body: "六合 in the spouse palaces is the single most reliable marker of domestic compatibility: the same pace for mornings, the same tolerance for mess, the same idea about what an evening is for." });
+    if (R.bRel === "trine") green.push({ n: "GREEN", title: "You share a direction", body: "A 三合 between the day branches means you agree about where the " + R.M.rel + " is going even when you disagree about this week. That is rarer than shared taste and much more useful." });
+    if (R.cHe + R.cTrine >= 2) green.push({ n: "GREEN", title: "More joins than breaks, across both charts", body: R.cHe + R.cTrine + " combinations and alliances span the two charts outside the day pillar. Friendship circles, families and work all have somewhere to attach, which is why this " + R.M.rel + " tends to hold when one of you is under pressure." });
+    if (R.fills.length) green.push({ n: "GREEN", title: "You are each other\u2019s missing material", body: "Your " + R.fills[0].el.toLowerCase() + " gap is the other\u2019s surplus. Complements like this make a couple more capable together than either is alone — the ordinary version of the phrase \u201cthey bring out the best in each other\u201d." });
+    if (A.strength !== B.strength) green.push({ n: "GREEN", title: "One strong chart, one flexible one", body: "One of you is " + (A.strength === "strong" ? "structurally strong" : (A.strength === "weak" ? "structurally lighter" : "balanced")) + " and the other " + (B.strength === "strong" ? "structurally strong" : (B.strength === "weak" ? "structurally lighter" : "balanced")) + ". In practice that means the load can shift without the whole thing tilting — the arrangement has a reserve." });
+    if (green.length < 3) green.push({ n: "GREEN", title: "Nothing here is automatic, which is protective", body: "Your charts do not hand you an unearned bond. Couples without a structural free pass are usually more explicit about what they are building, and explicitness outlasts chemistry in every longitudinal study of the thing." });
+    green = green.slice(0, 3);
+
+    if (R.bRel === "chong") red.push({ n: "RED", title: "Everything at full volume", body: "沖 between the day palaces means disagreements arrive complete with adrenaline. The danger is not the fight; it is that the intensity is mistaken for proof of love, and then sought even when there is nothing to fight about." });
+    if (R.bRel === "xing") red.push({ n: "RED", title: "The same question, on a loop", body: "刑 does not break couples, it wears a groove. Expect one specific question to return every few months for years, in different costumes, until it gets an honest answer." });
+    if (R.bRel === "hai") red.push({ n: "RED", title: "Politeness with a temperature drop", body: "害 hides friction inside good manners. Nothing is ever wrong enough to discuss, and the accumulated small wrongness is what eventually makes two people feel lonely in the same room." });
+    if (R.bRel === "po") red.push({ n: "RED", title: "Plans that quietly fall apart", body: "破 erodes plans rather than feelings: the trip that keeps being rescheduled, the renovation that stalls, the third attempt at a shared budget. It reads as bad luck and it is a pattern." });
+    if (R.sRel === "clash") red.push({ n: "RED", title: "The stem clash", body: A.dayStem + " and " + B.dayStem + " are in 天干沖: the two of you are honest with each other in ways that cost something. Left unmanaged, honesty curdles into a competition about who is more realistic." });
+    if (R.bothHeavy.length) red.push({ n: "RED", title: "The same excess in both charts", body: "Both of you are heavy in " + R.bothHeavy[0].toLowerCase() + ". Shared excess feels like agreement and behaves like amplification: whatever that element does when it is too strong, you do it twice as hard together." });
+    if (R.bothThin.length) red.push({ n: "RED", title: "Nobody supplies " + R.bothThin[0].toLowerCase(), body: "Both charts under 8% in " + R.bothThin[0].toLowerCase() + " means neither of you is naturally going to do the thing that element governs. It will not be raised as a problem, because neither of you experiences it as missing." });
+    if (A.dominant === B.dominant) red.push({ n: "RED", title: "The same role, twice", body: "You are both " + GROUP_EN[A.dominant] + "-dominant. Two people negotiating from the same instinct either agree quickly or deadlock completely, and deadlock in a matching pair is unusually hard to see from inside." });
+    if (A.strength === "strong" && B.strength === "strong") red.push({ n: "RED", title: "Two strong charts", body: "Neither of you needs the other structurally, which is good for respect and bad for repair: the person who would normally concede to keep the peace has no structural reason to." });
+    if (red.length < 3) red.push({ n: "RED", title: "The quiet version of the same problem", body: "Nothing in the two charts forces a crisis, and that is the risk: this " + R.M.rel + " can survive a long time on mild dissatisfaction, which is the hardest kind to raise without sounding ungrateful." });
+    if (red.length < 3) red.push({ n: "RED", title: "The score is not a verdict", body: "A chart describes pressure, not outcome. The same two charts produce a decade-long marriage and a six-month lesson; what separates them is what happens at step two of the loop in part five." });
+    red = red.slice(0, 3);
+
+    return {
+      num: "6", kicker: "FLAGS", title: "Green flags and red flags",
+      intro: "Green flags are structural: they hold without maintenance. Red flags are structural too — they are the places where the " + R.M.rel + " will fail the same way twice unless the pattern is named.",
+      items: green.concat(red)
+    };
+  }
+
+  /* ==========================================================================
+     copy · part 7
+     ========================================================================== */
+  function part7(R) {
+    var A = R.A, B = R.B;
+    var relA = relType("未", A.dayZhi);
+    var relB = relType("未", B.dayZhi);
+    var REL_WORD = { he: "a 六合 combination", trine: "a 三合 alliance", chong: "a 直沖 direct clash", xing: "a 刑 punishment", hai: "a 害 harm", po: "a 破 break", ping: "no direct relation", same: "a 伏吟 self-repeat" };
+
+    var yearLine = "2027 is 丁未 — Ding Fire over Wei Earth. It reaches your day palace with " + (REL_WORD[relA] || "no direct relation") + " and your " + R.M.person + "\u2019s with " + (REL_WORD[relB] || "no direct relation") + ". " +
+      (relA === "he" || relB === "he" ? "A combination year is the classical window for making a shared arrangement official: a move, a contract, a " + R.M.commit + "." : "") +
+      (relA === "chong" || relB === "chong" ? "A clash year is where the " + R.M.rel + " gets renegotiated, usually by an outside event rather than by a conversation." : "") +
+      (relA === "ping" && relB === "ping" ? "With neither day palace engaged, 2027 is a year the " + R.M.rel + " builds rather than a year it is decided." : "");
+
+    /* the months of 2027 that touch either day palace */
+    var months = [];
+    if (typeof FP27_MONTHS !== "undefined" && FP27_MONTHS.length) {
+      FP27_MONTHS.forEach(function (mo) {
+        var br = mo.gz ? mo.gz.charAt(1) : "";
+        if (!br) return;
+        var ra = relType(br, A.dayZhi), rb = relType(br, B.dayZhi);
+        if (ra === "ping" && rb === "ping") return;
+        var twice = (ra !== "ping" && rb !== "ping");
+        months.push({
+          label: mo.label, gz: mo.gz ? (STEM_PY[mo.gz.charAt(0)] || "") + " " + (py(br)) : "",
+          ra: ra, rb: rb, twice: twice,
+          weight: (ra === "he" || ra === "chong" ? 3 : (ra === "trine" || ra === "xing" ? 2 : 1)) +
+                  (rb === "he" || rb === "chong" ? 3 : (rb === "trine" || rb === "xing" ? 2 : 1))
+        });
+      });
+      months.sort(function (x, y) { return y.weight - x.weight; });
+    }
+
+    var items = [];
+    items.push({ n: "THE YEAR", title: "丁未 against both day palaces", body: yearLine });
+
+    if (months.length) {
+      var m1 = months[0];
+      var m2 = months[1] || null;
+      var mLine = "The month that carries the most weight in 2027 is " + m1.label + (m1.gz ? " (" + m1.gz + ")" : "") + ": it meets your day palace with " + (REL_WORD[m1.ra] || "nothing") + " and your " + R.M.person + "\u2019s with " + (REL_WORD[m1.rb] || "nothing") + ". " +
+        (m1.twice ? "Because it touches both palaces at once, this is the month where a decision made together lands and a decision made separately does not." : "One palace only, so this month favours a move that one of you initiates deliberately rather than one that happens to both of you.");
+      if (m2) mLine += " The second window is " + m2.label + (m2.gz ? " (" + m2.gz + ")" : "") + ", which " + (m2.ra === "chong" || m2.rb === "chong" ? "clashes, so keep the calendar light and the conversations short" : "opens the same theme in a gentler mode: a good month for the version of the plan you can actually afford") + ".";
+      items.push({ n: "THE WINDOW", title: "The months that matter", body: mLine });
+    } else {
+      items.push({ n: "THE WINDOW", title: "No month of 2027 touches either day palace", body: "That is not nothing: it means 2027 is unlikely to force the " + R.M.rel + " open. Use the calm: the decisions people regret are usually the ones taken in a year that was pushing." });
+    }
+
+    /* three moves, derived from the strongest structural fact */
+    var moves = [];
+    if (R.bothHeavy.length) moves.push("Give the " + R.bothHeavy[0].toLowerCase() + " work to an outside structure — a shared calendar, a fixed budget, a third party — because neither of you will police it fairly, since it looks normal to both of you.");
+    if (R.bothThin.length) moves.push("Put " + R.bothThin[0].toLowerCase() + " on the calendar as a task rather than a mood: one recurring appointment per month where that element gets done, by name, by whoever agreed to it.");
+    if (R.bRel === "chong") moves.push("Agree in advance on the exit-and-return rule: either of you may leave a " + R.M.fight + ", for a stated number of minutes, and the return is automatic. That single rule converts a 沖 from damage into temperature.");
+    if (R.bRel === "xing") moves.push("Write down the question that keeps returning, in one sentence, somewhere you both can see it. 刑 dissolves when the question stops arriving disguised as a new incident.");
+    if (R.bRel === "hai") moves.push("Once a month, one of you says the small wrong thing out loud on purpose. The 害 between you is only dangerous while everything is technically fine.");
+    if (R.bRel === "he" || R.bRel === "trine") moves.push("Finish one thing together that has a clear end date — a trip, a room, a joint purchase — so the fit gets tested against a deadline rather than only against comfort.");
+    if (R.fills.length) moves.push("Let " + R.fills[0].el.toLowerCase() + " be the other person\u2019s remit without commentary: the one who supplies it decides how it is done, even when it is not how you would do it.");
+    if (moves.length < 3) moves.push("Keep one weekly hour that exists for no purpose: no logistics, no planning, no problem-solving. In a chart pair like yours that hour is the maintenance, not the reward.");
+    if (moves.length < 3) moves.push("Say the appreciation out loud once a fortnight, in specifics. Neither of your charts produces that behaviour naturally, and both of you register its absence as a verdict.");
+    if (moves.length < 3) moves.push("Re-read part five before the next " + R.M.fight + ", not after. The only step either of you controls is step two.");
+
+    return {
+      num: "7", kicker: "2027 · DING WEI", title: "2027 outlook and three practical moves",
+      intro: "The year is read against the two day palaces only — 丁未 meeting " + A.dayZhi + " and " + B.dayZhi + " — because these are the parts of a chart that govern a shared life rather than a private one.",
+      items: items,
+      steps: moves.slice(0, 3)
+    };
+  }
+
+  /* ==========================================================================
+     render
+     ========================================================================== */
+  function sectionHtml(s) {
+    var h = '<div class="fpv-sec">';
+    h += '<div class="fpv-sec-num">' + esc(s.num) + " · " + esc(s.kicker) + "</div>";
+    h += '<h3 class="fpv-sec-t">' + esc(s.title) + "</h3>";
+    if (s.intro) h += '<p class="fpv-sec-i">' + esc(s.intro) + "</p>";
+    if (s.dual) {
+      h += '<div class="fpc-legend"><span class="you">● you</span><span class="them">● your partner</span></div>';
+      h += '<div class="fpc-dual">' + s.dual.map(function (d) {
+        return '<div class="fpc-dual-row">' +
+          '<div class="fpc-dual-k">' + esc(d.k) + "</div>" +
+          '<div class="fpc-dual-bars">' +
+            '<div class="fpc-dual-bar you"><i style="width:' + clamp(d.a, 2, 100) + '%"></i><b>' + d.a + "</b></div>" +
+            '<div class="fpc-dual-bar them"><i style="width:' + clamp(d.b, 2, 100) + '%"></i><b>' + d.b + "</b></div>" +
+          "</div></div>";
+      }).join("") + "</div>";
+    }
+    (s.items || []).forEach(function (it) {
+      h += '<div class="fpv-item"><div class="fpv-item-h"><span class="fpv-item-n">' + esc(it.n) + "</span><strong>" + esc(it.title) + "</strong></div>";
+      h += '<p class="fpv-item-b">' + esc(it.body) + "</p>";
+      if (it.note) h += '<div class="fpv-item-note">' + esc(it.note) + "</div>";
+      h += "</div>";
+    });
+    if (s.block && s.block.steps) {
+      h += '<div class="fpv-loop"><div class="fpv-loop-t">' + esc(s.block.title) + "</div>";
+      if (s.block.lead) h += '<p class="fpv-loop-lead">' + esc(s.block.lead) + "</p>";
+      s.block.steps.forEach(function (st) {
+        h += '<div class="fpv-loop-row"><span>' + esc(st.k) + "</span><p>" + esc(st.v) + "</p></div>";
+      });
+      h += "</div>";
+    }
+    if (s.steps && s.steps.length) {
+      h += '<div class="fpv-check"><div class="fpv-check-t">Do this, in this order</div><ol>' +
+        s.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>";
+    }
+    h += "</div>";
+    return h;
+  }
+
+  function wordsOf(sections) {
+    var parts = [];
+    sections.forEach(function (s) {
+      parts.push(s.title || "", s.intro || "");
+      (s.items || []).forEach(function (it) { parts.push(it.title || "", it.body || ""); });
+      (s.steps || []).forEach(function (x) { parts.push(x); });
+      if (s.block && s.block.steps) s.block.steps.forEach(function (st) { parts.push(st.v || ""); });
+    });
+    return parts.join(" ").split(/\s+/).filter(Boolean).length;
+  }
+
+  function veilHtml(sections) {
+    var n = wordsOf(sections);
+    return '<div class="fpv-veil" id="compat-veil"><div class="fpv-veil-card">' +
+      '<div class="fpv-veil-lock">🔒</div>' +
+      '<div class="fpv-veil-k">US$1.99 · ONE-TIME</div>' +
+      '<div class="fpv-veil-t">Parts 3–7 are locked</div>' +
+      '<ul class="fpv-veil-list">' +
+        "<li>Surface chemistry vs. real-life rhythm</li>" +
+        "<li>Five-element balance, chart against chart</li>" +
+        "<li>Power dynamics &amp; the four-step fight loop</li>" +
+        "<li>Three green flags, three red flags</li>" +
+        "<li>2027 timing &amp; three practical moves</li>" +
+      "</ul>" +
+      '<button type="button" class="fpv-btn gold" onclick="fpcStartCheckout()">Unlock the Full Couple Dossier — ' + FPC_PRICE + "</button>" +
+      '<button type="button" class="fpv-link" onclick="fpvOpenRestore(\'compat\')">Already bought it? Restore Couple Access</button>' +
+      '<div class="fpv-veil-foot">One-time · 5 parts · ' + (n > 1000 ? (n / 1000).toFixed(1) + "k" : n) + " words · license key by email · unlocked on this device</div>" +
+      "</div></div>";
+  }
+
+  function render() {
+    var host = document.getElementById("compat-result-box");
+    if (!host) return null;
+    if (host.style.display === "none") return null;
+    var R;
+    try { R = buildReport(); } catch (e) { console.warn("compat report", e); return null; }
+    if (!R) return null;
+
+    window.__FPC_REPORT = R;
+
+    var freeHost = document.getElementById("compat-free");
+    if (freeHost) {
+      freeHost.innerHTML = part1(R).html + part2(R) +
+        '<div class="fpv-gauges" style="margin-top:12px;">' +
+        R.gauges.map(function (g) {
+          var col = g.tone === "bad" ? "#fb7185" : (g.tone === "mid" ? "#fbbf24" : "#34d399");
+          return '<div class="fpv-gauge"><div class="fpv-gauge-top"><span>' + esc(g.k) + "</span><b>" + g.v + '</b></div><div class="fpv-gauge-bar"><i style="width:' + g.v + "%;background:" + col + ';"></i></div></div>';
+        }).join("") + "</div>";
+    }
+
+    var sections = [part3(R), part4(R), part5(R), part6(R), part7(R)];
+    var bodyHost = document.getElementById("compat-gate-body");
+    if (bodyHost) bodyHost.innerHTML = sections.map(sectionHtml).join("");
+    var veilHost = document.getElementById("compat-veil");
+    if (veilHost) veilHost.outerHTML = veilHtml(sections);
+
+    var lockLine = document.getElementById("compat-lock-line");
+    if (lockLine) {
+      lockLine.innerHTML = fpcHasAccess()
+        ? "✓ Full dossier unlocked on this device · parts 1–7 below"
+        : "🔒 Parts 3–7 — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — are in the full dossier below.";
+    }
+    applyGate();
+    return R;
+  }
+
+  function applyGate() {
+    var gate = document.getElementById("compat-gate");
+    if (!gate) return;
+    var open = fpcHasAccess();
+    gate.classList.toggle("is-unlocked", open);
+    var veil = document.getElementById("compat-veil");
+    if (veil) veil.style.display = open ? "none" : "flex";
+    var badge = document.getElementById("compat-unlocked-badge");
+    if (badge) badge.style.display = open ? "inline-block" : "none";
+  }
+
+  /* ==========================================================================
+     access · same license-key path as the Love and Wealth readings
+     ========================================================================== */
+  function fpcHasAccess() {
+    try {
+      if (typeof isOwner === "function" && isOwner()) return true;
+      var v = localStorage.getItem(FPC_STORAGE_KEY);
+      return v === "1" || v === "true";
+    } catch (e) { return false; }
+  }
+
+  function fpcGrant(keyVal) {
+    try {
+      localStorage.setItem(FPC_STORAGE_KEY, "1");
+      localStorage.setItem(FPC_STORAGE_KEY + "_at", new Date().toISOString());
+      if (keyVal) localStorage.setItem(FPC_STORAGE_KEY + "_key", keyVal);
+    } catch (e) {}
+    try { render(); } catch (e) {}
+    applyGate();
+    if (typeof showToast === "function") showToast("Couple BaZi Dossier unlocked on this device.");
+  }
+
+  window.fpcHasAccess = fpcHasAccess;
+  window.fpcGrant = fpcGrant;
+  window.fpcRender = render;
+  window.fpcApplyGate = applyGate;
+
+  window.fpcStartCheckout = function () {
+    if (!FPC_URL) {
+      if (typeof showToast === "function") showToast("This dossier is not on sale yet.");
+      return;
+    }
+    window.location.href = FPC_URL;
+  };
+
+  window.fpcRevoke = function () {
+    try {
+      localStorage.removeItem(FPC_STORAGE_KEY);
+      localStorage.removeItem(FPC_STORAGE_KEY + "_at");
+      localStorage.removeItem(FPC_STORAGE_KEY + "_key");
+    } catch (e) {}
+    applyGate();
+    if (typeof showToast === "function") showToast("Couple dossier access cleared on this device.");
+  };
+
+  /* ---- join the shared restore modal (one modal, three products) --------- */
+  function patchProduct() {
+    if (typeof fpvProduct !== "function") return;
+    var orig = fpvProduct;
+    window.fpvProduct = function (tool) {
+      if (tool === "compat") {
+        return {
+          tool: "compat", label: FPC_LABEL, name: FPC_NAME,
+          url: FPC_URL, productId: FPC_PRODUCT_ID, permalink: FPC_PERMALINK,
+          storageKey: FPC_STORAGE_KEY, price: FPC_PRICE
+        };
+      }
+      return orig.apply(this, arguments);
+    };
+  }
+  function patchGrant() {
+    if (typeof fpvGrantAccess !== "function") return;
+    var orig = fpvGrantAccess;
+    window.fpvGrantAccess = function (tool, keyVal) {
+      if (tool === "compat") { fpcGrant(keyVal); return; }
+      return orig.apply(this, arguments);
+    };
+  }
+  function patchGate() {
+    if (typeof fpvApplyGate !== "function") return;
+    var orig = fpvApplyGate;
+    window.fpvApplyGate = function (tool) {
+      if (tool === "compat") { applyGate(); return; }
+      return orig.apply(this, arguments);
+    };
+  }
+
+  /* ---- a license key returning in the URL -------------------------------
+     Gumroad sends buyers back with ?license_key=… when the product's content
+     links here. The key is tried against this product only, before the page's
+     own restore flow sees it. */
+  function claimUrlKey() {
+    var key = null;
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      key = sp.get("license_key") || sp.get("license") || sp.get("key");
+      if (!key && window.location.hash) {
+        var hp = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        key = hp.get("license_key") || hp.get("license") || hp.get("key");
+      }
+    } catch (e) { return; }
+    if (!key) return;
+    var norm = String(key).replace(/\s+/g, "").trim();
+    if (norm.length < 8) return;
+    if (fpcHasAccess()) return;
+    var body = new URLSearchParams();
+    body.set("product_id", FPC_PRODUCT_ID);
+    body.set("license_key", norm);
+    body.set("increment_uses_count", "false");
+    fetch(FPC_VERIFY_URL, { method: "POST", body: body }).then(function (r) {
+      return r.json();
+    }).then(function (d) {
+      var pu = (d && d.purchase) || {};
+      var dead = (pu.refunded === true || pu.chargebacked === true || pu.disputed === true);
+      if (d && d.success === true && !dead) {
+        fpcGrant(norm);
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          ["license_key", "license", "key"].forEach(function (n) { sp.delete(n); });
+          var qs = sp.toString();
+          history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
+        } catch (e) {}
+      }
+    }).catch(function () {});
+  }
+
+  /* ---- wiring ------------------------------------------------------------ */
+  function init() {
+    patchProduct();
+    patchGrant();
+    patchGate();
+
+    /* every match check redraws the dossier */
+    if (typeof window.checkCompatibilityMatch === "function") {
+      var orig = window.checkCompatibilityMatch;
+      window.checkCompatibilityMatch = function () {
+        var out = orig.apply(this, arguments);
+        setTimeout(function () { try { render(); } catch (e) { console.warn("compat render", e); } }, 30);
+        return out;
+      };
+    }
+
+    /* returning customers see the unlocked state immediately */
+    applyGate();
+
+    /* a chart that is recomputed keeps the gate in step */
+    setTimeout(function () { try { render(); applyGate(); } catch (e) {} }, 800);
+
+    claimUrlKey();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
 </body>
 
 </html>
