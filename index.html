@@ -53349,8 +53349,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (dy && dy.gz) {
         dx2 = "You are inside the " + dy.gz + " decade, which closes in " + dy.eYear + ".";
       }
-      if (y) dx2 += " Your " + y + " remedy is only " + (yp != null ? yp + "%" : "a small share") +
-        " of the chart, so the lesson above is the one this period keeps re-testing.";
+      if (y) dx2 += " Your " + y + " remedy sits" + pctPhrase(yp) + ", so the lesson above is the one this period keeps re-testing.";
       var html2 = (dx2 ? '<span class="fp-read-dx">' + esc(dx2) + '</span>' : '') +
         '<span class="fp-read-hook">What to settle before that cycle turns \u2014 and the daily routine that makes it stick \u2014 opens in Chapters 1 &amp; 2.</span>' +
         lockRow("The routine, the three habits, and the year it has to be done by");
@@ -53397,8 +53396,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     if (kind === "best") {
       if (el && el === y) {
-        return gz + " adds " + el + " \u2014 your remedy element" +
-          (yp != null ? " at only " + yp + "%" : "") + ", the one force this chart is short of.";
+        return gz + " adds " + el + ", your remedy element" + pctPhrase(yp) + ".";
       }
       if (el) {
         return gz + " brings " + el + " as " + roleOf(dmEl, el) + " \u2014 a month your own structure can actually use.";
@@ -53424,6 +53422,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       try { return "For your day master this month runs " + tgEN(tg) + ": " + monthText(tg, "caution"); } catch (e) {}
     }
     return "";
+  }
+
+  function pctPhrase(p) {
+    if (p == null) return "";
+    if (p === 0) return " \u2014 an element this chart has none of";
+    return (p <= 10 ? " at only " : " at ") + p + "%";
   }
 
   function roleOf(dmEl, el) {
