@@ -5040,13 +5040,16 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div>
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3);">FREE TOOL · INSTANT MATCH</span>
-            <span style="font-size: 10.5px; font-weight: 800; color: #34d399;">Free · all 7 parts</span>
+            <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3); white-space: nowrap;">FREE · LAUNCH SPECIAL</span>
+            <span style="text-align: right; line-height: 1.35; flex-shrink: 0;">
+              <span style="display: block; font-size: 10.5px; font-weight: 800; color: #34d399; white-space: nowrap;">Free for a limited time</span>
+              <span style="display: block; font-size: 9.5px; font-weight: 700; color: #94a3b8; white-space: nowrap;">Reg. <s>US$1.99</s></span>
+            </span>
           </div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">💫 Soul Resonance & Chemistry Matrix</h3>
         </div>
       </div>
-      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date for the whole Couple BaZi dossier: your compatibility score, your couple archetype, the first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — all seven parts free, no sign-up.</p>
+      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$1.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
 
       <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: 800; color: #fb7185; margin-bottom: 6px; text-transform: uppercase;">Partner's Birth Date</div>
@@ -5081,7 +5084,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <div class="fpv-gate" id="compat-gate" style="margin-top: 16px;">
           <div class="fpv-gate-body" id="compat-gate-body"></div>
         </div>
-        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #34d399; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Full Couple BaZi Dossier · parts 1–7 · free on this page, nothing to unlock</div>
+        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #34d399; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -54377,7 +54380,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     var lockLine = document.getElementById("compat-lock-line-fpc");
     if (lockLine) {
-      lockLine.innerHTML = "✓ Full Couple BaZi Dossier · parts 1–7 · free on this page, nothing to unlock";
+      lockLine.innerHTML = "✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends";
     }
     applyGate();
     return R;
