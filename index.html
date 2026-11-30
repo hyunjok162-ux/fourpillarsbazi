@@ -5410,7 +5410,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <span class="fpv-launch-free">Free for a limited time</span>
         <span class="fpv-launch-reg">Reg. <s>US$2.99</s></span>
       </div>
-      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$1.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
+      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$2.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
 
       <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: 800; color: #fb7185; margin-bottom: 6px; text-transform: uppercase;">Partner's Birth Date</div>
@@ -5445,7 +5445,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <div class="fpv-gate" id="compat-gate" style="margin-top: 16px;">
           <div class="fpv-gate-body" id="compat-gate-body"></div>
         </div>
-        <div id="compat-lock-line-fpc" style="font-size: 12.5px; font-weight: 800; line-height: 1.45; color: #6ee7b7; padding-top: 9px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends</div>
+        <div id="compat-lock-line-fpc" style="font-size: 12.5px; font-weight: 800; line-height: 1.45; color: #6ee7b7; padding-top: 9px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Launch Special: All 7 parts free for a limited time (Reg. US$2.99) · Share with your partner or friends</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -46179,6 +46179,7 @@ const FP27_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
    ========================================================================== */
 const PRICE_199 = "$1.99";
 const PRICE_199_LABEL = "US" + PRICE_199;
+const REG_PRICE_LABEL = "US$2.99";   /* the struck-through 'regular' price on the launch cards */
 
 /* 💘 Love Red Flag & Green Flag */
 const LOVE_199_URL = "https://hyunjok.gumroad.com/l/love-redflag-reading";
@@ -49658,7 +49659,7 @@ function fpvSectionHtml(s, tool) {
       '<div class="fpv-print-t">3-page summary PDF</div>' +
       '<p>Every number and every window in this reading, set on white paper with the sections you will actually re-read. Built in your browser — nothing is uploaded.</p>' +
       '<button type="button" class="fpv-btn gold" onclick="' + fn + '">⬇ Save the 3-page summary PDF</button>' +
-      '<div class="fpv-print-note">Free during the Launch Special · reg. ' + PRICE_199_LABEL + '</div>' +
+      '<div class="fpv-print-note">Free during the Launch Special · reg. ' + REG_PRICE_LABEL + '</div>' +
       "</div>";
   }
   h += "</div>";
