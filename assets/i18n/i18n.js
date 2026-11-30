@@ -1,15 +1,15 @@
 /* ==========================================================================
-   The Four Pillars — multilingual layer
+   The Four Pillars — Korean layer
    --------------------------------------------------------------------------
-   Eight languages: English (default), 한국어, 中文, Español, 日本語, Français,
-   Deutsch, हिन्दी. Nothing is sent anywhere: the dictionary and the sentence
-   templates for a language are static JSON files next to this one, fetched
-   once and kept in memory.
+   Two languages: English (default) and 한국어. Nothing is sent anywhere: the
+   dictionary and the sentence templates are static JSON files next to this
+   one, fetched once and kept in memory.
 
    Language is chosen in this order
-       1. ?lang=ko (also en/zh/es/ja/fr/de/hi)  — a shared link wins
-       2. localStorage('fp_lang')               — what this visitor chose last
-       3. navigator.languages                    — where the browser is from
+       1. ?lang=ko (or ?lang=en)       — a shared link wins
+       2. localStorage('fp_lang')      — what this visitor chose last
+       3. navigator.languages          — Korean locale opens Korean,
+                                         everything else opens English
        4. English
 
    How the page is translated
@@ -33,16 +33,10 @@
 (function () {
   "use strict";
 
-  var V = "20261201h";
+  var V = "20261201k";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
-    { code: "ko", label: "한국어", name: "한국어", html: "ko" },
-    { code: "zh", label: "中文", name: "简体中文", html: "zh-CN" },
-    { code: "es", label: "ES", name: "Español", html: "es" },
-    { code: "ja", label: "日本語", name: "日本語", html: "ja" },
-    { code: "fr", label: "FR", name: "Français", html: "fr" },
-    { code: "de", label: "DE", name: "Deutsch", html: "de" },
-    { code: "hi", label: "हिन्दी", name: "हिन्दी", html: "hi" }
+    { code: "ko", label: "한국어", name: "한국어", html: "ko" }
   ];
   var CODES = LANGS.map(function (l) { return l.code; });
   var STORE_KEY = "fp_lang";
@@ -62,6 +56,8 @@
   var observer = null;
   var api = { errors: [] };
   var maskedIndex = Object.create(null);   // "text with # for numbers" -> [source strings]
+  var counts = Object.create(null);        // diagnostics: which rows are used / missing
+  function bump(k) { if (counts[k] === undefined) counts[k] = 1; else if (counts[k] < 9999) counts[k]++; }
 
   function isCode(c) { return CODES.indexOf(c) !== -1; }
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
@@ -83,14 +79,8 @@
     var list = navigator.languages || [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
       var l = String(list[i] || "").toLowerCase();
-      if (l === "en" || l.indexOf("en-") === 0) return "en";   // en-IN stays English
-      if (l.indexOf("ko") === 0) return "ko";
-      if (l.indexOf("zh") === 0) return "zh";
-      if (l.indexOf("es") === 0) return "es";
-      if (l.indexOf("ja") === 0) return "ja";
-      if (l.indexOf("fr") === 0) return "fr";
-      if (l.indexOf("de") === 0) return "de";
-      if (l.indexOf("hi") === 0) return "hi";
+      if (l.indexOf("ko") === 0) return "ko";      // ko, ko-KR, ko-kp
+      if (l.indexOf("en") === 0) return "en";
     }
     return "en";
   }
@@ -234,7 +224,8 @@
       }
       if (out.indexOf("{") !== -1 && /\{\d+\}/.test(out)) continue;
       out = tidy(out);
-      if (!out || badOutput(out)) continue;
+      if (!out || badOutput(out)) { bump("R\tB" + entry.e.join("\u0000").slice(0, 400)); continue; }
+      bump("T\t" + entry.e.join("\u0000").slice(0, 400));
       var lead = /^\s*/.exec(raw)[0];
       var trail = /\s*$/.exec(raw)[0];
       return lead + out + trail;
@@ -254,7 +245,7 @@
   /* A match is only kept when the result reads as the target language: no long
      run of untouched English words, and some of the target script present. */
   var LATIN_RUN = /[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*){4,}/;
-  var SCRIPT = { ko: /[\uac00-\ud7a3]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/, zh: /[\u4e00-\u9fff]/, hi: /[\u0900-\u097f]/ };
+  var SCRIPT = { ko: /[\uac00-\ud7a3]/ };
 
   function badOutput(s) {
     if (!s) return true;
@@ -333,7 +324,14 @@
     var lead = /^\s*/.exec(raw)[0];
     var trail = /\s*$/.exec(raw)[0];
     var hit = d[key];
-    if (typeof hit === "string" && hit) return lead + tidy(hit) + trail;
+    if (typeof hit === "string" && hit) { bump("D\t" + key.slice(0, 400)); return lead + tidy(hit) + trail; }
+    if (/[A-Z]/.test(key)) {
+      var low = key.toLowerCase();
+      if (low !== key && typeof d[low] === "string" && d[low]) {
+        bump("D\t" + low.slice(0, 400));
+        return lead + tidy(d[low]) + trail;
+      }
+    }
     /* a quote the generator wrapped around a sentence it already had */
     var qm = /^([\u201c\u201d"'\u2018\u2019])([\s\S]+)([\u201c\u201d"'\u2018\u2019])$/.exec(key);
     if (qm) {
@@ -381,7 +379,7 @@
         }
       }
       if (hits === parts.length && parts.length > 1) {
-        var joined = outParts.join(current === "zh" || current === "ja" ? "" : " ");
+        var joined = outParts.join(" ");
         if (badOutput(joined)) return null;
         return lead + joined + trail;
       }
@@ -414,7 +412,7 @@
       var n = batch[i];
       if (skipped(n)) continue;
       var out = translateValue(n.nodeValue);
-      if (out === null) continue;
+      if (out === null) { bump("M\t" + norm(n.nodeValue).slice(0, 400)); continue; }
       originals.set(n, n.nodeValue);
       touched.add(n);
       lastWritten.set(n, out);
@@ -536,21 +534,17 @@
     var css = document.createElement("style");
     css.id = "fp-lang-css";
     css.textContent = [
-      "#fp-lang-bar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;",
-      "gap:4px;margin:2px auto 8px;padding:1px 2px 2px;max-width:100%;overflow-x:auto;overflow-y:hidden;",
-      "scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}",
-      "#fp-lang-bar::-webkit-scrollbar{display:none;}",
-      "#fp-lang-bar button{appearance:none;-webkit-appearance:none;flex:0 0 auto;border:1px solid rgba(255,215,0,.28);",
-      "background:rgba(15,20,36,.75);color:#cbd5e1;font-weight:800;font-size:10.5px;line-height:1;",
-      "letter-spacing:.2px;padding:5px 8px;border-radius:999px;cursor:pointer;",
-      "font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans Devanagari','PingFang SC',sans-serif;",
-      "white-space:nowrap;transition:border-color .15s,color .15s,background .15s;}",
-      "#fp-lang-bar button:hover{border-color:rgba(255,215,0,.65);color:#fff;}",
-      "#fp-lang-bar button[aria-current='true']{background:linear-gradient(135deg,#f59e0b,#d97706);",
-      "border-color:#f59e0b;color:#1a1206;box-shadow:0 0 12px rgba(245,158,11,.45);}",
-      "@media(max-width:430px){#fp-lang-bar{gap:3px;margin-bottom:6px;justify-content:center;}",
-      "#fp-lang-bar button{font-size:9.5px;padding:4px 6px;}}",
-      "html[lang='hi'] #fp-lang-bar button{font-family:ui-sans-serif,system-ui,'Noto Sans Devanagari',sans-serif;}"
+      "#fp-lang-bar{display:inline-flex;align-items:center;justify-content:center;gap:0;",
+      "margin:2px auto 10px;padding:2px;border:1px solid rgba(255,215,0,.30);border-radius:999px;",
+      "background:rgba(15,20,36,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);width:max-content;max-width:100%;}",
+      "#fp-lang-bar button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#cbd5e1;",
+      "font-weight:800;font-size:11px;line-height:1;letter-spacing:.3px;padding:6px 12px;border-radius:999px;cursor:pointer;",
+      "font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;",
+      "white-space:nowrap;transition:color .15s,background .15s;}",
+      "#fp-lang-bar button:hover{color:#fff;}",
+      "#fp-lang-bar button[aria-current='true']{background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a1206;box-shadow:0 0 10px rgba(245,158,11,.40);}",
+      "#fp-lang-bar .fp-lang-sep{color:rgba(255,215,0,.30);font-size:10px;line-height:1;padding:0 1px;user-select:none;}",
+      "@media(max-width:430px){#fp-lang-bar{margin-bottom:8px;}#fp-lang-bar button{font-size:10px;padding:5px 10px;}}"
     ].join("");
     document.head.appendChild(css);
   }
@@ -561,8 +555,15 @@
     var bar = document.createElement("nav");
     bar.id = "fp-lang-bar";
     bar.setAttribute("data-fp-i18n-skip", "1");
-    bar.setAttribute("aria-label", "Language / 언어 / 语言 / Idioma / 言語 / Langue / Sprache / भाषा");
-    LANGS.forEach(function (l) {
+    bar.setAttribute("aria-label", "Language / 언어");
+    LANGS.forEach(function (l, i) {
+      if (i) {
+        var sep = document.createElement("span");
+        sep.className = "fp-lang-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "|";
+        bar.appendChild(sep);
+      }
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("data-lang", l.code);
@@ -619,6 +620,7 @@
     api.setLang = setLang;
     api.getLang = function () { return current; };
     api.translate = function () { applyAll(); };
+    api.counts = counts;
     buildSwitcher();
     startObserver();
     var initial = detect();
