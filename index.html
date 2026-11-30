@@ -45786,7 +45786,7 @@ function fillDemoData() {
         : FPK('Your decade and the 2026–2031 timeline are laid out in Chapter 2.', '대운과 2026~2031년 흐름은 2장에 정리되어 있습니다.');
       const line4 = FPK('spouse palace', '배우자궁') + ' <strong>' + fpBranchTag(F.dayZhi) + '</strong>' +
         (dayP ? ' ' + fpTagHj(dayP) : '') + ' · ' + FPK('born in the', '태어난 달') + ' ' + fpBranchTag(F.monthZhi) + ' ' + FPK('month', '월') +
-        ' · <span class="fp-hj fp-hj-climate">' + (hot ? FPK('Hot Summer', '더운 계절') : FPK('Cool Season', '서늘한 계절')) + ' ' + (hot ? '熱' : '寒') + '</span>';
+        ' <span class="fp-hj fp-hj-climate">' + (hot ? FPK('Hot Summer', '더운 계절') : FPK('Cool Season', '서늘한 계절')) + ' ' + (hot ? '熱' : '寒') + '</span>';
 
       const rows = [
         [FPK('You', '나'), line1],
