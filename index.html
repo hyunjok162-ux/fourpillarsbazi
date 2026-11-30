@@ -3633,6 +3633,16 @@ window.addEventListener("hashchange", fpMasterRun);
 
     <!-- Interactive Birth Input Form -->
     <div class="card" id="input-box">
+<!-- FP27:FPUXFORM:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== SAVED CHART: the small bar at the top of the birth form ===== -->
+<div id="fpux-saved-bar" style="display: none; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 7px 9px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px;">
+  <span id="fpux-saved-note" style="font-size: 10.5px; line-height: 1.45; color: #fbbf24;">Saved on this device.</span>
+  <button type="button" id="fpux-clear" onclick="fpuxClearSaved()" style="flex: 0 0 auto; background: transparent; border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 20px; cursor: pointer; white-space: nowrap;">Clear saved chart</button>
+</div>
+
+<!-- FP27:FPUXFORM:END -->
       <div class="field">
         <label>Your Name (Optional)</label>
         <input type="text" id="uname" value="" placeholder="Enter your name (e.g. Sophia or leave blank)">
@@ -50576,6 +50586,399 @@ if (document.readyState === "loading") {
     }
     window.addEventListener('load', () => { if (typeof checkOwnerStatus === 'function') checkOwnerStatus(); if (typeof checkPaidStatus === 'function') checkPaidStatus(); if (typeof fpSampleRender === 'function') fpSampleRender(); });
   </script>
-<!--__BP_BADGE__--></body>
+<!--__BP_BADGE__--><!-- FP27:FPUX:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="fpux-engine">
+/* ===== SAVED CHART + BACK BUTTON — generated from saju_work/src ===== */
+/* ==========================================================================
+   SAVED CHART  ·  the birth details a visitor typed, kept on their own device
+   The form is the front door of the site, and a phone reload (or coming back
+   from Gumroad) used to hand the visitor a blank form and no chart. This
+   remembers what they typed in one localStorage entry and replays it: the
+   form is filled and the chart is already up when the page returns.
+
+   Nothing is sent anywhere. Only Reveal My Saju ✨ writes (the sample button
+   is excluded), and the visitor can wipe it from the small bar above the form.
+   ========================================================================== */
+
+var FPUX_SAVED_KEY = "fp_saved_birth_v1";
+var FPUX_SAVE_SKIP = 0;          // >0 while the sample chart is being loaded
+var FPUX_RESTORED = false;       // the chart on screen came from the saved copy
+
+function fpuxEl(id) { return document.getElementById(id); }
+
+function fpuxFieldValue(id) {
+  var el = fpuxEl(id);
+  return el ? String(el.value == null ? "" : el.value) : "";
+}
+
+function fpuxChecked(id) {
+  var el = fpuxEl(id);
+  return !!(el && el.checked);
+}
+
+function fpuxActiveGender() {
+  var btn = document.querySelector(".gender-btn.active");
+  if (!btn) return "";
+  var t = String(btn.textContent || "").toLowerCase();
+  if (t.indexOf("female") >= 0) return "F";
+  if (t.indexOf("male") >= 0) return "M";
+  return "";
+}
+
+function fpuxPad2(n) {
+  var s = String(n == null ? "" : n);
+  return s.length < 2 ? "0" + s : s;
+}
+
+function fpuxPrettyDate(rec) {
+  if (!rec) return "";
+  return rec.y + "-" + fpuxPad2(rec.m) + "-" + fpuxPad2(rec.d);
+}
+
+/* ---- write ------------------------------------------------------------- */
+function fpuxSaveBirth() {
+  var y = fpuxFieldValue("byear"), m = fpuxFieldValue("bmonth"), d = fpuxFieldValue("bday");
+  if (!y || !m || !d) return null;
+  var rec = {
+    v: 1,
+    name: fpuxFieldValue("uname"),
+    y: y, m: m, d: d,
+    hh: fpuxFieldValue("bhour"),
+    mm: fpuxFieldValue("bmin"),
+    ap: fpuxFieldValue("bampm"),
+    noTime: fpuxChecked("no-time"),
+    south: fpuxChecked("southern-hemisphere"),
+    city: fpuxFieldValue("city-search"),
+    lon: fpuxFieldValue("manual-lon"),
+    utc: fpuxFieldValue("manual-utc"),
+    gender: fpuxActiveGender(),
+    at: new Date().toISOString()
+  };
+  try { localStorage.setItem(FPUX_SAVED_KEY, JSON.stringify(rec)); } catch (e) { return null; }
+  fpuxSyncSavedBar();
+  return rec;
+}
+
+/* ---- read -------------------------------------------------------------- */
+function fpuxReadBirth() {
+  try {
+    var raw = localStorage.getItem(FPUX_SAVED_KEY);
+    if (!raw) return null;
+    var rec = JSON.parse(raw);
+    if (!rec || !rec.y || !rec.m || !rec.d) return null;
+    return rec;
+  } catch (e) { return null; }
+}
+
+/* ---- replay into the form ---------------------------------------------- */
+function fpuxSetSelect(id, val) {
+  if (val === "" || val == null) return false;
+  var el = fpuxEl(id);
+  if (!el) return false;
+  var want = String(val);
+  for (var i = 0; i < el.options.length; i++) {
+    if (el.options[i].value === want) { el.value = want; return true; }
+  }
+  return false;
+}
+
+function fpuxSetInput(id, val) {
+  var el = fpuxEl(id);
+  if (!el || val == null) return false;
+  el.value = String(val);
+  return true;
+}
+
+function fpuxApplyBirth(rec) {
+  if (!rec) return false;
+  var ok = fpuxSetSelect("byear", rec.y) && fpuxSetSelect("bmonth", rec.m) && fpuxSetSelect("bday", rec.d);
+  if (!ok) return false;
+  fpuxSetInput("uname", rec.name || "");
+  if (rec.hh) fpuxSetSelect("bhour", rec.hh);
+  if (rec.mm !== "" && rec.mm != null) fpuxSetSelect("bmin", rec.mm);
+  if (rec.ap) fpuxSetSelect("bampm", rec.ap);
+
+  /* city first, so the true-solar correction below uses the right longitude */
+  if (rec.city) {
+    fpuxSetInput("city-search", rec.city);
+    if (typeof handleCityInput === "function") { try { handleCityInput(rec.city); } catch (e) {} }
+  }
+  if (rec.lon !== "" && rec.lon != null) fpuxSetInput("manual-lon", rec.lon);
+  if (rec.utc !== "" && rec.utc != null) fpuxSetInput("manual-utc", rec.utc);
+
+  /* gender decides the luck-cycle direction, so it has to come back too */
+  if (rec.gender) {
+    var wantMale = rec.gender === "M";
+    var btns = document.querySelectorAll(".gender-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var t = String(btns[i].textContent || "").toLowerCase();
+      var isMale = t.indexOf("male") >= 0 && t.indexOf("female") < 0;
+      if (isMale === wantMale) {
+        if (typeof setG === "function") { try { setG(btns[i]); } catch (e) {} }
+        else btns[i].classList.add("active");
+        break;
+      }
+    }
+  }
+
+  /* southern hemisphere: restore quietly (toggleSouthern fires an alert) */
+  var sh = fpuxEl("southern-hemisphere");
+  if (sh) sh.checked = !!rec.south;
+
+  /* "time unknown" hides the time picker; toggleNoTime is quiet */
+  var nt = fpuxEl("no-time");
+  if (nt && !!rec.noTime !== !!nt.checked && typeof toggleNoTime === "function") {
+    nt.checked = !!rec.noTime;
+    try { toggleNoTime(nt); } catch (e) {}
+  }
+  return true;
+}
+
+/* ---- bring the chart up without the scanning animation ------------------ */
+function fpuxRevealChart() {
+  var y = fpuxFieldValue("byear"), m = fpuxFieldValue("bmonth"), d = fpuxFieldValue("bday");
+  if (!y || !m || !d) return false;
+  var noTime = fpuxChecked("no-time");
+
+  try { if (typeof updateSolarTime === "function") updateSolarTime(); } catch (e) {}
+
+  /* updateSolarTime reads the 4-pillar flag from an id this page never had
+     ('no-time-check'), so recompute here to keep a saved "time unknown" chart
+     a three-pillar chart instead of inventing an hour. */
+  if (noTime && typeof runSajuFreeCalculations === "function") {
+    try { runSajuFreeCalculations(y, m, d, 12, 0, true); } catch (e) {}
+  }
+
+  var dash = fpuxEl("dashboard-box");
+  if (dash) dash.style.display = "block";
+
+  [1, 2, 4, 5].forEach(function (i) {
+    var ph = fpuxEl("ph-tool-" + i), res = fpuxEl("res-tool-" + i);
+    if (ph) ph.style.display = "none";
+    if (res) res.style.display = "block";
+  });
+
+  var dynArchTitle = fpuxEl("dyn-arch-title");
+  if (dynArchTitle && window.ACTIVE_CHART_RESULT) {
+    var p = (typeof DM_PROFILES !== "undefined") ? DM_PROFILES[window.ACTIVE_CHART_RESULT.dm] : null;
+    if (p) dynArchTitle.innerText = p.title;
+  }
+
+  try { if (typeof fpSampleRender === "function") fpSampleRender(); } catch (e) {}
+  try { if (typeof fpvRefreshAll === "function") setTimeout(function () { try { fpvRefreshAll(); } catch (e) {} }, 40); } catch (e) {}
+  return true;
+}
+
+/* ---- the small "saved on this device" bar ------------------------------- */
+function fpuxSyncSavedBar(restored) {
+  var bar = fpuxEl("fpux-saved-bar");
+  if (!bar) return;
+  var rec = fpuxReadBirth();
+  if (!rec) { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  var note = fpuxEl("fpux-saved-note");
+  if (!note) return;
+  var who = [];
+  if (rec.name) who.push(rec.name);
+  who.push(fpuxPrettyDate(rec));
+  note.textContent = (restored ? "Restored your saved chart · " : "Saved on this device · ") + who.join(" · ");
+}
+
+function fpuxClearSaved() {
+  try { localStorage.removeItem(FPUX_SAVED_KEY); } catch (e) {}
+  FPUX_RESTORED = false;
+  var bar = fpuxEl("fpux-saved-bar");
+  if (bar) bar.style.display = "none";
+  try { location.reload(); } catch (e) {}
+}
+
+/* ---- start-up ----------------------------------------------------------- */
+function fpuxInitSavedChart() {
+  fpuxSyncSavedBar(false);
+  var rec = fpuxReadBirth();
+  if (!rec) return;
+  if (!fpuxApplyBirth(rec)) return;
+  FPUX_RESTORED = fpuxRevealChart();
+  if (FPUX_RESTORED) fpuxSyncSavedBar(true);
+}
+
+/* ---- hooks: save on Reveal My Saju ✨ (not on the sample) ---------------- */
+(function () {
+  if (typeof window.triggerScan === "function" && !window.triggerScan.__fpuxSave) {
+    var run = window.triggerScan;
+    var wrappedRun = function () {
+      var y = fpuxFieldValue("byear"), m = fpuxFieldValue("bmonth"), d = fpuxFieldValue("bday");
+      var out = run.apply(this, arguments);
+      try { if (y && m && d && !FPUX_SAVE_SKIP) fpuxSaveBirth(); } catch (e) {}
+      return out;
+    };
+    wrappedRun.__fpuxSave = true;
+    window.triggerScan = wrappedRun;
+  }
+
+  if (typeof window.fillDemoData === "function" && !window.fillDemoData.__fpuxSample) {
+    var demo = window.fillDemoData;
+    var wrappedDemo = function () {
+      FPUX_SAVE_SKIP++;
+      try { return demo.apply(this, arguments); }
+      finally { FPUX_SAVE_SKIP--; }
+    };
+    wrappedDemo.__fpuxSample = true;
+    window.fillDemoData = wrappedDemo;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      try { fpuxInitSavedChart(); } catch (e) {}
+    });
+  } else {
+    try { fpuxInitSavedChart(); } catch (e) {}
+  }
+})();
+
+/* ==========================================================================
+   BACK BUTTON  ·  the phone's back gesture closes the overlay, not the site
+   Opening a paid reading pushes one entry onto history, so the system back
+   button pops just that overlay and the visitor lands back on their chart
+   instead of on a closed tab. Closing with the × button takes the same entry
+   off again, so entries never pile up behind them.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  /* every full-screen overlay: the button that opens it, and the one that closes it */
+  var MODALS = [
+    { id: "report-modal",        open: ["renderFullUnlockedDossier", "openModule"], close: "closeModal" },
+    { id: "fp27-modal",          open: ["open2027Report"],                          close: "close2027Report" },
+    { id: "fp-restore-modal",    open: ["openRestoreAccess"],                       close: "fpCloseRestore" },
+    { id: "fp27-restore-modal",  open: ["fp27OpenRestore"],                         close: "fp27CloseRestore" },
+    { id: "fpv-restore-modal",   open: ["fpvOpenRestore"],                          close: "fpvCloseRestore" },
+    { id: "paywall-modal",       open: ["openPaywall"],                             close: "closePaywall" },
+    { id: "sample-modal",        open: ["openSampleModal"],                         close: "closeSampleModal" },
+    { id: "waitlist-modal",      open: ["openWaitlist"],                            close: "closeWaitlist" },
+    { id: "duo-modal",           open: ["openDuoModal"],                            close: "closeDuoModal" },
+    { id: "policy-modal",        open: ["openPolicyModal"],                         close: "closePolicyModal" }
+  ];
+
+  var stack = [];          // overlays believed open, bottom first
+  var holdsEntry = false;  // a history entry of ours is the current one
+  var closingByPop = false;
+  var exitTimer = 0;
+
+  function modalById(id) {
+    for (var i = 0; i < MODALS.length; i++) { if (MODALS[i].id === id) return MODALS[i]; }
+    return null;
+  }
+
+  function shown(id) {
+    var el = document.getElementById(id);
+    return !!(el && el.style && el.style.display && el.style.display !== "none");
+  }
+
+  function mark(id) {
+    try { history.replaceState({ fpModal: id }, ""); } catch (e) {}
+  }
+
+  function openModal(id) {
+    if (exitTimer) { clearTimeout(exitTimer); exitTimer = 0; }
+    if (stack.indexOf(id) < 0) stack.push(id);
+    if (holdsEntry) { mark(id); return; }
+    holdsEntry = true;
+    try { history.pushState({ fpModal: id }, ""); } catch (e) { holdsEntry = false; }
+  }
+
+  function closeModalEntry(id) {
+    var i = stack.indexOf(id);
+    if (i >= 0) stack.splice(i, 1);
+    if (closingByPop) { if (!stack.length) holdsEntry = false; return; }
+    if (stack.length) { mark(stack[stack.length - 1]); return; }
+    if (!holdsEntry || exitTimer) return;
+    exitTimer = setTimeout(function () {
+      exitTimer = 0;
+      if (stack.length || !holdsEntry) return;
+      holdsEntry = false;
+      try { history.back(); } catch (e) {}
+    }, 20);
+  }
+
+  /* the system back button (or gesture) */ 
+  window.addEventListener("popstate", function () {
+    if (closingByPop) return;
+    /* drop overlays that were closed by some other path without telling us */
+    while (stack.length && !shown(stack[stack.length - 1])) stack.pop();
+    if (!stack.length) { holdsEntry = false; return; }
+
+    closingByPop = true;
+    try {
+      while (stack.length) {
+        var id = stack.pop();
+        var m = modalById(id);
+        var fn = m && window[m.close];
+        if (typeof fn === "function") { try { fn(); } catch (e) { hideModal(id); } }
+        else hideModal(id);
+      }
+      holdsEntry = false;
+      if (document.body) document.body.style.overflow = "auto";
+    } finally {
+      closingByPop = false;
+    }
+  });
+
+  function hideModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  }
+
+  /* ---- wrap the openers ------------------------------------------------- */
+  function wrapOpen(name, id) {
+    var fn = window[name];
+    if (typeof fn !== "function" || fn.__fpuxOpen) return;
+    var wrapped = function () {
+      var out = fn.apply(this, arguments);
+      try { if (shown(id)) openModal(id); } catch (e) {}
+      return out;
+    };
+    wrapped.__fpuxOpen = true;
+    try { window[name] = wrapped; } catch (e) {}
+  }
+
+  /* ---- wrap the closers ------------------------------------------------- */
+  function wrapClose(name, id) {
+    var fn = window[name];
+    if (typeof fn !== "function" || fn.__fpuxClose) return;
+    var wrapped = function () {
+      var out = fn.apply(this, arguments);
+      try { if (!shown(id)) closeModalEntry(id); } catch (e) {}
+      return out;
+    };
+    wrapped.__fpuxClose = true;
+    try { window[name] = wrapped; } catch (e) {}
+  }
+
+  function install() {
+    for (var i = 0; i < MODALS.length; i++) {
+      var m = MODALS[i];
+      /* overlays built at run time (the $9.99 restore sheet) have no element
+         yet; their opener is wrapped anyway and checks the element when used */
+      for (var j = 0; j < m.open.length; j++) wrapOpen(m.open[j], m.id);
+      wrapClose(m.close, m.id);
+    }
+  }
+
+  install();
+  /* a few openers live in a script that runs after this one; finish the wiring
+     before the visitor can touch anything */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", install);
+  }
+  window.addEventListener("load", install);
+})();
+
+</script>
+<!-- FP27:FPUX:END -->
+</body>
 
 </html>
