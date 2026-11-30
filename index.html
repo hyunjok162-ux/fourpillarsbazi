@@ -2306,44 +2306,6 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     console.error("Error in Tool 4:", e27);
   }
 
-  // Tool 5: Personal Elemental Remedy — driven by the chart's own Vital Remedy Element (用神)
-  try {
-    const REMEDY_DATA = {
-      "Wood":  { remedy: "Wood (木 · Creative Growth)", benefit: "spark creative momentum, innovative breakthroughs and fresh vision", colors: "Forest Green · Emerald · Teal", hours: "03:00 – 07:00 (寅·卯 Tiger & Rabbit)", compass: "East / Sunlit Plants", room: "plants, timber, books, a desk with morning light" },
-      "Fire":  { remedy: "Fire (火 · Passion & Visibility)", benefit: "ignite charisma, social visibility and warm expressive leadership", colors: "Crimson Red · Coral · Warm Amber", hours: "09:00 – 13:00 (巳·午 Snake & Horse)", compass: "South / Bright Light", room: "warm lamps, red accents, a south-facing seat, daylight" },
-      "Earth": { remedy: "Earth (土 · Grounding Stability)", benefit: "anchor deep psychological stability, emotional patience and sound boundaries", colors: "Warm Ochre · Sand · Terracotta", hours: "07:00 – 09:00, 13:00 – 15:00 (辰·丑·未·戌)", compass: "Centre / Natural Stone", room: "ceramics, stone, cotton, a fixed routine and a clear desk" },
-      "Metal": { remedy: "Metal (金 · Structural Clarity)", benefit: "hone analytical precision, credentialed authority and crisp boundaries", colors: "Pure White · Platinum Silver · Slate", hours: "15:00 – 19:00 (申·酉 Monkey & Rooster)", compass: "West / Minimalist Metal", room: "an uncluttered workspace, metal and glass, written contracts" },
-      "Water": { remedy: "Water (水 · Deep Wisdom)", benefit: "restore intuitive depth, strategic stillness and psychological resilience", colors: "Deep Midnight Blue · Jet Black", hours: "21:00 – 01:00 (亥·子 Boar & Rat)", compass: "North / Flowing Water", room: "dark quiet rooms, water features, fewer notifications" }
-    };
-    const rem = REMEDY_DATA[yongElem] || REMEDY_DATA["Metal"];
-    const sup = REMEDY_DATA[heeElem];
-
-    const why = supportPct > 60
-      ? `That makes the chart strong, so <strong>${yongElem}</strong> is what discharges and refines the excess.`
-      : (supportPct >= 40
-        ? `That gives a balanced axis, so <strong>${yongElem}</strong> is what keeps it from tilting when pressure rises.`
-        : `That leaves the Day Master outnumbered at ${supportPct}% against ${100 - supportPct}% duty, output and wealth, so <strong>${yongElem}</strong> is what turns pressure into support.`);
-
-    const desc =
-      `<strong>Your remedy: ${rem.remedy}.</strong> ` +
-      `Day Master ${dm} (${dmProfile.name}) born in the ${P.month.zhi} (${BR_EN[P.month.zhi] || P.month.zhi}) month. ` + why + ` ` +
-      `Use it to ${rem.benefit}: ${rem.room}.` +
-      (sup ? `<br><strong>Secondary support: ${sup.remedy}</strong> — ${sup.colors.toLowerCase()}, ${sup.hours}.` : '');
-
-    setHtml('tool-elem-desc', desc);
-    setHtml('tool-elem-colors', rem.colors);
-    setHtml('tool-elem-hours', rem.hours);
-    setHtml('tool-elem-vibe', rem.compass);
-    // legacy ids kept working for older markup
-    setHtml('tool-5-remedy-elem', rem.remedy);
-    setHtml('tool-5-benefit', rem.benefit);
-    setHtml('tool-5-colors', rem.colors);
-    setHtml('tool-5-hours', rem.hours);
-    setHtml('tool-5-compass', rem.compass);
-  } catch(e5) {
-    console.error("Error in Tool 5:", e5);
-  }
-
   // 9. Six-volume cards on the sales page
   try { updateVolumeCards(); } catch (eV) { console.error("Volume cards error:", eV); }
 
@@ -5138,65 +5100,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       </div>
     </div>
 
-    <!-- Free Tool 5: Five Elements Balance & Daily Remedies -->
-    <div class="card" id="free-tool-elements" style="background: linear-gradient(145deg, #231b14, #332619); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
-        <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 4px 18px rgba(251, 191, 36, 0.4);">
-          <img src="./assets/img_10.jpg" alt="Alchemist Cat" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
-        </div>
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(251, 191, 36, 0.3);">FREE TOOL · ELEMENTAL BALANCE</span>
-            <span style="font-size: 10.5px; color: #fde68a;">Daily Life Care</span>
-          </div>
-          <h3 style="font-size: 17px; color: #fff; margin: 0;">⚖️ Personal Elemental Remedy</h3>
-        </div>
-      </div>
-      <p style="font-size: 12px; color: #fde68a; line-height: 1.5; margin-bottom: 12px;">Discover your constitutional imbalance and tailored daily environmental remedies (colors, peak hours, compass direction).</p>
-      
-      <div id="ph-tool-5" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(251, 191, 36, 0.3);">
-        <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #fbbf24, #f59e0b); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);">
-          <img src="./assets/img_11.jpg" style="width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block;">
-        </div>
-        <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
-        <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
-          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your personalized elemental remedies.
-        </div>
-      </div>
-
-      <div id="res-tool-5" style="display: none;">
-        <p id="tool-elem-desc" style="font-size: 12px; color: #fde68a; line-height: 1.5; margin-bottom: 14px;">Your personalized elemental remedy will appear here once your birth chart is calibrated.</p>
-
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
-            <div style="font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-bottom: 4px;">POWER COLORS</div>
-            <div id="tool-elem-colors" style="font-size: 13px; font-weight: 800; color: #fff;">White · Silver · Grey</div>
-          </div>
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
-            <div style="font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-bottom: 4px;">PEAK HOURS</div>
-            <div id="tool-elem-hours" style="font-size: 13px; font-weight: 800; color: #fbbf24;">15:00 – 19:00 (申·酉)</div>
-          </div>
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
-            <div style="font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-bottom: 4px;">COMPASS VIBE</div>
-            <div id="tool-elem-vibe" style="font-size: 13px; font-weight: 800; color: #38bdf8;">West / Quiet Rooms</div>
-          </div>
-        </div>
-
-        <p style="font-size: 10px; color: #64748b; line-height: 1.55; margin: 12px 0 0; text-align: left;">Element shares are weighting scores of the five elements in your chart, not probabilities.</p>
-
-        <div style="text-align: center; margin-top: 14px;">
-          <button onclick="handleDossierClick()" style="background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.4); color: #ffd700; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; cursor: pointer;">
-            ✨ See Your Complete Saju Reading
-          </button>
-        </div>
-      </div>
-    </div>
-
-
 <!-- FP27:FPVTOOLS:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
-<!-- ===== VIRAL TOOLS: 2 free + 2 x US$1.99 ===== -->
+<!-- ===== VIRAL TOOLS: 1 free + 2 x US$1.99 ===== -->
 <div class="sec-head fpv-head" style="margin-top: 34px;">
   <h2 style="color: #fbbf24;">💘 Viral Cosmic Tools</h2>
   <span style="color: #94a3b8;">Free to share · two deep readings for US$1.99 each</span>
@@ -5249,43 +5156,6 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <button type="button" class="fpv-btn magenta" onclick="fpvDownloadCelebCard()">⬇ Download Cosmic Match Card (PNG)</button>
     </div>
     <div class="fpv-foot-note" id="celeb-foot">Public birth dates only · day-branch comparison, not birth-year zodiac · no photographs, no likeness, no affiliation with any person shown · for entertainment.</div>
-  </div>
-</div>
-
-<!-- ============================ TOOL B · SPIRIT CAT TAROT ============================ -->
-<div class="card fpv-tool free-occult" id="free-tool-spiritcat">
-  <div class="fpv-tool-head">
-    <div class="fpv-tool-art free-occult"><img src="./assets/icon_spirit_cat.webp?v=2" alt="Black guardian cat with violet eyes and a gold crescent-moon pendant inside a glowing moon ring" width="68" height="68" loading="lazy" decoding="async"></div>
-    <div class="fpv-tool-title">
-      <div class="fpv-tool-badge">FREE TOOL · PINTEREST-READY</div>
-      <h3>Spirit Cat · Guardian Tarot Card</h3>
-      <p>Your day stem is the animal's temperament; your birth month is its colour. Saved as a 2:3 tarot card.</p>
-    </div>
-  </div>
-
-  <div id="cat-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">✦</div>
-    <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
-    <div class="fpv-pending-s">Reveal your chart to meet the animal that has been walking beside it.</div>
-  </div>
-
-  <div id="cat-result" style="display: none;">
-    <div class="fpv-cat-wrap">
-      <canvas id="fpv-cat-canvas" width="1000" height="1500" aria-label="Spirit cat tarot card"></canvas>
-      <div class="fpv-cat-side">
-        <div class="fpv-cat-k" id="cat-arcana">Tarot —</div>
-        <div class="fpv-cat-name" id="cat-title">—</div>
-        <div class="fpv-chips" id="cat-keywords"></div>
-        <p class="fpv-cat-oracle" id="cat-oracle"></p>
-        <p class="fpv-cat-persona" id="cat-persona"></p>
-        <p class="fpv-cat-extra" id="cat-extra"></p>
-        <div class="fpv-mini-grid" id="cat-luck"></div>
-      </div>
-    </div>
-    <div class="fpv-actions">
-      <button type="button" class="fpv-btn violet" onclick="fpvDownloadCatCard()">📌 Save 2:3 Pinterest Tarot Card</button>
-    </div>
-    <div class="fpv-foot-note">1000 × 1500 PNG · the card is drawn in your browser, so your birth data never leaves the device.</div>
   </div>
 </div>
 
@@ -47540,11 +47410,15 @@ if (document.readyState === "loading") {
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
 <script id="fpv-engine">
-/* ===== VIRAL TOOLS — 2 free + 2 x US$1.99 — generated from saju_work/src ===== */
+/* ===== VIRAL TOOLS — 1 free + 2 x US$1.99 — generated from saju_work/src ===== */
 /* ==========================================================================
    VIRAL TOOLS  ·  DATA
-   Four tools: Celebrity BaZi Match (free), Spirit Cat Tarot (free),
+   Three tools on the shelf: Celebrity BaZi Match (free),
    Love Red Flag & Green Flag (US$1.99), Wealth DNA Archetype (US$1.99).
+   The Spirit Cat tarot card and the Personal Elemental Remedy card are no
+   longer on the page. The Spirit Cat engine below stays in place, unused, so
+   any caller that still reaches for it cannot break; fpvRenderCat() exits
+   early when its card is absent.
    Copy is written for English-reading visitors; every name below is either a
    public birth date (no photographs, no likeness) or an original archetype.
    ========================================================================== */
@@ -48911,6 +48785,8 @@ function fpvRenderCeleb() {
    TOOL 2 · SPIRIT CAT
    -------------------------------------------------------------------------- */
 function fpvRenderCat() {
+  /* the Spirit Cat card was removed from the shelf; nothing to render */
+  if (!document.getElementById("free-tool-spiritcat")) return null;
   const R = fpvCatReport();
   if (!R) {
     fpvShow("cat-pending", true);
@@ -50977,7 +50853,7 @@ if (document.readyState === "loading") {
           <p>We pride ourselves on the meticulous depth of our classical calculations. The Complete Sovereign Dossier is a one-time US$9.99 purchase:</p>
           <ul style="padding-left: 20px; margin: 12px 0;">
             <li style="margin-bottom: 8px;"><strong>30-Day Happiness Guarantee:</strong> If your Complete Sovereign Dossier does not deliver profound personal clarity, simply email support for a full, courteous refund.</li>
-            <li><strong>Free Tools:</strong> All 5 discovery tools (Exposed, Past Life, Compatibility, 2027 PDF, Elemental Remedy) are 100% free with no hidden charges.</li>
+            <li><strong>Free Tools:</strong> All 5 discovery tools (Exposed, Past Life, Compatibility, 2027 PDF, Celebrity BaZi Match) are 100% free with no hidden charges.</li>
           </ul>
         `
       },
@@ -51850,12 +51726,8 @@ var FPUX_TOOL_MAP = {
                line: "Enter your birth date below and the Cat Oracle names the habit you hide." },
   "compat": { card: "free-tool-compat", name: "Soul Resonance & Chemistry", emoji: "💫",
               line: "Enter your birth date below, then add your person's date to read the match." },
-  "balance": { card: "free-tool-elements", name: "Your Elemental Balance", emoji: "🌿",
-               line: "Enter your birth date below to see which element your chart is missing." },
   "celeb": { card: "free-tool-celeb", name: "Celebrity BaZi Match", emoji: "💘",
              line: "Enter your birth date below to see whose day pillar matches yours." },
-  "cat": { card: "free-tool-spiritcat", name: "Spirit Cat · Guardian Tarot", emoji: "🐈",
-           line: "Enter your birth date below to meet the cat that guards your chart." },
   "love": { card: "free-tool-love199", name: "Love Red Flag & Green Flag", emoji: "💘",
             line: "Enter your birth date below — the first sections open free." },
   "wealth": { card: "free-tool-wealth199", name: "Wealth DNA Archetype", emoji: "💰",
@@ -51871,8 +51743,6 @@ function fpuxToolKey(name) {
   s = s.replace(/_/g, "-").replace(/\s+/g, "-");
   if (!s) return "";
   if (s === "pastlife" || s === "past-life-oracle" || s === "past") return "past-life";
-  if (s === "element" || s === "elements" || s === "elemental" || s === "remedy") return "balance";
-  if (s === "spiritcat" || s === "spirit-cat" || s === "cat-oracle" || s === "spirit") return "cat";
   if (s === "compatibility" || s === "match" || s === "chemistry") return "compat";
   if (s === "celebrity" || s === "celebrity-match" || s === "celeb-match") return "celeb";
   if (s === "wealth-dna" || s === "money") return "wealth";
