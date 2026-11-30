@@ -759,6 +759,67 @@
   background: linear-gradient(to bottom, rgba(15, 20, 36, 0) 0%, rgba(15, 20, 36, 0.22) 60%, rgba(15, 20, 36, 0.8) 100%);
 }
 
+/* --- 1b. the unified teaser: both locked chapters in ONE card -------------
+   A visitor sees a single card in place of the circulation card, the friction
+   card and their two full-width gold buttons: two readable summary lines, one
+   blurred block, then one quiet line that leads into #paid-shelf just below.
+   A paid reader (or the master pass) sees the two full cards again, untouched. */
+body.fp-conv-visitor .circulation-card,
+body.fp-conv-visitor .friction-card { display: none !important; }
+.fp-conv-uni { display: none; }
+body.fp-conv-visitor .fp-conv-uni { display: block; }
+.fp-conv-uni {
+  margin: 14px 0;
+  padding: 13px 13px 12px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(245, 158, 11, 0.14), rgba(15, 20, 36, 0) 62%),
+    radial-gradient(120% 90% at 100% 100%, rgba(244, 63, 94, 0.13), rgba(15, 20, 36, 0) 62%),
+    #0d1222;
+}
+.fp-conv-uni-tag {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+}
+.fp-conv-uni-tag em {
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fp-conv-uni-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.16); }
+.fp-conv-uni-row:first-of-type { margin-top: 9px; padding-top: 0; border-top: 0; }
+.fp-conv-uni-k { font-size: 9.5px; font-weight: 900; letter-spacing: 0.55px; color: #94a3b8; }
+.fp-conv-uni-v { margin-top: 2px; font-size: 13.5px; font-weight: 900; line-height: 1.35; color: #fff; }
+.fp-conv-uni-row.rose .fp-conv-uni-v { color: #fecdd3; }
+.fp-conv-uni .fp-conv-teaser { margin-top: 4px; font-size: 11px; line-height: 1.55; }
+.fp-conv-uni-row.rose .fp-conv-teaser { color: #fecdd3; }
+.fp-conv-uni-blur { margin-top: 12px; max-height: 72px; }
+.fp-conv-uni-blur .fp-conv-blur { filter: blur(3.5px); opacity: 0.66; }
+.fp-conv-uni-note {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+.fp-conv-uni-note b { color: var(--gold-light); }
+.fp-conv-uni-note a {
+  color: var(--gold-light);
+  font-weight: 900;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(245, 158, 11, 0.6);
+  cursor: pointer;
+}
+
 /* --- 2. the lock badge and its button ------------------------------------ */
 .fp-conv-lock {
   margin-top: 12px;
@@ -51789,6 +51850,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       visitor those tails are blurred behind a 🔒 lock badge that leads to the
       US$9.99 dossier. A master pass or a paid $9.99 reader sees everything,
       with no blur at all.
+      On a phone the two cards used to stack into two full-width gold buttons;
+      a visitor now gets ONE unified teaser card instead (remedy line + branch
+      line, one blur, one quiet line into #paid-shelf below). A paid reader
+      keeps the two full cards exactly as before.
    2. The 2027 card keeps the theme, the best month and the watch-out month
       visible, and hides only the "why" until the US$2.99 dossier is owned.
    3. fpConvJump() is what the one-line hooks under the two viral cards use.
@@ -51825,6 +51890,103 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       cta: "Unlock Full 6-Chapter Dossier — US$9.99"
     }
   };
+
+  /* ---- 1b. one card instead of two --------------------------------------
+     The two source cards stay in the page (and in the paid view, untouched).
+     In visitor mode they are hidden by CSS and this card is built from their
+     own cut marker: the readable summary line of each, then both withheld
+     tails inside a single blurred block, then the way down to #paid-shelf. */
+  var ELEM_HANJA = { Wood: "木", Fire: "火", Earth: "土", Metal: "金", Water: "水" };
+  var QUIET_TEASER = "The steady-use chapter: what to keep doing, and the months an outside branch tests it.";
+
+  function rawOf(el) {
+    if (!el) return "";
+    var html = String(el.innerHTML || "");
+    if (html.indexOf(CUT) >= 0) return html;
+    if (el.getAttribute("data-fp-gated") === "1" && el.__fpRaw) return String(el.__fpRaw);
+    return html;
+  }
+
+  function tailOf(raw) {
+    var i = String(raw).indexOf(CUT);
+    return i < 0 ? "" : String(raw).slice(i + CUT.length).replace(/^\s+/, "");
+  }
+
+  /* the remedy element as a reader's line: "Water 水 (壬·癸) · 11%" */
+  function remedyLine() {
+    try {
+      var C = window.ACTIVE_CHART_RESULT || {};
+      var m = String(C.yongStr || "").match(/^\s*([A-Za-z]+)\s*\(([^)]*)\)/);
+      if (!m) return "";
+      var elem = m[1];
+      var head = (m[2].split("/")[0] || "").trim();
+      var stems = (head.match(/^([\u4e00-\u9fff·]+)/) || [])[1] || "";
+      var pct = (C.elemPcts && C.elemPcts[elem] != null) ? C.elemPcts[elem] : null;
+      return elem + (ELEM_HANJA[elem] ? " " + ELEM_HANJA[elem] : "") +
+        (stems ? " (" + stems + ")" : "") + (pct ? " · " + pct + "%" : "");
+    } catch (e) { return ""; }
+  }
+
+  /* the detected branches as the friction title already spells them out */
+  function relationLine() {
+    var t = document.getElementById("dyn-fric-title");
+    var txt = String((t && t.innerText) || "");
+    if (!txt) return "";
+    txt = txt.replace(/^[^0-9A-Za-z\u4e00-\u9fff]+/, "");
+    var cutAt = txt.indexOf("& Strategic Defense");
+    if (cutAt >= 0) txt = txt.slice(0, cutAt);
+    if (txt.indexOf("No Clash") >= 0) return "";
+    return txt.replace(/[\s&]+$/, "").trim();
+  }
+
+  function unified(circRaw, fricRaw) {
+    var circCard = document.querySelector(".circulation-card");
+    var fricCard = document.querySelector(".friction-card");
+    if (!circCard || !fricCard || !document.body) return;
+
+    var box = document.getElementById("fp-conv-uni");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "fp-conv-uni";
+      box.className = "fp-conv-uni";
+      circCard.parentNode.insertBefore(box, circCard);
+    }
+
+    var show = !paid() && !!window.ACTIVE_CHART_RESULT &&
+      (circRaw.indexOf(CUT) >= 0 || fricRaw.indexOf(CUT) >= 0);
+    document.body.classList.toggle("fp-conv-visitor", show);
+    if (!show) {
+      /* a paid reader gets the two full cards: leave no blurred copy behind */
+      if (box.innerHTML) { box.innerHTML = ""; box.__fpSig = ""; }
+      return;
+    }
+
+    var relation = relationLine();
+    var remedy = remedyLine();
+    var sig = circRaw.length + "|" + fricRaw.length + "|" + remedy + "|" + relation;
+    if (box.__fpSig === sig) return;
+    box.__fpSig = sig;
+
+    var circTail = tailOf(circRaw);
+    var fricTail = tailOf(fricRaw);
+    var blurHtml = circTail + (circTail && fricTail ? "<br>" : "") + fricTail;
+
+    box.innerHTML =
+      '<div class="fp-conv-uni-tag"><span>🔒 WHAT THE DOSSIER ADDS</span><em>6 CHAPTERS</em></div>' +
+      '<div class="fp-conv-uni-row">' +
+        '<div class="fp-conv-uni-k">REMEDY ELEMENT · 用神</div>' +
+        '<div class="fp-conv-uni-v">' + (remedy || "Your remedy element") + "</div>" +
+        '<div class="fp-conv-teaser">' + GATES.circulation.teaser + "</div>" +
+      "</div>" +
+      '<div class="fp-conv-uni-row rose">' +
+        '<div class="fp-conv-uni-k">FOUR BRANCHES · 沖 刑 破 害</div>' +
+        '<div class="fp-conv-uni-v">' + (relation || "No 沖 · 刑 · 破 · 害 inside your branches") + "</div>" +
+        '<div class="fp-conv-teaser">' + (relation ? GATES.friction.teaser : QUIET_TEASER) + "</div>" +
+      "</div>" +
+      '<div class="fp-conv-blurwrap fp-conv-uni-blur"><div class="fp-conv-blur" aria-hidden="true">' + blurHtml + "</div></div>" +
+      '<div class="fp-conv-uni-note">Both chapters open in the <b>US$9.99</b> 6-chapter dossier — ' +
+        '<a href="javascript:void(0)" onclick="fpConvJump(\'shelf\')">see the two options just below ↓</a></div>';
+  }
 
   function gate(el, kind) {
     if (!el) return;
@@ -51866,8 +52028,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function apply() {
-    gate(document.getElementById("dyn-circ-desc"), "circulation");
-    gate(document.getElementById("dyn-fric-body"), "friction");
+    var circEl = document.getElementById("dyn-circ-desc");
+    var fricEl = document.getElementById("dyn-fric-body");
+    /* read both before gating: a fresh render still carries the cut marker,
+       a gated one keeps its raw copy in __fpRaw */
+    var circRaw = rawOf(circEl);
+    var fricRaw = rawOf(fricEl);
+    gate(circEl, "circulation");
+    gate(fricEl, "friction");
+    unified(circRaw, fricRaw);
   }
 
   /* The chart is rendered after the first scan and again on every restore, so
@@ -52006,6 +52175,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   window.fpConvApply = apply;
+  window.fpConvUnified = unified;
   window.fpConvBuy = buy;
   window.fpConvJump = jump;
   window.fpConvSampleGuard = guardSample;
