@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201g";
+  var V = "20261201h";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" },
@@ -350,6 +350,13 @@
           var src = cands[i], tr = d[src];
           var srcNums = src.match(/\d+(?:[.,]\d+)?/g) || [];
           if (srcNums.length !== nums.length) continue;
+          /* every source number must appear verbatim in the translation, or the
+             substitution would leave the other row's numbers behind */
+          var allPresent = true;
+          for (var q = 0; q < srcNums.length; q++) {
+            if (tr.indexOf(srcNums[q]) === -1) { allPresent = false; break; }
+          }
+          if (!allPresent) continue;
           var out = tr;
           for (var j = 0; j < srcNums.length; j++) out = out.split(srcNums[j]).join("\u0000" + j + "\u0000");
           for (var k2 = 0; k2 < nums.length; k2++) out = out.split("\u0000" + k2 + "\u0000").join(nums[k2]);
