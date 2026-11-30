@@ -5033,21 +5033,80 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div><!-- /res-tool-2 -->
         </div><!-- /free-tool-pastlife -->
 
+<style id="fpv-launch-styles">
+/* ===== LAUNCH SPECIAL PRICE TAG ============================================
+   The three launch-free tools (Couple Dossier, Love Red Flag & Green Flag,
+   Wealth DNA Archetype) all carry the same badge and price row: a vivid
+   emerald FREE badge, a 14px "Free for a limited time" line and the struck
+   US$1.99 regular price in bright slate. Sized for a 375px phone first, and
+   the row wraps instead of overlapping when the card gets narrower.
+   ========================================================================= */
+.fpv-tool-badge.launch {
+  display: inline-block;
+  font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px; line-height: 1.15;
+  color: #04231a;
+  background: linear-gradient(135deg, #6ee7b7, #34d399);
+  border: 1px solid rgba(110, 231, 183, 0.95);
+  padding: 4px 10px; border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(52, 211, 153, 0.38);
+  white-space: nowrap;
+}
+.fpv-launch-strip {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 4px 12px;
+  margin: 0 0 13px; padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.07));
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+.fpv-launch-free {
+  font-size: 14px; font-weight: 900; letter-spacing: 0.2px;
+  color: #6ee7b7; text-shadow: 0 0 12px rgba(110, 231, 183, 0.35);
+  white-space: nowrap;
+}
+.fpv-launch-reg {
+  font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
+  color: #e2e8f0; white-space: nowrap;
+}
+.fpv-launch-reg s {
+  color: #cbd5e1;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #e2e8f0;
+}
+/* the two tools that were US$1.99 now carry the same emerald launch frame */
+.fpv-tool.fpv-launch {
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  background: linear-gradient(150deg, #101b26, #0d1120);
+  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.12);
+}
+.fpv-launch-done {
+  font-size: 12.5px; font-weight: 800; line-height: 1.45;
+  color: #6ee7b7; padding-top: 9px; margin-top: 14px;
+  border-top: 1px solid rgba(52, 211, 153, 0.25);
+}
+/* every launch-free gate body is public: no blur, no height cap, no mask */
+#love-gate, #wealth-gate, #compat-gate { border-radius: 0; overflow: visible; }
+#love-gate .fpv-gate-body, #wealth-gate .fpv-gate-body, #compat-gate .fpv-gate-body {
+  max-height: none; opacity: 1; filter: none; overflow: visible;
+  pointer-events: auto; user-select: text; -webkit-user-select: text;
+  -webkit-mask-image: none; mask-image: none;
+}
+</style>
+
       <div class="card" id="free-tool-compat" style="background: linear-gradient(145deg, #1f1220, #2d1830); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+      <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 10px;">
         <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #fb7185, #f43f5e); box-shadow: 0 4px 18px rgba(244, 63, 94, 0.4);">
           <img src="./assets/img_07.jpg" alt="Soulmate Cats" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
         </div>
         <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3); white-space: nowrap;">FREE · LAUNCH SPECIAL</span>
-            <span style="text-align: right; line-height: 1.3; flex-shrink: 0; margin-left: auto;">
-              <span style="display: block; font-size: 10px; font-weight: 800; color: #34d399; white-space: nowrap;">Free for a limited time</span>
-              <span style="display: block; font-size: 9.5px; font-weight: 700; color: #94a3b8; white-space: nowrap;">Reg. <s>US$1.99</s></span>
-            </span>
-          </div>
+          <div style="margin-bottom: 5px;"><span class="fpv-tool-badge launch">FREE · LAUNCH SPECIAL</span></div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">💫 Soul Resonance & Chemistry Matrix</h3>
         </div>
+      </div>
+      <div class="fpv-launch-strip">
+        <span class="fpv-launch-free">Free for a limited time</span>
+        <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
       </div>
       <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$1.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
 
@@ -5084,7 +5143,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <div class="fpv-gate" id="compat-gate" style="margin-top: 16px;">
           <div class="fpv-gate-body" id="compat-gate-body"></div>
         </div>
-        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #34d399; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends</div>
+        <div id="compat-lock-line-fpc" style="font-size: 12.5px; font-weight: 800; line-height: 1.45; color: #6ee7b7; padding-top: 9px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -5105,10 +5164,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- FP27:FPVTOOLS:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
-<!-- ===== VIRAL TOOLS: 1 free + 2 x US$1.99 ===== -->
+<!-- ===== VIRAL TOOLS: 3 launch-free readings + 1 fandom tool ===== -->
 <div class="sec-head fpv-head" style="margin-top: 34px;">
   <h2 style="color: #fbbf24;">💘 Viral Cosmic Tools</h2>
-  <span style="color: #94a3b8;">Free to share · two deep readings for US$1.99 each</span>
+  <span style="color: #94a3b8;">Free to share · every reading on this shelf is open free during the launch</span>
 </div>
 
 <!-- ============================ TOOL A · CELEBRITY MATCH ============================ -->
@@ -5161,21 +5220,26 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
   </div>
 </div>
 
-<!-- ============================ TOOL C · LOVE 199 ============================ -->
-<div class="card fpv-tool fpv-paid" id="free-tool-love199">
+<!-- ============================ TOOL C · LOVE (LAUNCH-FREE) ============================ -->
+<div class="card fpv-tool fpv-launch" id="free-tool-love199">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art"><img src="./assets/icon_love_flags.webp?v=2" alt="Black cat in a gold-trimmed hood holding a red rose and an emerald pendant" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
+      <div class="fpv-tool-badge launch">FREE · LAUNCH SPECIAL</div>
       <h3>Love Red Flag &amp; Green Flag</h3>
-      <p>Six deep sections read from your spouse palace, your spouse star and your conflict instinct.</p>
+      <p>Six deep sections read from your spouse palace, your spouse star and your conflict instinct — all six open now, no sign-up.</p>
     </div>
+  </div>
+
+  <div class="fpv-launch-strip">
+    <span class="fpv-launch-free">Free for a limited time</span>
+    <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
   </div>
 
   <div id="love-pending" class="fpv-pending">
     <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
-    <div class="fpv-pending-s">Reveal your chart to see your love archetype, your green flags and the one pattern behind the blur.</div>
+    <div class="fpv-pending-s">Reveal your chart to see your love archetype, your green flags and the one pattern that keeps repeating.</div>
   </div>
 
   <div id="love-live" style="display: none;">
@@ -5194,21 +5258,26 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
   </div>
 </div>
 
-<!-- ============================ TOOL D · WEALTH 199 ============================ -->
-<div class="card fpv-tool fpv-paid" id="free-tool-wealth199">
+<!-- ============================ TOOL D · WEALTH (LAUNCH-FREE) ============================ -->
+<div class="card fpv-tool fpv-launch" id="free-tool-wealth199">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art"><img src="./assets/icon_wealth_dna.webp?v=2" alt="Cream-and-ginger cat in a gold robe holding a golden coin and a celestial compass" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
+      <div class="fpv-tool-badge launch">FREE · LAUNCH SPECIAL</div>
       <h3>Wealth DNA Archetype</h3>
-      <p>Your money structure, your three real leaks, the channel that fits and the 2027 windows.</p>
+      <p>Your money structure, your three real leaks, the channel that fits and the 2027 windows — all six open now, no sign-up.</p>
     </div>
+  </div>
+
+  <div class="fpv-launch-strip">
+    <span class="fpv-launch-free">Free for a limited time</span>
+    <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
   </div>
 
   <div id="wealth-pending" class="fpv-pending">
     <div class="fpv-pending-ico">✦</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
-    <div class="fpv-pending-s">Reveal your chart to see your Wealth DNA type, your earning structure and the leak behind the blur.</div>
+    <div class="fpv-pending-s">Reveal your chart to see your Wealth DNA type, your earning structure and where the money actually leaks.</div>
   </div>
 
   <div id="wealth-live" style="display: none;">
@@ -45371,10 +45440,13 @@ const FP27_STORAGE_KEY = "the_four_pillars_2027_paid";
 const FP27_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
 
 /* ==========================================================================
-   VIRAL TOOLS  ·  THE TWO US$1.99 PRODUCTS
-   Each is its own Gumroad product with its own license key, its own storage
-   flag, and its own checkout URL. When the products go live, replace only the
-   four URL / PRODUCT_ID values below: the tool code reads nothing else.
+   VIRAL TOOLS  ·  THE TWO FORMER US$1.99 PRODUCTS
+   Both are FREE during the Launch Special (free for a limited time, reg.
+   US$1.99): the readings render for every visitor with no veil and no key.
+   The Gumroad products, license keys and storage flags stay defined below so
+   the launch can be reversed by restoring the gate, and so an earlier buyer's
+   stored access still resolves. The two paid pointers that remain are the
+   $2.99 2027 Full Forecast and the $9.99 6-Chapter Full Dossier.
    ========================================================================== */
 const PRICE_199 = "$1.99";
 const PRICE_199_LABEL = "US" + PRICE_199;
@@ -47412,11 +47484,12 @@ if (document.readyState === "loading") {
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
 <script id="fpv-engine">
-/* ===== VIRAL TOOLS — 1 free + 2 x US$1.99 — generated from saju_work/src ===== */
+/* ===== VIRAL TOOLS — 1 fandom tool + 3 launch-free readings — generated from saju_work/src ===== */
 /* ==========================================================================
    VIRAL TOOLS  ·  DATA
    Three tools on the shelf: Celebrity BaZi Match (free),
-   Love Red Flag & Green Flag (US$1.99), Wealth DNA Archetype (US$1.99).
+   Love Red Flag & Green Flag and Wealth DNA Archetype, both FREE for a
+   limited time as a Launch Special (reg. US$1.99 each).
    The Spirit Cat tarot card and the Personal Elemental Remedy card are no
    longer on the page. The Spirit Cat engine below stays in place, unused, so
    any caller that still reaches for it cannot break; fpvRenderCat() exits
@@ -48853,7 +48926,7 @@ function fpvSectionHtml(s, tool) {
       '<div class="fpv-print-t">3-page summary PDF</div>' +
       '<p>Every number and every window in this reading, set on white paper with the sections you will actually re-read. Built in your browser — nothing is uploaded.</p>' +
       '<button type="button" class="fpv-btn gold" onclick="' + fn + '">⬇ Save the 3-page summary PDF</button>' +
-      '<div class="fpv-print-note">' + PRICE_199_LABEL + ' one-time · license key on your receipt</div>' +
+      '<div class="fpv-print-note">Free during the Launch Special · reg. ' + PRICE_199_LABEL + '</div>' +
       "</div>";
   }
   h += "</div>";
@@ -48908,39 +48981,25 @@ function fpvInsightRows(tool, R) {
 }
 
 function fpvGateHtml(tool, R) {
-  const isLove = tool === "love";
-  const words = fpvReportWords(R);
-  const rows = fpvInsightRows(tool, R);
-  return '<div class="fpv-gate" id="' + tool + '-gate">' +
-    '<div class="fpv-gate-body" id="' + tool + '-gate-body">' + R.sections.map(function (s) { return fpvSectionHtml(s, tool); }).join("") + "</div>" +
-    '<div class="fpv-veil" id="' + tool + '-veil"><div class="fpv-veil-card">' +
-    '<div class="fpv-veil-lock">🔒</div>' +
-    '<div class="fpv-veil-k">LOCKED INSIGHT' + (isLove ? " · LOVE" : " · WEALTH") + "</div>" +
-    '<div class="fpv-insight-rows">' + rows.map(function (r) {
-      return '<div class="fpv-insight-row"><b>' + fpvEsc(r.k) + '</b><span class="fpv-insight-blur">' + fpvEsc(r.v) + "</span></div>";
-    }).join("") + "</div>" +
-    '<button type="button" class="fpv-btn gold" onclick="' + (isLove ? "fpvStartCheckout('love')" : "fpvStartCheckout('wealth')") + '">' +
-    (isLove ? "Unlock My Love Pattern &amp; Red Flags" : "Reveal My Wealth Leak &amp; 2027 Money Windows") +
-    ' → <span class="fpv-price">' + PRICE_199_LABEL + "</span></button>" +
-    '<button type="button" class="fpv-link" onclick="fpvOpenRestore(\'' + tool + '\')">Already bought it? Restore ' + (isLove ? "Love" : "Wealth") + " Access</button>" +
-    '<div class="fpv-veil-foot">One-time · ' + R.sections.length + " sections · " + (words >= 1000 ? (words / 1000).toFixed(1) + "k" : words) + " words · 3-page PDF · license key by email</div>" +
-    "</div></div></div>";
+  /* LAUNCH SPECIAL: love and wealth are free for a limited time, exactly like
+     the Couple Dossier. The gate element stays only as the wrapper that keeps
+     the shared section styling; there is no veil, no lock and no price button.
+     The paid pointers below the reading ($2.99 2027 forecast, $9.99 dossier)
+     are untouched. */
+  return '<div class="fpv-gate is-unlocked" id="' + tool + '-gate">' +
+    '<div class="fpv-gate-body" id="' + tool + '-gate-body">' + R.sections.map(function (s) { return fpvSectionHtml(s, tool); }).join("") + "</div></div>";
 }
 
 function fpvApplyGate(tool) {
+  /* nothing is locked during the launch special: every section renders for
+     every visitor, and the 2027 upsell below it stays visible. */
   const gate = document.getElementById(tool + "-gate");
   if (!gate) return;
-  const open = fpvHasAccess(tool);
-  gate.classList.toggle("is-unlocked", open);
+  gate.classList.add("is-unlocked");
   const veil = document.getElementById(tool + "-veil");
-  if (veil) veil.style.display = open ? "none" : "flex";
+  if (veil) veil.style.display = "none";
   const upsell = document.getElementById(tool + "-upsell");
-  if (upsell) upsell.style.display = open ? "block" : "none";
-  const badge = document.getElementById(tool + "-badge");
-  if (badge) {
-    badge.textContent = "✓ " + (tool === "love" ? "LOVE" : "WEALTH") + " UNLOCKED";
-    badge.style.display = open ? "block" : "none";
-  }
+  if (upsell) upsell.style.display = "block";
 }
 
 /* ---- LOVE ---------------------------------------------------------------- */
@@ -48953,8 +49012,8 @@ function fpvRenderLove() {
   const x = R.x;
   fpvSetText("love-arch", R.archetype.title);
   fpvSetText("love-arch-line", R.archetype.line);
-  // Only the names of the two green flags stay free; the paragraphs that explain
-  // them are inside the locked reading below.
+  // Every section is public during the launch special; the green flag names
+  // shown here are the short summary that introduces the full reading below.
   fpvSet("love-free-green", R.freeGreen.length
     ? '<div class="fpv-free-green-line">💚 <b>Your green flags:</b> ' + R.freeGreen.map(function (g) { return fpvEsc(g.title); }).join(" · ") + "</div>"
     : "");
@@ -48962,7 +49021,7 @@ function fpvRenderLove() {
   fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
   fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">day pillar ' + fpvEsc(x.dayGz) + ' · spouse palace</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
   fpvSet("love-gate-host", fpvGateHtml("love", R));
-  fpvSet("love-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
+  fpvSet("love-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole love reading is free for a limited time (reg. US$1.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("love");
   return R;
 }
@@ -48981,7 +49040,7 @@ function fpvRenderWealth() {
   fpvSet("wealth-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
   fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' wealth</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
   fpvSet("wealth-gate-host", fpvGateHtml("wealth", R));
-  fpvSet("wealth-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
+  fpvSet("wealth-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole wealth reading is free for a limited time (reg. US$1.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("wealth");
   return R;
 }
@@ -49475,7 +49534,6 @@ function fpvPdfBytes(tool, R) {
 function fpvDownloadPdf(tool) {
   const R = tool === "love" ? (window.__FPV_LOVE || fpvLoveReport()) : (window.__FPV_WEALTH || fpvWealthReport());
   if (!R) { if (typeof showToast === "function") showToast("Enter your birth date first."); return null; }
-  if (!fpvHasAccess(tool)) { fpvStartCheckout(tool); return null; }
   let bytes;
   try { bytes = fpvPdfBytes(tool, R); }
   catch (e) {
