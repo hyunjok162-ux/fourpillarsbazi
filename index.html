@@ -3898,6 +3898,139 @@ window.addEventListener("hashchange", fpMasterRun);
 
 </script>
 <!-- FP27:MASTER:END -->
+<!-- FP28:FPSSHARE:HEAD:START -->
+<style id="fps-share-css">
+/* ===== PRIVATE RESULT SHARE · one shared card, and nothing else ==========
+   A `?share=<tool>&d=<base64url>` link carries only the public result card the
+   sharer chose. While the page is in this mode every direct child of <body>
+   except the share view is display:none !important — form, chart, paid shelf,
+   other tools, modals, banners — so nothing of the sharer's life leaks into
+   the visitor's screen and the visitor's own saved chart stays hidden too. */
+html.fps-share-mode { background:#07030f; }
+html.fps-share-mode body { margin:0; padding:0; }
+html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
+#fps-share-view {
+  box-sizing:border-box; min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:26px 16px 32px;
+  background:
+    radial-gradient(120% 80% at 12% 0%, rgba(168,85,247,.30), rgba(7,3,18,0) 60%),
+    radial-gradient(130% 80% at 100% 100%, rgba(245,158,11,.22), rgba(7,3,18,0) 58%),
+    linear-gradient(180deg,#0b0620 0%,#07030f 55%,#05020c 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:#e2e8f0; line-height:1.5;
+}
+#fps-share-view * { box-sizing:border-box; }
+#fps-share-view .fps-wrap { width:100%; max-width:430px; }
+#fps-share-view .fps-brand {
+  text-align:center; font-size:10px; font-weight:900; letter-spacing:2.2px;
+  color:#c084fc; text-transform:uppercase; margin-bottom:12px;
+}
+#fps-share-view .fps-brand span { color:#94a3b8; letter-spacing:.4px; font-weight:700; }
+#fps-share-view .fps-card {
+  position:relative; padding:24px 20px 18px; border-radius:22px; text-align:center;
+  background:linear-gradient(160deg, rgba(30,41,59,.96), rgba(11,16,32,.98) 58%, rgba(26,13,46,.96));
+  border:1px solid rgba(255,215,0,.34);
+  box-shadow:0 26px 60px rgba(0,0,0,.7), 0 0 34px rgba(168,85,247,.18), inset 0 0 40px rgba(168,85,247,.10);
+}
+#fps-share-view .fps-medal {
+  width:96px; height:96px; margin:2px auto 14px; border-radius:24px;
+  display:flex; align-items:center; justify-content:center; font-size:42px;
+  background:linear-gradient(135deg, rgba(168,85,247,.35), rgba(255,215,0,.28));
+  border:1px solid rgba(255,215,0,.5);
+  box-shadow:0 10px 28px rgba(168,85,247,.35), inset 0 0 22px rgba(255,215,0,.18);
+}
+#fps-share-view .fps-kicker {
+  font-size:10px; font-weight:900; letter-spacing:1.8px; text-transform:uppercase; color:#c9a7f7;
+}
+#fps-share-view .fps-title {
+  font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+  font-size:27px; line-height:1.2; font-weight:900; color:#ffd700; margin:9px 0 4px;
+  text-shadow:0 2px 22px rgba(255,215,0,.22);
+}
+#fps-share-view .fps-sub {
+  font-size:12px; font-weight:800; color:#cbd5e1; letter-spacing:.4px; margin-bottom:6px;
+}
+#fps-share-view .fps-story {
+  font-size:14px; font-style:italic; color:#cbd5e1; line-height:1.62; margin:14px 2px 16px;
+}
+#fps-share-view .fps-sentence {
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:19px; font-weight:700; color:#fff; line-height:1.5; margin:16px 2px 18px;
+}
+#fps-share-view .fps-rows {
+  text-align:left; background:rgba(0,0,0,.34); border:1px solid rgba(148,163,184,.18);
+  border-radius:12px; padding:13px 14px; font-size:12.5px; line-height:1.55; color:#e2e8f0;
+}
+#fps-share-view .fps-rows div + div { margin-top:9px; }
+#fps-share-view .fps-rows b { display:block; font-size:10.5px; letter-spacing:.7px; text-transform:uppercase; margin-bottom:2px; }
+#fps-share-view .fps-rows .carry b { color:#38bdf8; }
+#fps-share-view .fps-rows .lesson b { color:#fb7185; }
+#fps-share-view .fps-score {
+  font-size:52px; font-weight:900; color:#fb7185; line-height:1; margin:10px 0 2px;
+  text-shadow:0 4px 24px rgba(244,63,94,.35);
+}
+#fps-share-view .fps-score small { font-size:16px; color:#94a3b8; font-weight:800; }
+#fps-share-view .fps-grade {
+  display:inline-block; font-size:12px; font-weight:900; color:#ffd700; letter-spacing:.6px;
+  background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.4); border-radius:20px; padding:4px 14px;
+}
+#fps-share-view .fps-cta {
+  display:block; margin:20px 0 0; padding:15px 14px; border-radius:13px; text-decoration:none;
+  font-size:14.5px; font-weight:900; letter-spacing:.2px; color:#fff;
+  background:linear-gradient(135deg,#a855f7,#6366f1);
+  box-shadow:0 10px 26px rgba(124,58,237,.42);
+}
+#fps-share-view .fps-cta:hover { filter:brightness(1.08); }
+#fps-share-view .fps-privacy {
+  margin-top:14px; font-size:10.5px; line-height:1.55; color:#94a3b8;
+  text-align:left; background:rgba(0,0,0,.28); border:1px solid rgba(148,163,184,.16);
+  border-radius:10px; padding:10px 11px;
+}
+#fps-share-view .fps-privacy b { color:#cbd5e1; }
+#fps-share-view .fps-foot { margin-top:16px; text-align:center; font-size:10px; color:#64748b; letter-spacing:.3px; }
+#fps-share-view .fps-foot a { color:#94a3b8; text-decoration:none; border-bottom:1px dotted rgba(148,163,184,.5); }
+@media (min-width:520px) { #fps-share-view .fps-title { font-size:30px; } }
+
+/* ===== FREE READING FIRST — a real line before the lock =================
+   Every hook under a free result now opens with 1-2 sentences computed from
+   the visitor's own chart (element %, remedy %, branch friction), then one
+   short line that names what is locked, then the blurred lock itself. */
+.fp-read-dx {
+  display:block; font-size:12px; font-weight:600; line-height:1.55; color:#e2e8f0;
+  text-align:left; margin:0 0 7px;
+}
+.fp-read-hook {
+  display:block; font-size:12px; font-weight:900; line-height:1.5; color:#fde68a; margin:0 0 7px;
+}
+.fp-conv-hook.violet .fp-read-hook { color:#ddd6fe; }
+.fp-read-lock {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:7px 10px; border-radius:9px;
+  background:rgba(0,0,0,.34); border:1px dashed rgba(245,158,11,.42);
+}
+.fp-read-lock .fp-read-blur {
+  font-size:10.5px; color:#fca5a5; filter:blur(3.2px); opacity:.6;
+  user-select:none; -webkit-user-select:none;
+}
+.fp-read-lock em { font-style:normal; font-size:10px; font-weight:900; color:#f59e0b; white-space:nowrap; }
+.fp-conv-monthwhy-real {
+  display:block; font-size:10.5px; line-height:1.55; color:#e2e8f0; margin:5px 0 2px; text-align:left;
+}
+#compat-lock-line .fp-read-dx { font-size:11px; color:#fecdd3; }
+#compat-lock-line .fp-read-hook { font-size:11px; color:#ffd700; }
+</style>
+<script id="fps-share-boot">
+/* sets the mode before the body paints, so the hidden page never flashes */
+(function () {
+  try {
+    if (new URLSearchParams(location.search || "").get("share")) {
+      document.documentElement.className = (document.documentElement.className + " fps-share-mode").trim();
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- FP28:FPSSHARE:HEAD:END -->
 </head>
 
 <body>
@@ -4974,7 +5107,7 @@ window.addEventListener("hashchange", fpMasterRun);
         </div>
         <div id="compat-badge" style="display: inline-block; background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin: 6px 0;">✦ Dynamic Attraction ✦</div>
         <p id="compat-narrative" style="font-size: 12px; color: #fecdd3; line-height: 1.5; margin: 6px 0 10px;">Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.</p>
-        <div style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Want to know the best wedding/commitment year and month-by-month friction calendar? See Chapter 4 in the Complete Sovereign Dossier.</div>
+        <div id="compat-lock-line" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Want to know the best wedding/commitment year and month-by-month friction calendar? See Chapter 4 in the Complete Sovereign Dossier.</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -52824,6 +52957,544 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPUXANALYTICS:END -->
+<!-- FP28:FPSSHARE:BODY:START -->
+<script id="fps-share">
+/* ==========================================================================
+   PRIVATE RESULT SHARE  ·  share=<tool>&d=<base64url JSON>
+   --------------------------------------------------------------------------
+   What a shared link contains: the result card the sharer chose, and nothing
+   else — the past-life title, story, carried line and lesson; the Exposed
+   sentence; the Celestial Archetype name; or the compatibility score.
+
+   What it never contains: birth date, birth time, birth city, gender, name,
+   day master, element percentages, or any other chart data.
+
+   What the visitor who opens it sees: that one card, re-drawn in the site's
+   dark/gold theme, with a single CTA back to the free tool. The whole rest of
+   the page — form, chart, paid shelf, the other tools and any chart already
+   saved in this browser — is hidden by CSS for the entire session.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var ORIGIN = "https://fourpillarsbazi.com";
+
+  /* ---------- small helpers ---------- */
+  function getParam(name) {
+    try { return new URLSearchParams(location.search || "").get(name) || ""; } catch (e) { return ""; }
+  }
+
+  function b64enc(obj) {
+    try {
+      var json = JSON.stringify(obj), i, bin = "", bytes;
+      if (window.TextEncoder) {
+        bytes = new TextEncoder().encode(json);
+      } else {
+        var u = unescape(encodeURIComponent(json));
+        bytes = new Uint8Array(u.length);
+        for (i = 0; i < u.length; i++) bytes[i] = u.charCodeAt(i) & 255;
+      }
+      for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) { return ""; }
+  }
+
+  function b64dec(str) {
+    try {
+      var s = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      var bin = atob(s), out = "", i;
+      if (window.TextDecoder) {
+        var bytes = new Uint8Array(bin.length);
+        for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        out = new TextDecoder().decode(bytes);
+      } else {
+        for (i = 0; i < bin.length; i++) out += String.fromCharCode(bin.charCodeAt(i));
+        out = decodeURIComponent(escape(out));
+      }
+      var o = JSON.parse(out);
+      return (o && typeof o === "object") ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function txt(id) {
+    var el = document.getElementById(id);
+    if (!el) return "";
+    return String(el.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function unquote(s) {
+    return String(s || "").replace(/^[\s"\u201c\u201d'\u2018\u2019]+|[\s"\u201c\u201d'\u2018\u2019]+$/g, "").trim();
+  }
+
+  function clip(s, n) {
+    s = String(s || "").trim();
+    if (s.length <= n) return s;
+    s = s.slice(0, n);
+    var cut = s.lastIndexOf(" ");
+    s = (cut > n * 0.6) ? s.slice(0, cut) : s;
+    return s.replace(/[,;:\-\u2013\u2014]+$/, "") + "\u2026";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- names ---------- */
+  function normalize(k) {
+    k = String(k || "").toLowerCase().replace(/^[#?]+/, "").trim();
+    if (k === "pastlife" || k === "past" || k === "past-life-oracle") return "past-life";
+    if (k === "story" || k === "celestial-archetype" || k === "archetype") return "archetype";
+    if (k === "compatibility" || k === "match") return "compat";
+    if (k === "expose" || k === "saju-exposes-you") return "exposed";
+    return (k === "past-life" || k === "exposed" || k === "compat") ? k : "";
+  }
+
+  /* ---------- the public result, read off the card the sharer is looking at -- */
+  function dataFor(key) {
+    if (key === "past-life") {
+      var t = unquote(txt("pl-title")), st = unquote(txt("pl-story"));
+      if (!/[A-Za-z]{3}/.test(t)) return null;
+      return {
+        t: "past-life",
+        ti: clip(t, 80),
+        st: clip(st, 320),
+        ca: clip(unquote(txt("pl-carried")), 170),
+        le: clip(unquote(txt("pl-lesson")), 170)
+      };
+    }
+    if (key === "exposed") {
+      var line = unquote(txt("exposed-sentence-box"));
+      if (!/[A-Za-z]{3}/.test(line)) return null;
+      return { t: "exposed", ti: clip(line, 220) };
+    }
+    if (key === "archetype") {
+      var name = unquote(txt("tool-dp-name")), code = unquote(txt("tool-dp-code"));
+      if (!/[A-Za-z]{2}/.test(name)) return null;
+      return { t: "archetype", ti: clip(name, 60), cd: clip(code, 40) };
+    }
+    if (key === "compat") {
+      var sc = unquote(txt("compat-score")).replace(/[^0-9]/g, "");
+      var gr = unquote(txt("compat-grade"));
+      if (!sc) return null;
+      return { t: "compat", sc: clip(sc, 3), gr: clip(gr, 40) };
+    }
+    return null;
+  }
+
+  function shareBody(key, d) {
+    if (key === "past-life") {
+      return "\uD83C\uDFDB In a past life, Korean Saju revealed I was: " + d.ti + ".\n\n" +
+             "Who were you? Open my past-life card:";
+    }
+    if (key === "exposed") {
+      return "\uD83D\uDD2E Korean Saju completely exposed me:\n" + d.ti + "\n\n" +
+             "What does your chart reveal? See it free:";
+    }
+    if (key === "archetype") {
+      return "\uD83C\uDF0A My Korean Saju Celestial Archetype: " + d.ti + (d.cd ? " (" + d.cd + ")" : "") + ".\n" +
+             "Discover your own day pillar & cosmic blueprint free:";
+    }
+    if (key === "compat") {
+      return "\uD83D\uDC98 We scored " + d.sc + "/100" + (d.gr ? " (" + d.gr + ")" : "") +
+             " on Korean Saju Compatibility!\n\nCheck your own chemistry and friction calendar free:";
+    }
+    return "\uD83D\uDD2E Korean Saju, calculated free:";
+  }
+
+  /* ---------- take over every share button ---------- */
+  var basePayload = window.fpxSharePayload;
+  window.fpxSharePayload = function (tool) {
+    var key = normalize(tool);
+    var d = key ? dataFor(key) : null;
+    if (key === "archetype" && !d) { key = "exposed"; d = exposedData(); }
+    if (!key || !d) {
+      /* nothing rendered to share yet: keep the clean deep link behaviour */
+      if (typeof basePayload === "function") { try { return basePayload(tool); } catch (e) {} }
+      return { tool: tool, url: ORIGIN + "/", text: ORIGIN + "/" };
+    }
+    var e = b64enc(d);
+    var url = ORIGIN + "/?share=" + key + (e ? "&d=" + e : "");
+    return { tool: key, url: url, text: shareBody(key, d) + "\n" + url };
+  };
+
+  /* ---------- the shared card ---------- */
+  var LABEL = {
+    "past-life": "Past Life Oracle",
+    "exposed": "Saju Exposes You",
+    "archetype": "Celestial Archetype",
+    "compat": "Saju Compatibility"
+  };
+
+  var BRAND = '<div class="fps-brand">\uD83D\uDD2E The Four Pillars <span>\u00b7 Korean Saju</span></div>';
+  var FOOT = '<div class="fps-foot">Free Saju chart & ancient Eastern oracle \u00b7 ' +
+             '<a href="' + ORIGIN + '/">fourpillarsbazi.com</a></div>';
+  var PRIV = '<div class="fps-privacy">\uD83D\uDD12 <b>Only this result was shared.</b> ' +
+             'No birth date, birth time, birth city, gender or chart is inside this link \u2014 ' +
+             'everything else stayed private with the person who sent it.</div>';
+
+  function cardHtml(key, d) {
+    if (key === "past-life") {
+      return BRAND + '<div class="fps-card">' +
+        '<div class="fps-medal">\uD83C\uDFDB</div>' +
+        '<div class="fps-kicker">In a past life, they were\u2026</div>' +
+        '<div class="fps-title">' + esc(d.ti || "The Ancient Seeker") + '</div>' +
+        (d.st ? '<div class="fps-story">\u201c' + esc(d.st) + '\u201d</div>' : '') +
+        '<div class="fps-rows">' +
+          (d.ca ? '<div class="carry"><b>\u2726 What they carried into this life</b>' + esc(d.ca) + '</div>' : '') +
+          (d.le ? '<div class="lesson"><b>\u2726 Their unfinished lesson</b>' + esc(d.le) + '</div>' : '') +
+        '</div>' +
+        '<a class="fps-cta" href="' + ORIGIN + '/?tool=past-life">\uD83C\uDFDB Discover Your Own Past Life (Free)</a>' +
+        PRIV + '</div>' + FOOT;
+    }
+    if (key === "exposed") {
+      return BRAND + '<div class="fps-card">' +
+        '<div class="fps-medal">\uD83D\uDD2E</div>' +
+        '<div class="fps-kicker">The Cat Oracle has seen them</div>' +
+        '<div class="fps-sentence">\u201c' + esc(d.ti || "") + '\u201d</div>' +
+        '<a class="fps-cta" href="' + ORIGIN + '/?tool=exposed">\uD83C\uDF0A Reveal Your Own Saju Archetype (Free)</a>' +
+        PRIV + '</div>' + FOOT;
+    }
+    if (key === "archetype") {
+      return BRAND + '<div class="fps-card">' +
+        '<div class="fps-medal">\uD83C\uDF0A</div>' +
+        '<div class="fps-kicker">Their celestial archetype</div>' +
+        '<div class="fps-title">' + esc(d.ti || "The Ocean Guardian") + '</div>' +
+        (d.cd ? '<div class="fps-sub">' + esc(d.cd) + '</div>' : '') +
+        '<a class="fps-cta" href="' + ORIGIN + '/?tool=exposed">\uD83C\uDF0A Reveal Your Own Saju Archetype (Free)</a>' +
+        PRIV + '</div>' + FOOT;
+    }
+    if (key === "compat") {
+      return BRAND + '<div class="fps-card">' +
+        '<div class="fps-medal">\uD83D\uDC98</div>' +
+        '<div class="fps-kicker">Soul resonance & chemistry</div>' +
+        '<div class="fps-score">' + esc(d.sc || "0") + '<small> / 100</small></div>' +
+        (d.gr ? '<div class="fps-grade">' + esc(d.gr) + '</div>' : '') +
+        '<div class="fps-story">Their chart, read against the chart of their person \u2014 ' +
+          'neither birth date is in this link.</div>' +
+        '<a class="fps-cta" href="' + ORIGIN + '/?tool=compat">\uD83D\uDCAB Check Your Own Compatibility (Free)</a>' +
+        PRIV + '</div>' + FOOT;
+    }
+    return fallbackHtml();
+  }
+
+  function fallbackHtml() {
+    return BRAND + '<div class="fps-card">' +
+      '<div class="fps-medal">\uD83D\uDD2E</div>' +
+      '<div class="fps-kicker">Shared reading</div>' +
+      '<div class="fps-title" style="font-size:22px;">This shared reading could not be opened</div>' +
+      '<div class="fps-story">The link looks incomplete or was cut short. Ask the person who sent it for a fresh one \u2014 then open your own free reading below.</div>' +
+      '<a class="fps-cta" href="' + ORIGIN + '/">\uD83D\uDD2E Open The Four Pillars (Free)</a>' +
+      '</div>' + FOOT;
+  }
+
+  function boot() {
+    var share = getParam("share");
+    if (!share) return;
+
+    try {
+      if (document.documentElement.className.indexOf("fps-share-mode") < 0) {
+        document.documentElement.className = (document.documentElement.className + " fps-share-mode").trim();
+      }
+    } catch (e) {}
+
+    var key = normalize(share);
+    var d = b64dec(getParam("d"));
+    var html = (key && d && d.t) ? cardHtml(key, d) : fallbackHtml();
+
+    var root = document.getElementById("fps-share-view");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "fps-share-view";
+      document.body.appendChild(root);
+    }
+    root.innerHTML = '<div class="fps-wrap">' + html + '</div>';
+    try { window.scrollTo(0, 0); } catch (e) {}
+
+    /* the tab title carries the shared result, never the sharer's data */
+    try {
+      var t = (key && d && d.t) ? d.ti : "";
+      if (key === "compat" && d && d.sc) t = d.sc + "/100";
+      document.title = (t ? t + " \u00b7 " : "") + (LABEL[key] || "The Four Pillars");
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.addEventListener("load", function () { if (getParam("share")) boot(); });
+})();
+</script>
+
+<script id="fps-reading">
+/* ==========================================================================
+   FREE READING FIRST  ·  a real sentence, then one hook, then the lock
+   --------------------------------------------------------------------------
+   Each free-result hook used to name a chapter without reading anything. Now
+   each one opens with one or two sentences built from the visitor's own chart
+   (element %, day-master support, the branch that actually touches the day
+   palace, the decade in force), then one short line naming what is locked,
+   then a blurred lock row. Nothing here invents numbers: every figure comes
+   from window.ACTIVE_CHART_RESULT and the 2027 month engine.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var ELEM_OF_STEM = { "甲": "Wood", "乙": "Wood", "丙": "Fire", "丁": "Fire", "戊": "Earth", "己": "Earth", "庚": "Metal", "辛": "Metal", "壬": "Water", "癸": "Water" };
+  var RES_OF = { "Wood": "Water", "Fire": "Wood", "Earth": "Fire", "Metal": "Earth", "Water": "Metal" };
+  var POS_EN = { year: "roots", month: "career", day: "day", hour: "later-life", time: "later-life" };
+  var REL_EN = { chong: "\u6C96 clash", xing: "\u5211 punishment", po: "\u7834 break", hai: "\u5BB3 harm", selfxing: "self-punishment" };
+
+  function C() { return window.ACTIVE_CHART_RESULT || null; }
+  function pctOf(e) { var c = C(); var p = c && c.elemPcts; return (p && p[e] != null) ? p[e] : null; }
+  function zhiAt(pos) { var c = C(); if (!c || !c.pillars) return ""; var k = (pos === "hour") ? "time" : pos; return (c.pillars[k] && c.pillars[k].zhi) || ""; }
+  function tgEN(t) { try { return (typeof TG_EN_MAP !== "undefined" && TG_EN_MAP && TG_EN_MAP[t]) || t || ""; } catch (e) { return t || ""; } }
+
+  function rank() {
+    var c = C(); var p = (c && c.elemPcts) || {}; var out = [];
+    for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k) && p[k] != null) out.push([k, p[k]]);
+    out.sort(function (a, b) { return b[1] - a[1]; });
+    return out;
+  }
+
+  function firstHit() {
+    var c = C(); var h = (c && c.relations && c.relations.hits) || [];
+    var r = { chong: 0, xing: 1, po: 2, hai: 3, selfxing: 4 }, best = null, score = 99;
+    for (var i = 0; i < h.length; i++) {
+      var s = (r[h[i].type] != null ? r[h[i].type] : 9) + ((h[i].a === "day" || h[i].b === "day") ? 0 : 2);
+      if (s < score) { score = s; best = h[i]; }
+    }
+    return best;
+  }
+
+  /* ---- the sentences ---- */
+  function elementLine() {
+    var c = C(); if (!c || !c.elemPcts) return "";
+    var rows = rank(); if (!rows.length) return "";
+    var dom = rows[0], low = rows[rows.length - 1];
+    var s = "Your chart runs " + dom[0] + " at " + dom[1] + "%";
+    if (low && low[0] !== dom[0]) s += ", with " + low[0] + " down at " + low[1] + "%";
+    s += ". ";
+    var sup = (c.supportPct != null) ? c.supportPct : null;
+    var y = c.yongElem;
+    var yp = y ? pctOf(y) : null;
+    if (sup != null && y) {
+      s += "Day master " + c.dm + " " + (c.dmProfile && c.dmProfile.name ? c.dmProfile.name : "") +
+        " holds " + sup + "% support, and " + y + (yp != null ? " (" + yp + "%)" : "") +
+        " is the element that keeps it from being overrun.";
+    } else if (y) {
+      s += "Your remedy element is " + y + (yp != null ? " at " + yp + "%" : "") + ".";
+    }
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function branchLine() {
+    var h = firstHit(); if (!h) return "";
+    var a = zhiAt(h.a), b = zhiAt(h.b);
+    if (!a || !b) return "";
+    var where = (h.a === "day" || h.b === "day")
+      ? "sits on your day palace"
+      : "runs between your " + (POS_EN[h.a] || h.a) + " and your " + (POS_EN[h.b] || h.b) + " palaces";
+    return a + b + " " + (REL_EN[h.type] || "friction") + " " + where + ".";
+  }
+
+  function dyInfo() { return (C() && C().currentDaYun) || null; }
+
+  /* ---- where each line goes ---- */
+  function lockRow(blurText) {
+    return '<div class="fp-read-lock"><span class="fp-read-blur">' + esc(blurText) + '</span> <em>\uD83D\uDD12</em></div>';
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function applyHooks() {
+    var c = C(); if (!c) return false;
+    var dy = dyInfo();
+    var sup = (c.supportPct != null) ? c.supportPct : null;
+    var y = c.yongElem || "";
+    var yp = y ? pctOf(y) : null;
+    var rows = rank();
+    var dom = rows[0] || ["", 0];
+
+    /* 1. Saju Exposes You */
+    var e1 = document.getElementById("exposed-hook-q");
+    if (e1) {
+      var dx1 = "";
+      if (sup != null) {
+        dx1 = "Day master " + c.dm + " is supported by " + sup + "% of your chart while " + dom[0] +
+              " carries " + dom[1] + "% \u2014 a chart shaped like this hides what it needs instead of asking twice.";
+      }
+      var b1 = branchLine();
+      if (b1) dx1 += " " + b1;
+      var html1 = (dx1 ? '<span class="fp-read-dx">' + esc(dx1) + '</span>' : '') +
+        '<span class="fp-read-hook">2027 pays this pattern back in one month and charges for it in another \u2014 both windows are in Chapter 2.</span>' +
+        lockRow("The two months, the trigger, and the one move that ends the loop");
+      setOnce(e1, html1);
+    }
+
+    /* 2. Past Life */
+    var e2 = document.getElementById("pastlife-hook-q");
+    if (e2) {
+      var dx2 = "";
+      if (dy && dy.gz) {
+        dx2 = "You are inside the " + dy.gz + " decade, which closes in " + dy.eYear + ".";
+      }
+      if (y) dx2 += " Your " + y + " remedy is only " + (yp != null ? yp + "%" : "a small share") +
+        " of the chart, so the lesson above is the one this period keeps re-testing.";
+      var html2 = (dx2 ? '<span class="fp-read-dx">' + esc(dx2) + '</span>' : '') +
+        '<span class="fp-read-hook">What to settle before that cycle turns \u2014 and the daily routine that makes it stick \u2014 opens in Chapters 1 &amp; 2.</span>' +
+        lockRow("The routine, the three habits, and the year it has to be done by");
+      setOnce(e2, html2);
+    }
+
+    /* 3. compatibility card lock line */
+    var e3 = document.getElementById("compat-lock-line");
+    if (e3) {
+      var dz = zhiAt("day");
+      var h = firstHit();
+      var dx3 = "";
+      if (h && (h.a === "day" || h.b === "day")) {
+        dx3 = "Your " + dz + " spouse palace already sits in a " + (REL_EN[h.type] || "friction") +
+          " with " + zhiAt(h.a === "day" ? h.b : h.a) + " inside your own four pillars, so commitment timing costs you more than it costs most charts.";
+      } else if (dz) {
+        dx3 = "Your " + dz + " spouse palace carries no clash inside your own four pillars \u2014 what is left is timing, not the person.";
+      }
+      var html3 = (dx3 ? '<span class="fp-read-dx">' + esc(dx3) + '</span>' : '') +
+        '<span class="fp-read-hook">The best commitment year and the month-by-month friction calendar are in Chapter 4.</span>' +
+        lockRow("Best year \u00b7 the friction months \u00b7 the one conversation to have first");
+      setOnce(e3, html3);
+    }
+
+    /* 4. the 2027 month card: a real why before each lock */
+    apply2027();
+    return true;
+  }
+
+  function setOnce(el, html) {
+    if (!el) return;
+    if (el.getAttribute("data-fpdx") === html) return;
+    el.setAttribute("data-fpdx", html);
+    el.innerHTML = html;
+  }
+
+  function monthWhy(gz, tg, kind) {
+    var c = C(); if (!c) return "";
+    var y = c.yongElem || "";
+    var stem = String(gz || "").charAt(0), branch = String(gz || "").charAt(1);
+    var el = ELEM_OF_STEM[stem] || "";
+    var dmEl = ELEM_OF_STEM[c.dm] || "";
+    var yp = y ? pctOf(y) : null;
+
+    if (kind === "best") {
+      if (el && el === y) {
+        return gz + " adds " + el + " \u2014 your remedy element" +
+          (yp != null ? " at only " + yp + "%" : "") + ", the one force this chart is short of.";
+      }
+      if (el) {
+        return gz + " brings " + el + " as " + roleOf(dmEl, el) + " \u2014 a month your own structure can actually use.";
+      }
+      if (tg) {
+        try { return "For your day master this month runs " + tgEN(tg) + ": " + monthText(tg, "good"); } catch (e) {}
+      }
+      return "";
+    }
+
+    /* caution */
+    var dz = zhiAt("day");
+    var clash = false;
+    try {
+      if (typeof RI_CHONG !== "undefined" && RI_CHONG && branch && dz && branch !== dz) {
+        clash = RI_CHONG.some(function (p) { return p.indexOf(branch) >= 0 && p.indexOf(dz) >= 0; });
+      }
+    } catch (e) {}
+    if (clash) {
+      return gz + " moves your " + dz + " day palace into a \u6C96 \u2014 the one clash your chart cannot talk its way out of, and words said in this month are remembered wrongly.";
+    }
+    if (tg) {
+      try { return "For your day master this month runs " + tgEN(tg) + ": " + monthText(tg, "caution"); } catch (e) {}
+    }
+    return "";
+  }
+
+  function roleOf(dmEl, el) {
+    var cyc = ["Wood", "Fire", "Earth", "Metal", "Water"];
+    var a = cyc.indexOf(dmEl), b = cyc.indexOf(el);
+    if (a < 0 || b < 0) return "support";
+    var d = (b - a + 5) % 5;
+    return ["Companion (\u6BD4\u52AB)", "Output (\u98DF\u50B7)", "Wealth (\u8CA1)", "Power (\u5B98\u6BBA)", "Resource (\u5370)"][d] || "support";
+  }
+
+  function monthText(tg, kind) {
+    try {
+      if (typeof YEAR_2027_RAW === "undefined" || !YEAR_2027_RAW || !tg) return "";
+      var raw = YEAR_2027_RAW;
+      var map = (kind === "caution") ? raw.month_caution : raw.month_good;
+      var s = map && map[tg];
+      return s ? String(s).trim() : "";
+    } catch (e) { return ""; }
+  }
+
+  function apply2027() {
+    var c = C();
+    if (!c || !c.pillars || !c.pillars.day) return;
+    var pv = null;
+    try { if (typeof preview2027 === "function") pv = preview2027; } catch (e) {}
+    if (!pv && typeof window.preview2027 === "function") pv = window.preview2027;
+    if (!pv) return;
+    var p27;
+    try { p27 = pv({ dayMaster: c.dm, dayBranch: c.pillars.day.zhi }); } catch (e) { return; }
+    if (!p27) return;
+
+    var rows = [
+      ["tool-2027-best", p27.best, "best"],
+      ["tool-2027-caution", p27.caution, "caution"]
+    ];
+    for (var i = 0; i < rows.length; i++) {
+      var box = document.getElementById(rows[i][0]);
+      var m = rows[i][1];
+      if (!box || !m) continue;
+      var line = monthWhy(m.gz, m.tg, rows[i][2]);
+      if (!line) continue;
+      var slot = box.querySelector(".fp-conv-monthwhy-real");
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.className = "fp-conv-monthwhy-real";
+        var anchor = box.querySelector(".fp-conv-mini");
+        if (anchor) box.insertBefore(slot, anchor); else box.appendChild(slot);
+      }
+      if (slot.getAttribute("data-fpdx") !== line) {
+        slot.setAttribute("data-fpdx", line);
+        slot.textContent = line;
+      }
+    }
+  }
+
+  /* ---- keep applying: the page re-renders these blocks on its own timers -- */
+  function inShareMode() {
+    try { return /(^| )fps-share-mode( |$)/.test(document.documentElement.className); } catch (e) { return false; }
+  }
+
+  var ticks = 0;
+  function tick() {
+    if (inShareMode()) return;              /* a shared link shows one card and nothing else */
+    ticks++;
+    try { applyHooks(); } catch (e) {}
+    if (ticks < 160) setTimeout(tick, 1200);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(tick, 500); });
+  } else {
+    setTimeout(tick, 500);
+  }
+  window.addEventListener("load", function () { setTimeout(tick, 400); });
+})();
+</script>
+<!-- FP28:FPSSHARE:BODY:END -->
 </body>
 
 </html>
