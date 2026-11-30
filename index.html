@@ -17,6 +17,11 @@
   /* Safety net only: if that module is blocked, the visit still counts. */
   setTimeout(function () {
     if (window.__fpGaPageView) return;
+    var h = String(location.hostname || "").toLowerCase();
+    if (h !== "fourpillarsbazi.com" && h !== "www.fourpillarsbazi.com" && window.__FP_ANALYTICS_ALLOW !== true) {
+      window.__fpGaPageView = "local";
+      return;
+    }
     window.__fpGaPageView = true;
     gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
   }, 4000);
@@ -52404,7 +52409,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   var COUNTER_API = "https://abacus.jasoncameron.dev";
   var COUNTER_NS = "fourpillarsbazi.com";
-  var KEY_TOTAL = "pageviews";
+  var KEY_TOTAL = "views";
+  var REAL_HOST = "fourpillarsbazi.com";
   var REFRESH_MS = 60000;          /* the badge refreshes itself once a minute */
 
   var MASTER_FLAG = "the_four_pillars_master";
@@ -52417,6 +52423,17 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   function ls(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  /* Only the real domain is measured: a local preview, a test page or a
+     staging copy must never reach GA4 or the public counter. (Tests can set
+     window.__FP_ANALYTICS_ALLOW before the scripts run.) */
+  function isLiveSite() {
+    if (window.__FP_ANALYTICS_ALLOW === true) return true;
+    try {
+      var h = String(window.location.hostname || "").toLowerCase();
+      return h === REAL_HOST || h === "www." + REAL_HOST;
+    } catch (e) { return false; }
   }
 
   /* The master pass: the dedicated flag the gate writes, or (for a device
@@ -52436,6 +52453,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function gtagReady() { return typeof window.gtag === "function"; }
 
   function track(name, params) {
+    if (!isLiveSite()) return false;
     if (isMaster()) return false;          /* the owner's clicks are not traffic */
     if (!gtagReady()) return false;
     try {
@@ -52446,6 +52464,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   function sendPageView() {
     if (window.__fpGaPageView) return;
+    if (!isLiveSite()) {                  /* local preview: never reaches GA4 */
+      window.__fpGaPageView = "local";
+      return;
+    }
     if (isMaster()) {                     /* mark it so the head net stays quiet */
       window.__fpGaPageView = "owner";
       return;
@@ -52500,7 +52522,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function todayKey() {
     /* the owner reads the numbers in Seoul, so "today" is a KST day */
     var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    return "d" + d.toISOString().slice(0, 10).replace(/-/g, "");
+    return "day-" + d.toISOString().slice(0, 10);
   }
 
   function fmt(n) {
@@ -52553,6 +52575,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function initCounter() {
+    if (!isLiveSite()) { hideBadge(); return; }
     if (isMaster()) {
       refreshBadge();
       startBadgeRefresh();
