@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201p";
+  var V = "20261201q";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -351,6 +351,16 @@
     if (qm) {
       var inner = d[norm(qm[2])];
       if (typeof inner === "string" && inner) return lead + qm[1] + tidy(inner) + qm[3] + trail;
+    }
+    /* a past-life title is composed at runtime as `The ${modifier} ${job}`,
+       which is too short for the template extractor — build it from the two
+       translated halves instead */
+    if (current === "ko" && key.indexOf("The ") === 0) {
+      var rest = key.slice(4);
+      for (var sp = rest.indexOf(" "); sp > 0; sp = rest.indexOf(" ", sp + 1)) {
+        var a = rest.slice(0, sp), b = rest.slice(sp + 1);
+        if (d[a] && d[b]) { bump("D\tThe " + a.slice(0, 40)); return lead + d[a] + " " + d[b] + trail; }
+      }
     }
     /* numbers inside an otherwise identical sentence: the masked index */
     if (/\d/.test(key)) {
