@@ -3631,6 +3631,22 @@ const FP_ONELINE = {
   peer: "your own ground, and terms written down before the friendship is tested."
 };
 
+const FP_WHY_STRUCT = {
+  zhengguan: "Direct Officer is one of the classical noble structures. It rewards legitimacy, order and a reputation you could hand to an auditor. In this chart authority is earned quietly, by being reliable, and it accumulates into something other people can build on.",
+  qisha: "Seven Killings is not a gentle star. Classically it governs crisis, conflict and command: the work that has to be done in the moment, by whoever is willing to do it. This chart is trusted in an emergency and under-credited in peacetime. Put Resource behind it (殺印相生) and the pressure becomes authority you can hold rather than absorb.",
+  zhengcai: "Direct Wealth is the patient version of the money structure: one channel, one ledger, decades rather than seasons. This chart is paid for consistency, and its risk is not losing money but leaving it in one place for too long.",
+  piancai: "Indirect Wealth is money in motion: several channels, quick readings of price and timing, and the odd windfall nobody else saw. This chart is a natural negotiator and a poor budgeter, which is why the rules matter more than the instinct.",
+  shangguan: "Hurting Officer is the star that sees the flaw and cannot stay quiet about it. It makes original work and difficult colleagues in equal measure, and it spends the Day Master to do both. The talent is real; the container is the work.",
+  shishen: "Eating God is the easy, generous version of output: craft, hospitality, food, art, and the kind of work that makes ordinary days better. This chart produces steadily rather than explosively, and its risk is being so pleasant that nobody pays it properly.",
+  zhengyin: "Direct Resource is the classical seal: legitimacy, teaching, care and the trust of institutions. This chart absorbs what a culture knows and becomes the person others consult. Its risk is the perpetual student — more qualification, less billing.",
+  pianyin: "Indirect Resource is the mind that learns sideways: the unusual method, the esoteric source, the diagnosis nobody else made. This chart works best alone with a problem that resists the official answer, and it protects itself with preparation.",
+  jianlu: "Established Lu is sovereignty: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
+  bijian: "Established Lu is sovereignty: the chart stands on its own ground, and the month itself supplies your own element. There is no intermediary between your effort and your reward, which is why classical readers call it the self-made structure.",
+  yangren: "Yang Blade is the structure of the competitor: intensity turned outward, nerve held under pressure, and a will that does not negotiate with fatigue. It wins contests and it fights the wrong ones.",
+  yuejie: "Monthly Rob Wealth is the structure of shared ground. Peers, siblings and partners are part of the machine, which makes this chart strong in company and exposed in contracts that were never written.",
+  jiecai: "Monthly Rob Wealth is the structure of shared ground. Peers, siblings and partners are part of the machine, which makes this chart strong in company and exposed in contracts that were never written."
+};
+
 const FP_WHY = {
   officer: "Direct Officer is one of the classical noble structures. It rewards legitimacy, order and a reputation you could hand to an auditor. When Seven Killings joins it, the pattern is Officer Confusion (官殺混雜): two kinds of authority pulling on one person, the formal mandate and the emergency command. That tension is the engine of this chart. It makes people who are decisive in a crisis and quietly tired the rest of the time.",
   wealth: "A wealth structure makes money a native language. These charts read price, margin and timing the way other people read weather. Direct Wealth (正財) compounds one channel patiently; Indirect Wealth (偏財) runs several and accepts the odd windfall. Both carry the same classical warning — 財多身弱, money outrunning the self — so this structure is judged by what it keeps, not by what it earns.",
@@ -3644,7 +3660,7 @@ const FP_MANIFEST = {
     "You keep your composure in situations that make other people loud, and you are usually the one who names the actual problem first.",
     "You take the accountability of a role long before you take its authority — and notice, often too late, that the two did not arrive together.",
     "People bring you deadlocks that need a call, not another debate—which makes you hard to replace, and costly to lean on.",
-    "You feel the pull of two authorities at once (the official mandate and the real one), and your best work happens when you choose between them on purpose."
+    "You answer to more than one authority at once (the official mandate and the real one), and your best work happens when you choose between them on purpose."
   ],
   wealth: [
     "You price things instinctively — what something is worth, what it should cost, where the margin hides.",
@@ -3690,7 +3706,8 @@ const FP_FIX = {
 
 function fpStructureWhy(C) {
   const F = fpFacts(C);
-  return FP_WHY[F.group] || FP_WHY.officer;
+  const k = (F.C && F.C.res && F.C.res.gyeok) ? F.C.res.gyeok : "";
+  return FP_WHY_STRUCT[k] || FP_WHY[F.group] || FP_WHY.officer;
 }
 function fpStructureManifest(C) {
   const F = fpFacts(C);
@@ -46020,9 +46037,19 @@ function fillDemoData() {
     function fpLanding(n, C) {
       const F = fpFacts(C);
       const g = (C.gyeokInfo && C.gyeokInfo.en) ? C.gyeokInfo.en : FPK('your structure', '제 격국');
+      /* chapter 1's closing line has to agree with the strength the chapter just proved */
+      const dmWord = ((typeof STEM_NAMES_EN !== 'undefined' && STEM_NAMES_EN[F.dm]) || F.dmEl);
+      const dmKo = F.dm + ' ' + fpElemMeta(F.dmEl).ko;
+      const ch1Landing = F.strength === 'strong'
+        ? FPK('<strong>' + F.dm + ' ' + dmWord + '</strong> carries a <strong>' + F.support + '%</strong> support line: more supply than demand. You can hold a great deal, and the risk is holding it for the wrong people. Put one thing down on purpose.',
+              '<strong>' + dmKo + '</strong>의 지원 <strong>' + F.support + '%</strong>는 수요보다 공급이 많은 명식입니다. 많은 것을 감당할 수 있고, 위험은 그것을 엉뚱한 사람을 위해 들고 있는 것입니다. 하나는 일부러 내려놓으세요.')
+        : (F.strength === 'balanced'
+          ? FPK('<strong>' + F.dm + ' ' + dmWord + '</strong> sits at <strong>' + F.support + '%</strong> support: it moves with circumstances. Steady in ordinary years, brittle in extreme ones. The terms you agree to decide more than the effort you make.',
+                '<strong>' + dmKo + '</strong>의 지원 <strong>' + F.support + '%</strong>는 상황을 따라 움직이는 명식입니다. 평범한 해에는 단단하고 극단적인 해에는 약합니다. 노력보다 합의한 조건이 한 해를 더 크게 결정합니다.')
+          : FPK('<strong>' + F.dm + ' ' + dmWord + '</strong> with a <strong>' + F.support + '%</strong> support line is not a weak person — it is a person who is outnumbered by what the chart asks. Credentials, written terms and one clear authority are how you make the numbers work for you.',
+                '<strong>' + dmKo + '</strong>에 지원 <strong>' + F.support + '%</strong>는 약한 사람이 아니라, 명식이 요구하는 양에 비해 병력이 적은 사람입니다. 자격·서면 조건·하나의 분명한 권한이 그 수를 당신 편으로 만듭니다.'));
       const L = {
-        1: [FPK('<strong>' + F.dm + ' ' + ((typeof STEM_NAMES_EN !== 'undefined' && STEM_NAMES_EN[F.dm]) || F.dmEl) + '</strong> with a <strong>' + F.support + '%</strong> support line is not a weak person — it is a person who is outnumbered by what the chart asks. Credentials, written terms and one clear authority are how you make the numbers work for you.',
-                '<strong>' + F.dm + ' ' + fpElemMeta(F.dmEl).ko + '</strong>에 지원 <strong>' + F.support + '%</strong>는 약한 사람이 아니라, 명식이 요구하는 양에 비해 병력이 적은 사람입니다. 자격·서면 조건·하나의 분명한 권한이 그 수를 당신 편으로 만듭니다.'),
+        1: [ch1Landing,
             FPK('Add one credential this year and one written agreement. That is the whole of chapter one, done properly.',
                 '올해 자격 하나, 서면 합의 하나. 1장은 그것으로 끝납니다.')],
         2: [FPK('The decade is the climate and the year is the weather. You cannot change the decade; you can decide what you carry into each year of it.',
@@ -55471,7 +55498,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 
 <!-- Multilingual layer: en (default) · ko · zh · es · ja · fr · de -->
-<script src="assets/i18n/i18n.js?v=20261203a" defer></script>
+<script src="assets/i18n/i18n.js?v=20261203b" defer></script>
 
 <!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
      in-page checkout modal; the pay buttons click them with .click(), so they

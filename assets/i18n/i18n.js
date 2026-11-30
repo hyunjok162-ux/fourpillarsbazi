@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261203a";
+  var V = "20261203b";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
