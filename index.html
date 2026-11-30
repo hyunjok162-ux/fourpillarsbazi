@@ -802,6 +802,18 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 .fp-conv-uni-row.rose .fp-conv-uni-v { color: #fecdd3; }
 .fp-conv-uni .fp-conv-teaser { margin-top: 4px; font-size: 11px; line-height: 1.55; }
 .fp-conv-uni-row.rose .fp-conv-teaser { color: #fecdd3; }
+/* the two extra hooks stay one line each so the card stays a teaser */
+.fp-conv-uni-row.gold .fp-conv-uni-k { color: #fbbf24; }
+.fp-conv-uni-row.violet .fp-conv-uni-k { color: #c4b5fd; }
+.fp-conv-uni-hook {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #fde68a;
+}
+.fp-conv-uni-row.violet .fp-conv-uni-hook { color: #ddd6fe; }
+.fp-conv-uni-row.compact { margin-top: 8px; padding-top: 8px; }
 .fp-conv-uni-blur { margin-top: 12px; max-height: 72px; }
 .fp-conv-uni-blur .fp-conv-blur { filter: blur(3.5px); opacity: 0.66; }
 .fp-conv-uni-note {
@@ -51927,6 +51939,37 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     } catch (e) { return ""; }
   }
 
+  /* the remedy element alone: "Water 水" */
+  function remedyElem() {
+    try {
+      var C = window.ACTIVE_CHART_RESULT || {};
+      var m = String(C.yongStr || "").match(/^\s*([A-Za-z]+)/);
+      if (!m) return "";
+      return m[1] + (ELEM_HANJA[m[1]] ? " " + ELEM_HANJA[m[1]] : "");
+    } catch (e) { return ""; }
+  }
+
+  /* ---- 1c. the two extra hooks: routine and timing, never the answer ----
+     Both name what is inside a chapter and stop: the element is already on
+     the page, the colour / room / hour and the exact months are not. */
+  function routineHook() {
+    var el = remedyElem();
+    return "The colour, the direction and the exact hours that make " +
+      (el || "your remedy element") + " work — plus the four-item daily routine — are locked inside Chapter 1.";
+  }
+
+  function clashHook(relation) {
+    var y = new Date().getFullYear();
+    var kinds = String(relation || "").match(/[\u6c96\u5211\u7834\u5bb3]/g) || [];
+    var seen = [], i;
+    for (i = 0; i < kinds.length; i++) if (seen.indexOf(kinds[i]) < 0) seen.push(kinds[i]);
+    var what = seen.length
+      ? "your " + seen.join(" · ") + " windows fire"
+      : "an outside branch tests your day palace";
+    return "The exact months " + what + " in " + y + " and " + (y + 1) + " — and the dates to put " +
+      "everything in writing — are marked in Chapters 2 & 6.";
+  }
+
   /* the detected branches as the friction title already spells them out */
   function relationLine() {
     var t = document.getElementById("dyn-fric-title");
@@ -51963,7 +52006,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     var relation = relationLine();
     var remedy = remedyLine();
-    var sig = circRaw.length + "|" + fricRaw.length + "|" + remedy + "|" + relation;
+    var routine = routineHook();
+    var clash = clashHook(relation);
+    var sig = circRaw.length + "|" + fricRaw.length + "|" + remedy + "|" + relation +
+      "|" + routine + "|" + clash;
     if (box.__fpSig === sig) return;
     box.__fpSig = sig;
 
@@ -51983,8 +52029,16 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         '<div class="fp-conv-uni-v">' + (relation || "No 沖 · 刑 · 破 · 害 inside your branches") + "</div>" +
         '<div class="fp-conv-teaser">' + (relation ? GATES.friction.teaser : QUIET_TEASER) + "</div>" +
       "</div>" +
+      '<div class="fp-conv-uni-row gold compact">' +
+        '<div class="fp-conv-uni-k">REMEDY ROUTINE · CHAPTER 1</div>' +
+        '<div class="fp-conv-uni-hook">' + routine + "</div>" +
+      "</div>" +
+      '<div class="fp-conv-uni-row violet compact">' +
+        '<div class="fp-conv-uni-k">CLASH TIMING · CHAPTERS 2 &amp; 6</div>' +
+        '<div class="fp-conv-uni-hook">' + clash + "</div>" +
+      "</div>" +
       '<div class="fp-conv-blurwrap fp-conv-uni-blur"><div class="fp-conv-blur" aria-hidden="true">' + blurHtml + "</div></div>" +
-      '<div class="fp-conv-uni-note">Both chapters open in the <b>US$9.99</b> 6-chapter dossier — ' +
+      '<div class="fp-conv-uni-note">All six chapters open in the <b>US$9.99</b> dossier — ' +
         '<a href="javascript:void(0)" onclick="fpConvJump(\'shelf\')">see the two options just below ↓</a></div>';
   }
 
