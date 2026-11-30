@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201d";
+  var V = "20261201e";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" },
@@ -143,8 +143,7 @@
       var lit = "";
       for (var j = 0; j < e.length - 1; j++) lit += e[j];
       if (lit.length < 8) continue;
-      var key = lit0.slice(0, Math.min(TPL_PREFIX, lit0.length)).toLowerCase();
-      if (!key) continue;
+      var key = lit0.slice(0, Math.min(TPL_PREFIX, lit0.length)).toLowerCase() || "*";
       (idx[key] || (idx[key] = [])).push({ e: e, litLen: lit.length, re: null });
     }
     for (var k in idx) idx[k].sort(function (a, b) { return b.litLen - a.litLen; });
@@ -181,7 +180,7 @@
       var hit = idx[t.slice(0, n)];
       if (hit) return hit;
     }
-    return null;
+    return idx["*"] || null;      // templates that open with a value
   }
 
   /* ---- value translation: the slotted words are usually dictionary entries */
@@ -221,6 +220,7 @@
       var m = re.exec(t);
       if (!m) continue;
       var ok = true;
+      if (!String(entry.e[0]).trim() && m[1] && m[1].length > 60) continue;
       for (var g = 1; g < m.length; g++) {
         var v = m[g];
         if (!v || v.length > 260) { ok = false; break; }
