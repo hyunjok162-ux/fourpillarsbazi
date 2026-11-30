@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201e";
+  var V = "20261201f";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" },
@@ -334,6 +334,12 @@
     var trail = /\s*$/.exec(raw)[0];
     var hit = d[key];
     if (typeof hit === "string" && hit) return lead + tidy(hit) + trail;
+    /* a quote the generator wrapped around a sentence it already had */
+    var qm = /^([\u201c\u201d"'\u2018\u2019])([\s\S]+)([\u201c\u201d"'\u2018\u2019])$/.exec(key);
+    if (qm) {
+      var inner = d[norm(qm[2])];
+      if (typeof inner === "string" && inner) return lead + qm[1] + tidy(inner) + qm[3] + trail;
+    }
     /* numbers inside an otherwise identical sentence: the masked index */
     if (/\d/.test(key)) {
       var mk = key.replace(/\d+(?:[.,]\d+)?/g, "#");
