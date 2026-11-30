@@ -1078,6 +1078,211 @@ const GYEOK_MAP = {"正官":"zhengguan","七殺":"qisha","正印":"zhengyin","�
 const TG_EN_MAP = {"比肩":"Friend","劫財":"Rob Wealth","食神":"Eating God","傷官":"Hurting Officer",
   "偏財":"Indirect Wealth","正財":"Direct Wealth","七殺":"Seven Killings","正官":"Direct Officer",
   "偏印":"Indirect Resource","正印":"Direct Resource"};
+
+/* ===== THE CAT ORACLE VOICE =================================================
+   One place for the plain-English names of the old BaZi terms, and for the
+   three-beat copy the free reading reads out (vibe / plot twist / why /
+   do-this-not-that). Nothing here calculates anything: it only names what the
+   engine already found, so the hook always matches the visitor's own chart. */
+window.FP_CAT = (function () {
+  var TG = {
+    "比肩": "your own crew", "劫財": "friendly rivalry", "食神": "easy creativity",
+    "傷官": "sharp tongue", "偏財": "side money", "正財": "steady money",
+    "七殺": "bold drive", "正官": "the rule-keeper", "偏印": "offbeat know-how",
+    "正印": "book smarts"
+  };
+  var GYEOK = {
+    "正官格": "the rule-keeper", "七殺格": "the crisis handler", "正財格": "the steady builder",
+    "偏財格": "the deal-maker", "傷官格": "the straight talker", "食神格": "the easy host",
+    "正印格": "the scholar", "偏印格": "the researcher", "建祿格": "the self-made one",
+    "陽刃格": "the competitor", "月劫格": "the competitor"
+  };
+  var GROUP = {
+    "比肩": "crew", "劫財": "crew", "食神": "output", "傷官": "output",
+    "偏財": "wealth", "正財": "wealth", "七殺": "power", "正官": "power",
+    "偏印": "resource", "正印": "resource"
+  };
+
+  function zhOf(x) {
+    var s = String(x == null ? "" : x);
+    var m = s.match(/[\u4e00-\u9fff]{1,3}/);
+    if (m) return m[0];
+    for (var k in TG) { if (TG_EN_MAP[k] === s) return k; }
+    return "";
+  }
+  function tg(x) {                    // "Seven Killings (七殺)" -> "bold drive (七殺)"
+    var zh = zhOf(x);
+    return zh && TG[zh] ? TG[zh] + " (" + zh + ")" : String(x == null ? "" : x);
+  }
+  function gyeok(x) {                 // "偏財格" -> "the deal-maker (偏財格)"
+    var zh = zhOf(x);
+    return zh && GYEOK[zh] ? GYEOK[zh] + " (" + zh + ")" : String(x == null ? "" : x);
+  }
+  /* "Water (壬·癸 Resource / 滋潤 用神)" -> "Water (壬·癸) · your reset button (用神)" */
+  function elLabel(str, kind) {
+    var s = String(str == null ? "" : str);
+    var el = (s.split(" ")[0] || "").replace(/[^A-Za-z]/g, "");
+    var par = s.match(/\(([^)/]+)/);
+    var stems = par ? par[1].trim().split(/\s+/)[0] : "";
+    var tail = (kind === "hee") ? "your backup fuel (喜神)" : "your reset button (用神)";
+    if (!el) return s;
+    return el + (/[\u4e00-\u9fff]/.test(stems) ? " (" + stems + ")" : "") + " · " + tail;
+  }
+
+  /* ---- 1. main personality: four beats, one look at the day master -------- */
+  var VIBE = {
+    "甲": "You are the tree everyone stands under: calm, rooted, and quietly carrying a weight nobody thanks you for.",
+    "乙": "You are the plant that finds the one window left open — soft to look at, impossible to stop growing toward the light.",
+    "丙": "You walk into a room and the lights come on. You are also the first one to feel drained when nobody notices.",
+    "丁": "You are a candle in a dark kitchen: warm, specific, and easy to take for granted until the power goes out.",
+    "戊": "You are the mountain in the group photo — steady, unbothered, and the reason everyone else can stand still.",
+    "己": "You are the garden soil: you make everything around you grow, and almost nobody notices the soil.",
+    "庚": "You are a clean blade — direct, decisive, and slightly scary to people who like to take their time.",
+    "辛": "You are the good cutlery: precise, polished, and aware of every scratch nobody else can see.",
+    "壬": "You are the deep ocean in a crowded room: calm on the surface, running five currents underneath.",
+    "癸": "You are the rain — quiet, everywhere, and the reason things grow without anyone realizing it was you."
+  };
+  var TWIST = {
+    "甲": "You are not as unshakeable as you look. You just never let anyone watch you decide.",
+    "乙": "You are not easygoing. You are patient — and you already know how this ends.",
+    "丙": "The confidence is real, but it runs on applause. You would never admit the tank gets empty.",
+    "丁": "You look gentle. You have never once changed your mind just because someone pushed.",
+    "戊": "You seem slow to move. You have already run every outcome and picked the one that costs least.",
+    "己": "You say yes so easily that people miss the line you quietly dug behind it.",
+    "庚": "You look fearless. What actually scares you has never been said out loud to anyone.",
+    "辛": "You look composed. The harshest critic in your life has your handwriting.",
+    "壬": "You are not cold — you just do not hand out your real feelings for free.",
+    "癸": "You seem to go with the flow. You have had the next five years planned for a while."
+  };
+  var WHY = {
+    "crew": "You learned early that space has to be negotiated, so you read competition before you read the room. It makes you generous with people and ruthless with yourself: when it gets messy you do not complain, you go quiet and outwork everyone.",
+    "output": "Your chart is built to make things and say them out loud. Under pressure you do not hide — you perform, you explain, and then you edit yourself for three days afterwards.",
+    "wealth": "Your eye goes straight to what a situation is worth. That is why you notice who is being paid, who is being used, and exactly when a deal turns.",
+    "power": "Heavy pressure around you made you sharp, observant, and hard to fool. When life gets messy you do not cry loudly — you pack your bag, change your angle, and win on your own terms.",
+    "resource": "You collect know-how the way other people collect excuses. Under pressure you go quiet, learn the system, and come back with a plan nobody can argue with."
+  };
+  var DO = {
+    "crew": "Do: Keep one thing that is yours and not shared — a project, an account, an hour.",
+    "output": "Do: Ship something small and public this week, before it is polished.",
+    "wealth": "Do: Put the number in writing before you do the favour.",
+    "power": "Do: Keep your receipts, your boundaries, and your exit plan.",
+    "resource": "Do: Ask one boring question before you commit."
+  };
+  var DONT = {
+    "crew": "Don't: Loan money to friends to prove you are fine.",
+    "output": "Don't: Send the message you drafted at 2 a.m.",
+    "wealth": "Don't: Let \"it will even out\" become the plan.",
+    "power": "Don't: Explain yourself ten times to people who already decided not to listen.",
+    "resource": "Don't: Keep researching as a way of not deciding."
+  };
+
+  function beats(dm, strongest) {
+    var g = GROUP[zhOf(strongest)] || "power";
+    return "" +
+      '<div class="cat-beat"><div class="cat-beat-k">Your Vibe</div><div class="cat-beat-v">' + (VIBE[dm] || "") + "</div></div>" +
+      '<div class="cat-beat"><div class="cat-beat-k">Your Hidden Plot Twist</div><div class="cat-beat-v">' + (TWIST[dm] || "") + "</div></div>" +
+      '<div class="cat-beat"><div class="cat-beat-k">Why You Do That</div><div class="cat-beat-v">' + WHY[g] + "</div></div>" +
+      '<div class="cat-beat"><div class="cat-beat-k">Do This, Not That</div><ul class="cat-beat-list">' +
+      "<li>" + DO[g] + "</li><li>" + DONT[g] + "</li></ul></div>";
+  }
+
+  /* ---- 2. five elements: five roommates --------------------------------- */
+  var BOSSY = {
+    "Wood": "always starting something — a project, a plan, a new version of yourself — and always one step behind your own ambition.",
+    "Fire": "performing. You come alive when someone is watching, and quietly crash on the day nobody claps.",
+    "Earth": "carrying everyone's deadlines and calling it just being responsible. You notice the load when your back hurts.",
+    "Metal": "standards. You would rather redo it yourself than watch it done wrong, and your inner critic works nights.",
+    "Water": "reading the room. You feel the mood before anyone speaks, then say nothing and carry it home."
+  };
+  var WEAPON = {
+    "Wood": "starting small and growing it — a new routine, one skill, a door you keep opening until it stays open.",
+    "Fire": "warmth and being seen — saying it out loud, letting people root for you, one brave visible move.",
+    "Earth": "routine and receipts — the same schedule every week, a written agreement, a slow build nobody can knock over.",
+    "Metal": "structure and the word no — clear rules, a checklist, a boundary you do not explain twice.",
+    "Water": "rest and reading the room — a quiet hour, a long walk, a decision made after sleeping on it."
+  };
+  var MISSING = {
+    "Wood": "a beginning. One new thing a week, before you are ready, keeps the whole chart from going stale.",
+    "Fire": "warmth that is not useful — a compliment said out loud, a plan with no purpose, an evening that is not optimized.",
+    "Earth": "rest. Meals at the same time, a body that is not just a vehicle for your to-do list.",
+    "Metal": "a finish line. Close one thing before you open the next, or the loose ends run your month.",
+    "Water": "quiet. An hour where nobody needs an answer from you — it is the recharge you kept skipping."
+  };
+
+  function roommates(dominant, domPct, yong, yongPct, weak, weakPct) {
+    var same = (dominant === yong);
+    var head = '<div class="cat-room-intro">Your chart is not a math test — it is a room full of five roommates, and one of them is talking louder than the rest right now.</div>';
+    var bossy = '<div class="cat-room"><div class="cat-room-k">The Bossy Roommate</div>' +
+      '<div class="cat-room-tag"><span>' + dominant + '</span><span data-fp-i18n-skip> · ' + domPct + "%</span></div>" +
+      '<div class="cat-room-v">' + (BOSSY[dominant] || "") + "</div></div>";
+    var weapon = '<div class="cat-room"><div class="cat-room-k">' + (same ? "Your Secret Weapon: The Same Roommate, Off Duty" : "Your Secret Weapon") + "</div>" +
+      '<div class="cat-room-tag"><span>' + yong + '</span><span data-fp-i18n-skip> · ' + yongPct + "%</span></div>" +
+      '<div class="cat-room-v">' + (WEAPON[yong] || "") + "</div></div>";
+    var miss = '<div class="cat-room"><div class="cat-room-k">' + (weak === yong ? "What You Are Missing Most: Still The Same One" : "What You Are Missing Most") + "</div>" +
+      '<div class="cat-room-tag"><span>' + weak + '</span><span data-fp-i18n-skip> · ' + weakPct + "%</span></div>" +
+      '<div class="cat-room-v">' + (MISSING[weak] || "") + "</div></div>";
+    return { head: head, bossy: bossy, weapon: weapon, missing: miss };
+  }
+
+  /* ---- 3. clashing branches, in plain English ---------------------------- */
+  var GEAR = {
+    "chong": "two parts of your life are wired to pull opposite ways, so change arrives as a switch rather than a turn",
+    "xing": "the same small friction keeps coming back from inside a system — paperwork, rules, self-criticism",
+    "selfxing": "you run the same loop on yourself twice before anyone else notices",
+    "po": "a quiet crack: plans that look settled give way at a joint halfway through",
+    "hai": "polite friction — nothing is wrong enough to mention, and that is exactly what wears you down"
+  };
+  function gears(types) {
+    var seen = {}, out = [];
+    for (var i = 0; i < types.length; i++) {
+      var k = types[i];
+      if (seen[k] || !GEAR[k]) continue;
+      seen[k] = 1;
+      out.push(GEAR[k]);
+    }
+    var html = "";
+    for (var j = 0; j < out.length; j++) html += (j ? "<br>\u2022 " : "") + out[j] + ".";
+    return html;
+  }
+
+  /* ---- 4. 2027 trailer --------------------------------------------------- */
+  var PLOT = {
+    "甲": "The idea you have been keeping in a drawer suddenly gets an audience. Say it in the room where it can be heard.",
+    "乙": "A slow thing you have been tending quietly starts taking up space — a habit, a craft, a person.",
+    "丙": "Someone in your circle starts competing for the same spotlight. What you share on purpose, you keep.",
+    "丁": "Your own year. Your energy comes back first, then the appetite to build something under your own name.",
+    "戊": "A door opens that you do not have to force: a course, a credential, a mentor who says the sentence you needed.",
+    "己": "An odd instinct turns out to be right, and it quietly changes the direction of a whole project.",
+    "庚": "The pressure you have been carrying turns into a title, a responsibility, or a formal yes.",
+    "辛": "A high-stakes moment finds you — and you are sharper under it than you expected to be.",
+    "壬": "Someone wants to commit: a contract, an offer, a relationship with fine print. Read every clause before you say yes.",
+    "癸": "Money arrives sideways — a side deal, an unexpected client, an opportunity nobody else spotted."
+  };
+  var TRAP = {
+    "甲": "Saying yes to every stage you are offered and finishing none of them. Pick one audience and stay for a year.",
+    "乙": "Comfort. A warm year is easy to spend doing the same lovely thing instead of the next one.",
+    "丙": "Splitting things on a handshake, then finding out the split was not the one you heard.",
+    "丁": "Doing everything yourself because it is your year. Ask for help before the tank empties.",
+    "戊": "Collecting credentials instead of using them. One finished course beats three started ones.",
+    "己": "Second-guessing the instinct that was right. Write it down before you talk yourself out of it.",
+    "庚": "Taking on the promotion's responsibilities before its pay, title, or hours are on paper.",
+    "辛": "Turning the pressure inward. The challenge is external; the criticism is yours alone.",
+    "壬": "Mistaking a binding agreement for a lucky break. The union is real — and so is the clause.",
+    "癸": "Easy money with a story attached. Wait seven days before you buy the story."
+  };
+  function trailer(dm) {
+    return '<div class="fp27-beat"><div class="fp27-beat-k">Plot Twist Coming Up</div>' +
+      '<div class="fp27-beat-v">' + (PLOT[dm] || "") + "</div></div>" +
+      '<div class="fp27-beat"><div class="fp27-beat-k">Biggest Trap</div>' +
+      '<div class="fp27-beat-v">' + (TRAP[dm] || "") + "</div></div>";
+  }
+
+  return {
+    tg: tg, gyeok: gyeok, elLabel: elLabel, beats: beats, roommates: roommates, gears: gears, trailer: trailer,
+    group: function (x) { return GROUP[zhOf(x)] || "power"; }
+  };
+})();
+
 const STEM_ELEMENT_MAP = {"甲":"Wood","乙":"Wood","丙":"Fire","丁":"Fire","戊":"Earth",
   "己":"Earth","庚":"Metal","辛":"Metal","壬":"Water","癸":"Water"};
 const STEM_EL = STEM_ELEMENT_MAP;
@@ -1231,7 +1436,9 @@ function updateExposedDisplay() {
   const sBox = document.getElementById('exposed-sentence-box');
   if (sBox) sBox.textContent = '"' + text + '"';
   const bBox = document.getElementById('exposed-basis-text');
-  if (bBox) bBox.textContent = yy + ' ' + CURRENT_EXPOSED_DATA.element + ' ' + CURRENT_EXPOSED_DATA.day_master + ' · ' + tg_en + ' ' + god;
+  if (bBox) bBox.innerHTML = yy + ' ' + CURRENT_EXPOSED_DATA.element + ' ' + CURRENT_EXPOSED_DATA.day_master + ' · <span>' + FP_CAT.tg(god) + '</span>';
+  const beatBox = document.getElementById('exposed-beats');
+  if (beatBox) beatBox.innerHTML = FP_CAT.beats(CURRENT_EXPOSED_DATA.day_master, god);
   
   const toggleBtn = document.getElementById('btn-expose-toggle');
   if (toggleBtn) {
@@ -1272,7 +1479,7 @@ const STAGE_NAMES_EN = {
 const DM_PROFILES = {
   "甲": {
     name: "Yang Wood (甲)",
-    title: "THE TOWERING CELESTIAL PIONEER",
+    title: "THE TOWERING PIONEER",
     element: "Wood",
     polarity: "Yang",
     nature: "Your Day Master is 甲 Yang Wood. In classical Ziping Saju, 甲 is the towering pine, the ancient giant tree reaching upward with unyielding uprightness. It represents direct vision, pioneering courage, high moral principles, and a natural instinct to protect others.",
@@ -1291,7 +1498,7 @@ const DM_PROFILES = {
   },
   "乙": {
     name: "Yin Wood (乙)",
-    title: "THE FLOWERING CELESTIAL ORCHID",
+    title: "THE FLOWERING ORCHID",
     element: "Wood",
     polarity: "Yin",
     nature: "Your Day Master is 乙 Yin Wood. In classical Ziping Saju, 乙 is the delicate wildflower, the climbing ivy, and the living vine that adapts to any landscape. It represents extraordinary resilience, tactical flexibility, artistic sensitivity, and social grace.",
@@ -1310,7 +1517,7 @@ const DM_PROFILES = {
   },
   "丙": {
     name: "Yang Fire (丙)",
-    title: "THE RADIANT SOLAR ARCHON",
+    title: "THE ROOM-LIGHTING SUN",
     element: "Fire",
     polarity: "Yang",
     nature: "Your Day Master is 丙 Yang Fire. In classical Ziping Saju, 丙 is the radiant sun illuminating the cosmos with boundless generosity. It represents infectious optimism, charisma, intellectual transparency, and a passionate heart that warms everything it touches.",
@@ -1329,7 +1536,7 @@ const DM_PROFILES = {
   },
   "丁": {
     name: "Yin Fire (丁)",
-    title: "THE SACRED GUIDING LANTERN",
+    title: "THE STEADY LANTERN",
     element: "Fire",
     polarity: "Yin",
     nature: "Your Day Master is 丁 Yin Fire. In classical Ziping Saju, 丁 is the temple candle, the hearth flame, and the lantern guiding travelers through darkness. It represents acute discernment, meticulous craftsmanship, deep philosophical insight, and spiritual devotion.",
@@ -1348,7 +1555,7 @@ const DM_PROFILES = {
   },
   "戊": {
     name: "Yang Earth (戊)",
-    title: "THE SOVEREIGN MOUNTAIN FORTRESS",
+    title: "THE UNMOVED MOUNTAIN",
     element: "Earth",
     polarity: "Yang",
     nature: "Your Day Master is 戊 Yang Earth. In classical Ziping Saju, 戊 is the majestic mountain peak, the vast plateau, and the immovable stone fortress. It represents unshakeable stability, deep patience, broad-shouldered responsibility, and immense trustworthiness.",
@@ -1367,7 +1574,7 @@ const DM_PROFILES = {
   },
   "己": {
     name: "Yin Earth (己)",
-    title: "THE FERTILE CELESTIAL GARDEN",
+    title: "THE QUIET GARDENER",
     element: "Earth",
     polarity: "Yin",
     nature: "Your Day Master is 己 Yin Earth. In classical Ziping Saju, 己 is the rich, moist garden soil that quietly nurtures all seeds into harvest. It represents deep tolerance, practical ingenuity, emotional generosity, and a gift for developing potential in others.",
@@ -1386,7 +1593,7 @@ const DM_PROFILES = {
   },
   "庚": {
     name: "Yang Metal (庚)",
-    title: "THE CELESTIAL MASTER BLADE",
+    title: "THE CLEAN BLADE",
     element: "Metal",
     polarity: "Yang",
     nature: "Your Day Master is 庚 Yang Metal. In classical Ziping Saju, 庚 is the raw iron ore, the battle sword, and the autumn frost. It represents fierce righteousness, razor-sharp decisiveness, loyalty, discipline, and the courage to sever confusion.",
@@ -1405,7 +1612,7 @@ const DM_PROFILES = {
   },
   "辛": {
     name: "Yin Metal (辛)",
-    title: "THE SACRED POLISHED DIAMOND",
+    title: "THE POLISHED DIAMOND",
     element: "Metal",
     polarity: "Yin",
     nature: "Your Day Master is 辛 Yin Metal. In classical Ziping Saju, 辛 is the rare gemstone, the refined gold coin, and the exquisite pearl. It represents elegance, aesthetic brilliance, discerning taste, earned prestige, and an innate desire for excellence.",
@@ -1424,7 +1631,7 @@ const DM_PROFILES = {
   },
   "壬": {
     name: "Yang Water (壬)",
-    title: "THE NOBLE OCEANIC OFFICER",
+    title: "THE DEEP OCEAN",
     element: "Water",
     polarity: "Yang",
     nature: "Your Day Master is 壬 Yang Water. In classical Ziping Saju, 壬 is the great ocean and the mighty river that cuts through continents. It represents expansive strategic thinking, immense wisdom, adaptive agility, and a mind that sees entire systems at once.",
@@ -1443,7 +1650,7 @@ const DM_PROFILES = {
   },
   "癸": {
     name: "Yin Water (癸)",
-    title: "THE MYSTIC SHADOW ORACLE",
+    title: "THE MIDNIGHT RAIN",
     element: "Water",
     polarity: "Yin",
     nature: "Your Day Master is 癸 Yin Water. In classical Ziping Saju, 癸 is the gentle spring rain, the morning mist, and the quiet dewdrop. It represents deep intuition, psychological empathy, subtle penetration, and profound spiritual perceptiveness.",
@@ -1590,10 +1797,11 @@ function renderFrictionCard(P, noTime) {
     if (clashBranch) {
       watch = "The one window to keep an eye on is the " + clashBranch + " (" + (BR_EN[clashBranch] || "") + ") month and year, roughly " + (BR_MONTH_RANGE[clashBranch] || "") + ", when an outside branch forms a clash with your Day palace.";
     }
-    titleEl.innerHTML = "<span>🕊️</span> No Clash, Punishment or Break Inside Your Four Branches & Steady-Use Guidance";
-    bodyEl.innerHTML = "<strong>What your chart shows:</strong> Your branches (" + zs.join(" · ") + ") form no 沖 (clash), 刑 (punishment), 破 (break) or 害 (harm) among themselves. Internally, the chart is coherent: the pressure you feel comes from timing and circumstance rather than from your own structure fighting itself.<br>" +
-      (R.harmonies.length ? "• <strong>Active harmonies:</strong> " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " — these are alliance channels. Use them on purpose for partnerships, hiring and long-term commitments.<br>" : "") +
+    titleEl.innerHTML = "<span>🕊️</span> No Clashing Gears — Your Branches Actually Agree & What To Do About It";
+    bodyEl.innerHTML = "<strong>Where it catches on you:</strong> nowhere — your own branches agree with each other. The pressure you feel comes from timing, not from your structure fighting itself." +
       "<!--FP_CUT-->" +
+      "Your branches (" + zs.join(" · ") + ") carry no 沖 · 刑 · 破 · 害 between them.<br>" +
+      (R.harmonies.length ? "• <strong>Active harmonies:</strong> " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " — these are alliance channels. Use them on purpose for partnerships, hiring and long-term commitments.<br>" : "") +
       "• <strong>How it shows up:</strong> fewer abrupt reversals in your own plans; the risk shifts outward, to other people's timing and external deadlines.<br>" +
       "• <strong>Actionable defense:</strong> Keep the disciplines that a quiet chart still needs: written agreements, one calendar for work and family, and a monthly review of commitments you did not choose. " + watch;
     return;
@@ -1611,7 +1819,7 @@ function renderFrictionCard(P, noTime) {
   });
   const parts = clusters.map(c => c.za + c.zb + " " + c.types.map(t => t.hanja).join("·"));
   if (R.triple) parts.push(R.triple + " 三刑");
-  titleEl.innerHTML = "<span>⚔️</span> " + parts.join(" · ") + " & Strategic Defense";
+  titleEl.innerHTML = "<span>⚔️</span> <span>Where Your Gears Grind</span> — " + parts.join(" · ") + " &amp; What To Do About It";
 
   // Body lines, grouped by relation
   let lines = "";
@@ -1636,8 +1844,7 @@ function renderFrictionCard(P, noTime) {
     : "";
 
   bodyEl.innerHTML =
-    "<strong>What your four branches show:</strong> " + kinds.join(" · ") + " detected among " + R.pos.map(p => p[1]).join(" · ") + ". " +
-    "<!--FP_CUT-->" +
+    "<strong>Where it catches on you:</strong> " + FP_CAT.gears(R.hits.map(h => h.type)) + "<!--FP_CUT-->" +
     (R.harmonies.length ? "It is not all friction — " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " also holds the chart together, so the friction has somewhere to resolve.<br>" : "") +
     "<br><strong>Where it shows up in daily reality:</strong><br>" + lines +
     "<strong>Actionable defense:</strong> Treat friction as a design problem, not a personal failure. Write it down, name the owner of each obligation, and put a review date on it. " + watch +
@@ -1955,11 +2162,11 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   const elArchTitle = document.getElementById('dyn-arch-title');
   const elArchSub = document.getElementById('dyn-arch-sub');
   if (elArchTitle) elArchTitle.innerText = dmProfile.title;
-  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · ${gyeokInfo.en} (${gyeokInfo.hanja}) · Strongest Ten God: <strong>${TG_EN_MAP[res.strongest]||res.strongest}</strong>`;
+  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · ${FP_CAT.gyeok(gyeokInfo.hanja)} · your loudest signal: <strong>${FP_CAT.tg(res.strongest)}</strong>`;
 
   // 4. Update Analytical Metadata Grid (4 boxes)
   // Box 1: Core Structure
-  setHtml('dyn-meta-structure', `${gyeokInfo.en} (${gyeokInfo.hanja})`);
+  setHtml('dyn-meta-structure', `${FP_CAT.gyeok(gyeokInfo.hanja)}`);
 
   // Box 2: Elemental Constitution (신강·신약 판정 with 경계 구간 Boundary Zone)
   const dmElem = STEM_ELEMENT_MAP[dm] || "Water";
@@ -1970,27 +2177,27 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   // Check Threshold Boundary Zone (기준선 50% ± 10% -> 40% ~ 60%)
   if (supportPct >= 40 && supportPct <= 55) {
     if (dm === "癸") {
-      constStr = "Balanced, leaning Delicate (中和偏弱 · 殺劫相抵)";
+      constStr = "Balanced, leaning quiet (中和偏弱)";
     } else if (supportPct >= 48) {
-      constStr = "Balanced, leaning Strong (中和偏強 · 依勢而立)";
+      constStr = "Balanced, leaning strong (中和偏強)";
     } else {
-      constStr = "Balanced, leaning Delicate (中和偏弱 · 靜態平衡)";
+      constStr = "Balanced, leaning quiet (中和偏弱)";
     }
   } else if (supportPct > 55) {
-    constStr = "Strong Day Master (身強 · 內在韌性)";
+    constStr = "Strong engine, refills fast (身強)";
   } else {
     // Under 40%: Delicate
-    if (dm === "壬") constStr = "Weak under Heavy Officer (身弱 · 官殺混雜)";
-    else if (dm === "甲") constStr = "Delicate with Heavy Wealth (身弱 · 財多身弱)";
-    else if (dm === "丙") constStr = "Dynamic Expressive Fire (身弱 · 傷官泄秀)";
-    else if (dm === "乙") constStr = "Flexible Reed under Summer Earth (身弱 · 柔木待潤)";
-    else if (dm === "丁") constStr = "Radiant Lantern in Summer (身弱 · 泄氣過甚)";
-    else if (dm === "庚" || dm === "辛") constStr = "Refined Metal by Summer Fire (身弱 · 殺印相生)";
-    else constStr = "Delicate Constitution (身弱 · 依勢生發)";
+    if (dm === "壬") constStr = "Low fuel under pressure (身弱)";
+    else if (dm === "甲") constStr = "Low fuel, big appetite for output (身弱)";
+    else if (dm === "丙") constStr = "Bright, burning fast (身弱)";
+    else if (dm === "乙") constStr = "Flexible reed in dry heat (身弱)";
+    else if (dm === "丁") constStr = "A lantern in the heat (身弱)";
+    else if (dm === "庚" || dm === "辛") constStr = "Metal being tempered (身弱)";
+    else constStr = "Light constitution (身弱)";
   }
   const jqToday = ec.getLunar().getJieQi();
   if (jqToday) {
-    const altMonthNote = (jqToday === "立秋") ? " · 己未월일 수도 있음" : "";
+    const altMonthNote = (jqToday === "立秋") ? " · the month may still be 己未" : "";
     constStr += ` <span style="display:inline-block; margin-left:6px; font-size:10px; color:#fbbf24; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); border-radius:4px; padding:1px 5px;">⚠️ 節氣當日 (${jqToday} 境界${altMonthNote})</span>`;
   }
   setHtml('dyn-meta-const', constStr);
@@ -2092,8 +2299,8 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   window.ACTIVE_CHART_RESULT.heeStr     = heeStr;
   window.ACTIVE_CHART_RESULT.supportPct = supportPct;
   window.ACTIVE_CHART_RESULT.yongNote   = yongNote;
-  setHtml('dyn-meta-yong', yongStr);
-  setHtml('dyn-meta-hee', heeStr);
+  setHtml('dyn-meta-yong', FP_CAT.elLabel(yongStr, 'yong'));
+  setHtml('dyn-meta-hee', FP_CAT.elLabel(heeStr, 'hee'));
 
   // 5. Update All 4 Pillars Table Cells (stems, branches, 12 life stages)
   const pSub = document.querySelector('.pillar-table')?.previousElementSibling?.querySelector('span');
@@ -2121,31 +2328,31 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     const dmIdx = ELEM_CYCLE.indexOf(dmElem);
     const tgIdx = ELEM_CYCLE.indexOf(targetElem);
     const diff = (tgIdx - dmIdx + 5) % 5;
-    if (diff === 0) return "Companion · Day Master Core Independence (比劫)";
-    if (diff === 1) return "Output · Creative Innovation & Action (食傷)";
-    if (diff === 2) return "Wealth · Compensation & Commercial Yield (財星)";
-    if (diff === 3) return "Power · Institutional Duty & Demands (官殺)";
-    if (diff === 4) return "Resource · Academic Credentials & Seals (印星)";
+    if (diff === 0) return "your own crew (比劫)";
+    if (diff === 1) return "what you make and say (食傷)";
+    if (diff === 2) return "money you can hold (財星)";
+    if (diff === 3) return "rules and pressure (官殺)";
+    if (diff === 4) return "support and know-how (印星)";
     return "Element";
   };
 
-  setHtml('bar-earth-label', `Earth (${getElemTG("Earth")})`);
+  setHtml('bar-earth-label', `<span>Earth</span> <span>${getElemTG("Earth")}</span>`);
   setHtml('bar-earth-txt', `${elemPcts.Earth}% (${elemScores.Earth.toFixed(1)} pts)`);
   document.getElementById('bar-earth-fill')?.setAttribute('style', `width: ${elemPcts.Earth}%; background: var(--gold);`);
 
-  setHtml('bar-water-label', `Water (${getElemTG("Water")})`);
+  setHtml('bar-water-label', `<span>Water</span> <span>${getElemTG("Water")}</span>`);
   setHtml('bar-water-txt', `${elemPcts.Water}% (${elemScores.Water.toFixed(1)} pts)`);
   document.getElementById('bar-water-fill')?.setAttribute('style', `width: ${elemPcts.Water}%; background: var(--cyan);`);
 
-  setHtml('bar-metal-label', `Metal (${getElemTG("Metal")})`);
+  setHtml('bar-metal-label', `<span>Metal</span> <span>${getElemTG("Metal")}</span>`);
   setHtml('bar-metal-txt', `${elemPcts.Metal}% (${elemScores.Metal.toFixed(1)} pts)`);
   document.getElementById('bar-metal-fill')?.setAttribute('style', `width: ${elemPcts.Metal}%; background: #e2e8f0;`);
 
-  setHtml('bar-fire-label', `Fire (${getElemTG("Fire")})`);
+  setHtml('bar-fire-label', `<span>Fire</span> <span>${getElemTG("Fire")}</span>`);
   setHtml('bar-fire-txt', `${elemPcts.Fire}% (${elemScores.Fire.toFixed(1)} pts)`);
   document.getElementById('bar-fire-fill')?.setAttribute('style', `width: ${elemPcts.Fire}%; background: #f87171;`);
 
-  setHtml('bar-wood-label', `Wood (${getElemTG("Wood")})`);
+  setHtml('bar-wood-label', `<span>Wood</span> <span>${getElemTG("Wood")}</span>`);
   setHtml('bar-wood-txt', `${elemPcts.Wood}% (${elemScores.Wood.toFixed(1)} pts)`);
   document.getElementById('bar-wood-fill')?.setAttribute('style', `width: ${elemPcts.Wood}%; background: #4ade80;`);
 
@@ -2158,9 +2365,9 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     const getElemBadge = (elName, colorVar, colorCode) => {
       const pct = elemPcts[elName];
       if (elName === yongElem) {
-        return `<span style="color: #fff; background: rgba(245, 158, 11, 0.35); border: 1px solid var(--gold); padding: 3px 8px; border-radius: 6px; font-weight: 900; box-shadow: 0 0 10px rgba(245,158,11,0.35);">${elName} (${pct}% · Remedy 用神)</span>`;
+        return `<span style="color: #fff; background: rgba(245, 158, 11, 0.35); border: 1px solid var(--gold); padding: 3px 8px; border-radius: 6px; font-weight: 900; box-shadow: 0 0 10px rgba(245,158,11,0.35);">${elName} (${pct}% · reset 用神)</span>`;
       } else if (elName === heeElem) {
-        return `<span style="color: ${colorCode}; background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan); padding: 2px 6px; border-radius: 6px; font-weight: 800;">${elName} (${pct}% · Support 喜神)</span>`;
+        return `<span style="color: ${colorCode}; background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan); padding: 2px 6px; border-radius: 6px; font-weight: 800;">${elName} (${pct}% · backup 喜神)</span>`;
       } else {
         return `<span style="color: ${colorCode}; font-weight: 600;">${elName} (${pct}%)</span>`;
       }
@@ -2196,19 +2403,15 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
       "月劫格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and sovereign victory.",
       "陽刃格": "channeling unyielding competitive drive and high-stakes willpower into collective mobilization and sovereign victory."
     };
-    const gyeokKey = gyeokInfo.hanja || "";
-    const circResolution = structureCirculationMap[gyeokKey] || "balancing intense worldly demands into credentialed authority and inner equilibrium.";
-
-    // Sort 5 elements to find the most dominant element
+    // The five elements read as five roommates: who is loudest, what rescues
+    // you, and what you keep forgetting to refill.
     const sortedElems = Object.entries(elemPcts).sort((a, b) => b[1] - a[1]);
     const dominantElem = sortedElems[0][0];
     const dominantPct = sortedElems[0][1];
-    let seasonalNote = "";
-    if (dm === "丁" && P.month.zhi === "未") {
-      seasonalNote = " (Selected under <em>Qiong Tong Bao Jian</em> Summer Seasonal Adjustment / 窮通寶鑑 氣候調候 기준)";
-    }
-
-    circDescEl.innerHTML = `<strong>The Classical Five-Elements Circulation (${gyeokInfo.hanja}):</strong> Day Master <strong>${dm} (${dmProfile.name})</strong> in your <strong>${P.month.zhi}</strong> month — and <strong>${yongStr}</strong> is the element that turns that into support.<!--FP_CUT--> ${dominantElem} is the chart's heaviest force at ${dominantPct}%. The work this medicine does: ${circResolution} Supported by <strong>${heeElemName} (${elemPcts[heeElemName]||0}%)</strong>${seasonalNote}.`;
+    const weakElem = sortedElems[sortedElems.length - 1][0];
+    const weakPct = sortedElems[sortedElems.length - 1][1];
+    const room = FP_CAT.roommates(dominantElem, dominantPct, yongElemName, (elemPcts[yongElemName] || 0), weakElem, weakPct);
+    circDescEl.innerHTML = room.head + room.bossy + "<!--FP_CUT-->" + room.weapon + room.missing;
   }
 
   // Friction Card Update — dynamic 沖 · 刑 · 破 · 害 detection over the four branches
@@ -2252,7 +2455,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
             <div class="dc-age">${sYear}–${eYear} · Ages ${sAge}–${eAge}${isCurrent ? ' (CURRENT)' : ''}</div>
             <div class="dc-title">${gz} ${elemName}</div>
             <span class="dc-badge ${idx < 2 ? 'db-green' : (isCurrent ? 'db-gold' : 'db-purple')}">
-              ${isCurrent ? '⭐ Active Decadal Epoch' : tgLabel}
+              ${isCurrent ? '⭐ Active Decadal Epoch' : (window.FP_CAT ? FP_CAT.tg(tgLabel) : tgLabel)}
             </span>
           </div>
         `;
@@ -3396,10 +3599,10 @@ function getDynamicChapters() {
   const ch1Body = `
     <div class="master-chapter">
       <div class="mc-num"></div>
-      <div class="mc-title">Introduction & Sovereign Overview</div>
+      <div class="mc-title">Introduction & Your Chart at a Glance</div>
       <div class="mc-body">
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
-          <strong>A note before we begin:</strong> Saju describes tendencies, constitutional elemental balance, and cosmic timing, not a fixed fate. Read this personal grimoire as an architectural map of how your soul and mind are built. What you build with this map is sovereignly yours.
+          <strong>A note before we begin:</strong> Saju describes tendencies, elemental balance and timing — not a fixed fate. Read this as a map of how you are built. What you build with it is yours.
         </p>
       </div>
     </div>
@@ -4011,7 +4214,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <!-- Mystical Sorcery Cat Oracle Hero Header -->
     <header style="text-align: center; padding: 12px 4px 6px;">
       <div class="master-badge" style="background: linear-gradient(90deg, rgba(168,85,247,0.25), rgba(255,215,0,0.25)); border: 1.5px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 800; padding: 6px 18px; border-radius: 30px; letter-spacing: 2px; box-shadow: 0 0 25px rgba(168,85,247,0.35);">
-        🔮 ANCIENT CELESTIAL SORCERY · THE CAT ORACLE
+        🔮 THE CAT ORACLE · YOUR CHART, IN PLAIN ENGLISH
       </div>
       
       <h1 style="font-size: 29px; font-weight: 900; letter-spacing: -0.5px; margin-top: 10px; background: linear-gradient(135deg, #ffffff 15%, #ffd700 55%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(192,132,252,0.3);">
@@ -4019,7 +4222,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       </h1>
 
       <div style="font-size: 13.5px; font-weight: 700; color: #e9d5ff; margin-top: 4px; letter-spacing: 0.5px;">
-        Command the Five Cosmic Elements · Unveil Your Sovereign Destiny
+        Five elements. One chart. The parts of you nobody else sees.
       </div>
 
       <!-- Mystical Cat Sorceress Visual Artwork -->
@@ -4482,27 +4685,27 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <!-- Awaiting Calculation Guidance Card -->
     <div class="card" id="dashboard-box" style="display: none;">
       <div class="archetype-banner">
-        <div class="arch-tag">✨ CLASSICAL ARCHETYPE EVALUATION</div>
-        <div class="arch-title" id="dyn-arch-title">THE NOBLE OCEANIC OFFICER</div>
+        <div class="arch-tag">✨ YOUR CORE ARCHETYPE</div>
+        <div class="arch-title" id="dyn-arch-title">THE DEEP OCEAN</div>
         <div class="arch-sub" id="dyn-arch-sub">Yang Water (壬) · Direct Officer Structure (正官格) · Officer Confusion (官殺混雜)</div>
       </div>
 
       <!-- Engine 8-Module Analytical Metadata Grid -->
       <div class="analysis-meta-grid">
         <div class="meta-card">
-          <div class="mc-head">Core Structure</div>
+          <div class="mc-head">Your Core Pattern</div>
           <div class="mc-val" id="dyn-meta-structure" style="color: var(--gold);">Direct Officer Structure (正官格)</div>
         </div>
         <div class="meta-card">
-          <div class="mc-head">Elemental Constitution</div>
+          <div class="mc-head">How Much Fuel You Have</div>
           <div class="mc-val" id="dyn-meta-const" style="color: var(--cyan);">Weak under Heavy Officer (身弱 官殺混雜)</div>
         </div>
         <div class="meta-card">
-          <div class="mc-head">Vital Remedy Element</div>
+          <div class="mc-head">Your Secret Weapon</div>
           <div class="mc-val" id="dyn-meta-yong" style="color: #fff;">Metal (庚·辛 Resource / 殺印相生 用神)</div>
         </div>
         <div class="meta-card">
-          <div class="mc-head">Supportive Element</div>
+          <div class="mc-head">Your Backup Fuel</div>
           <div class="mc-val" id="dyn-meta-hee" style="color: var(--cyan);">Water (壬·癸 Companion / 喜神)</div>
         </div>
       </div>
@@ -4546,11 +4749,11 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <!-- 5 Elements Weighted Power Scores -->
       <div class="elements-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
-          <h4 style="font-size: 12.5px; color: var(--gold);">5-Elements Weighted Energy Distribution</h4>
-          <span style="font-size: 10.5px; color: var(--muted);" id="dyn-elem-total">Total: 100% Normalized</span>
+          <h4 style="font-size: 14px; color: var(--gold);">Who's Running the Show Inside You?</h4>
+          <span style="font-size: 10.5px; color: var(--muted);" id="dyn-elem-total">Five roommates, 100% of you</span>
         </div>
 
-        <p style="font-size: 10px; color: #64748b; line-height: 1.55; margin: 0 0 10px;">These percentages are the engine's elemental weight scores — how strongly each of the five elements is represented in your chart. They are not probabilities of any event.</p>
+        <p style="font-size: 10.5px; color: #94a3b8; line-height: 1.55; margin: 0 0 10px;">Five elements share your chart the way five roommates share a flat. These are weight scores, not probabilities of any event — but they do tell you who has been talking loudest.</p>
         <div class="elem-row">
           <div class="elem-info">
             <span id="bar-earth-label" style="color: var(--gold);">Earth (Power · Institutional Duty & Demands)</span>
@@ -4595,7 +4798,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <!-- Alchemical Five-Elements Circulation Loop -->
       <div class="circulation-card">
         <div class="circ-title">
-          <span>🔄</span> Five Elements Alchemical Circulation Loop
+          <span>🔄</span> Who's Running the Show Inside You?
         </div>
         <div class="circ-chain" id="dyn-circ-chain">
           <span style="color: var(--gold);">Earth (53%)</span>
@@ -4639,15 +4842,15 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
         <!-- Unified Celestial Grimoire & Dossier with Sanctum Visual -->
     <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
-      <div class="bundle-tag" style="background: linear-gradient(90deg, #9333ea, #eab308); color: #fff; font-weight: 900; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(234,179,8,0.4);">👑 IN-DEPTH 6-CHAPTER CLASSICAL DOSSIER</div>
+      <div class="bundle-tag" style="background: linear-gradient(90deg, #9333ea, #eab308); color: #fff; font-weight: 900; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(234,179,8,0.4);">👑 YOUR 6-CHAPTER DEEP DIVE</div>
       
       <!-- Sacred Sanctum & Astrolabe Visual Banner -->
       <div style="margin: 14px 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,215,0,0.35); box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
         <img src="./assets/img_02.jpg" alt="Sacred Astrolabe Sanctum" style="width: 100%; height: auto; display: block;">
       </div>
 
-      <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Sovereign Grimoire: In-Depth 6-Chapter Sovereign Dossier</h3>
-      <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">An exhaustive personal cosmic book covering all 6 deep chapters in a full 10-page edition: Core Destiny & Five Elements, 10-Year Decades, Career & Wealth Preservation, Love & Spouse Palace, Health Longevity, and 365-Day Auspicious Calendar.</p>
+      <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Cat Oracle Dossier: Your 6-Chapter Deep Dive</h3>
+      <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">Your whole chart in one 10-page read: who you are and what you are made of, your ten-year cycles, career and money, love and the spouse palace, health, and a 365-day calendar of good days.</p>
       
       <!-- Free sample: one strip of the 365-day calendar -->
       <div id="fp-sample-box" style="margin: 14px 0 4px; background: rgba(0,0,0,0.4); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 12px 11px; text-align: left;">
@@ -4715,10 +4918,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
             <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
             <span style="font-size: 10.5px; color: #86efac;">FREE TEASER</span>
           </div>
-          <h3 style="font-size: 17px; color: #fff; margin: 0;">📜 2027 Fire Goat (丁未) Preview</h3>
+          <h3 style="font-size: 17px; color: #fff; margin: 0;">🎬 2027 Trailer: Fire Goat Energy (丁未)</h3>
         </div>
       </div>
-      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">2027 brings Yin Fire over Summer Earth (丁未). See how this climate meets your Day Master, which month is yours, and which one to watch — free. The other ten months and the print-ready dossier are US$2.99.</p>
+      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">Picture the heat turned up and the volume with it: 2027 is Yin Fire over summer Earth (丁未) — fast sparks, loud opportunities, and a few months where hiding in the corner stops working. Your theme and your two key months are free. The rest of the year is in the dossier.</p>
       
       <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
         <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
@@ -4732,9 +4935,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
       <div id="res-tool-4" style="display: none;">
         <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your 2027 Cosmic Key Themes:</div>
+          <div style="font-size: 12px; font-weight: 800; color: #4ade80;">Your trailer in one line:</div>
           <div id="tool-2027-theme" style="font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px;">Awaiting Birth Date Calibration</div>
           <div id="tool-2027-desc" style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">Personalized 2027 annual guidance will appear here based on your Day Master and Day Branch.</div>
+          <div id="tool-2027-beats" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
           <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 222, 128, 0.2); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;">
             <div id="tool-2027-best" style="color: #cbd5e1;">🌟 <strong>Best Month:</strong> Calibrating...</div>
             <div id="tool-2027-caution" style="color: #cbd5e1;">⚠️ <strong>Watch Out:</strong> Calibrating...</div>
@@ -4743,7 +4947,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
         <!-- The free 3-page PDF download is retired: the web teaser above is the
              free taste, and the single US$2.99 CTA below is the only way deeper. -->
-        <div class="fp-conv-teaser" style="text-align: center; color: #86efac; font-size: 11.5px;">Your theme and the two months are free. The other ten months — and what to do in each one — are in the dossier.</div>
+        <div class="fp-conv-teaser" style="text-align: center; color: #86efac; font-size: 11.5px;">Cliffhanger: the exact months where your luck spikes — and the ones where you guard your wallet — are waiting inside your full 2027 forecast.</div>
 
 <!-- FP27:UNLOCK:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
@@ -4839,6 +5043,22 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </button>
       </div>
 
+      <style id="fp-cat-voice-css">
+        .cat-beat{margin-bottom:12px;}
+        .cat-beat-k{font-size:10.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#f59e0b;margin-bottom:3px;}
+        .cat-beat-v{font-size:13px;line-height:1.62;color:#e2e8f0;}
+        .cat-beat-list{margin:5px 0 0;padding-left:16px;}
+        .cat-beat-list li{font-size:12.5px;line-height:1.55;color:#cbd5e1;margin-bottom:4px;}
+        .cat-room{margin-bottom:10px;}
+        .cat-room-k{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#f59e0b;}
+        .cat-room-tag{font-size:11px;font-weight:700;color:#94a3b8;margin:2px 0 3px;}
+        .cat-room-v{font-size:12.5px;line-height:1.6;color:#e2e8f0;}
+        .cat-room-intro{font-size:12.5px;line-height:1.6;color:#cbd5e1;margin-bottom:10px;font-style:italic;}
+        .fp27-beat{background:rgba(0,0,0,0.28);border-left:2px solid #4ade80;border-radius:6px;padding:7px 9px;}
+        .fp27-beat-k{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#4ade80;}
+        .fp27-beat-v{font-size:11.5px;line-height:1.5;color:#e2e8f0;margin-top:2px;}
+      </style>
+
       <!-- TOOL 1: YOUR SAJU EXPOSES YOU -->
       <div class="card" id="free-tool-exposed" data-tool="exposed" style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; padding: 22px; margin-bottom: 24px;">
         <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
@@ -4876,9 +5096,12 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
             </div>
             
             <div style="display: inline-block; padding: 6px 14px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 20px; font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.5px;">
-              <span id="exposed-basis-text">Yang Water 壬 · Seven Killings 七殺</span>
+              <span id="exposed-basis-text">Yang Water 壬 · bold drive (七殺)</span>
             </div>
           </div>
+
+          <!-- THE CAT ORACLE'S FOUR BEATS: filled from this visitor's own chart -->
+          <div id="exposed-beats" style="background: rgba(0,0,0,0.28); border: 1px solid rgba(245,158,11,0.28); border-radius: 14px; padding: 16px 15px; margin-bottom: 16px; text-align: left;"></div>
 
           <!-- VIRAL SHARING SUITE -->
           <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
@@ -12105,7 +12328,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -15077,7 +15300,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -21455,7 +21678,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -24823,7 +25046,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -30940,7 +31163,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -34519,7 +34742,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -37871,7 +38094,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -40841,7 +41064,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -44043,7 +44266,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       }
     },
     "narratives": {
-      "arch_title": "THE NOBLE OCEANIC OFFICER",
+      "arch_title": "THE DEEP OCEAN",
       "arch_sub": "Yang Water (壬) · Direct Officer Structure (正官格) · <strong>Officer Confusion (官殺混雜)</strong>",
       "const_str": "Weak under Heavy Officer (身弱 · 官殺混雜 · 殺印相生)",
       "yong_str": "Metal (庚·辛 Resource / 殺印相生 用神)",
@@ -44635,7 +44858,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           const dynArchTitle = document.getElementById('dyn-arch-title');
           if (dynArchTitle && window.ACTIVE_CHART_RESULT) {
             const p = (typeof DM_PROFILES !== 'undefined') ? DM_PROFILES[window.ACTIVE_CHART_RESULT.dm] : null;
-            dynArchTitle.innerText = p ? p.title : `${uname.toUpperCase()}'S CELESTIAL BLUEPRINT`;
+            dynArchTitle.innerText = p ? p.title : `${uname.toUpperCase()}'S BLUEPRINT`;
           }
         }
       }, 250);
@@ -52347,9 +52570,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var txt = String((t && t.innerText) || "");
     if (!txt) return "";
     txt = txt.replace(/^[^0-9A-Za-z\u4e00-\u9fff]+/, "");
-    var cutAt = txt.indexOf("& Strategic Defense");
+    if (txt.indexOf("No Clashing Gears") >= 0) return "";
+    var cutAt = txt.indexOf("& What To Do About It");
     if (cutAt >= 0) txt = txt.slice(0, cutAt);
-    if (txt.indexOf("No Clash") >= 0) return "";
+    var dash = txt.indexOf("— ");
+    if (dash >= 0) txt = txt.slice(dash + 2);
+    if (txt.indexOf("No Clashing Gears") >= 0) return "";
     return txt.replace(/[\s&]+$/, "").trim();
   }
 
@@ -52393,13 +52619,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     box.innerHTML =
       '<div class="fp-conv-uni-tag"><span>🔒 YOUR READING</span><em>6 CHAPTERS LOCKED</em></div>' +
       '<div class="fp-conv-uni-row">' +
-        '<div class="fp-conv-uni-k">REMEDY ELEMENT · 用神</div>' +
+        '<div class="fp-conv-uni-k">YOUR SECRET WEAPON · 用神</div>' +
         '<div class="fp-conv-uni-v">' + (remedy || "Your remedy element") + "</div>" +
         (rDx ? '<div class="fp-conv-uni-dx">' + rDx + "</div>" : "") +
         '<div class="fp-conv-uni-hook">' + rHook + "</div>" +
       "</div>" +
       '<div class="fp-conv-uni-row rose">' +
-        '<div class="fp-conv-uni-k">FOUR BRANCHES · 沖 刑 破 害</div>' +
+        '<div class="fp-conv-uni-k">WHERE YOUR GEARS GRIND · 沖 刑 破 害</div>' +
         '<div class="fp-conv-uni-v">' + (relation || "No 沖 · 刑 · 破 · 害 inside your branches") + "</div>" +
         (bDx ? '<div class="fp-conv-uni-dx">' + bDx + "</div>" : "") +
         '<div class="fp-conv-uni-hook">' + bHook + "</div>" +
@@ -52509,8 +52735,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var elBest = document.getElementById("tool-2027-best");
       var elCaution = document.getElementById("tool-2027-caution");
 
-      if (theme) theme.innerHTML = (dm2027.keywords || ["Focus", "Strategy"]).join(" · ") + " (" + dm2027.ten_god + ")";
+      var catTg = function (x) { return (window.FP_CAT && FP_CAT.tg) ? FP_CAT.tg(x) : tg(x); };
+      if (theme) theme.innerHTML = (dm2027.keywords || ["Focus", "Strategy"]).join(" · ") + " <span>— " + catTg(dm2027.ten_god) + "</span>";
       if (desc) desc.innerHTML = String(dm2027.text || "").trim();
+      var beatsEl = document.getElementById("tool-2027-beats");
+      if (beatsEl && window.FP_CAT) beatsEl.innerHTML = FP_CAT.trailer(dm);
 
       var lockedLine = function (what) {
         return '<div class="fp-conv-mini">🔒 <span class="fp-conv-mini-blur">' + what + "</span></div>";
@@ -52518,13 +52747,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
       if (elBest) {
         var bestDesc = YEAR_2027_RAW.month_good[p27.best.tg] || "High cosmic affinity and auspicious timing.";
-        elBest.innerHTML = "🌟 <strong>Best Month:</strong> " + p27.best.dates + " (" + p27.best.gz + " · " + tg(p27.best.tg) + ")" +
+        elBest.innerHTML = "🌟 <strong>Best Month:</strong> " + p27.best.dates + " (" + p27.best.gz + " · " + catTg(p27.best.tg) + ")" +
           (unlocked ? '<div class="fp-conv-monthwhy">' + bestDesc + "</div>"
                     : lockedLine("Why this month is yours, and the one move to make"));
       }
       if (elCaution) {
         var cautionDesc = YEAR_2027_RAW.month_caution[p27.caution.tg] || "Exercise caution and avoid impulsive commitments.";
-        elCaution.innerHTML = "⚠️ <strong>Watch Out:</strong> " + p27.caution.dates + " (" + p27.caution.gz + " · " + tg(p27.caution.tg) + ")" +
+        elCaution.innerHTML = "⚠️ <strong>Watch Out:</strong> " + p27.caution.dates + " (" + p27.caution.gz + " · " + catTg(p27.caution.tg) + ")" +
           (unlocked ? '<div class="fp-conv-monthwhy">' + cautionDesc + "</div>"
                     : lockedLine("What goes wrong in this month, and what to postpone"));
       }
@@ -54724,7 +54953,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 
 <!-- Multilingual layer: en (default) · ko · zh · es · ja · fr · de -->
-<script src="assets/i18n/i18n.js?v=20261201x" defer></script>
+<script src="assets/i18n/i18n.js?v=20261201y" defer></script>
 
 <!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
      in-page checkout modal; the pay buttons click them with .click(), so they
