@@ -50740,15 +50740,22 @@ function fpuxApplyBirth(rec) {
 function fpuxRevealChart() {
   var y = fpuxFieldValue("byear"), m = fpuxFieldValue("bmonth"), d = fpuxFieldValue("bday");
   if (!y || !m || !d) return false;
-  var noTime = fpuxChecked("no-time");
 
   try { if (typeof updateSolarTime === "function") updateSolarTime(); } catch (e) {}
 
-  /* updateSolarTime reads the 4-pillar flag from an id this page never had
-     ('no-time-check'), so recompute here to keep a saved "time unknown" chart
-     a three-pillar chart instead of inventing an hour. */
-  if (noTime && typeof runSajuFreeCalculations === "function") {
-    try { runSajuFreeCalculations(y, m, d, 12, 0, true); } catch (e) {}
+  /* compute exactly the way the Reveal button does (triggerScan reads the true
+     solar clock back out of the page), so the chart that comes back is the
+     same one the visitor saw before they left */
+  var solH = 12, solM = 0;
+  var solEl = fpuxEl("solar-display");
+  var solTxt = solEl ? solEl.innerText : "";
+  if (solTxt && solTxt.indexOf(":") >= 0 && solTxt.indexOf("--") < 0) {
+    var parts = solTxt.split(":");
+    solH = parseInt(parts[0], 10) || 12;
+    solM = parseInt(parts[1], 10) || 0;
+  }
+  if (typeof runSajuFreeCalculations === "function") {
+    try { runSajuFreeCalculations(y, m, d, solH, solM, false); } catch (e) {}
   }
 
   var dash = fpuxEl("dashboard-box");
