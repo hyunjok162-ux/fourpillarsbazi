@@ -627,11 +627,20 @@
 .fpv-teaser { font-size: 12px; line-height: 1.65; color: #fecdd3; margin: 11px 0 6px; font-style: italic; }
 .fpv-teaser-cta { font-size: 10px; font-weight: 800; color: #fbbf24; }
 
+/* the two green flags are names only in the free part */
+.fpv-free-green-line { font-size: 11.5px; line-height: 1.6; color: #d1fae5; background: rgba(16, 185, 129, 0.08); border-left: 2px solid #34d399; border-radius: 0 8px 8px 0; padding: 8px 10px; }
+.fpv-free-green-line b { color: #6ee7b7; font-weight: 900; }
+
+/* LOCKED INSIGHT — the sentences that make the click worth it, blurred */
+.fpv-insight-rows { text-align: left; margin: 2px 0 12px; display: flex; flex-direction: column; gap: 9px; }
+.fpv-insight-row b { display: block; font-size: 10.5px; font-weight: 900; color: #fda4af; letter-spacing: 0.2px; margin-bottom: 2px; }
+.fpv-insight-blur { display: block; font-size: 10.5px; line-height: 1.55; color: #e2e8f0; filter: blur(4.5px); user-select: none; -webkit-user-select: none; pointer-events: none; }
+
 /* gate: blurred real content + lock overlay */
 .fpv-gate { position: relative; margin-top: 14px; border-radius: 13px; overflow: hidden; }
-.fpv-gate-body { filter: blur(5px); opacity: 0.9; pointer-events: none; user-select: none; max-height: 430px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.25) 100%); mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.25) 100%); }
+.fpv-gate-body { filter: blur(5px); opacity: 0; pointer-events: none; user-select: none; max-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, #000 30%, rgba(0,0,0,0.25) 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, #000 30%, rgba(0,0,0,0.25) 100%); }
 .fpv-gate.is-unlocked .fpv-gate-body { filter: none; opacity: 1; pointer-events: auto; user-select: text; max-height: none; overflow: visible; }
-.fpv-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px 10px; background: linear-gradient(180deg, rgba(8, 11, 24, 0.15) 0%, rgba(8, 11, 24, 0.75) 40%, rgba(8, 11, 24, 0.92) 100%); }
+.fpv-veil { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 10px 12px; background: linear-gradient(180deg, rgba(8, 11, 24, 0.72) 0%, rgba(8, 11, 24, 0.93) 30%, rgba(8, 11, 24, 0.97) 100%); }
 .fpv-veil-card { width: 100%; max-width: 330px; margin-top: 0; background: linear-gradient(160deg, #191126, #0b0f1d); border: 1.5px solid rgba(251, 113, 133, 0.5); border-radius: 16px; padding: 16px 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7); text-align: center; }
 .fpv-veil-lock { font-size: 24px; }
 .fpv-veil-k { font-size: 8.5px; font-weight: 900; letter-spacing: 1.2px; color: #fda4af; margin-top: 3px; }
@@ -707,6 +716,221 @@
 
 </style>
 <!-- FP27:FPVSTYLES:END -->
+<!-- FP27:FPCONVCSS:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<style id="fpconv-styles">
+/* ==========================================================================
+   CONVERSION GATES — the free taste stops one or two lines short of the
+   answer, and what is withheld is blurred behind a lock badge.
+   Every rule here is written for the 390px phone column first.
+   ========================================================================== */
+
+/* --- 1. the cut: one hook line, then the blurred remainder ---------------- */
+.fp-conv-teaser {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  font-weight: 800;
+  color: #fde68a;
+}
+.fp-conv-blurwrap {
+  position: relative;
+  margin-top: 8px;
+  max-height: 68px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.fp-conv-blur {
+  filter: blur(2.4px);
+  opacity: 0.68;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.fp-conv-blurwrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(15, 20, 36, 0) 0%, rgba(15, 20, 36, 0.22) 60%, rgba(15, 20, 36, 0.8) 100%);
+}
+
+/* --- 2. the lock badge and its button ------------------------------------ */
+.fp-conv-lock {
+  margin-top: 12px;
+  padding: 13px 12px 12px;
+  border: 1px dashed rgba(245, 158, 11, 0.55);
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(245, 158, 11, 0.12), rgba(15, 20, 36, 0.65));
+  text-align: center;
+}
+.fp-conv-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: var(--gold);
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 20px;
+  padding: 4px 12px;
+  line-height: 1.4;
+}
+.fp-conv-lock-t {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.35;
+  margin: 9px 0 4px;
+}
+.fp-conv-lock-s {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+.fp-conv-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  font-weight: 900;
+  font-family: inherit;
+  color: #1c1200;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+}
+
+/* --- 3. the one-line hooks at the bottom of the two viral cards ---------- */
+.fp-conv-hook {
+  margin-top: 16px;
+  padding: 13px 13px 12px;
+  border-radius: 14px;
+  text-align: center;
+  background: linear-gradient(150deg, rgba(245, 158, 11, 0.15), rgba(15, 20, 36, 0.55));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+.fp-conv-hook.violet {
+  background: linear-gradient(150deg, rgba(168, 85, 247, 0.18), rgba(15, 20, 36, 0.55));
+  border-color: rgba(168, 85, 247, 0.5);
+}
+.fp-conv-hook-q {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #fff;
+  margin-bottom: 9px;
+}
+.fp-conv-hook.violet .fp-conv-hook-q { color: #f3e8ff; }
+.fp-conv-hook-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  font-weight: 900;
+  font-family: inherit;
+  color: #1c1200;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.fp-conv-hook.violet .fp-conv-hook-btn {
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+}
+
+/* a short gold pulse on the section a hook jumps to */
+.fp-conv-flash {
+  animation: fpConvFlash 1.8s ease-out 1;
+}
+@keyframes fpConvFlash {
+  0%, 100% { box-shadow: none; }
+  20%, 60% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.7); }
+}
+
+/* --- 4. the 2027 month teaser: name open, the "why" locked -------------- */
+.fp-conv-monthwhy {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #86efac;
+  margin-top: 3px;
+}
+.fp-conv-mini {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #fca5a5;
+  margin-top: 3px;
+}
+.fp-conv-mini-blur {
+  filter: blur(3.5px);
+  opacity: 0.55;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- 5. the two paid offers as one side-by-side comparison -------------- */
+.fp-conv-compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.fp-conv-col { min-width: 0; }
+.fp-conv-colhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 24px;
+}
+.fp-conv-colhead b {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: #fff;
+}
+.fp-conv-col.best .fp-conv-colhead b { color: var(--gold-light); }
+.fp-conv-colhead span {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.fp-conv-col.best .fp-conv-colhead span {
+  color: #1c1200;
+  background: var(--gold);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+@media (min-width: 900px) {
+  /* the site is a 440px phone column; the comparison is the one place that
+     widens on a desk, so both offers can be read in one look */
+  .fp-conv-breakout {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(980px, calc(100vw - 48px));
+  }
+  .fp-conv-compare {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .fp-conv-compare .bundle-pricing .price-now { font-size: 26px; }
+  .fp-conv-breakout .paid-shelf-head { margin-bottom: 14px; }
+  .fp-conv-breakout .paid-shelf-head h3 { font-size: 15px; }
+}
+
+</style>
+<!-- FP27:FPCONVCSS:END -->
 
   <!-- ZERO-SERVER LUNAR SAJU ENGINE (IN HEAD) -->
   <script>
@@ -1255,6 +1479,7 @@ function renderFrictionCard(P, noTime) {
     titleEl.innerHTML = "<span>🕊️</span> No Clash, Punishment or Break Inside Your Four Branches & Steady-Use Guidance";
     bodyEl.innerHTML = "<strong>What your chart shows:</strong> Your branches (" + zs.join(" · ") + ") form no 沖 (clash), 刑 (punishment), 破 (break) or 害 (harm) among themselves. Internally, the chart is coherent: the pressure you feel comes from timing and circumstance rather than from your own structure fighting itself.<br>" +
       (R.harmonies.length ? "• <strong>Active harmonies:</strong> " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " — these are alliance channels. Use them on purpose for partnerships, hiring and long-term commitments.<br>" : "") +
+      "<!--FP_CUT-->" +
       "• <strong>How it shows up:</strong> fewer abrupt reversals in your own plans; the risk shifts outward, to other people's timing and external deadlines.<br>" +
       "• <strong>Actionable defense:</strong> Keep the disciplines that a quiet chart still needs: written agreements, one calendar for work and family, and a monthly review of commitments you did not choose. " + watch;
     return;
@@ -1298,6 +1523,7 @@ function renderFrictionCard(P, noTime) {
 
   bodyEl.innerHTML =
     "<strong>What your four branches show:</strong> " + kinds.join(" · ") + " detected among " + R.pos.map(p => p[1]).join(" · ") + ". " +
+    "<!--FP_CUT-->" +
     (R.harmonies.length ? "It is not all friction — " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " also holds the chart together, so the friction has somewhere to resolve.<br>" : "") +
     "<br><strong>Where it shows up in daily reality:</strong><br>" + lines +
     "<strong>Actionable defense:</strong> Treat friction as a design problem, not a personal failure. Write it down, name the owner of each obligation, and put a review date on it. " + watch +
@@ -1868,7 +2094,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
       seasonalNote = " (Selected under <em>Qiong Tong Bao Jian</em> Summer Seasonal Adjustment / 窮通寶鑑 氣候調候 기준)";
     }
 
-    circDescEl.innerHTML = `<strong>The Classical Five-Elements Circulation (${gyeokInfo.hanja}):</strong> Your chart centers on Day Master <strong>${dm} (${dmProfile.name})</strong>, born in Month Branch <strong>${P.month.zhi}</strong>, where <strong>${dominantElem}</strong> is the most prominent elemental force (${dominantPct}%). <strong>${yongStr}</strong> serves as your core harmonizing medicine${seasonalNote}, ${circResolution} Supported by <strong>${heeElemName} (${elemPcts[heeElemName]||0}%)</strong>.`;
+    circDescEl.innerHTML = `<strong>The Classical Five-Elements Circulation (${gyeokInfo.hanja}):</strong> Day Master <strong>${dm} (${dmProfile.name})</strong> in your <strong>${P.month.zhi}</strong> month — and <strong>${yongStr}</strong> is the element that turns that into support.<!--FP_CUT--> ${dominantElem} is the chart's heaviest force at ${dominantPct}%. The work this medicine does: ${circResolution} Supported by <strong>${heeElemName} (${elemPcts[heeElemName]||0}%)</strong>${seasonalNote}.`;
   }
 
   // Friction Card Update — dynamic 沖 · 刑 · 破 · 害 detection over the four branches
@@ -1958,27 +2184,10 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   // Tool 3: Match
   if (typeof checkCompatibilityMatch === "function") checkCompatibilityMatch();
 
-  // Tool 4: 2027
+  // Tool 4: 2027 — the theme and the two month names are free; the "why" is
+  // locked in fpconv.js until the US$2.99 dossier is owned.
   try {
-    const p27 = preview2027(res);
-    const dm2027 = YEAR_2027_RAW.day_master[dm] || YEAR_2027_RAW.day_master["壬"];
-    const themeKeywords = (dm2027.keywords || ["Focus", "Strategy"]).join(" · ");
-    const themeHeader = `${themeKeywords} (${dm2027.ten_god})`;
-    const themeText = dm2027.text.trim();
-
-    setHtml('tool-2027-theme', themeHeader);
-    setHtml('tool-2027-desc', themeText);
-
-    const elBest = document.getElementById('tool-2027-best');
-    const elCaution = document.getElementById('tool-2027-caution');
-    if (elBest) {
-      const bestDesc = YEAR_2027_RAW.month_good[p27.best.tg] || "High cosmic affinity and auspicious timing.";
-      elBest.innerHTML = `🌟 <strong>Best Month:</strong> ${p27.best.dates} (${p27.best.gz} · ${TG_EN_MAP[p27.best.tg] || p27.best.tg})<div style="font-size: 11px; color: #86efac; margin-top: 2px;">${bestDesc}</div>`;
-    }
-    if (elCaution) {
-      const cautionDesc = YEAR_2027_RAW.month_caution[p27.caution.tg] || "Exercise caution and avoid impulsive commitments.";
-      elCaution.innerHTML = `⚠️ <strong>Watch Out:</strong> ${p27.caution.dates} (${p27.caution.gz} · ${TG_EN_MAP[p27.caution.tg] || p27.caution.tg})<div style="font-size: 11px; color: #fca5a5; margin-top: 2px;">${cautionDesc}</div>`;
-    }
+    if (typeof fpConvRefresh2027 === 'function') fpConvRefresh2027();
   } catch(e27) {
     console.error("Error in Tool 4:", e27);
   }
@@ -3495,6 +3704,8 @@ function fpMasterRefreshUI() {
   try {
     if (typeof fpvApplyGate === "function") { fpvApplyGate("love"); fpvApplyGate("wealth"); }
   } catch (e) {}
+  try { if (typeof fpConvApply === "function") fpConvApply(); } catch (e) {}
+  try { if (typeof fpConvRefresh2027 === "function") fpConvRefresh2027(); } catch (e) {}
 }
 
 /* Locking must not leave an open report on screen. */
@@ -3984,7 +4195,7 @@ window.addEventListener("hashchange", fpMasterRun);
       <li>13-page print-ready PDF</li>
     </ul>
     <button type="button" class="pt-btn pt-btn-green" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button>
-    <div class="pt-note">Includes the free 3-page preview once your chart is revealed</div>
+    <div class="pt-note">Includes the free 2027 teaser once your chart is revealed</div>
   </div>
 
   <div class="paid-top-foot">🔒 Secure Gumroad checkout · your birth details stay on this device</div>
@@ -4158,7 +4369,7 @@ window.addEventListener("hashchange", fpMasterRun);
           <span class="circ-arrow">➔</span>
           <span style="color: #f87171;">Fire (10%)</span>
         </div>
-        <div class="circ-desc" id="dyn-circ-desc">
+        <div class="circ-desc" id="dyn-circ-desc" data-fp-gate="circulation">
           <strong>The Classical Transmutation Principle (殺印相生):</strong> You were born in the summer Goat month 未 with intense Earth weight on Day Master 壬 (Yang Water). <strong>Metal (金 · 印星)</strong> acts as the essential medicine: it absorbs heavy administrative pressure through formal credentials, licenses, and written boundaries, generating crystal clear Water support for your leadership.
         </div>
       </div>
@@ -4168,18 +4379,24 @@ window.addEventListener("hashchange", fpMasterRun);
         <div class="fric-title" id="dyn-fric-title">
           <span>⚔️</span> Goat-Dog Clash & Friction (未戌 刑·破) & Strategic Defense
         </div>
-        <div class="fric-body" id="dyn-fric-body">
+        <div class="fric-body" id="dyn-fric-body" data-fp-gate="friction">
           <strong>How It Manifests in Daily Reality:</strong> The structural friction between Month Branch (未 Goat) and Day Branch (戌 Dog) creates internal perfectionism, unexpected complications in contracts or partnerships, and administrative delays.<br>
           • <strong>Actionable Defense:</strong> Never rely on verbal agreements or informal understandings. Enforce written, line-by-line documentation. Treat administrative audits as protective mechanisms that filter out unreliable partners.
         </div>
       </div>
 
       <!-- 10-Year Daewun Timeline Scrollbar -->
-      <div id="paid-shelf" class="paid-shelf">
+      <div id="paid-shelf" class="paid-shelf fp-conv-breakout">
         <div class="paid-shelf-head">
           <h3>🔓 Unlock the full reading</h3>
           <span>One-time · no subscription</span>
         </div>
+
+        <!-- THE TWO PAID OFFERS, SIDE BY SIDE — $9.99 lifetime first, then
+             $2.99 for 2027 alone. Stacked on a phone, two columns on a desk. -->
+        <div class="fp-conv-compare" id="fp-conv-compare">
+        <div class="fp-conv-col best" id="fp-conv-col-lifetime">
+          <div class="fp-conv-colhead"><b>$9.99 · LIFETIME DOSSIER</b><span>BEST VALUE</span></div>
 
         <!-- Unified Celestial Grimoire & Dossier with Sanctum Visual -->
     <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
@@ -4240,6 +4457,11 @@ window.addEventListener("hashchange", fpMasterRun);
 
 
 
+        </div><!-- /fp-conv-col-lifetime -->
+
+        <div class="fp-conv-col" id="fp-conv-col-2027">
+          <div class="fp-conv-colhead"><b>$2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
+
     <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
     <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
       <div class="pt-hero pt-hero-shelf pt-hero-2027">
@@ -4252,12 +4474,12 @@ window.addEventListener("hashchange", fpMasterRun);
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
             <span style="background: rgba(74, 222, 128, 0.15); color: #4ade80; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.3);">2027 PREVIEW</span>
-            <span style="font-size: 10.5px; color: #86efac;">3-Page PDF</span>
+            <span style="font-size: 10.5px; color: #86efac;">FREE TEASER</span>
           </div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">📜 2027 Fire Goat (丁未) Preview</h3>
         </div>
       </div>
-      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">2027 brings Yin Fire over Summer Earth (丁未). See how this cosmic climate interacts with your Day Master and download the complete 3-page guide instantly.</p>
+      <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">2027 brings Yin Fire over Summer Earth (丁未). See how this climate meets your Day Master, which month is yours, and which one to watch — free. The other ten months and the print-ready dossier are US$2.99.</p>
       
       <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
         <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
@@ -4265,7 +4487,7 @@ window.addEventListener("hashchange", fpMasterRun);
         </div>
         <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
         <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
-          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 forecast & instant 3-page PDF guide.
+          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 theme, your best month and the month to watch.
         </div>
       </div>
 
@@ -4280,11 +4502,9 @@ window.addEventListener("hashchange", fpMasterRun);
           </div>
         </div>
 
-        <div style="text-align: center;">
-          <button onclick="download2027PdfInstant()" style="width: 100%; background: linear-gradient(135deg, #16a34a, #15803d); border: none; color: #fff; font-weight: 800; font-size: 13px; padding: 12px 18px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
-            <span>📥</span> <span>Instant Download 3-Page 2027 PDF Guide</span>
-          </button>
-        </div>
+        <!-- The free 3-page PDF download is retired: the web teaser above is the
+             free taste, and the single US$2.99 CTA below is the only way deeper. -->
+        <div class="fp-conv-teaser" style="text-align: center; color: #86efac; font-size: 11.5px;">Your theme and the two months are free. The other ten months — and what to do in each one — are in the dossier.</div>
 
 <!-- FP27:UNLOCK:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
@@ -4295,14 +4515,13 @@ window.addEventListener("hashchange", fpMasterRun);
     <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
     <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
   </div>
-  <div class="fp27-unlock-title">The three free pages are the hook. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
+  <div class="fp27-unlock-title">Your 2027 theme and the two month names are free. The dossier is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
   <div class="fp27-compare">
     <div class="fp27-compare-col">
-      <div class="fp27-compare-k">FREE · 3-PAGE PREVIEW</div>
+      <div class="fp27-compare-k">FREE · 2027 TEASER</div>
       <ul>
         <li>Your 2027 theme</li>
-        <li>Best month &amp; caution month</li>
-        <li>3-page PDF guide</li>
+        <li>Best month &amp; caution month (names only)</li>
         <li>No card needed</li>
       </ul>
     </div>
@@ -4319,7 +4538,7 @@ window.addEventListener("hashchange", fpMasterRun);
       </ul>
     </div>
   </div>
-  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full Forecast — <span class="fp27-price">US$2.99</span></button>
+  <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full 13-Page PDF &amp; 12-Month Calendar — <span class="fp27-price">US$2.99</span></button>
   <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · a license key arrives on your receipt</div>
   <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
 </div>
@@ -4343,6 +4562,8 @@ window.addEventListener("hashchange", fpMasterRun);
         </div>
       </div>
     </div>
+        </div><!-- /fp-conv-col-2027 -->
+        </div><!-- /fp-conv-compare -->
 
       </div>
 
@@ -4471,6 +4692,12 @@ window.addEventListener("hashchange", fpMasterRun);
               🔄 Reveal Secondary Saju Trait
             </button>
           </div>
+
+          <!-- conversion hook: the free card ends with one line that leads on -->
+          <div class="fp-conv-hook" id="exposed-hook">
+            <div class="fp-conv-hook-q" id="exposed-hook-q">Your chart's blind spot has a price in 2027 — which month charges it, and which one pays you?</div>
+            <button type="button" class="fp-conv-hook-btn" onclick="fpConvJump('2027')">Check My 2027 Risk Months ($2.99)</button>
+          </div>
         </div><!-- /res-tool-1 -->
       </div><!-- /free-tool-exposed -->
 
@@ -4562,6 +4789,12 @@ window.addEventListener("hashchange", fpMasterRun);
             <button type="button" onclick="openTool('exposed')" class="btn" style="width: 100%; justify-content: center; background: rgba(245, 158, 11, 0.15); border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; padding: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
               🔮 Back to Saju Exposes You ➔
             </button>
+          </div>
+
+          <!-- conversion hook: the free card ends with one line that leads on -->
+          <div class="fp-conv-hook violet" id="pastlife-hook">
+            <div class="fp-conv-hook-q" id="pastlife-hook-q">This unfinished lesson has a due date — and it lands inside your next luck cycle.</div>
+            <button type="button" class="fp-conv-hook-btn" onclick="fpConvJump('dossier')">Open 6-Chapter Full Dossier ($9.99)</button>
           </div>
         </div><!-- /res-tool-2 -->
         </div><!-- /free-tool-pastlife -->
@@ -4792,7 +5025,7 @@ window.addEventListener("hashchange", fpMasterRun);
   <div id="love-pending" class="fpv-pending">
     <div class="fpv-pending-ico">💘</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
-    <div class="fpv-pending-s">Reveal your chart to see your love archetype, your two green flags and the pattern behind the blur.</div>
+    <div class="fpv-pending-s">Reveal your chart to see your love archetype, your green flags and the one pattern behind the blur.</div>
   </div>
 
   <div id="love-live" style="display: none;">
@@ -4804,7 +5037,6 @@ window.addEventListener("hashchange", fpMasterRun);
       <div class="fpv-gauges" id="love-gauges"></div>
       <div class="fpv-free-green" id="love-free-green"></div>
       <p class="fpv-teaser" id="love-teaser"></p>
-      <div class="fpv-teaser-cta">🔒 Six sections are hidden below — scroll to see what is behind the blur.</div>
     </div>
     <div id="love-gate-host"></div>
     <div id="love-upsell" style="display:none;"></div>
@@ -4838,7 +5070,6 @@ window.addEventListener("hashchange", fpMasterRun);
       <div class="fpv-chips" id="wealth-chips"></div>
       <div class="fpv-gauges" id="wealth-gauges"></div>
       <p class="fpv-teaser" id="wealth-teaser"></p>
-      <div class="fpv-teaser-cta">🔒 Six sections are hidden below — scroll to see what is behind the blur.</div>
     </div>
     <div id="wealth-gate-host"></div>
     <div id="wealth-upsell" style="display:none;"></div>
@@ -47923,7 +48154,18 @@ function fpvLoveReport() {
   return {
     tool: "love", x: x, archetype: archetype, greens: greens, reds: reds, partners: partners,
     gauges: [{ k: "Love magnetism", v: magnetism, tone: "good" }, { k: "Repetition risk", v: risk, tone: "bad" }, { k: "Commitment readiness", v: readiness, tone: "mid" }],
-    freeGreen: greens.slice(0, 2), teaser: "Your charm draws people in fast — but one hidden blind spot keeps repeating the same heartbreak, and it is written in your " + x.dayZhi + " spouse palace.",
+    freeGreen: greens.slice(0, 2),
+    // One-line cliffhanger, bound to this visitor's own letters: the spouse
+    // palace, the branch it clashes with, and the name of the pattern.
+    teaser: (function () {
+      const hits = (x.dayClash || []).concat(x.dayPunish || []);
+      const kind = (x.dayClash || []).length ? "沖 clash" : "刑 punishment";
+      const name = reds[0] ? reds[0].title : "The Repeating Storm";
+      return ((hits.length
+        ? "Your " + x.dayZhi + " spouse palace is already in a " + kind + " with " + fpvList(hits) + " — and that is exactly where "
+        : "Your " + x.dayZhi + " spouse palace is where ")
+        + "\u201c" + name + "\u201d keeps repeating the same heartbreak.");
+    })(),
     spouseStarLine: spouseStarLine, sections: sections, timing: timing,
     generated: new Date()
   };
@@ -48289,7 +48531,10 @@ function fpvWealthReport() {
     tool: "wealth", x: x, type: type, channels: channels, leaks: leaks,
     gauges: [{ k: "Earning power", v: earning, tone: "good" }, { k: "Retention", v: retention, tone: retention >= 55 ? "mid" : "bad" }, { k: "Leverage", v: leverage, tone: "mid" }],
     axes: axes, direct: Math.round(direct), timing: timing,
-    teaser: "Your chart shows strong earning potential — but one specific money leak quietly drains your momentum, and it is " + leaks[0].title.toLowerCase() + ".",
+    // One-line cliffhanger bound to the day master, the wealth element and the
+    // first real leak this chart carries.
+    teaser: "Your " + x.dm + " day master earns through " + x.wealthEl + " — and \u201c" + (leaks[0] ? leaks[0].title : "The Generous Leak")
+      + "\u201d is what quietly drains it before the month is over.",
     oneLine: type.short, sections: sections, generated: new Date()
   };
 }
@@ -48474,21 +48719,56 @@ function fpvReportWords(R) {
   return parts.join(" ").split(/\s+/).filter(Boolean).length;
 }
 
+/* The locked insight: three sentences built from this visitor's own letters,
+   blurred but legible in shape, under one lock CTA. */
+function fpvInsightRows(tool, R) {
+  const x = R.x || {};
+  const t = (R.timing && R.timing.items && R.timing.items[0]) ? R.timing.items[0] : null;
+  const gz = (t && t.title && t.title.indexOf("·") >= 0) ? t.title.split("·").pop().trim() : "";
+  if (tool === "love") {
+    const hits = (x.dayClash || []).concat(x.dayPunish || []);
+    const kind = (x.dayClash || []).length ? "沖 clash" : "刑 punishment";
+    return [
+      { k: "Your True Compatibility Element",
+        v: "not " + (x.offEl || "the draining element") + " — that drains your " + (x.dm || "") + " " + (x.dmEn || "")
+          + " energy — but " + (x.yong || "your remedy element") + ", the element that refills you, and the kind of person who actually carries it." },
+      { k: "Red-Flag Warning",
+        v: (hits.length
+          ? "the " + fpvList(hits) + " " + kind + " on your " + (x.dayZhi || "day") + " spouse palace: "
+          : "the " + (x.dayZhi || "day") + " spouse-palace trap: ")
+          + "it repeats the same fight until you spot this one early sign." },
+      { k: "2027 Love & Turning Point",
+        v: (gz ? gz + " is the month 2027 first meets your " + (x.dayZhi || "day") + " spouse palace" : "one month of 2027 meets your " + (x.dayZhi || "day") + " spouse palace")
+          + " — meeting and committing are two different months, and the clash months are where it gets misread." }
+    ];
+  }
+  const leaks = R.leaks || [];
+  return [
+    { k: "The Exact Wealth Leak",
+      v: "why money slips away through \u201c" + (leaks[0] ? leaks[0].title : "The Generous Leak") + "\u201d — the exact hand-off, the month it happens, and how to seal it with your " + (x.yong || "remedy") + " remedy." },
+    { k: "Your 2027 Money Window",
+      v: (gz ? gz + " opens your one clean 60-day window" : "one clean 60-day window opens in 2027")
+        + " for signing, pricing and collecting — and the months right after it that undo the gain." }
+  ];
+}
+
 function fpvGateHtml(tool, R) {
   const isLove = tool === "love";
-  const titles = R.sections.map(function (s) { return s.title; });
   const words = fpvReportWords(R);
+  const rows = fpvInsightRows(tool, R);
   return '<div class="fpv-gate" id="' + tool + '-gate">' +
     '<div class="fpv-gate-body" id="' + tool + '-gate-body">' + R.sections.map(function (s) { return fpvSectionHtml(s, tool); }).join("") + "</div>" +
     '<div class="fpv-veil" id="' + tool + '-veil"><div class="fpv-veil-card">' +
     '<div class="fpv-veil-lock">🔒</div>' +
-    '<div class="fpv-veil-k">' + (isLove ? "THE FULL LOVE READING" : "THE FULL WEALTH READING") + "</div>" +
-    '<div class="fpv-veil-t">' + R.sections.length + " sections · " + (words >= 1000 ? (words / 1000).toFixed(1) + "k" : words) + " words · 3-page PDF</div>" +
-    '<ul class="fpv-veil-list">' + titles.slice(0, 5).map(function (t) { return "<li>" + fpvEsc(t) + "</li>"; }).join("") + "<li>+ printable summary</li></ul>" +
+    '<div class="fpv-veil-k">LOCKED INSIGHT' + (isLove ? " · LOVE" : " · WEALTH") + "</div>" +
+    '<div class="fpv-insight-rows">' + rows.map(function (r) {
+      return '<div class="fpv-insight-row"><b>' + fpvEsc(r.k) + '</b><span class="fpv-insight-blur">' + fpvEsc(r.v) + "</span></div>";
+    }).join("") + "</div>" +
     '<button type="button" class="fpv-btn gold" onclick="' + (isLove ? "fpvStartCheckout('love')" : "fpvStartCheckout('wealth')") + '">' +
-    (isLove ? "Unlock Full Love Reading — " : "Unlock Full Wealth DNA — ") + '<span class="fpv-price">' + PRICE_199_LABEL + "</span></button>" +
+    (isLove ? "Unlock My Love Pattern &amp; Red Flags" : "Reveal My Wealth Leak &amp; 2027 Money Windows") +
+    ' → <span class="fpv-price">' + PRICE_199_LABEL + "</span></button>" +
     '<button type="button" class="fpv-link" onclick="fpvOpenRestore(\'' + tool + '\')">Already bought it? Restore ' + (isLove ? "Love" : "Wealth") + " Access</button>" +
-    '<div class="fpv-veil-foot">One-time · secure Gumroad checkout · license key by email</div>' +
+    '<div class="fpv-veil-foot">One-time · ' + R.sections.length + " sections · " + (words >= 1000 ? (words / 1000).toFixed(1) + "k" : words) + " words · 3-page PDF · license key by email</div>" +
     "</div></div></div>";
 }
 
@@ -48518,9 +48798,11 @@ function fpvRenderLove() {
   const x = R.x;
   fpvSetText("love-arch", R.archetype.title);
   fpvSetText("love-arch-line", R.archetype.line);
-  fpvSet("love-free-green", R.freeGreen.map(function (g) {
-    return '<div class="fpv-free-flag"><span>💚</span><div><b>' + fpvEsc(g.title) + "</b><p>" + fpvEsc(fpvShort(g.body, 2)) + "</p></div></div>";
-  }).join(""));
+  // Only the names of the two green flags stay free; the paragraphs that explain
+  // them are inside the locked reading below.
+  fpvSet("love-free-green", R.freeGreen.length
+    ? '<div class="fpv-free-green-line">💚 <b>Your green flags:</b> ' + R.freeGreen.map(function (g) { return fpvEsc(g.title); }).join(" · ") + "</div>"
+    : "");
   fpvSetText("love-teaser", R.teaser);
   fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
   fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">day pillar ' + fpvEsc(x.dayGz) + ' · spouse palace</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
@@ -51494,6 +51776,262 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPUXTOOL:END -->
+<!-- FP27:FPCONV:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="fpconv-engine">
+/* ===== CONVERSION GATES — generated from saju_work/src ===== */
+/* ==========================================================================
+   CONVERSION GATES  ·  the free taste ends on the hook, not on the answer
+   --------------------------------------------------------------------------
+   1. The circulation card (the 用神 remedy) and the 沖·刑·破 friction card are
+      generated with a <!--FP_CUT--> marker where the free copy stops. For a
+      visitor those tails are blurred behind a 🔒 lock badge that leads to the
+      US$9.99 dossier. A master pass or a paid $9.99 reader sees everything,
+      with no blur at all.
+   2. The 2027 card keeps the theme, the best month and the watch-out month
+      visible, and hides only the "why" until the US$2.99 dossier is owned.
+   3. fpConvJump() is what the one-line hooks under the two viral cards use.
+   4. guardSample() re-renders the 7-day calendar sample if it is ever left on
+      "Building your sample…".
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var CUT = "<!--FP_CUT-->";
+
+  function paid() {
+    try {
+      if (typeof isOwner === "function" && isOwner()) return true;
+      if (typeof hasPaidAccess === "function" && hasPaidAccess()) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  /* ---- 1. the blur gate -------------------------------------------------- */
+  var GATES = {
+    circulation: {
+      teaser: "Here is exactly how to use it — the hours, the rooms and the routine that keep it working.",
+      badge: "🔒 Unlock Full 6-Chapter Dossier — US$9.99",
+      title: "The remedy without the routine is just a colour.",
+      sub: "Chapter 1 turns this element into a daily and working routine, month by month.",
+      cta: "Unlock Full 6-Chapter Dossier — US$9.99"
+    },
+    friction: {
+      teaser: "The exact defense, what to put in writing, and the months this pattern flares.",
+      badge: "🔒 $9.99 Full Dossier",
+      title: "Knowing the friction is free. Knowing what to do in those months is the dossier.",
+      sub: "The timing chapter: when it flares, what to sign, what to postpone.",
+      cta: "Unlock Full 6-Chapter Dossier — US$9.99"
+    }
+  };
+
+  function gate(el, kind) {
+    if (!el) return;
+    var raw = String(el.innerHTML || "");
+    var gated = el.getAttribute("data-fp-gated") === "1";
+
+    if (paid()) {
+      if (gated) {
+        el.innerHTML = String(el.__fpRaw || raw).split(CUT).join("");
+        el.removeAttribute("data-fp-gated");
+        el.classList.remove("fp-conv-gated");
+      } else if (raw.indexOf(CUT) >= 0) {
+        el.innerHTML = raw.split(CUT).join("");
+      }
+      return;
+    }
+
+    if (gated && raw.indexOf("fp-conv-blur") >= 0) return;
+    var i = raw.indexOf(CUT);
+    if (i < 0) return;
+
+    el.__fpRaw = raw;
+    var cfg = GATES[kind] || GATES.circulation;
+    var head = raw.slice(0, i);
+    var tail = raw.slice(i + CUT.length);
+
+    el.innerHTML =
+      head +
+      '<div class="fp-conv-teaser">' + cfg.teaser + "</div>" +
+      '<div class="fp-conv-blurwrap"><div class="fp-conv-blur" aria-hidden="true">' + tail + "</div></div>" +
+      '<div class="fp-conv-lock">' +
+        '<span class="fp-conv-badge">' + cfg.badge + "</span>" +
+        '<div class="fp-conv-lock-t">' + cfg.title + "</div>" +
+        '<div class="fp-conv-lock-s">' + cfg.sub + "</div>" +
+        '<button type="button" class="fp-conv-btn" onclick="fpConvBuy(\'dossier\')">' + cfg.cta + "</button>" +
+      "</div>";
+    el.setAttribute("data-fp-gated", "1");
+    el.classList.add("fp-conv-gated");
+  }
+
+  function apply() {
+    gate(document.getElementById("dyn-circ-desc"), "circulation");
+    gate(document.getElementById("dyn-fric-body"), "friction");
+  }
+
+  /* The chart is rendered after the first scan and again on every restore, so
+     follow the two containers instead of guessing the moment. */
+  function watch() {
+    ["dyn-circ-desc", "dyn-fric-body"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.__fpWatched) return;
+      el.__fpWatched = true;
+      if (window.MutationObserver) {
+        try { new MutationObserver(function () { apply(); }).observe(el, { childList: true }); } catch (e) {}
+      }
+    });
+  }
+
+  /* ---- 2. the two buttons a gate or a hook can press --------------------- */
+  function buy(kind) {
+    if (kind === "2027" && typeof start2027Checkout === "function") return start2027Checkout();
+    if (typeof startCheckout === "function") return startCheckout();
+    if (typeof openRestoreAccess === "function") return openRestoreAccess();
+  }
+
+  function jump(target) {
+    var el = (target === "2027")
+      ? document.getElementById("free-tool-preview2027")
+      : document.getElementById("paid-shelf");
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { window.scrollTo(0, el.offsetTop || 0); }
+    el.classList.add("fp-conv-flash");
+    setTimeout(function () { el.classList.remove("fp-conv-flash"); }, 1900);
+  }
+
+  /* ---- 3. the 2027 teaser: names free, the "why" locked ------------------ */
+  function render2027Teaser() {
+    try {
+      var C = window.ACTIVE_CHART_RESULT;
+      if (!C || typeof preview2027 !== "function") return false;
+      var dm = C.dm;
+      var p27 = preview2027({ dayMaster: dm, dayBranch: C.pillars.day.zhi });
+      var dm2027 = (typeof YEAR_2027_RAW !== "undefined" && YEAR_2027_RAW.day_master[dm]) || null;
+      if (!dm2027) return false;
+
+      var unlocked = (typeof has2027Access === "function") && has2027Access();
+      var tg = function (x) { return (typeof TG_EN_MAP !== "undefined" && TG_EN_MAP[x]) || x; };
+
+      var theme = document.getElementById("tool-2027-theme");
+      var desc = document.getElementById("tool-2027-desc");
+      var elBest = document.getElementById("tool-2027-best");
+      var elCaution = document.getElementById("tool-2027-caution");
+
+      if (theme) theme.innerHTML = (dm2027.keywords || ["Focus", "Strategy"]).join(" · ") + " (" + dm2027.ten_god + ")";
+      if (desc) desc.innerHTML = String(dm2027.text || "").trim();
+
+      var lockedLine = function (what) {
+        return '<div class="fp-conv-mini">🔒 <span class="fp-conv-mini-blur">' + what + "</span></div>";
+      };
+
+      if (elBest) {
+        var bestDesc = YEAR_2027_RAW.month_good[p27.best.tg] || "High cosmic affinity and auspicious timing.";
+        elBest.innerHTML = "🌟 <strong>Best Month:</strong> " + p27.best.dates + " (" + p27.best.gz + " · " + tg(p27.best.tg) + ")" +
+          (unlocked ? '<div class="fp-conv-monthwhy">' + bestDesc + "</div>"
+                    : lockedLine("Why this month is yours, and the one move to make"));
+      }
+      if (elCaution) {
+        var cautionDesc = YEAR_2027_RAW.month_caution[p27.caution.tg] || "Exercise caution and avoid impulsive commitments.";
+        elCaution.innerHTML = "⚠️ <strong>Watch Out:</strong> " + p27.caution.dates + " (" + p27.caution.gz + " · " + tg(p27.caution.tg) + ")" +
+          (unlocked ? '<div class="fp-conv-monthwhy">' + cautionDesc + "</div>"
+                    : lockedLine("What goes wrong in this month, and what to postpone"));
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ---- 4. the two viral hooks, bound to the visitor's own letters ---------- */
+  function hooks() {
+    var C = window.ACTIVE_CHART_RESULT;
+    if (!C || !C.pillars || !C.pillars.day) return;
+    var dz = C.pillars.day.zhi;
+    var branch = (typeof BR_EN !== "undefined" && BR_EN[dz]) ? BR_EN[dz] : "";
+
+    /* the branch that meets the day palace, if the chart has one */
+    var clashWith = "";
+    try {
+      if (typeof RI_CHONG !== "undefined") {
+        var pair = RI_CHONG.filter(function (p) { return p.indexOf(dz) >= 0; })[0];
+        if (pair) clashWith = pair.replace(dz, "");
+      }
+    } catch (e) {}
+
+    var q1 = document.getElementById("exposed-hook-q");
+    if (q1) {
+      q1.innerHTML = clashWith
+        ? "Your <b>" + dz + " " + branch + "</b> spouse palace already collides with <b>" + clashWith +
+          "</b> — in 2027 that is exactly where love and money get confused. Which month is safe to commit?"
+        : "Your <b>" + dz + " " + branch + "</b> day palace is where the blind spot repeats — and 2027 puts a price on it. Which month charges it, and which one pays you?";
+    }
+
+    var q2 = document.getElementById("pastlife-hook-q");
+    if (q2) {
+      var dy = C.currentDaYun || null;
+      q2.innerHTML = dy && dy.gz
+        ? "This unfinished lesson has a due date: your <b>" + dy.gz + "</b> cycle ends in <b>" + dy.eYear +
+          "</b>. The six chapters show what to settle before the next one starts."
+        : "This unfinished lesson has a due date — and it lands inside your next luck cycle. The six chapters show what to settle before it does.";
+    }
+  }
+
+  /* ---- 5. the 365-day sample must never sit on "Building your sample…" --- */
+  function guardSample() {
+    var week = document.getElementById("fp-sample-week");
+    if (!week) return;
+    var txt = week.textContent || "";
+    var stuck = txt.indexOf("Building your sample") >= 0 || week.children.length < 7;
+    if (!stuck) return;
+    try { if (typeof fpSampleRender === "function") fpSampleRender(); } catch (e) {}
+    setTimeout(function () {
+      var w = document.getElementById("fp-sample-week");
+      if (!w) return;
+      if ((w.textContent || "").indexOf("Building your sample") >= 0 && typeof fpSampleRender === "function") {
+        try { fpSampleRender(); } catch (e) {}
+      }
+    }, 700);
+  }
+
+  function boot() {
+    apply();
+    watch();
+    guardSample();
+    render2027Teaser();
+    hooks();
+    setTimeout(function () { apply(); guardSample(); hooks(); }, 900);
+    setTimeout(function () { apply(); guardSample(); hooks(); }, 2400);
+  }
+
+  window.fpConvApply = apply;
+  window.fpConvBuy = buy;
+  window.fpConvJump = jump;
+  window.fpConvSampleGuard = guardSample;
+  window.fpConvRefresh2027 = render2027Teaser;
+  window.fpConvHooks = hooks;
+
+  /* a purchase, a key or the master pass changes what may be shown */
+  try {
+    var prev = window.checkPaidStatus;
+    if (typeof prev === "function" && !prev.__fpConvWrapped) {
+      window.checkPaidStatus = function () {
+        var out = prev.apply(this, arguments);
+        try { apply(); } catch (e) {}
+        return out;
+      };
+      window.checkPaidStatus.__fpConvWrapped = true;
+    }
+  } catch (e) {}
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.addEventListener("load", function () { apply(); guardSample(); });
+})();
+
+</script>
+<!-- FP27:FPCONV:END -->
 </body>
 
 </html>
