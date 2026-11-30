@@ -45047,10 +45047,9 @@ function fillDemoData() {
         } else if (typeof isPaidCustomer === 'function' && isPaidCustomer()) {
           try { openFullDossier(); ok = true; } catch (e) {}
         }
+        if (!ok) return;
         if (typeof showToast === 'function') {
-          showToast(ok
-            ? (p === '2027' ? 'Purchase verified — your 2027 forecast is open.' : 'Purchase verified — your full reading is open.')
-            : 'Purchase verified on this device. Enter your birth date to open the reading.');
+          showToast(p === '2027' ? 'Purchase verified — your 2027 forecast is open.' : 'Purchase verified — your full reading is open.');
         }
       };
       if (document.readyState === 'complete') setTimeout(open, 700);
