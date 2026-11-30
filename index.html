@@ -3633,6 +3633,22 @@ window.addEventListener("hashchange", fpMasterRun);
 
     <!-- Interactive Birth Input Form -->
     <div class="card" id="input-box">
+<!-- FP27:FPUXTOOLBANNER:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- ===== ?tool= DEEP LINK: the promise the link made, at the top of the form ===== -->
+<div id="fpux-tool-banner" style="display: none; margin: 0 0 14px; padding: 12px 13px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.10)); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);">
+  <div style="display: flex; align-items: flex-start; gap: 9px;">
+    <span id="fpux-tool-banner-emoji" style="flex: 0 0 auto; font-size: 19px; line-height: 1.25;">🏛</span>
+    <div style="min-width: 0;">
+      <div id="fpux-tool-banner-title" style="font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px; color: #e9d5ff;">Past Life Oracle</div>
+      <div id="fpux-tool-banner-line" style="font-size: 11px; line-height: 1.5; color: #cbd5e1; margin-top: 3px;">Enter your birth date below to reveal your past life.</div>
+      <div id="fpux-tool-banner-hint" style="font-size: 10.5px; line-height: 1.5; color: #a5b4fc; margin-top: 4px;">Press Reveal My Saju ✨ and this reading opens straight away.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FP27:FPUXTOOLBANNER:END -->
 <!-- FP27:FPUXFORM:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
@@ -4681,7 +4697,7 @@ window.addEventListener("hashchange", fpMasterRun);
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge" style="color:#f9a8d4; border-color:rgba(244,114,182,0.4); background:rgba(244,114,182,0.12);">FREE TOOL · FANDOM FRIENDSHIP</div>
       <h3>Celebrity BaZi Match</h3>
-      <p>Your day pillar against sixteen public birth dates. No photos, no gossip — just the classical comparison.</p>
+      <p>Your day pillar — the animal of the day you were born — against sixteen public birth dates. Not the birth-year zodiac. No photos, no gossip, just the classical comparison.</p>
     </div>
   </div>
 
@@ -4715,11 +4731,12 @@ window.addEventListener("hashchange", fpMasterRun);
     <div id="celeb-runners" class="fpv-runners"></div>
 
     <div class="fpv-your-pillar" id="celeb-your-pillar"></div>
+    <div class="fpv-panel-note" id="celeb-day-note" style="margin-top:10px;"></div>
 
     <div class="fpv-actions">
       <button type="button" class="fpv-btn magenta" onclick="fpvDownloadCelebCard()">⬇ Download Cosmic Match Card (PNG)</button>
     </div>
-    <div class="fpv-foot-note" id="celeb-foot">Public birth dates only · classical day-pillar comparison · no photographs, no likeness, no affiliation with any person shown · for entertainment.</div>
+    <div class="fpv-foot-note" id="celeb-foot">Public birth dates only · day-branch comparison, not birth-year zodiac · no photographs, no likeness, no affiliation with any person shown · for entertainment.</div>
   </div>
 </div>
 
@@ -47540,11 +47557,11 @@ function fpvCelebReport() {
   const relWord = FPV_REL_WORDS[top.rel];
   let why1;
   if (top.rel === "he" || top.rel === "trine") {
-    why1 = top.name + "'s day branch " + top.cDz + " (" + fpvBranchName(top.cDz) + ") meets your " + x.dayZhi + " (" + fpvBranchName(x.dayZhi) + ") in " + relWord + ", the classical signature of a meeting that feels arranged by something other than either of you.";
+    why1 = "On the day pillar alone — " + top.name + "'s day branch " + top.cDz + " (" + fpvBranchName(top.cDz) + ") meets your day branch " + x.dayZhi + " (" + fpvBranchName(x.dayZhi) + ") in " + relWord + ", the classical signature of a meeting that feels arranged by something other than either of you.";
   } else if (top.rel === "ping") {
-    why1 = top.name + "'s day branch " + top.cDz + " and your " + x.dayZhi + " have " + relWord + " — the attraction is not fated, it is built, which is why it would survive a boring Tuesday.";
+    why1 = "On the day pillar alone, " + top.name + "'s day branch " + top.cDz + " (" + fpvBranchName(top.cDz) + ") and your day branch " + x.dayZhi + " (" + fpvBranchName(x.dayZhi) + ") have " + relWord + " — the attraction is not fated, it is built, which is why it would survive a boring Tuesday.";
   } else {
-    why1 = top.name + "'s day branch " + top.cDz + " meets your " + x.dayZhi + " in " + relWord + " — electric, argumentative, and impossible to be indifferent to.";
+    why1 = "On the day pillar alone, " + top.name + "'s day branch " + top.cDz + " (" + fpvBranchName(top.cDz) + ") meets your day branch " + x.dayZhi + " (" + fpvBranchName(x.dayZhi) + ") in " + relWord + " — electric, argumentative, and impossible to be indifferent to.";
   }
   let why2;
   const roleOf = function (el) {
@@ -47571,10 +47588,13 @@ function fpvCelebReport() {
   return {
     x: x, ranked: ranked, top: top, runners: ranked.slice(1, 5), bars: bars,
     why1: why1, why2: why2, matched: ranked.length,
-    whyCard1: top.cDz + " " + fpvBranchName(top.cDz) + " meets your " + x.dayZhi + " " + fpvBranchName(x.dayZhi) + " in " +
+    whyCard1: top.cDz + " " + fpvBranchName(top.cDz) + " day branch meets your " + x.dayZhi + " " + fpvBranchName(x.dayZhi) + " day branch in " +
       ({ he: "a 六合 combination", trine: "a 三合 alliance", chong: "a 沖 clash", xing: "a 刑 punishment", hai: "a 害 friction", po: "a 破 break", ping: "no direct relation" }[top.rel] || "no direct relation") +
       " — " + (top.rel === "he" || top.rel === "trine" ? "an arranged meeting" : top.rel === "ping" ? "built, not fated" : "electric and difficult"),
-    whyCard2: "Their Day Master " + top.cDm + " " + FPV_DM[top.cDm].el + " is " + roleShort + "."
+    whyCard2: "Their Day Master " + top.cDm + " " + FPV_DM[top.cDm].el + " is " + roleShort + ".",
+    yourDayPillar: "Your day pillar " + x.dayGz + " · " + x.dmEn + " on the " + fpvBranchName(x.dayZhi) + " day branch",
+    theirDayPillar: "Day pillar " + top.gz + " · " + top.gzEn,
+    dayNote: "Both animals above are day branches — the animal of the day each of you was born, also called the day pillar — not the animal of your birth year. A 1992 birth is the Year of the Monkey and can still have Rabbit as its day branch: two different clocks. Classical marriage reading compares the day branch, which is why this card shows those two animals and not the year signs."
   };
 }
 
@@ -48346,7 +48366,8 @@ function fpvRenderCeleb() {
   fpvSetText("celeb-name", t.name);
   fpvSetText("celeb-score", t.score + "%");
   fpvSet("celeb-score-label", "COSMIC RESONANCE");
-  fpvSet("celeb-meta", '<span class="fpv-chip">' + fpvEsc(t.gz) + " · " + fpvEsc(t.gzEn) + '</span><span class="fpv-chip dim">Born ' + fpvEsc(t.birthLabel) + '</span><span class="fpv-chip dim">' + fpvEsc(t.cDmEl) + " Day Master</span>");
+  fpvSet("celeb-meta", '<span class="fpv-chip">Day pillar ' + fpvEsc(t.gz) + " · " + fpvEsc(t.gzEn) + '</span><span class="fpv-chip dim">Born ' + fpvEsc(t.birthLabel) + '</span><span class="fpv-chip dim">' +
+    fpvEsc(t.cDmEl) + " Day Master · day branch " + fpvEsc(fpvBranchName(t.cDz)) + '</span>');
   fpvSet("celeb-why1", fpvEsc(R.why1));
   fpvSet("celeb-why2", fpvEsc(R.why2));
   fpvSet("celeb-radar", fpvRadarSvg(R.bars));
@@ -48358,7 +48379,8 @@ function fpvRenderCeleb() {
   fpvSet("celeb-runners", R.runners.map(function (r, i) {
     return '<div class="fpv-runner"><span class="fpv-runner-n">' + (i + 2) + '</span><span class="fpv-runner-name">' + fpvEsc(r.name) + '</span><span class="fpv-runner-gz">' + fpvEsc(r.gz) + '</span><b>' + r.score + "%</b></div>";
   }).join(""));
-  fpvSet("celeb-your-pillar", fpvEsc(x.dayGz) + " · " + fpvEsc(x.dmEn) + " on " + fpvEsc(fpvBranchName(x.dayZhi)) + " · remedy " + fpvEsc(x.yong));
+  fpvSet("celeb-your-pillar", fpvEsc(R.yourDayPillar) + " · remedy " + fpvEsc(x.yong));
+  if (document.getElementById("celeb-day-note")) fpvSetText("celeb-day-note", R.dayNote || "");
   window.__FPV_CELEB = R;
   return R;
 }
@@ -48501,7 +48523,7 @@ function fpvRenderLove() {
   }).join(""));
   fpvSetText("love-teaser", R.teaser);
   fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
-  fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.dayGz) + ' spouse palace</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
+  fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">day pillar ' + fpvEsc(x.dayGz) + ' · spouse palace</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
   fpvSet("love-gate-host", fpvGateHtml("love", R));
   fpvSet("love-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("love");
@@ -48520,7 +48542,7 @@ function fpvRenderWealth() {
   fpvSetText("wealth-oneline", R.oneLine);
   fpvSetText("wealth-teaser", R.teaser);
   fpvSet("wealth-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
-  fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' wealth</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
+  fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' wealth</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
   fpvSet("wealth-gate-host", fpvGateHtml("wealth", R));
   fpvSet("wealth-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("wealth");
@@ -48649,32 +48671,35 @@ function fpvDrawCelebCard(canvas, R) {
   ctx.fillText("COSMIC RESONANCE", W / 2, 378);
   ctx.fillStyle = "rgba(148,163,184,0.9)";
   ctx.font = "400 25px Georgia, serif";
-  ctx.fillText("your day pillar against " + R.top.name, W / 2, 416);
+  ctx.fillText("your day pillar against " + R.top.name + "'s day pillar", W / 2, 416);
+  ctx.fillStyle = "rgba(148,163,184,0.72)";
+  ctx.font = "400 18px 'Helvetica Neue', Arial, sans-serif";
+  ctx.fillText("day branch of the day each of you was born — not the birth-year zodiac", W / 2, 446);
 
   /* the two pillars */
-  const drawPillar = function (cx, name, gz, animal, el, isYou) {
+  const drawPillar = function (cx, who, gz, zhi, animal, el, isYou) {
     ctx.strokeStyle = isYou ? "rgba(125,211,252,0.55)" : "rgba(250,204,21,0.6)";
     ctx.lineWidth = 2.4;
     ctx.fillStyle = isYou ? "rgba(56,189,248,0.10)" : "rgba(245,158,11,0.12)";
-    fpvRoundRect(ctx, cx - 190, 470, 380, 300, 26); ctx.fill(); ctx.stroke();
+    fpvRoundRect(ctx, cx - 190, 486, 380, 300, 26); ctx.fill(); ctx.stroke();
     ctx.fillStyle = isYou ? "#7dd3fc" : "#fcd34d";
-    ctx.font = "700 20px 'Helvetica Neue', Arial, sans-serif";
-    ctx.fillText(isYou ? "YOU" : "THEIR PUBLIC DATE", cx, 512);
+    ctx.font = "700 17px 'Helvetica Neue', Arial, sans-serif";
+    ctx.fillText(isYou ? "YOUR DAY PILLAR" : "THEIR DAY PILLAR", cx, 518);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "400 92px 'Noto Serif CJK KR', Georgia, serif";
+    ctx.font = "400 84px 'Noto Serif CJK KR', Georgia, serif";
     ctx.fillText(gz, cx, 606);
     ctx.fillStyle = "rgba(226,232,240,0.92)";
-    ctx.font = "700 26px 'Helvetica Neue', Arial, sans-serif";
-    ctx.fillText(name, cx, 652);
+    ctx.font = "700 24px 'Helvetica Neue', Arial, sans-serif";
+    ctx.fillText(who, cx, 648);
     ctx.fillStyle = "rgba(148,163,184,0.92)";
-    ctx.font = "400 22px Georgia, serif";
-    ctx.fillText(animal + " · " + el, cx, 690);
-    ctx.fillStyle = "rgba(148,163,184,0.75)";
-    ctx.font = "400 20px 'Helvetica Neue', Arial, sans-serif";
-    ctx.fillText(isYou ? "remedy " + R.x.yong : "Day Master " + el, cx, 726);
+    ctx.font = "400 21px Georgia, serif";
+    ctx.fillText("day branch " + zhi + " " + animal, cx, 686);
+    ctx.font = "400 19px 'Helvetica Neue', Arial, sans-serif";
+    ctx.fillText(el + (isYou ? " · remedy " + R.x.yong : " Day Master"), cx, 722);
   };
-  drawPillar(W / 2 - 232, (R.x.C && document.getElementById("uname") && document.getElementById("uname").value.trim()) ? document.getElementById("uname").value.trim() : "Your chart", R.x.dayGz, fpvBranchName(R.x.dayZhi), R.x.dmEl, true);
-  drawPillar(W / 2 + 232, R.top.name, R.top.gz, fpvBranchName(R.top.cDz), R.top.cDmEl, false);
+  const yourName = (document.getElementById("uname") && document.getElementById("uname").value.trim()) || "Your chart";
+  drawPillar(W / 2 - 232, yourName, R.x.dayGz, R.x.dayZhi, fpvBranchName(R.x.dayZhi), R.x.dmEl, true);
+  drawPillar(W / 2 + 232, R.top.name, R.top.gz, R.top.cDz, fpvBranchName(R.top.cDz), R.top.cDmEl, false);
 
   /* the connector */
   ctx.fillStyle = "rgba(250,204,21,0.9)";
@@ -48726,7 +48751,7 @@ function fpvDrawCelebCard(canvas, R) {
   ctx.fillText("fourpillarsbazi.com", W / 2, 1262);
   ctx.fillStyle = "rgba(148,163,184,0.7)";
   ctx.font = "400 15px 'Helvetica Neue', Arial, sans-serif";
-  ctx.fillText("Public birth dates only · classical day-pillar comparison · no affiliation with any person shown", W / 2, 1292);
+  ctx.fillText("Public birth dates only · day-branch comparison, not birth-year zodiac · no affiliation with any person shown", W / 2, 1292);
   return canvas;
 }
 
@@ -48805,10 +48830,10 @@ function fpvDrawCatCard(canvas, R) {
   /* element line: hanja + roman (both, so it reads in any font) */
   ctx.fillStyle = "#fcd34d";
   ctx.font = "400 40px 'Noto Serif CJK KR', Georgia, serif";
-  ctx.fillText(c.hanja + "  " + c.dmHanja + " · " + c.branchHanja, W / 2, afterName + 34);
+  ctx.fillText(c.hanja + "  ·  day " + c.dmHanja + " · month branch " + c.branchHanja, W / 2, afterName + 34);
   ctx.fillStyle = "rgba(226,232,240,0.85)";
   ctx.font = "400 21px Georgia, serif";
-  ctx.fillText(c.element + " day master · " + c.dmRoman + " over " + c.branchRoman + " month", W / 2, afterName + 74);
+  ctx.fillText(c.element + " day master · " + c.dmRoman + " over the " + c.branchRoman + " month branch", W / 2, afterName + 74);
 
   /* divider */
   ctx.strokeStyle = "rgba(250,204,21,0.45)"; ctx.lineWidth = 1.4;
@@ -50986,6 +51011,489 @@ function fpuxInitSavedChart() {
 
 </script>
 <!-- FP27:FPUX:END -->
+<!-- FP27:FPXSHARE:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="fpx-share">
+/* ===== SHARE TEXT (English only, one link) — generated from saju_work/src ===== */
+/* ==========================================================================
+   SHARE  ·  one English sentence and one clean link
+   --------------------------------------------------------------------------
+   What used to happen, and why it is fixed here:
+
+   1. KOREAN IN AN ENGLISH SHARE.
+      The share text was read back out of the page: `#pl-title` innerText.
+      On a phone whose browser translates the page, that element holds the
+      translated title, so a Korean title travelled inside an otherwise
+      English share. The title is now taken from the chart data in English
+      (the same data the renderer used), the visible text is only a fallback,
+      and every assembled share text is stripped of Hangul / CJK characters
+      as a last line of defence.
+
+   2. THE LINK APPEARED TWICE.
+      `navigator.share({ text, url })` handed the URL to the share sheet in
+      two places — once inside the text and once as the `url` field — and
+      Android messengers kept both. The URL now lives in the text only, once,
+      and no `url` field is passed. `fpxOneUrl()` collapses any accidental
+      repeat.
+
+   3. `?v=10` IN A PUBLIC LINK.
+      The cache-buster was pasted into every shared link. Share links are now
+      the clean `https://fourpillarsbazi.com/?tool=<name>`, which is also the
+      deep link the site understands.
+
+   Every function here is deliberately global and re-declares a function the
+   page already had: this script is injected after them, so these definitions
+   win, and the buttons keep calling the same names.
+   ========================================================================== */
+
+var FPX_SHARE_ORIGIN = "https://fourpillarsbazi.com";
+
+/* ---- the clean link ------------------------------------------------------ */
+function getShareUrl() { return FPX_SHARE_ORIGIN + "/"; }
+
+function getShareBaseUrl(tool) {
+  var t = String(tool || "").replace(/^[?#]/, "").trim();
+  return t ? FPX_SHARE_ORIGIN + "/?tool=" + encodeURIComponent(t) : getShareUrl();
+}
+
+function fpxShareUrl(tool) { return getShareBaseUrl(tool); }
+
+/* ---- ENGLISH ONLY ------------------------------------------------------- */
+/* Hangul syllables, Hangul jamo, CJK ideographs and full-width CJK forms are
+   removed. What is left is English; if nothing English is left, the caller's
+   fallback is used instead. */
+var FPX_NON_EN = /[\u1100-\u11FF\u2E80-\u2EFF\u3000-\u303F\u3130-\u318F\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/g;
+
+function fpxCleanShare(s) {
+  s = String(s == null ? "" : s).replace(FPX_NON_EN, "");
+  return s
+    .replace(/[ \t]*\n[ \t]*/g, "\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\s+([.,!?:;])/g, "$1")
+    .trim();
+}
+
+function fpxEnglish(s, fallback) {
+  var clean = fpxCleanShare(s);
+  return /[A-Za-z]{2}/.test(clean) ? clean : fallback;
+}
+
+/* one URL, never two in a row */
+function fpxOneUrl(text, url) {
+  var esc = String(url).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return String(text).replace(new RegExp("(" + esc + ")(\\s*\\1)+", "g"), "$1");
+}
+
+/* ---- the result values, read in English --------------------------------- */
+var FPX_MOD_EN = { fearless: "Fearless", mystic: "Mystic", famous: "Famous", wandering: "Wandering", blessed: "Blessed" };
+
+function fpxPastLifeTitle() {
+  /* what the visitor sees, if it is English (no translation in play) */
+  var el = document.getElementById("pl-title");
+  var onScreen = el ? String(el.innerText || el.textContent || "") : "";
+  var clean = fpxCleanShare(onScreen);
+  if (/[A-Za-z]{3}/.test(clean)) return clean;
+
+  /* otherwise rebuild the same title from the chart, in English */
+  try {
+    var C = window.ACTIVE_CHART_RESULT;
+    if (C && C.res && C.dm && typeof PAST_LIFE_DATA_RAW !== "undefined") {
+      var mod = FPX_MOD_EN[String(C.res.modifier || "").toLowerCase()] || "Blessed";
+      var g = (C.res.gyeok === "yuejie") ? "jianlu" : C.res.gyeok;
+      var jobs = PAST_LIFE_DATA_RAW.jobs && (PAST_LIFE_DATA_RAW.jobs[g] || PAST_LIFE_DATA_RAW.jobs.zhengguan);
+      var job = jobs && (jobs[C.dm] || jobs[Object.keys(jobs)[0]]);
+      if (job && job.name) return fpxEnglish("The " + mod + " " + job.name, "The Ancient Seeker");
+    }
+  } catch (e) {}
+  return "The Ancient Seeker";
+}
+
+function fpxExposedTrait() {
+  var el = document.getElementById("exposed-sentence-box");
+  var onScreen = el ? String(el.innerText || el.textContent || "") : "";
+  var clean = fpxCleanShare(onScreen);
+  if (/[A-Za-z]{3}/.test(clean)) return clean;
+  try {
+    if (CURRENT_EXPOSED_DATA) {
+      var txt = (typeof EXPOSED_TOGGLE_INDEX !== "undefined" && EXPOSED_TOGGLE_INDEX === 1)
+        ? CURRENT_EXPOSED_DATA.text2 : CURRENT_EXPOSED_DATA.text1;
+      return fpxEnglish(txt, "A hidden trait your chart keeps under the surface.");
+    }
+  } catch (e) {}
+  return "A hidden trait your chart keeps under the surface.";
+}
+
+function fpxArchetype() {
+  var name = document.getElementById("tool-dp-name");
+  var code = document.getElementById("tool-dp-code");
+  return {
+    name: fpxEnglish(name ? name.innerText : "", "The Ocean Guardian"),
+    code: fpxEnglish(code ? code.innerText : "", "Water Dog")
+  };
+}
+
+function fpxCompatScore() {
+  var score = document.getElementById("compat-score-val");
+  var grade = document.getElementById("compat-grade");
+  var s = fpxCleanShare(score ? score.innerText : "").replace(/[^0-9]/g, "");
+  return {
+    score: s || "78",
+    grade: fpxEnglish(grade ? grade.innerText : "", "Strong Match")
+  };
+}
+
+/* ---- the canonical text per tool ---------------------------------------- */
+function fpxSharePayload(tool) {
+  var key = String(tool || "").toLowerCase();
+  var url, body;
+
+  if (key === "past-life") {
+    url = fpxShareUrl("past-life");
+    body = "🏛 In a past life, Korean Saju revealed I was: " + fpxPastLifeTitle() + ".\n\n"
+         + "Who were you? Calculate your 3D past life cat archetype free:";
+  } else if (key === "exposed") {
+    url = fpxShareUrl("exposed");
+    body = "🔮 Korean Saju completely exposed me:\n" + fpxExposedTrait() + "\n\n"
+         + "What does your chart reveal? Expose yours free:";
+  } else if (key === "archetype") {
+    url = fpxShareUrl("exposed");
+    var a = fpxArchetype();
+    body = "🌊 My Korean Saju Celestial Archetype: " + a.name + " (" + a.code + ").\n"
+         + "Discover your true day pillar & cosmic blueprint free:";
+  } else if (key === "compat") {
+    url = fpxShareUrl("compat");
+    var c = fpxCompatScore();
+    body = "💘 We scored " + c.score + "/100 (" + c.grade + ") on Korean Saju Compatibility!\n\n"
+         + "Check your relationship chemistry & friction calendar free:";
+  } else {
+    url = getShareUrl();
+    body = "🔮 Korean Saju, calculated free:";
+  }
+
+  var text = fpxOneUrl(fpxCleanShare(body) + "\n" + url, url);
+  return { tool: key, url: url, text: text };
+}
+
+/* ---- the one share call every button uses ------------------------------- */
+function fpxShare(tool, copyMsg) {
+  var p = fpxSharePayload(tool);
+  var text = p.text;
+  if (navigator.share) {
+    /* no `url` field: the link is inside the text, once */
+    navigator.share({ text: text }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      copyToClipboard(text, copyMsg || "Result & link copied! ✨ Ready to paste.");
+    });
+  } else {
+    copyToClipboard(text, copyMsg || "Result & link copied! ✨ Ready to paste.");
+  }
+}
+
+function fpxCopy(tool, copyMsg) {
+  copyToClipboard(fpxSharePayload(tool).text, copyMsg || "Result & link copied! ✨ Ready to paste.");
+}
+
+function fpxSocial(tool, platform) {
+  var p = fpxSharePayload(tool);
+  var text = encodeURIComponent(p.text);
+  var url = encodeURIComponent(p.url);
+  if (platform === "threads") {
+    window.open("https://www.threads.net/intent/post?text=" + text, "_blank");
+  } else if (platform === "whatsapp") {
+    window.open("https://api.whatsapp.com/send?text=" + text, "_blank");
+  } else if (platform === "x") {
+    window.open("https://twitter.com/intent/tweet?text=" + text, "_blank");
+  } else if (platform === "facebook") {
+    window.open("https://www.facebook.com/sharer/sharer.php?u=" + url, "_blank");
+  }
+}
+
+/* ---- the page's original button names ---------------------------------- */
+function sharePastLifeNative() { fpxShare("past-life"); }
+function copyPastLifeLink() { fpxCopy("past-life"); }
+function shareSocialPastLife(platform) { fpxSocial("past-life", platform); }
+
+function shareExposedNative() { fpxShare("exposed"); }
+function copyExposedLink() { fpxCopy("exposed"); }
+function shareSocialExposed(platform) { fpxSocial("exposed", platform); }
+
+function shareCompatNative() { fpxShare("compat"); }
+function copyCompatLink() { fpxCopy("compat"); }
+function shareSocialCompat(platform) { fpxSocial("compat", platform); }
+
+function shareStoryCard() { fpxShare("archetype"); }
+function copyStoryCardLink() { fpxCopy("archetype"); }
+function shareSocial() { fpxShare("past-life"); }
+
+/* ---- the downloaded story cards: never burn a translated title in ------- */
+(function () {
+  function wrap(fnName, swap) {
+    var fn = window[fnName];
+    if (typeof fn !== "function" || fn.__fpxEnglish) return;
+    var wrapped = function () {
+      var restore = [];
+      try { restore = swap() || []; } catch (e) { restore = []; }
+      try { return fn.apply(this, arguments); }
+      finally { restore.forEach(function (r) { try { r(); } catch (e) {} }); }
+    };
+    wrapped.__fpxEnglish = true;
+    window[fnName] = wrapped;
+  }
+
+  function swapText(id, value) {
+    var el = document.getElementById(id);
+    if (!el || !value) return null;
+    var before = el.textContent;
+    el.textContent = value;
+    return function () { el.textContent = before; };
+  }
+
+  wrap("downloadPastLifeCard", function () {
+    return [swapText("pl-title", fpxPastLifeTitle())].filter(Boolean);
+  });
+  wrap("downloadExposedCard", function () {
+    return [swapText("exposed-sentence-box", fpxExposedTrait())].filter(Boolean);
+  });
+})();
+
+</script>
+<!-- FP27:FPXSHARE:END -->
+<!-- FP27:FPUXTOOL:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<script id="fpux-tool-engine">
+/* ===== ?tool= DEEP LINKS — generated from saju_work/src ===== */
+/* ==========================================================================
+   ?tool= DEEP LINKS  ·  land on the reading the link promised
+   --------------------------------------------------------------------------
+   A shared link says "?tool=past-life". Before this, the visitor arrived at
+   the top of the page and had to find the tool themselves; the only tools the
+   page knew about in the URL were the two tabs, and any other name quietly
+   showed the Exposed card instead.
+
+   Now:
+     · saved chart on this device  → the tool is opened and the page scrolls
+       to that card as soon as the chart is back up
+     · first visit                 → a banner above the birth-date fields says
+       what the link promises, and the card opens the moment the visitor
+       presses Reveal My Saju ✨
+     · `#tool=<name>` works as well as `?tool=<name>`
+
+   Nothing here writes anything to this device except the tool name in the
+   address bar, which the page already did for its own tabs.
+   ========================================================================== */
+
+var FPUX_TOOL_MAP = {
+  "past-life": { card: "free-tool-pastlife", tab: "past-life", name: "Past Life Oracle", emoji: "🏛",
+                 line: "Enter your birth date below to reveal your past life." },
+  "exposed": { card: "free-tool-exposed", tab: "exposed", name: "Saju Exposes You", emoji: "🔮",
+               line: "Enter your birth date below and the Cat Oracle names the habit you hide." },
+  "compat": { card: "free-tool-compat", name: "Soul Resonance & Chemistry", emoji: "💫",
+              line: "Enter your birth date below, then add your person's date to read the match." },
+  "balance": { card: "free-tool-elements", name: "Your Elemental Balance", emoji: "🌿",
+               line: "Enter your birth date below to see which element your chart is missing." },
+  "celeb": { card: "free-tool-celeb", name: "Celebrity BaZi Match", emoji: "💘",
+             line: "Enter your birth date below to see whose day pillar matches yours." },
+  "cat": { card: "free-tool-spiritcat", name: "Spirit Cat · Guardian Tarot", emoji: "🐈",
+           line: "Enter your birth date below to meet the cat that guards your chart." },
+  "love": { card: "free-tool-love199", name: "Love Red Flag & Green Flag", emoji: "💘",
+            line: "Enter your birth date below — the first sections open free." },
+  "wealth": { card: "free-tool-wealth199", name: "Wealth DNA Archetype", emoji: "💰",
+              line: "Enter your birth date below — the first sections open free." }
+};
+
+var FPUX_TOOL_PENDING = "";
+var FPUX_TOOL_DONE = false;
+
+/* ---- names -------------------------------------------------------------- */
+function fpuxToolKey(name) {
+  var s = String(name == null ? "" : name).trim().toLowerCase().replace(/^[#?]+/, "");
+  s = s.replace(/_/g, "-").replace(/\s+/g, "-");
+  if (!s) return "";
+  if (s === "pastlife" || s === "past-life-oracle" || s === "past") return "past-life";
+  if (s === "element" || s === "elements" || s === "elemental" || s === "remedy") return "balance";
+  if (s === "spiritcat" || s === "spirit-cat" || s === "cat-oracle" || s === "spirit") return "cat";
+  if (s === "compatibility" || s === "match" || s === "chemistry") return "compat";
+  if (s === "celebrity" || s === "celebrity-match" || s === "celeb-match") return "celeb";
+  if (s === "wealth-dna" || s === "money") return "wealth";
+  if (s === "love-flags" || s === "redflag" || s === "greenflag") return "love";
+  if (s === "expose" || s === "saju-exposes-you") return "exposed";
+  return FPUX_TOOL_MAP[s] ? s : "";
+}
+
+function fpuxToolFromLocation() {
+  var key = "";
+  /* the hash first: a link dropped onto an already-open page only changes it */
+  try {
+    var raw = String(location.hash || "").replace(/^#/, "");
+    if (raw) {
+      var hp = new URLSearchParams(raw.indexOf("=") >= 0 ? raw : "tool=" + raw);
+      key = fpuxToolKey(hp.get("tool"));
+    }
+  } catch (e) {}
+  if (key) return key;
+  try {
+    var q = new URLSearchParams(location.search || "");
+    return fpuxToolKey(q.get("tool"));
+  } catch (e) { return ""; }
+}
+
+/* ---- is a chart already on the page? ------------------------------------ */
+function fpuxChartIsUp() {
+  var dash = document.getElementById("dashboard-box");
+  var up = !!(dash && dash.style.display === "block");
+  if (!up && window.ACTIVE_CHART_RESULT) {
+    var res2 = document.getElementById("res-tool-2");
+    up = !!(res2 && res2.style.display === "block");
+  }
+  return up;
+}
+
+/* ---- open the tool ------------------------------------------------------ */
+function fpuxRememberTool(key) {
+  FPUX_TOOL_PENDING = key || "";
+  FPUX_TOOL_DONE = true;
+}
+
+function fpuxActivateTool(key) {
+  var t = FPUX_TOOL_MAP[key];
+  if (!t) return false;
+  if (t.tab) {
+    if (typeof window.openTool === "function") { try { window.openTool(t.tab); } catch (e) {} }
+  } else {
+    var card = document.getElementById(t.card);
+    if (card && card.style.display === "none") card.style.display = "block";
+    try { history.replaceState(null, "", "?tool=" + key); } catch (e) {}
+  }
+  fpuxRememberTool(key);
+  return true;
+}
+
+/* ---- scroll to the card ------------------------------------------------- */
+function fpuxScrollToTool(key) {
+  var t = FPUX_TOOL_MAP[key];
+  if (!t) return false;
+  var el = document.getElementById(t.card);
+  if (!el || el.offsetParent === null) return false;   // not rendered yet, or hidden
+  var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 70;
+  if (y < 0) y = 0;
+  try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+  return true;
+}
+
+function fpuxToolScrollSoon(key) {
+  var tries = 0;
+  var tick = function () {
+    if (fpuxScrollToTool(key)) {
+      /* images and the radar settle a moment later; one quiet correction */
+      setTimeout(function () { fpuxScrollToTool(key); }, 450);
+      return;
+    }
+    if (++tries < 16) setTimeout(tick, 250);
+  };
+  setTimeout(tick, 120);
+}
+
+/* ---- the banner above the form ----------------------------------------- */
+function fpuxShowToolBanner(key) {
+  var t = FPUX_TOOL_MAP[key];
+  var bar = document.getElementById("fpux-tool-banner");
+  if (!t || !bar) return;
+  var emo = document.getElementById("fpux-tool-banner-emoji");
+  var name = document.getElementById("fpux-tool-banner-title");
+  var line = document.getElementById("fpux-tool-banner-line");
+  if (emo) emo.textContent = t.emoji;
+  if (name) name.textContent = t.name;
+  if (line) line.textContent = t.line;
+  bar.style.display = "block";
+}
+
+function fpuxHideToolBanner() {
+  var bar = document.getElementById("fpux-tool-banner");
+  if (bar) bar.style.display = "none";
+}
+
+/* ---- after Reveal My Saju ---------------------------------------------- */
+function fpuxToolAfterReveal(key) {
+  var tries = 0;
+  var tick = function () {
+    if (fpuxChartIsUp()) {
+      fpuxActivateTool(key);
+      fpuxHideToolBanner();
+      fpuxToolScrollSoon(key);
+      return;
+    }
+    if (++tries < 40) setTimeout(tick, 250);
+  };
+  setTimeout(tick, 250);
+}
+
+/* ---- start-up ----------------------------------------------------------- */
+function fpuxToolStart() {
+  var key = fpuxToolFromLocation();
+  if (!key) { fpuxHideToolBanner(); return; }
+  FPUX_TOOL_PENDING = key;
+  if (fpuxChartIsUp()) {
+    fpuxActivateTool(key);
+    fpuxHideToolBanner();
+    fpuxToolScrollSoon(key);
+  } else {
+    fpuxShowToolBanner(key);
+  }
+}
+
+/* ---- the page's own openTool: teach it the other six names -------------- */
+(function () {
+  var base = window.openTool;
+  if (typeof base !== "function" || base.__fpuxToolWrap) return;
+  var wrapped = function (name) {
+    var key = fpuxToolKey(name);
+    /* an unknown name is not a tab switch: leave every card exactly as it is
+       (the page used to fall through to the Exposed card for any name) */
+    if (!key) return;
+    if (key === "exposed" || key === "past-life") {
+      var out = base.apply(this, arguments);
+      FPUX_TOOL_PENDING = key;
+      return out;
+    }
+    var t = FPUX_TOOL_MAP[key];
+    var card = document.getElementById(t.card);
+    if (card && card.style.display === "none") card.style.display = "block";
+    FPUX_TOOL_PENDING = key;
+    try { history.replaceState(null, "", "?tool=" + key); } catch (e) {}
+  };
+  wrapped.__fpuxToolWrap = true;
+  window.openTool = wrapped;
+})();
+
+/* ---- Reveal My Saju: open the tool the link asked for, then scroll ------ */
+(function () {
+  if (typeof window.triggerScan === "function" && !window.triggerScan.__fpuxToolReveal) {
+    var run = window.triggerScan;
+    var wrapped = function () {
+      var out = run.apply(this, arguments);
+      var key = FPUX_TOOL_PENDING || fpuxToolFromLocation();
+      if (key && !FPUX_TOOL_DONE) fpuxToolAfterReveal(key);
+      return out;
+    };
+    wrapped.__fpuxToolReveal = true;
+    window.triggerScan = wrapped;
+  }
+})();
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", function () { try { fpuxToolStart(); } catch (e) {} });
+} else {
+  try { fpuxToolStart(); } catch (e) {}
+}
+
+/* a link pasted into the address bar of a page that is already open only
+   changes the hash, which fires this instead of a new load */
+window.addEventListener("hashchange", function () { try { fpuxToolStart(); } catch (e) {} });
+
+</script>
+<!-- FP27:FPUXTOOL:END -->
 </body>
 
 </html>
