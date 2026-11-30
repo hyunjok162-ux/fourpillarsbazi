@@ -5120,7 +5120,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
           <div class="fpv-gate-body" id="compat-gate-body"></div>
           <div class="fpv-veil" id="compat-veil" style="display: flex;"></div>
         </div>
-        <div id="compat-lock-line" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Parts 3–7 of the Couple BaZi Dossier — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — unlock with one US$1.99 license key.</div>
+        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Parts 3–7 of the Couple BaZi Dossier — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — unlock with one US$1.99 license key.</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -53602,53 +53602,73 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var DM = {
     "甲": {
       n: "Yang Wood", img: "a tree growing through the thing in its way",
-      close: "builds the relationship by making room for it — plans, logistics, the heavy end of the furniture — and quietly treats being useful as the same thing as being close",
-      strain: "goes rigid: repeats the plan more loudly instead of asking whether the plan is the problem"
+      close: "build the relationship by making room for it — plans, logistics, the heavy end of the furniture — and quietly treat being useful as the same thing as being close",
+      close3: "builds the relationship by making room for it — plans, logistics, the heavy end of the furniture — and quietly treats being useful as the same thing as being close",
+      strain: "go rigid: repeat the plan more loudly instead of asking whether the plan is the problem",
+      strain3: "goes rigid: repeats the plan more loudly instead of asking whether the plan is the problem"
     },
     "乙": {
       n: "Yin Wood", img: "a vine that finds the light through a wall",
-      close: "adapts into the shape the other person needs, and notices months later what the shape cost",
-      strain: "bends further and further, until the bend becomes a silent exit"
+      close: "adapt into the shape the other person needs, and notice months later what the shape cost",
+      close3: "adapts into the shape the other person needs, and notices months later what the shape cost",
+      strain: "bend further and further, until the bend becomes a silent exit",
+      strain3: "bends further and further, until the bend becomes a silent exit"
     },
     "丙": {
       n: "Yang Fire", img: "the sun at noon",
-      close: "loves out loud — fast, generous, visible — and is a little too bright for anyone who needs a season to trust",
-      strain: "flares, then is genuinely surprised that the room remembers the flare"
+      close: "love out loud — fast, generous, visible — and are a little too bright for anyone who needs a season to trust",
+      close3: "loves out loud — fast, generous, visible — and is a little too bright for anyone who needs a season to trust",
+      strain: "flare, then be genuinely surprised that the room remembers the flare",
+      strain3: "flares, then is genuinely surprised that the room remembers the flare"
     },
     "丁": {
       n: "Yin Fire", img: "a candle kept alight in a window",
-      close: "loves in private: one person, one ritual, a heat that is only visible from close range",
-      strain: "goes still and steady while it is actually burning out"
+      close: "love in private: one person, one ritual, a heat that is only visible from close range",
+      close3: "loves in private: one person, one ritual, a heat that is only visible from close range",
+      strain: "go still and steady while actually burning out",
+      strain3: "goes still and steady while actually burning out"
     },
     "戊": {
       n: "Yang Earth", img: "a mountain that does not move",
-      close: "loves by holding still — the one who is still there in year five, and who rarely explains why",
-      strain: "becomes a wall: immovable, and impossible to argue with"
+      close: "love by holding still — the one who is still there in year five, and who rarely explains why",
+      close3: "loves by holding still — the one who is still there in year five, and who rarely explains why",
+      strain: "become a wall: immovable, and impossible to argue with",
+      strain3: "becomes a wall: immovable, and impossible to argue with"
     },
     "己": {
       n: "Yin Earth", img: "a garden the day after rain",
-      close: "loves by noticing — the allergy, the meal, the seat with the good light",
-      strain: "absorbs, tends, and keeps a very accurate private record"
+      close: "love by noticing — the allergy, the meal, the seat with the good light",
+      close3: "loves by noticing — the allergy, the meal, the seat with the good light",
+      strain: "absorb, tend, and keep a very accurate private record",
+      strain3: "absorbs, tends, and keeps a very accurate private record"
     },
     "庚": {
       n: "Yang Metal", img: "an axe with a clean edge",
-      close: "loves by defending — stands in front of someone long before learning how to sit beside them",
-      strain: "cuts straight to the fact, and the fact lands harder than it needed to"
+      close: "love by defending — stand in front of someone long before learning how to sit beside them",
+      close3: "loves by defending — stands in front of someone long before learning how to sit beside them",
+      strain: "cut straight to the fact, and let the fact land harder than it needed to",
+      strain3: "cuts straight to the fact, and lets the fact land harder than it needed to"
     },
     "辛": {
       n: "Yin Metal", img: "a polished stone under a lamp",
-      close: "loves selectively, because taste is how they tell whether someone is serious",
-      strain: "corrects the detail, and the detail was never the point"
+      close: "love selectively, because taste is how you tell whether someone is serious",
+      close3: "loves selectively, because taste is how they tell whether someone is serious",
+      strain: "correct the detail, and the detail was never the point",
+      strain3: "corrects the detail, and the detail was never the point"
     },
     "壬": {
       n: "Yang Water", img: "the open sea",
-      close: "loves like weather — wide, generous, and hard to hold in a container with no depth of its own",
-      strain: "widens out into agreement without contact, company without presence"
+      close: "love like weather — wide, generous, and hard to hold in a container with no depth of its own",
+      close3: "loves like weather — wide, generous, and hard to hold in a container with no depth of its own",
+      strain: "widen out into agreement without contact, company without presence",
+      strain3: "widens out into agreement without contact, company without presence"
     },
     "癸": {
       n: "Yin Water", img: "rain that reaches every root",
-      close: "loves in details nobody sees — small discoveries about a person, kept like a private collection",
-      strain: "goes underground, and the conversation resumes three days later, already decided"
+      close: "love in details nobody sees — small discoveries about a person, kept like a private collection",
+      close3: "loves in details nobody sees — small discoveries about a person, kept like a private collection",
+      strain: "go underground, and let the conversation resume three days later, already decided",
+      strain3: "goes underground, and lets the conversation resume three days later, already decided"
     }
   };
 
@@ -53672,33 +53692,43 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var GROUP = {
     peer: {
       stance: "the equal",
-      power: "meets people as a peer and treats authority as something earned conversation by conversation",
+      power: "meet people as a peer and treat authority as something earned conversation by conversation",
+      power3: "meets people as a peer and treats authority as something earned conversation by conversation",
       fight: "will not move first; the standoff turns into a contest of who can wait longer",
+      fight3: "will not move first; the standoff turns into a contest of who can wait longer",
       need: "to be met as an equal rather than managed"
     },
     output: {
       stance: "the narrator",
-      power: "names what everyone was already thinking, and can move a room as easily as cut it",
-      fight: "says one fast accurate sentence, then is genuinely surprised that it landed hard",
+      power: "name what everyone was already thinking, and can move a room as easily as cut it",
+      power3: "names what everyone was already thinking, and can move a room as easily as cut it",
+      fight: "say one fast accurate sentence, then are genuinely surprised that it landed hard",
+      fight3: "says one fast accurate sentence, then is genuinely surprised that it landed hard",
       need: "to be heard as perceptive rather than difficult"
     },
     wealth: {
       stance: "the operator",
-      power: "turns intention into plans, budgets and results, and keeps the practical ledger without being asked",
-      fight: "brings receipts — dates, amounts, and previous incidents",
-      need: "effort to be counted in things that can be counted"
+      power: "turn intention into plans, budgets and results, and keep the practical ledger without being asked",
+      power3: "turns intention into plans, budgets and results, and keeps the practical ledger without being asked",
+      fight: "bring receipts — dates, amounts, and previous incidents",
+      fight3: "brings receipts — dates, amounts, and previous incidents",
+      need: "to have effort counted in things that can be counted"
     },
     officer: {
       stance: "the standard-setter",
-      power: "gives the relationship a structure and a direction, and holds the line when holding it is inconvenient",
-      fight: "absorbs, absorbs, then delivers a verdict that sounds final",
-      need: "the rules to be explicit, and to be thanked for holding them"
+      power: "give the relationship a structure and a direction, and hold the line when holding it is inconvenient",
+      power3: "gives the relationship a structure and a direction, and holds the line when holding it is inconvenient",
+      fight: "absorb, absorb, then deliver a verdict that sounds final",
+      fight3: "absorbs, absorbs, then delivers a verdict that sounds final",
+      need: "to have the rules explicit, and to be thanked for holding them"
     },
     resource: {
       stance: "the inside voice",
-      power: "keeps the long view and the private read on people, and influences by interpretation",
-      fight: "withdraws to think, and returns with a conclusion that is already settled",
-      need: "time alone that is not read as rejection"
+      power: "keep the long view and the private read on people, and influence by interpretation",
+      power3: "keeps the long view and the private read on people, and influences by interpretation",
+      fight: "withdraw to think, and return with a conclusion that is already settled",
+      fight3: "withdraws to think, and returns with a conclusion that is already settled",
+      need: "to have time alone that is not read as rejection"
     }
   };
 
@@ -53969,8 +53999,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function part1(R) {
     var A = R.A, B = R.B, M = R.M;
     var title = archTitle(R);
-    var l1 = "You are " + DM[A.dm].img + "; your " + M.person + " is " + DM[B.dm].img + ". " + archLine(R) + ".";
-    var l2 = "The person you are with " + DM[B.dm].close + " — and you " + DM[A.dm].close + ".";
+    var line = archLine(R);
+    line = line.charAt(0).toUpperCase() + line.slice(1);
+    var l1 = "You are " + DM[A.dm].img + "; your " + M.person + " is " + DM[B.dm].img + ". " + line + ".";
+    var l2 = "The person you are with " + DM[B.dm].close3 + " — and you " + DM[A.dm].close + ".";
     var l3;
     if (R.sRel === "combo") {
       l3 = "What decides this " + M.rel + " is not whether the pull is real, because it is; it is whether the two of you can tell the difference between being bound together and being finished.";
@@ -54042,7 +54074,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (R.sRel === "feedback") return "To anyone watching, one of you is always slightly ahead: " + B.dmEl + " feeds " + A.dmEl + ", so the " + (R.mode === "love" ? "care" : "support") + " runs from your " + M.person + " toward you. People call it " + (R.mode === "love" ? "devotion" : "generosity") + ", and it is also a role you can both get stuck in.";
     if (R.sRel === "shape") return "To anyone watching, there is a visible hierarchy: " + A.dmEl + " controls " + B.dmEl + ", so your " + M.person + " " + (R.mode === "love" ? "accommodates your standards" : "works to your standard") + ". Everyone notices it except the two of you, which is why it lasts.";
     if (R.sRel === "shaped") return "To anyone watching, there is a visible hierarchy: " + B.dmEl + " controls " + A.dmEl + ", so you " + (R.mode === "love" ? "accommodate your partner\u2019s standards" : "work to your partner\u2019s standard") + ". Everyone notices it except the two of you.";
-    return "To anyone watching, you look like two versions of the same instinct: " + pair + " shares the element " + A.dmEl + ", so your surface reads as agreement before it reads as " + M.bond + ".";
+    return "To anyone watching, you look like two versions of the same instinct: " + pair + " share the element " + A.dmEl + ", so your surface reads as agreement before it reads as " + M.bond + ".";
   }
 
   function liveLine(R) {
@@ -54161,7 +54193,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       items.push({
         n: "DIVISION",
         title: "The division of labour this suggests",
-        body: "Your strongest element is " + A.top.toLowerCase() + " (" + pct(A.pcts[A.top]) + ") and your " + R.M.person + "\u2019s is " + B.top.toLowerCase() + " (" + pct(B.pcts[B.top]) + "). Give the " + A.top.toLowerCase() + " work to you and the " + B.top.toLowerCase() + " work to them, and the " + R.M.rel + " stops having the argument it keeps having: " + divisionLine(A.top, B.top) + "."
+        body: "Your strongest element is " + A.top.toLowerCase() + " (" + pct(A.pcts[A.top]) + ") and your " + R.M.person + "\u2019s is " + B.top.toLowerCase() + " (" + pct(B.pcts[B.top]) + "). Let the " + A.top.toLowerCase() + " side of your shared life be your remit and the " + B.top.toLowerCase() + " side be theirs, and the " + R.M.rel + " stops having the argument it keeps having: " + divisionLine(A.top, B.top) + "."
       });
     }
 
@@ -54233,15 +54265,17 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     else { lead = { p: B, g: gb, who: "your " + R.M.person }; follow = { p: A, g: ga, who: "you" }; }
 
     var items = [];
+    var leadPower = (lead.who === "you") ? lead.g.power : lead.g.power3;
+    var followPower = (lead.who === "you") ? follow.g.power3 : follow.g.power;
     items.push({
       n: "WHO STEERS",
       title: "Direction comes from " + lead.who,
-      body: "Your chart is " + GROUP_EN[A.dominant] + "-dominant (" + Math.round(A.groups[A.dominant]) + "%), your " + R.M.person + "\u2019s is " + GROUP_EN[B.dominant] + "-dominant (" + Math.round(B.groups[B.dominant]) + "%). The steering wheel is not contested in this " + R.M.rel + ": " + lead.who + " " + lead.g.power + ", and " + (lead.who === "you" ? "your " + R.M.person : "you") + " " + follow.g.power + ". The two roles are compatible — and the price is that the follower role will occasionally be experienced as " + (R.mode === "work" ? "being managed rather than consulted" : "being managed rather than met") + "."
+      body: "Your chart is " + GROUP_EN[A.dominant] + "-dominant (" + Math.round(A.groups[A.dominant]) + "%), your " + R.M.person + "\u2019s is " + GROUP_EN[B.dominant] + "-dominant (" + Math.round(B.groups[B.dominant]) + "%). The steering wheel is not contested in this " + R.M.rel + ": " + lead.who + " " + leadPower + ", and " + (lead.who === "you" ? "your " + R.M.person : "you") + " " + followPower + ". The two roles are compatible — and the price is that the follower role will occasionally be experienced as " + (R.mode === "work" ? "being managed rather than consulted" : "being managed rather than met") + "."
     });
     items.push({
       n: "THE UNSPOKEN NEED",
       title: "What each of you is actually asking for",
-      body: "Under pressure, you ask for " + GROUP[A.dominant].need + ". Your " + R.M.person + " asks for " + GROUP[B.dominant].need + ". These are not the same request, and neither of them sounds like a request at the time — yours arrives as " + (A.dominant === "officer" ? "a standard" : (A.dominant === "output" ? "a diagnosis" : (A.dominant === "wealth" ? "a plan" : (A.dominant === "peer" ? "a refusal" : "a silence")))) + ", theirs as " + (B.dominant === "officer" ? "a standard" : (B.dominant === "output" ? "a diagnosis" : (B.dominant === "wealth" ? "a plan" : (B.dominant === "peer" ? "a refusal" : "a silence")))) + "."
+      body: "Under pressure, you are asking " + GROUP[A.dominant].need + " — and your " + R.M.person + " is asking " + GROUP[B.dominant].need + ". These are not the same request, and neither of them sounds like a request at the time: yours arrives as " + (A.dominant === "officer" ? "a standard" : (A.dominant === "output" ? "a diagnosis" : (A.dominant === "wealth" ? "a plan" : (A.dominant === "peer" ? "a refusal" : "a silence")))) + ", theirs as " + (B.dominant === "officer" ? "a standard" : (B.dominant === "output" ? "a diagnosis" : (B.dominant === "wealth" ? "a plan" : (B.dominant === "peer" ? "a refusal" : "a silence")))) + "."
     });
 
     var triggerLine;
@@ -54255,7 +54289,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var loop = [
       { k: "TRIGGER", v: triggerLine },
       { k: "FIRST MOVE", v: "You " + GROUP[A.dominant].fight + "." },
-      { k: "COUNTER", v: "Your " + R.M.person + " " + GROUP[B.dominant].fight + "." },
+      { k: "COUNTER", v: "Your " + R.M.person + " " + GROUP[B.dominant].fight3 + "." },
       { k: "LANDING", v: landingLine(R) }
     ];
 
@@ -54269,7 +54303,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     items.push({
       n: "REPAIR",
       title: "The line that ends it early",
-      body: repair + " It works because it answers the need rather than the accusation: " + GROUP[A.dominant].need + " for you, " + GROUP[B.dominant].need + " for them."
+      body: repair + " It works because it names the request instead of the accusation — " + GROUP[A.dominant].need + " on your side, " + GROUP[B.dominant].need + " on theirs."
     });
 
     return {
@@ -54501,7 +54535,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var veilHost = document.getElementById("compat-veil");
     if (veilHost) veilHost.outerHTML = veilHtml(sections);
 
-    var lockLine = document.getElementById("compat-lock-line");
+    var lockLine = document.getElementById("compat-lock-line-fpc");
     if (lockLine) {
       lockLine.innerHTML = fpcHasAccess()
         ? "✓ Full dossier unlocked on this device · parts 1–7 below"
