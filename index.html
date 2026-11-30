@@ -1241,7 +1241,9 @@ window.FP_CAT = (function () {
       out.push(GEAR[k]);
     }
     var html = "";
-    for (var j = 0; j < out.length; j++) html += (j ? "<br>\u2022 " : "") + out[j] + ".";
+    for (var j = 0; j < out.length; j++) {
+      html += (j ? '<br><span class="fp-gear-dot" aria-hidden="true">\u2022</span> ' : "") + out[j] + ".";
+    }
     return html;
   }
 
@@ -1822,7 +1824,7 @@ function renderFrictionCard(P, noTime) {
   });
   const parts = clusters.map(c => c.za + c.zb + " " + c.types.map(t => t.hanja).join("·"));
   if (R.triple) parts.push(R.triple + " 三刑");
-  titleEl.innerHTML = "<span>⚔️</span> <span>Where Your Gears Grind</span> — " + parts.join(" · ") + " &amp; What To Do About It";
+  titleEl.innerHTML = "<span>⚔️</span> <span>Where Your Gears Grind</span> — " + parts.join(" · ") + " <span>&amp; What To Do About It</span>";
 
   // Body lines, grouped by relation
   let lines = "";
@@ -2165,7 +2167,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   const elArchTitle = document.getElementById('dyn-arch-title');
   const elArchSub = document.getElementById('dyn-arch-sub');
   if (elArchTitle) elArchTitle.innerText = dmProfile.title;
-  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · ${FP_CAT.gyeok(gyeokInfo.hanja)} · your loudest signal: <strong>${FP_CAT.tg(res.strongest)}</strong>`;
+  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · <span>${FP_CAT.gyeok(gyeokInfo.hanja)}</span> · <span>your loudest signal:</span> <strong>${FP_CAT.tg(res.strongest)}</strong>`;
 
   // 4. Update Analytical Metadata Grid (4 boxes)
   // Box 1: Core Structure
@@ -54970,7 +54972,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 
 <!-- Multilingual layer: en (default) · ko · zh · es · ja · fr · de -->
-<script src="assets/i18n/i18n.js?v=20261201z" defer></script>
+<script src="assets/i18n/i18n.js?v=20261202a" defer></script>
 
 <!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
      in-page checkout modal; the pay buttons click them with .click(), so they
