@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>QA · 375 px viewport</title>
+<style>
+  html, body { margin: 0; background: #0b0e1b; }
+  #phone { width: 375px; height: 812px; border: 0; display: block; margin: 12px; background: #0b0e1b; }
+  .cap { color: #94a3b8; font: 12px/1.4 -apple-system, system-ui, sans-serif; margin: 0 12px; }
+</style>
+</head>
+<body>
+<p class="cap">QA harness · 375 × 812 · temporary, deleted after the check</p>
+<iframe id="phone" width="375" height="812"></iframe>
+<script>
+(function () {
+  var f = document.getElementById("phone");
+  var errs = [];
+  var w = f.contentWindow;
+  w.addEventListener("error", function (e) {
+    errs.push((e.message || "error") + " @" + (e.filename || "") + ":" + (e.lineno || 0));
+  }, true);
+  w.addEventListener("unhandledrejection", function (e) {
+    errs.push("unhandledrejection: " + ((e.reason && e.reason.message) || e.reason));
+  });
+  window.__errs = errs;
+  f.src = "../index.html?lang=ko&cb=qa375" + Date.now();
+})();
+</script>
+</body>
+</html>
