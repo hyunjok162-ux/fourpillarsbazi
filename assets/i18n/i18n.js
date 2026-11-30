@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201r";
+  var V = "20261201s";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -278,6 +278,11 @@
     return null;                                   // latin letters: leave the text alone
   }
 
+  function isRieul(ch) {
+    var c = ch.charCodeAt(0);
+    return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 === 8;
+  }
+
   function koreanParticles(s) {
     s = s.replace(/([가-힣0-9])(은|는|이|가|을|를|과|와|으로|로)(?=[\s.,;:!?)\]…'"”]|$)/g,
       function (m, pre, p) {
@@ -288,7 +293,7 @@
         if (p === "이" || p === "가") return pre + (jong ? "이" : "가");
         if (p === "을" || p === "를") return pre + (jong ? "을" : "를");
         if (p === "과" || p === "와") return pre + (jong ? "과" : "와");
-        if (p === "으로" || p === "로") return pre + (jong && pre !== "로" ? "으로" : "로");
+        if (p === "으로" || p === "로") return pre + ((jong && !isRieul(pre)) ? "으로" : "로");
         return m;
       });
     /* "은(는)" style leftovers from machine translation */
