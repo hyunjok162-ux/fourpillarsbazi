@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201t";
+  var V = "20261201u";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -251,6 +251,7 @@
     s = s.replace(/\s{2,}/g, " ").replace(/\s+([,.;:!?%)\]])/g, "$1").replace(/([(\[])\s+/g, "$1");
     if (current === "ko") {
       s = s.replace(/있은/g, "있는").replace(/없은/g, "없는").replace(/\s+때문에\s+/g, " 때문에 ");
+      s = s.replace(/\s+([,.;:!?%)\]])(?=[\s]|$)/g, "$1");
       s = koreanParticles(s);
     }
     return s.trim() ? s : "";
