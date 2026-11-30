@@ -2336,23 +2336,23 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     return "Element";
   };
 
-  setHtml('bar-earth-label', `<span>Earth</span> <span>${getElemTG("Earth")}</span>`);
+  setHtml('bar-earth-label', `<span>Earth</span> · <span>${getElemTG("Earth")}</span>`);
   setHtml('bar-earth-txt', `${elemPcts.Earth}% (${elemScores.Earth.toFixed(1)} pts)`);
   document.getElementById('bar-earth-fill')?.setAttribute('style', `width: ${elemPcts.Earth}%; background: var(--gold);`);
 
-  setHtml('bar-water-label', `<span>Water</span> <span>${getElemTG("Water")}</span>`);
+  setHtml('bar-water-label', `<span>Water</span> · <span>${getElemTG("Water")}</span>`);
   setHtml('bar-water-txt', `${elemPcts.Water}% (${elemScores.Water.toFixed(1)} pts)`);
   document.getElementById('bar-water-fill')?.setAttribute('style', `width: ${elemPcts.Water}%; background: var(--cyan);`);
 
-  setHtml('bar-metal-label', `<span>Metal</span> <span>${getElemTG("Metal")}</span>`);
+  setHtml('bar-metal-label', `<span>Metal</span> · <span>${getElemTG("Metal")}</span>`);
   setHtml('bar-metal-txt', `${elemPcts.Metal}% (${elemScores.Metal.toFixed(1)} pts)`);
   document.getElementById('bar-metal-fill')?.setAttribute('style', `width: ${elemPcts.Metal}%; background: #e2e8f0;`);
 
-  setHtml('bar-fire-label', `<span>Fire</span> <span>${getElemTG("Fire")}</span>`);
+  setHtml('bar-fire-label', `<span>Fire</span> · <span>${getElemTG("Fire")}</span>`);
   setHtml('bar-fire-txt', `${elemPcts.Fire}% (${elemScores.Fire.toFixed(1)} pts)`);
   document.getElementById('bar-fire-fill')?.setAttribute('style', `width: ${elemPcts.Fire}%; background: #f87171;`);
 
-  setHtml('bar-wood-label', `<span>Wood</span> <span>${getElemTG("Wood")}</span>`);
+  setHtml('bar-wood-label', `<span>Wood</span> · <span>${getElemTG("Wood")}</span>`);
   setHtml('bar-wood-txt', `${elemPcts.Wood}% (${elemScores.Wood.toFixed(1)} pts)`);
   document.getElementById('bar-wood-fill')?.setAttribute('style', `width: ${elemPcts.Wood}%; background: #4ade80;`);
 
@@ -50798,7 +50798,9 @@ if (document.readyState === "loading") {
       const yy = ("甲丙戊庚壬".indexOf(CURRENT_EXPOSED_DATA.day_master) >= 0) ? "Yang" : "Yin";
 
       document.getElementById('exposed-sentence-box').textContent = `"${text}"`;
-      document.getElementById('exposed-basis-text').textContent = `${yy} ${CURRENT_EXPOSED_DATA.element} ${CURRENT_EXPOSED_DATA.day_master} · ${tg_en} ${god}`;
+      document.getElementById('exposed-basis-text').innerHTML = `${yy} ${CURRENT_EXPOSED_DATA.element} ${CURRENT_EXPOSED_DATA.day_master} · <span>${FP_CAT.tg(god)}</span>`;
+      const beatBox2 = document.getElementById('exposed-beats');
+      if (beatBox2) beatBox2.innerHTML = FP_CAT.beats(CURRENT_EXPOSED_DATA.day_master, god);
       
       const toggleBtn = document.getElementById('btn-expose-toggle');
       if (toggleBtn) {
