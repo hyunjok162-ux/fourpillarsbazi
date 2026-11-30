@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- FP27:GA4:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<!-- Google tag (gtag.js) · GA4 property "The Four Pillars Web" (G-7TG8FK14WP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TG8FK14WP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  /* The page view is sent by the site's own module (fpux.analytics.js) once it
+     knows whether this is the owner's master view or a real visitor, so the
+     owner's own browsing never lands in the numbers. */
+  gtag('config', 'G-7TG8FK14WP', { send_page_view: false });
+  /* Safety net only: if that module is blocked, the visit still counts. */
+  setTimeout(function () {
+    if (window.__fpGaPageView) return;
+    window.__fpGaPageView = true;
+    gtag('event', 'page_view', { page_location: location.href, page_title: document.title });
+  }, 4000);
+</script>
+
+<!-- FP27:GA4:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>The Four Pillars | Free Saju Chart &amp; Summary · Full 6-Chapter Reading ($9.99)</title>
@@ -3698,6 +3720,15 @@ var FP_MASTER_KEYS = [
   "the_four_pillars_wealth_paid"  /* US$1.99 Wealth DNA Archetype */
 ];
 
+/* One extra key marks this device as the owner's, so the visitor counter and
+   the analytics module can tell a master view from real traffic.  It never
+   opens a product by itself; the four product keys above do that. */
+var FP_MASTER_FLAG = "the_four_pillars_master";
+
+function fpMasterNotify() {
+  try { window.dispatchEvent(new Event("fpmasterchange")); } catch (e) {}
+}
+
 function fpMasterParam() {
   try {
     var u = new URL(window.location.href);
@@ -3756,6 +3787,9 @@ function fpMasterGrant() {
       localStorage.setItem(FP_MASTER_KEYS[i] + "_at", at);
     } catch (e) {}
   }
+  try { localStorage.setItem(FP_MASTER_FLAG, "1"); } catch (e) {}
+  window.__FP_MASTER_ACTIVE = true;
+  fpMasterNotify();
 }
 
 function fpMasterRevoke() {
@@ -3766,6 +3800,9 @@ function fpMasterRevoke() {
       localStorage.removeItem(FP_MASTER_KEYS[i] + "_key");
     } catch (e) {}
   }
+  try { localStorage.removeItem(FP_MASTER_FLAG); } catch (e) {}
+  window.__FP_MASTER_ACTIVE = false;
+  fpMasterNotify();
 }
 
 /* The four product UIs each own their own refresh; call all of them. */
@@ -3802,10 +3839,15 @@ function fpMasterRun() {
   if (!p) return;
   var value = String(p.value == null ? "" : p.value).trim();
 
+  /* The analytics module waits on this before it decides whether the visit is
+     the owner's master view or real traffic. */
+  window.__FP_MASTER_PENDING = true;
+
   /* Clean the address bar first: the rest happens with nothing left to expose. */
   fpMasterStripUrl();
 
   if (value === "off") {
+    window.__FP_MASTER_PENDING = false;
     fpMasterRevoke();
     var unlock = function () {
       fpMasterLockUI();
@@ -3817,9 +3859,13 @@ function fpMasterRun() {
     return;
   }
 
-  if (!value) return;
+  if (!value) {
+    window.__FP_MASTER_PENDING = false;
+    return;
+  }
 
   fpMasterSha256(value).then(function (hex) {
+    window.__FP_MASTER_PENDING = false;
     if (!hex || hex !== FP_MASTER_SHA256) return;   /* wrong token: nothing changes */
     fpMasterGrant();
     var apply = function () { fpMasterRefreshUI(); };
@@ -3828,6 +3874,7 @@ function fpMasterRun() {
     setTimeout(apply, 500);
   }).catch(function () {
     /* No Web Crypto (an insecure origin): fail closed, leave the site locked. */
+    window.__FP_MASTER_PENDING = false;
   });
 }
 
@@ -52256,6 +52303,391 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPCONV:END -->
+<!-- FP27:FPUXANALYTICS:START -->
+<!-- (generated from saju_work/src — edit there and re-run build.py) -->
+
+<style id="fpux-analytics-styles">
+/* ===== OWNER-ONLY VISITOR BADGE (master pass only) ======================
+   Nothing here is visible to a visitor: the badge is display:none until the
+   analytics module confirms this device holds the master pass. */
+#fp-analytics-badge {
+  display: none;
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 99990;
+  min-width: 118px;
+  max-width: 158px;
+  padding: 7px 9px 6px;
+  background: rgba(9, 13, 27, 0.94);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  text-align: left;
+  pointer-events: auto;
+}
+#fp-analytics-badge.fp-ab-on { display: block; }
+#fp-analytics-badge[hidden] { display: none !important; }
+#fp-analytics-badge .fp-ab-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+#fp-analytics-badge .fp-ab-label { color: #94a3b8; letter-spacing: 0.01em; }
+#fp-analytics-badge b {
+  color: #fcd34d;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#fp-analytics-badge .fp-ab-ga {
+  display: block;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#fp-analytics-badge .fp-ab-ga:hover { color: #bfdbfe; }
+@media (max-height: 500px) {
+  #fp-analytics-badge { bottom: 4px; left: 4px; }
+}
+
+</style>
+<!-- Owner-only visitor badge. Hidden for every visitor; the analytics module
+     unlocks it only on a device that holds the master pass. -->
+<div id="fp-analytics-badge" aria-hidden="true">
+  <div class="fp-ab-row"><span class="fp-ab-label">👁 방문 누적</span><b id="fp-ab-total">—</b></div>
+  <div class="fp-ab-row"><span class="fp-ab-label">오늘</span><b id="fp-ab-today">—</b></div>
+  <a class="fp-ab-ga" id="fp-ab-ga" href="https://analytics.google.com/analytics/web/#/a417638929p566122546/reports/intelligenthome" target="_blank" rel="noopener">📊 Google Analytics</a>
+</div>
+
+<script id="fpux-analytics">
+/* ==========================================================================
+   ANALYTICS · GA4 conversion events + the owner-only visitor badge
+
+   Two things live here, and both stay invisible to a normal visitor:
+
+   1. GA4 (measurement ID G-7TG8FK14WP, property "The Four Pillars Web").
+      The standard Google tag is in <head>.  It is configured with
+      send_page_view:false and this module sends exactly one page_view, so the
+      owner's own master view never lands in the numbers.  The few events that
+      matter for the funnel are recorded as well:
+         reveal_saju      a visitor calculated their chart
+         begin_checkout   one of the four Gumroad products was opened
+         unlock_reading   a license key was accepted on this device
+
+   2. The owner's visitor badge.  Two free counters live in one Abacus
+      namespace (namespace = the site's domain):
+         pageviews       cumulative page loads
+         dYYYYMMDD       page loads on that KST day
+      A visitor's page load increments both with /hit.  The master device only
+      calls /get, so opening the site as the owner never inflates the numbers,
+      and the badge itself is display:none until the master pass is present.
+
+   No personal data is sent anywhere: the counter calls carry a key name only.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var GA_ID = "G-7TG8FK14WP";
+  var GA_DASH = "https://analytics.google.com/analytics/web/#/a417638929p566122546/reports/intelligenthome";
+
+  var COUNTER_API = "https://abacus.jasoncameron.dev";
+  var COUNTER_NS = "fourpillarsbazi.com";
+  var KEY_TOTAL = "pageviews";
+  var REFRESH_MS = 60000;          /* the badge refreshes itself once a minute */
+
+  var MASTER_FLAG = "the_four_pillars_master";
+  var MASTER_KEYS = [
+    "the_four_pillars_paid",
+    "the_four_pillars_2027_paid",
+    "the_four_pillars_love_paid",
+    "the_four_pillars_wealth_paid"
+  ];
+
+  function ls(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  /* The master pass: the dedicated flag the gate writes, or (for a device
+     unlocked before that flag existed) all four paid products at once. */
+  function isMaster() {
+    if (window.__FP_MASTER_ACTIVE === true) return true;
+    if (ls(MASTER_FLAG) === "1") return true;
+    var all = true;
+    for (var i = 0; i < MASTER_KEYS.length; i++) {
+      if (ls(MASTER_KEYS[i]) !== "1") { all = false; break; }
+    }
+    return all;
+  }
+
+  /* ---- GA4 ------------------------------------------------------------- */
+
+  function gtagReady() { return typeof window.gtag === "function"; }
+
+  function track(name, params) {
+    if (isMaster()) return false;          /* the owner's clicks are not traffic */
+    if (!gtagReady()) return false;
+    try {
+      window.gtag("event", name, params || {});
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function sendPageView() {
+    if (window.__fpGaPageView) return;
+    if (isMaster()) {                     /* mark it so the head net stays quiet */
+      window.__fpGaPageView = "owner";
+      return;
+    }
+    window.__fpGaPageView = true;
+    if (!gtagReady()) return;
+    try {
+      window.gtag("event", "page_view", {
+        page_location: window.location.href,
+        page_title: document.title,
+        page_referrer: document.referrer || undefined
+      });
+    } catch (e) {}
+  }
+
+  /* A master link is verified asynchronously in <head>; wait for that answer
+     before deciding whether this visit is the owner's or a visitor's. */
+  function whenMasterSettled(fn) {
+    var tries = 0;
+    (function tick() {
+      if (!window.__FP_MASTER_PENDING || tries >= 30) { fn(); return; }
+      tries++;
+      setTimeout(tick, 40);
+    })();
+  }
+
+  /* ---- counter --------------------------------------------------------- */
+
+  function apiGet(key) {
+    return fetch(COUNTER_API + "/get/" + COUNTER_NS + "/" + encodeURIComponent(key), {
+      method: "GET", mode: "cors", credentials: "omit", cache: "no-store"
+    }).then(function (r) {
+      if (r.status === 404) return 0;    /* the key is created by the first hit */
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (j) {
+      return j && typeof j.value === "number" ? j.value : null;
+    }).catch(function () { return null; });
+  }
+
+  function apiHit(key) {
+    return fetch(COUNTER_API + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key), {
+      method: "GET", mode: "cors", credentials: "omit", cache: "no-store", keepalive: true
+    }).then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (j) {
+      return j && typeof j.value === "number" ? j.value : null;
+    }).catch(function () { return null; });
+  }
+
+  function todayKey() {
+    /* the owner reads the numbers in Seoul, so "today" is a KST day */
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return "d" + d.toISOString().slice(0, 10).replace(/-/g, "");
+  }
+
+  function fmt(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    try { return n.toLocaleString("en-US"); } catch (e) { return String(n); }
+  }
+
+  function badgeEls() {
+    return {
+      box: document.getElementById("fp-analytics-badge"),
+      total: document.getElementById("fp-ab-total"),
+      today: document.getElementById("fp-ab-today"),
+      ga: document.getElementById("fp-ab-ga")
+    };
+  }
+
+  function refreshBadge() {
+    var el = badgeEls();
+    if (!el.box) return;
+    if (!isMaster()) { hideBadge(); return; }
+    if (el.ga) el.ga.href = GA_DASH;
+    el.box.hidden = false;
+    el.box.classList.add("fp-ab-on");
+    el.box.setAttribute("aria-hidden", "false");
+    Promise.all([apiGet(KEY_TOTAL), apiGet(todayKey())]).then(function (v) {
+      if (!isMaster()) { hideBadge(); return; }
+      if (el.total) el.total.textContent = fmt(v[0]);
+      if (el.today) el.today.textContent = fmt(v[1]);
+    });
+  }
+
+  function hideBadge() {
+    var el = badgeEls();
+    if (!el.box) return;
+    el.box.classList.remove("fp-ab-on");
+    el.box.hidden = true;
+    el.box.setAttribute("aria-hidden", "true");
+    if (el.total) el.total.textContent = "—";
+    if (el.today) el.today.textContent = "—";
+  }
+
+  var refreshTimer = null;
+
+  function startBadgeRefresh() {
+    if (refreshTimer) return;
+    refreshTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (isMaster()) refreshBadge();
+    }, REFRESH_MS);
+  }
+
+  function initCounter() {
+    if (isMaster()) {
+      refreshBadge();
+      startBadgeRefresh();
+      return;
+    }
+    /* a real visitor: count the page load, both totals, and never render */
+    hideBadge();
+    apiHit(KEY_TOTAL);
+    apiHit(todayKey());
+  }
+
+  /* ---- funnel events --------------------------------------------------- */
+
+  var PRODUCTS = {
+    full: {
+      id: "the-four-pillars-bazi-reading",
+      name: "Full 6-Chapter Reading + 365-Day Calendar",
+      value: 9.99
+    },
+    forecast2027: {
+      id: "2027-bazi-forecast",
+      name: "2027 Full Forecast",
+      value: 2.99
+    },
+    love: {
+      id: "love-redflag-reading",
+      name: "Love Red Flag & Green Flag",
+      value: 1.99
+    },
+    wealth: {
+      id: "wealth-dna-reading",
+      name: "Wealth DNA Archetype",
+      value: 1.99
+    }
+  };
+
+  function checkoutParams(p) {
+    return {
+      currency: "USD",
+      value: p.value,
+      items: [{ item_id: p.id, item_name: p.name, price: p.value, quantity: 1 }]
+    };
+  }
+
+  /* Wrap a global the page calls when a checkout starts.  The event goes out
+     first and the navigation follows a moment later, so it is not lost. */
+  function wrapCheckout(name, productOf) {
+    var orig = window[name];
+    if (typeof orig !== "function" || orig.__fpGaWrapped) return;
+    var wrapped = function () {
+      var args = arguments, self = this;
+      var p = null;
+      try { p = productOf ? productOf(args) : PRODUCTS.full; } catch (e) { p = null; }
+      var sent = p ? track("begin_checkout", checkoutParams(p)) : false;
+      if (!sent) return orig.apply(self, args);
+      setTimeout(function () { orig.apply(self, args); }, 300);
+      return undefined;
+    };
+    wrapped.__fpGaWrapped = true;
+    window[name] = wrapped;
+  }
+
+  function wrapUnlock(name, productOf) {
+    var orig = window[name];
+    if (typeof orig !== "function" || orig.__fpGaWrapped) return;
+    var wrapped = function () {
+      var out = orig.apply(this, arguments);
+      try {
+        var p = productOf ? productOf(arguments) : PRODUCTS.full;
+        if (p) track("unlock_reading", { currency: "USD", value: p.value, product: p.name, product_id: p.id });
+      } catch (e) {}
+      return out;
+    };
+    wrapped.__fpGaWrapped = true;
+    window[name] = wrapped;
+  }
+
+  function wrapReveal() {
+    var orig = window.triggerScan;
+    if (typeof orig !== "function" || orig.__fpGaWrapped) return;
+    var wrapped = function () {
+      var out = orig.apply(this, arguments);
+      try {
+        var y = document.getElementById("byear"), m = document.getElementById("bmonth"), d = document.getElementById("bday");
+        if (y && m && d && y.value && m.value && d.value) {
+          track("reveal_saju", { has_city: !!(document.getElementById("bcity") && document.getElementById("bcity").value) });
+        }
+      } catch (e) {}
+      return out;
+    };
+    wrapped.__fpGaWrapped = true;
+    window.triggerScan = wrapped;
+  }
+
+  function installHooks() {
+    wrapReveal();
+    wrapCheckout("startCheckout", function () { return PRODUCTS.full; });
+    wrapCheckout("start2027Checkout", function () { return PRODUCTS.forecast2027; });
+    wrapCheckout("fpvStartCheckout", function (args) {
+      return PRODUCTS[String((args && args[0]) || "")] || null;
+    });
+    wrapUnlock("grantPaidAccess", function () { return PRODUCTS.full; });
+    wrapUnlock("grant2027Access", function () { return PRODUCTS.forecast2027; });
+    wrapUnlock("fpvGrantAccess", function (args) {
+      return PRODUCTS[String((args && args[0]) || "")] || null;
+    });
+  }
+
+  /* ---- boot ------------------------------------------------------------ */
+
+  function boot() {
+    whenMasterSettled(function () {
+      sendPageView();
+      initCounter();
+      installHooks();
+      /* the page defines its globals a tick after DOMContentLoaded */
+      setTimeout(installHooks, 1200);
+    });
+
+    /* the master pass can be granted or revoked while the page is open */
+    window.addEventListener("fpmasterchange", function () {
+      if (isMaster()) { refreshBadge(); startBadgeRefresh(); }
+      else hideBadge();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && isMaster()) refreshBadge();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+<!-- FP27:FPUXANALYTICS:END -->
 </body>
 
 </html>
