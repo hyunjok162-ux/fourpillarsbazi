@@ -568,12 +568,20 @@
 .fpv-paid { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(150deg, #1c1626, #0d1120); box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.1); }
 .fpv-tool-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
 .fpv-tool-art { flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35); }
+.fpv-tool-art.free-occult { background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35); }
 .fpv-tool-art img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
 .fpv-tool-title { flex: 1; min-width: 0; }
 .fpv-tool-title h3 { font-size: 17px; font-weight: 900; color: #fff; margin: 3px 0 4px; line-height: 1.25; }
 .fpv-tool-title p { font-size: 11.5px; color: #94a3b8; line-height: 1.5; margin: 0; }
 .fpv-tool-badge { display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: 0.8px; color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); padding: 2px 8px; border-radius: 20px; }
 .fpv-tool-badge.paid { color: #fcd34d; border-color: rgba(245, 158, 11, 0.6); background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.14)); box-shadow: 0 0 10px rgba(245, 158, 11, 0.12); }
+
+/* free occult pair: purple frame, purple badge, purple empty state (paid stays gold) */
+.fpv-tool.free-occult { border-color: rgba(168, 85, 247, 0.38); background: linear-gradient(145deg, #12102b, #191338); box-shadow: inset 0 1px 0 rgba(168, 85, 247, 0.14); }
+.fpv-tool.free-occult .fpv-tool-badge { color: #d8b4fe; border-color: rgba(168, 85, 247, 0.45); background: rgba(168, 85, 247, 0.14); }
+.fpv-tool.free-occult .fpv-pending { border-color: rgba(168, 85, 247, 0.3); }
+.fpv-tool.free-occult .fpv-pending-ico { border-color: rgba(168, 85, 247, 0.45); background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.02)); box-shadow: 0 0 14px rgba(168, 85, 247, 0.18); color: #c4b5fd; }
+.fpv-tool.free-occult .fpv-pending-t { color: #c4b5fd; }
 
 .fpv-pending { text-align: center; padding: 22px 14px; background: rgba(0, 0, 0, 0.3); border-radius: 12px; border: 1px dashed rgba(245, 158, 11, 0.3); }
 .fpv-pending-ico { width: 34px; height: 34px; margin: 0 auto 9px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(245, 158, 11, 0.45); background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.02)); box-shadow: 0 0 14px rgba(245, 158, 11, 0.16); font-size: 13px; line-height: 1; color: #fbbf24; }
@@ -5188,9 +5196,9 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 </div>
 
 <!-- ============================ TOOL A · CELEBRITY MATCH ============================ -->
-<div class="card fpv-tool" id="free-tool-celeb">
+<div class="card fpv-tool free-occult" id="free-tool-celeb">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art"><img src="./assets/icon_celeb_match.webp" alt="Two golden cats facing each other under a crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-art free-occult"><img src="./assets/icon_celeb_match.webp?v=2" alt="Two violet-eyed black occult cats — one cupping a crystal ball, one holding the red thread of fate" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge">FREE TOOL · FANDOM FRIENDSHIP</div>
       <h3>Celebrity BaZi Match</h3>
@@ -5238,9 +5246,9 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 </div>
 
 <!-- ============================ TOOL B · SPIRIT CAT TAROT ============================ -->
-<div class="card fpv-tool" id="free-tool-spiritcat">
+<div class="card fpv-tool free-occult" id="free-tool-spiritcat">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art"><img src="./assets/icon_spirit_cat.webp" alt="Black guardian cat sitting inside a golden crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-art free-occult"><img src="./assets/icon_spirit_cat.webp?v=2" alt="Black guardian cat with violet eyes and a gold crescent-moon pendant inside a glowing moon ring" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge">FREE TOOL · PINTEREST-READY</div>
       <h3>Spirit Cat · Guardian Tarot Card</h3>
@@ -5277,7 +5285,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL C · LOVE 199 ============================ -->
 <div class="card fpv-tool fpv-paid" id="free-tool-love199">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art"><img src="./assets/icon_love_flags.webp" alt="Golden chalice between a red rose and a green rose" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-art"><img src="./assets/icon_love_flags.webp?v=2" alt="Black cat in a gold-trimmed hood holding a red rose and an emerald pendant" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
       <h3>Love Red Flag &amp; Green Flag</h3>
@@ -5310,7 +5318,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 <!-- ============================ TOOL D · WEALTH 199 ============================ -->
 <div class="card fpv-tool fpv-paid" id="free-tool-wealth199">
   <div class="fpv-tool-head">
-    <div class="fpv-tool-art"><img src="./assets/icon_wealth_dna.webp" alt="Golden coin amulet shining inside a celestial star compass" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-art"><img src="./assets/icon_wealth_dna.webp?v=2" alt="Cream-and-ginger cat in a gold robe holding a golden coin and a celestial compass" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge paid">US$1.99 · ONE-TIME</div>
       <h3>Wealth DNA Archetype</h3>
