@@ -5040,13 +5040,13 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div>
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3);">TOOL 3 · INSTANT MATCH</span>
-            <span style="font-size: 10.5px; font-weight: 800; color: #fda4af;">Free preview · <span style="color: #ffd700;">US$1.99</span> full dossier</span>
+            <span style="background: rgba(244, 63, 94, 0.15); color: #fb7185; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid rgba(244, 63, 94, 0.3);">FREE TOOL · INSTANT MATCH</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #34d399;">Free · all 7 parts</span>
           </div>
           <h3 style="font-size: 17px; color: #fff; margin: 0;">💫 Soul Resonance & Chemistry Matrix</h3>
         </div>
       </div>
-      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date for your compatibility score, your couple archetype and the first spark free. The full Couple BaZi dossier (parts 3–7) — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 — opens with one US$1.99 key.</p>
+      <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date for the whole Couple BaZi dossier: your compatibility score, your couple archetype, the first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — all seven parts free, no sign-up.</p>
 
       <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: 800; color: #fb7185; margin-bottom: 6px; text-transform: uppercase;">Partner's Birth Date</div>
@@ -5077,12 +5077,11 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <p id="compat-narrative" style="display: none;">Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.</p>
         <!-- 1. Couple Archetype · 2. First Spark (free) -->
         <div id="compat-free"></div>
-        <!-- 3-7. the US$1.99 Couple BaZi Dossier: blurred until the license key is redeemed -->
+        <!-- 3-7. the Couple BaZi Dossier: every part is public and free -->
         <div class="fpv-gate" id="compat-gate" style="margin-top: 16px;">
           <div class="fpv-gate-body" id="compat-gate-body"></div>
-          <div class="fpv-veil" id="compat-veil" style="display: flex;"></div>
         </div>
-        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #94a3b8; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">🔒 Parts 3–7 of the Couple BaZi Dossier — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — unlock with one US$1.99 license key.</div>
+        <div id="compat-lock-line-fpc" style="font-size: 10.5px; color: #34d399; padding-top: 8px; margin-top: 10px; border-top: 1px solid rgba(244, 63, 94, 0.2);">✓ Full Couple BaZi Dossier · parts 1–7 · free on this page, nothing to unlock</div>
         <div style="display: flex; gap: 8px; margin-top: 10px;">
           <button onclick="shareCompatNative()" style="flex: 1; background: linear-gradient(135deg, #f43f5e, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(244,63,94,0.3);">
             📲 Share Compatibility (Threads · Insta · Messages)
@@ -53387,16 +53386,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 <!-- FP28:FPSSHARE:BODY:END -->
 <style id="fpc-styles">
-/* ===== TOOL 3 · COUPLE BAZI DOSSIER (US$1.99) =================================
-   The free half is the score, the couple archetype and the first spark.
-   Parts 3-7 are blurred real content behind one unlock card, exactly the way
-   the Love and Wealth readings gate theirs.
+/* ===== TOOL 3 · COUPLE BAZI DOSSIER (FREE) ==================================
+   Every part, 1 to 7, is public: no blur, no height cap, no mask, no gate.
    ========================================================================== */
-#compat-gate .fpv-gate-body { max-height: 214px; opacity: 1; filter: blur(5px); overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
-#compat-gate.is-unlocked .fpv-gate-body { max-height: none; filter: none; opacity: 1; overflow: visible; pointer-events: auto; user-select: text; -webkit-mask-image: none; mask-image: none; }
-#compat-gate .fpv-veil { margin-top: 8px; background: linear-gradient(180deg, rgba(8,11,24,0.30) 0%, rgba(8,11,24,0.72) 100%); border-radius: 13px; padding: 10px 8px 6px; }
-#compat-gate .fpv-veil-card { border-color: rgba(244, 63, 94, 0.5); background: linear-gradient(160deg, #1d1020, #0b0f1d); }
-#compat-gate .fpv-veil-k { color: #fda4af; }
+#compat-gate { border-radius: 0; overflow: visible; }
+#compat-gate .fpv-gate-body { max-height: none; opacity: 1; filter: none; overflow: visible; pointer-events: auto; user-select: text; -webkit-user-select: text; -webkit-mask-image: none; mask-image: none; }
 .fpc-free-k { font-size: 9px; font-weight: 900; letter-spacing: 1.2px; color: #fda4af; margin-top: 14px; }
 .fpc-free-line + .fpc-free-line { margin-top: 9px; }
 .fpc-free-title { font-size: 19px; font-weight: 900; color: #fff; line-height: 1.3; margin: 3px 0 6px; }
@@ -53417,10 +53411,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 /* ==========================================================================
    TOOL 3 · SOUL RESONANCE & CHEMISTRY MATRIX — COUPLE BAZI DOSSIER
    --------------------------------------------------------------------------
-   The free card shows the score, the couple archetype and the first spark.
-   Parts 3 to 7 are a US$1.99 Gumroad product (license key, same verification
-   path as the Love and Wealth readings) and stay blurred until that key is
-   redeemed on this device.
+   The whole card is public: the score, the couple archetype, the first spark
+   and parts 3 to 7 — nothing is blurred and nothing is gated. All seven parts
+   render for every visitor, free and without a sign-up.
 
    Every sentence below is assembled from the two charts actually entered:
    day masters, the five-element percentages of both charts, the heavenly-stem
@@ -54358,36 +54351,6 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return h;
   }
 
-  function wordsOf(sections) {
-    var parts = [];
-    sections.forEach(function (s) {
-      parts.push(s.title || "", s.intro || "");
-      (s.items || []).forEach(function (it) { parts.push(it.title || "", it.body || ""); });
-      (s.steps || []).forEach(function (x) { parts.push(x); });
-      if (s.block && s.block.steps) s.block.steps.forEach(function (st) { parts.push(st.v || ""); });
-    });
-    return parts.join(" ").split(/\s+/).filter(Boolean).length;
-  }
-
-  function veilHtml(sections) {
-    var n = wordsOf(sections);
-    return '<div class="fpv-veil" id="compat-veil"><div class="fpv-veil-card">' +
-      '<div class="fpv-veil-lock">🔒</div>' +
-      '<div class="fpv-veil-k">US$1.99 · ONE-TIME</div>' +
-      '<div class="fpv-veil-t">Parts 3–7 are locked</div>' +
-      '<ul class="fpv-veil-list">' +
-        "<li>Surface chemistry vs. real-life rhythm</li>" +
-        "<li>Five-element balance, chart against chart</li>" +
-        "<li>Power dynamics &amp; the four-step fight loop</li>" +
-        "<li>Three green flags, three red flags</li>" +
-        "<li>2027 timing &amp; three practical moves</li>" +
-      "</ul>" +
-      '<button type="button" class="fpv-btn gold" onclick="fpcStartCheckout()">Unlock the Full Couple Dossier — ' + FPC_PRICE + "</button>" +
-      '<button type="button" class="fpv-link" onclick="fpvOpenRestore(\'compat\')">Already bought it? Restore Couple Access</button>' +
-      '<div class="fpv-veil-foot">One-time · 5 locked parts · ' + (n > 1000 ? (n / 1000).toFixed(1) + "k" : n) + " words · license key by email · unlocks on this device</div>" +
-      "</div></div>";
-  }
-
   function render() {
     var host = document.getElementById("compat-result-box");
     if (!host) return null;
@@ -54411,28 +54374,22 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var sections = [part3(R), part4(R), part5(R), part6(R), part7(R)];
     var bodyHost = document.getElementById("compat-gate-body");
     if (bodyHost) bodyHost.innerHTML = sections.map(sectionHtml).join("");
-    var veilHost = document.getElementById("compat-veil");
-    if (veilHost) veilHost.outerHTML = veilHtml(sections);
 
     var lockLine = document.getElementById("compat-lock-line-fpc");
     if (lockLine) {
-      lockLine.innerHTML = fpcHasAccess()
-        ? "✓ Full dossier unlocked on this device · parts 1–7 below"
-        : "🔒 Parts 3–7 — surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing — are in the full dossier below.";
+      lockLine.innerHTML = "✓ Full Couple BaZi Dossier · parts 1–7 · free on this page, nothing to unlock";
     }
     applyGate();
     return R;
   }
 
   function applyGate() {
+    /* nothing is gated any more: the gate element only carries the body */
     var gate = document.getElementById("compat-gate");
     if (!gate) return;
-    var open = fpcHasAccess();
-    gate.classList.toggle("is-unlocked", open);
+    gate.classList.add("is-unlocked");
     var veil = document.getElementById("compat-veil");
-    if (veil) veil.style.display = open ? "none" : "flex";
-    var badge = document.getElementById("compat-unlocked-badge");
-    if (badge) badge.style.display = open ? "inline-block" : "none";
+    if (veil) veil.style.display = "none";
   }
 
   /* ==========================================================================
