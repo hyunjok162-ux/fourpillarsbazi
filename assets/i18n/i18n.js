@@ -56,6 +56,7 @@
   var observer = null;
   var api = { errors: [] };
   var maskedIndex = Object.create(null);   // "text with # for numbers" -> [source strings]
+  var fragByLen = [];                      // [{len, map}] longest-first, for clause-level fallback
 
   function isCode(c) { return CODES.indexOf(c) !== -1; }
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
@@ -102,6 +103,40 @@
     return idx;
   }
 
+  function buildFragIndex(d) {
+    var byLen = Object.create(null);
+    for (var k in d) {
+      if (k.length < 18 || k.indexOf(" ") === -1) continue;
+      if (!/[A-Za-z]{3}/.test(k)) continue;
+      if (k.length > 400) continue;
+      (byLen[k.length] || (byLen[k.length] = Object.create(null)))[k] = 1;
+    }
+    return Object.keys(byLen).map(Number).sort(function (a, b) { return b - a; })
+      .map(function (n) { return { len: n, map: byLen[n] }; });
+  }
+
+  function fragmentTranslate(key, d) {
+    var covered = 0, out = "", i = 0, hits = 0;
+    while (i < key.length) {
+      var matched = false;
+      for (var g = 0; g < fragByLen.length; g++) {
+        var L = fragByLen[g].len;
+        if (i + L > key.length) continue;
+        var cand = key.substr(i, L);
+        if (fragByLen[g].map[cand] && d[cand]) {
+          out += d[cand];
+          covered += L;
+          hits += 1;
+          i += L;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) { out += key.charAt(i); i += 1; }
+    }
+    return { text: out, ratio: covered / key.length, hits: hits };
+  }
+
   function loadDict(code) {
     if (dicts[code]) return Promise.resolve(dicts[code]);
     if (loading[code]) return loading[code];
@@ -110,7 +145,7 @@
         if (!r.ok) throw new Error("dictionary " + code + ": HTTP " + r.status);
         return r.json();
       })
-      .then(function (d) { dicts[code] = d; maskedIndex = buildMaskedIndex(d); return d; })
+      .then(function (d) { dicts[code] = d; maskedIndex = buildMaskedIndex(d); fragByLen = buildFragIndex(d); return d; })
       .catch(function (err) { api.errors.push(String(err)); return null; });
     return loading[code];
   }
@@ -157,6 +192,11 @@
         var joiner = " ";
         return lead + outParts.join(joiner) + trail;
       }
+    }
+    /* last resort: rebuild the paragraph clause by clause from what we do have */
+    if (key.length >= 60) {
+      var frag = fragmentTranslate(key, d);
+      if (frag.hits >= 2 && frag.ratio >= 0.55) return lead + frag.text + trail;
     }
     return null;
   }
