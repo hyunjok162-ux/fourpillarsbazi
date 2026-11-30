@@ -3999,6 +3999,11 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 })();
 </script>
 <!-- FP28:FPSSHARE:HEAD:END -->
+<!-- Gumroad overlay: lets the buyer pay inside fourpillarsbazi.com instead of a
+     separate Gumroad tab. The script wires every link that points at a
+     gumroad.com/l/… product; the hidden links near the end of <body> are the
+     triggers the pay buttons click (see fpGumroadOverlay below). -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </head>
 
 <body>
@@ -4408,7 +4413,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <li>365-day auspicious calendar</li>
     </ul>
     <button type="button" class="pt-btn pt-btn-gold" onclick="startCheckout()">Unlock My Full Reading — $9.99</button>
-    <div class="pt-note">30-day refund · opens in this browser after checkout</div>
+    <div class="pt-note">30-day refund · checkout opens right here, no new tab</div>
   </div>
 
   <div class="paid-top-card paid-top-green" id="paid-top-2027">
@@ -4773,7 +4778,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
     </div>
   </div>
   <button type="button" class="fp27-btn-gold" onclick="start2027Checkout()">🔓 Unlock 2027 Full 13-Page PDF &amp; 12-Month Calendar — <span class="fp27-price">US$2.99</span></button>
-  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · a license key arrives on your receipt</div>
+  <div class="fp27-unlock-meta">One-time payment · secure Gumroad checkout · opens here and unlocks right after payment</div>
   <button type="button" class="fp27-link" onclick="fp27OpenRestore()">Already bought it? Restore 2027 access</button>
 </div>
 
@@ -44941,6 +44946,7 @@ function fillDemoData() {
         if (licenseKey) localStorage.setItem(PAID_STORAGE_KEY + '_key', licenseKey);
       } catch (e) {}
       try { checkPaidStatus(); } catch (e) {}
+      try { fpAfterUnlock('full'); } catch (e) {}
     }
 
     function revokePaidAccess() {
@@ -44952,10 +44958,114 @@ function fillDemoData() {
       try { checkPaidStatus(); } catch (e) {}
     }
 
+    /* ---- in-page Gumroad checkout ------------------------------------------
+       Every paid product is opened in Gumroad's own overlay, which draws the
+       storefront over this page (card, Apple Pay, Google Pay inside that modal).
+       gumroad.js wires the hidden links at the end of <body> and tags each one
+       with a <span class="logo-full">; the tag is how we know the overlay is
+       ready. If the script never arrived (blocked, offline, still loading) the
+       product page opens in a new tab instead, so the pay button always works. */
+    const GUMROAD_OVERLAY_LINKS = {
+      full:   { anchor: "fp-gr-full",   url: "https://hyunjok.gumroad.com/l/the-four-pillars-bazi-reading" },
+      y2027:  { anchor: "fp-gr-2027",   url: "https://hyunjok.gumroad.com/l/2027-bazi-forecast" },
+      couple: { anchor: "fp-gr-couple", url: "https://hyunjok.gumroad.com/l/couple-bazi-dossier" },
+      love:   { anchor: "fp-gr-love",   url: "https://hyunjok.gumroad.com/l/love-redflag-reading" },
+      wealth: { anchor: "fp-gr-wealth", url: "https://hyunjok.gumroad.com/l/wealth-dna-reading" }
+    };
+
+    window.fpGumroadOverlay = function (which, fallbackUrl) {
+      const p = GUMROAD_OVERLAY_LINKS[which] || null;
+      const url = (p && p.url) || fallbackUrl || "";
+      let waited = 0;
+      (function attempt() {
+        const a = p ? document.getElementById(p.anchor) : null;
+        if (a && a.querySelector(".logo-full")) {
+          try { a.click(); return; } catch (e) {}
+        }
+        if (waited < 900) { waited += 150; setTimeout(attempt, 150); return; }
+        if (!url) return;
+        try {
+          const w = window.open(url, "_blank", "noopener");
+          if (!w) window.location.href = url;
+        } catch (e) { window.location.href = url; }
+      })();
+    };
+
     function startCheckout() {
       if (!CHECKOUT_URL) { openWaitlist(); return; }
-      window.location.href = CHECKOUT_URL;
+      fpGumroadOverlay("full", CHECKOUT_URL);
     }
+
+    /* ---- automatic unlock after checkout ----------------------------------
+       Gumroad's purchase confirmation page carries a button whose link holds
+       __license_key__, so the buyer arrives here with their key in the address
+       instead of copying it out of a receipt:
+
+         https://fourpillarsbazi.com/?license_key=…&fp_product=full
+
+       That page is often opened inside the Gumroad overlay, which is an iframe
+       of this same origin, so once the key is verified this page hands the
+       outer page the address of the unlocked reading and the overlay goes away
+       by itself. Nothing here is trusted on its own: the key is verified with
+       the store before anything is stored. */
+    function fpClaimHint() {
+      try {
+        return String(new URLSearchParams(window.location.search).get('fp_product') || '').toLowerCase();
+      } catch (e) { return ''; }
+    }
+
+    window.fpAfterUnlock = function (product) {
+      const p = String(product || 'full');
+      try {
+        if (window.top && window.top !== window.self) {
+          const u = new URL(window.location.href);
+          u.search = '';
+          u.hash = '';
+          u.searchParams.set('fp_unlocked', p);
+          window.top.location.replace(u.toString());
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    };
+
+    function fpOpenAfterUnlock() {
+      let p = '';
+      try { p = String(new URLSearchParams(window.location.search).get('fp_unlocked') || ''); } catch (e) { return; }
+      if (!p) return;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('fp_unlocked');
+        history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+      } catch (e) {}
+      const open = function () {
+        let ok = false;
+        if (p === '2027') {
+          if (typeof has2027Access === 'function' && has2027Access()) {
+            try { open2027Report(); ok = true; } catch (e) {}
+          }
+        } else if (typeof isPaidCustomer === 'function' && isPaidCustomer()) {
+          try { openFullDossier(); ok = true; } catch (e) {}
+        }
+        if (typeof showToast === 'function') {
+          showToast(ok
+            ? (p === '2027' ? 'Purchase verified — your 2027 forecast is open.' : 'Purchase verified — your full reading is open.')
+            : 'Purchase verified on this device. Enter your birth date to open the reading.');
+        }
+      };
+      if (document.readyState === 'complete') setTimeout(open, 700);
+      else window.addEventListener('load', function () { setTimeout(open, 700); });
+    }
+
+    /* a purchase made in another tab of this browser (or in the overlay) writes
+       the access flag here; keep every open copy of the page in step */
+    window.addEventListener('storage', function (e) {
+      if (!e || !e.key) return;
+      try {
+        if (e.key === PAID_STORAGE_KEY) checkPaidStatus();
+        if (e.key === 'the_four_pillars_2027_paid' && typeof fp27RefreshUnlockUI === 'function') fp27RefreshUnlockUI();
+      } catch (err) {}
+    });
 
     /* ---- Gumroad license check ---- */
     let FP_LICENSE_BUSY = false;
@@ -45028,7 +45138,7 @@ function fillDemoData() {
       wrap.style.cssText = 'display:none;position:fixed;inset:0;z-index:100000;background:rgba(2,6,23,0.85);align-items:center;justify-content:center;padding:18px;';
       wrap.innerHTML = '<div style="max-width:430px;width:100%;background:#0f1424;border:1px solid #334155;border-radius:16px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,0.6);text-align:left;">' +
         '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:6px;">Restore access on this device</div>' +
-        '<div style="font-size:11.5px;color:#94a3b8;line-height:1.6;margin-bottom:12px;">Paste the license key from your purchase receipt. We check it with the store before unlocking.</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;line-height:1.6;margin-bottom:12px;">Bought on this device? It unlocks by itself when the payment goes through. On a new device, paste the license key from your receipt and we check it with the store first.</div>' +
         '<input id="fp-restore-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;box-sizing:border-box;background:#020617;border:1px solid #334155;border-radius:10px;padding:11px 12px;color:#fff;font-size:13px;letter-spacing:0.6px;outline:none;">' +
         '<div id="fp-restore-msg" style="font-size:11.5px;line-height:1.6;margin-top:10px;min-height:16px;color:#7dd3fc;"></div>' +
         '<div style="display:flex;gap:8px;margin-top:12px;">' +
@@ -45094,8 +45204,15 @@ function fillDemoData() {
       const k = fpLicenseFromUrl();
       if (!k) return;
       fpStripLicenseFromUrl();
+      const hint = fpClaimHint();
       // A key that came back from the 2027 product page is checked against that
       // product first; any other key falls through to the lifetime-reading flow.
+      if (hint === "full") {
+        if (hasPaidAccess()) return;
+        openRestoreAccess(k);
+        redeemLicense(k);
+        return;
+      }
       if (typeof fp27ClaimUrlKey === "function" && typeof has2027Access === "function" && !has2027Access()) {
         fp27ClaimUrlKey(k, function () {
           if (hasPaidAccess()) return;
@@ -45111,9 +45228,11 @@ function fillDemoData() {
 
     window.addEventListener('DOMContentLoaded', function () {
       try { fpCheckAutoLicense(); } catch (e) {}
+      try { fpOpenAfterUnlock(); } catch (e) {}
     });
     window.addEventListener('load', function () {
       try { fpCheckAutoLicense(); } catch (e) {}
+      try { fpOpenAfterUnlock(); } catch (e) {}
     });
 
     function checkPaidStatus() {
@@ -47299,6 +47418,7 @@ function grant2027Access(licenseKey) {
     if (licenseKey) localStorage.setItem(FP27_STORAGE_KEY + "_key", licenseKey);
   } catch (e) {}
   try { fp27RefreshUnlockUI(); } catch (e) {}
+  try { if (typeof fpAfterUnlock === "function") fpAfterUnlock("2027"); } catch (e) {}
 }
 
 function revoke2027Access() {
@@ -47317,7 +47437,9 @@ function start2027Checkout() {
     if (typeof showToast === "function") showToast("The 2027 dossier is not on sale yet.");
     return;
   }
-  window.location.href = GUMROAD_2027_URL;
+  /* in-page Gumroad overlay when the storefront script is ready, else a new tab */
+  if (typeof window.fpGumroadOverlay === "function") window.fpGumroadOverlay("y2027", GUMROAD_2027_URL);
+  else window.location.href = GUMROAD_2027_URL;
 }
 
 function fp27VerifyLicense(key) {
@@ -49615,7 +49737,8 @@ function fpvStartCheckout(tool) {
     if (typeof showToast === "function") showToast("This reading is not on sale yet.");
     return;
   }
-  window.location.href = p.url;
+  if (typeof window.fpGumroadOverlay === "function") window.fpGumroadOverlay(String(tool), p.url);
+  else window.location.href = p.url;
 }
 
 /* ---- Gumroad license verify, per product -------------------------------- */
@@ -54485,7 +54608,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (typeof showToast === "function") showToast("This dossier is not on sale yet.");
       return;
     }
-    window.location.href = FPC_URL;
+    if (typeof window.fpGumroadOverlay === "function") window.fpGumroadOverlay("couple", FPC_URL);
+    else window.location.href = FPC_URL;
   };
 
   window.fpcRevoke = function () {
@@ -54601,7 +54725,18 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 
 <!-- Multilingual layer: en (default) · ko · zh · es · ja · fr · de -->
-<script src="assets/i18n/i18n.js?v=20261201u" defer></script>
+<script src="assets/i18n/i18n.js?v=20261201v" defer></script>
+
+<!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
+     in-page checkout modal; the pay buttons click them with .click(), so they
+     are kept out of sight and out of the tab order. -->
+<div id="fp-gumroad-links" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+  <a id="fp-gr-full" href="https://hyunjok.gumroad.com/l/the-four-pillars-bazi-reading" tabindex="-1">Full 10-page BaZi reading — US$9.99</a>
+  <a id="fp-gr-2027" href="https://hyunjok.gumroad.com/l/2027-bazi-forecast" tabindex="-1">2027 Full Forecast — US$2.99</a>
+  <a id="fp-gr-couple" href="https://hyunjok.gumroad.com/l/couple-bazi-dossier" tabindex="-1">Couple BaZi dossier</a>
+  <a id="fp-gr-love" href="https://hyunjok.gumroad.com/l/love-redflag-reading" tabindex="-1">Love Red Flag reading</a>
+  <a id="fp-gr-wealth" href="https://hyunjok.gumroad.com/l/wealth-dna-reading" tabindex="-1">Wealth DNA reading</a>
+</div>
 </body>
 
 </html>
