@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201q";
+  var V = "20261201r";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -361,6 +361,14 @@
         var a = rest.slice(0, sp), b = rest.slice(sp + 1);
         if (d[a] && d[b]) { bump("D\tThe " + a.slice(0, 40)); return lead + d[a] + " " + d[b] + trail; }
       }
+    }
+    /* a few strings the page builds with template literals, so no chain
+       template exists for them */
+    if (current === "ko") {
+      var rs = /^Restored your saved chart · (.+) · (\d{4}-\d{2}-\d{2})$/.exec(key);
+      if (rs) return lead + "저장된 명식 불러오기 · " + rs[1] + " · " + rs[2] + trail;
+      var cd = /^Calculated from Day Master (.+?) \((.+)\)$/.exec(key);
+      if (cd) return lead + cd[1] + " 일간(" + cd[2] + ") 기준으로 계산" + trail;
     }
     /* numbers inside an otherwise identical sentence: the masked index */
     if (/\d/.test(key)) {
