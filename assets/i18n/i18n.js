@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201m";
+  var V = "20261201n";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -184,6 +184,20 @@
     if (!hasLetters(s)) return v;                 // numbers, hanja, emoji, dashes
     var hit = d[s];
     if (typeof hit === "string" && hit) return lead + hit + trail;
+    /* "you will keep the peace…" / "your partner stores a great deal…": the
+       pronoun is added in front of a rhythm phrase the dictionary holds */
+    if (current === "ko") {
+      var PRE = [["your partner ", "\uc0c1\ub300\ub294 "], ["your friend ", "\uce5c\uad6c\ub294 "],
+                 ["your colleague ", "\ub3d9\ub8cc\ub294 "], ["your boss ", "\uc0c1\uc0ac\ub294 "],
+                 ["that person ", "\uadf8 \uc0ac\ub78c\uc740 "], ["you ", "\ub2f9\uc2e0\uc740 "]];
+      for (var p = 0; p < PRE.length; p++) {
+        if (s.indexOf(PRE[p][0]) === 0) {
+          var rest = s.slice(PRE[p][0].length);
+          var rt = d[rest] || d[rest.charAt(0).toLowerCase() + rest.slice(1)];
+          if (typeof rt === "string" && rt) return lead + PRE[p][1] + rt + trail;
+        }
+      }
+    }
     /* a value that opens a sentence is capitalised; the dictionary is not */
     var lower = s.charAt(0).toLowerCase() + s.slice(1);
     if (lower !== s && typeof d[lower] === "string") return lead + d[lower] + trail;
