@@ -140,7 +140,7 @@
   function loadDict(code) {
     if (dicts[code]) return Promise.resolve(dicts[code]);
     if (loading[code]) return loading[code];
-    loading[code] = fetch(BASE + code + ".json", { cache: "force-cache" })
+    loading[code] = fetch(BASE + code + ".json?v=20261130c", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("dictionary " + code + ": HTTP " + r.status);
         return r.json();
@@ -192,11 +192,6 @@
         var joiner = " ";
         return lead + outParts.join(joiner) + trail;
       }
-    }
-    /* last resort: rebuild the paragraph clause by clause from what we do have */
-    if (key.length >= 60) {
-      var frag = fragmentTranslate(key, d);
-      if (frag.hits >= 2 && frag.ratio >= 0.55) return lead + frag.text + trail;
     }
     return null;
   }
