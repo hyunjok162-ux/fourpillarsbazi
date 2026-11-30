@@ -246,6 +246,75 @@
     .mc-box-alert { background: rgba(244, 63, 94, 0.08); border-left: 3px solid var(--rose); padding: 11px 13px; border-radius: 5px; font-size: 12px; line-height: 1.6; color: #fecdd3; margin: 10px 0; }
     .mc-box-success { background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--emerald); padding: 11px 13px; border-radius: 5px; font-size: 12px; line-height: 1.6; color: #a7f3d0; margin: 10px 0; }
 
+    /* the closing takeaway line of a dossier chapter — same amber note as the love report */
+    .fp-land { background: linear-gradient(160deg, rgba(251, 191, 36, 0.11), rgba(12, 15, 30, 0.6)); border: 1px solid rgba(251, 191, 36, 0.3); border-left: 3px solid #fbbf24; border-radius: 9px; padding: 10px 12px; margin: 14px 0 0; }
+    .fp-land-k { display: block; font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #fbbf24; margin-bottom: 4px; }
+    .fp-land p { margin: 0; font-size: 12.2px; line-height: 1.62; color: #fde68a; }
+
+    /* ===== Dossier v4 — dashboard · tabs · TL;DR · term tags ===== */
+    .fp-hj { display: inline-block; font-size: 9.5px; font-weight: 800; line-height: 1.45; color: var(--gold-light); background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px; white-space: nowrap; }
+
+    .fp-hero { background: linear-gradient(160deg, rgba(245, 158, 11, 0.13), rgba(12, 15, 30, 0.92)); border: 1px solid var(--border-gold); border-radius: 14px; padding: 13px 13px 12px; margin: 0 0 14px; }
+    .fp-hero-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; margin-bottom: 8px; }
+    .fp-hero-h h3 { font-size: 13.5px; font-weight: 900; color: #fff; line-height: 1.3; }
+    .fp-hero-h span { font-size: 10px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .fp-hero-line { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .fp-hero-k { flex: 0 0 66px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); padding-top: 2px; }
+    .fp-hero-v { flex: 1 1 auto; min-width: 0; font-size: 12.2px; line-height: 1.62; color: #cbd5e1; overflow-wrap: break-word; }
+    .fp-hero-v strong { color: #fff; font-weight: 800; }
+
+    .fp-bars { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .fp-bar-row { display: grid; grid-template-columns: 62px 1fr 38px; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .fp-bar-lb { font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .fp-bar-track { display: block; height: 7px; background: #0b0e1b; border-radius: 4px; overflow: hidden; }
+    .fp-bar-track i { display: block; height: 100%; border-radius: 4px; }
+    .fp-bar-pc { font-size: 10.5px; font-weight: 800; color: #e2e8f0; text-align: right; }
+    .fp-hero-note { margin-top: 8px; font-size: 10.5px; line-height: 1.6; color: #94a3b8; }
+    .fp-hero-note strong { color: var(--gold-light); }
+    .fp-hero-meta { margin-top: 6px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 10px; line-height: 1.6; color: #7c8798; }
+
+    .fp-tabs { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 8px 16px; margin: 0 -16px 14px; background: rgba(12, 15, 30, 0.97); backdrop-filter: blur(10px); border-top: 1px solid #202744; border-bottom: 1px solid #202744; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+    .fp-tabs::-webkit-scrollbar { display: none; }
+    .fp-tab { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 50px; padding: 6px 9px; border-radius: 9px; border: 1px solid #232c4b; background: #101527; color: #94a3b8; cursor: pointer; font-family: inherit; }
+    .fp-tab-n { font-size: 11px; font-weight: 900; line-height: 1.2; }
+    .fp-tab-t { font-size: 9.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+    .fp-tab.active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #f59e0b; color: #111; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+
+    .fp-pane { display: none; }
+    .fp-pane.active { display: block; }
+    .fp-chap-head { margin: 0 0 12px; }
+    .fp-chap-tag { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 0.04em; color: var(--gold); text-transform: uppercase; margin-bottom: 3px; }
+    .fp-chap-title { font-size: 16px; font-weight: 900; color: #fff; line-height: 1.35; }
+
+    .fp-tldr { background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.26); border-left: 3px solid var(--cyan); border-radius: 10px; padding: 11px 12px; margin: 0 0 14px; }
+    .fp-tldr-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+    .fp-tldr-h span { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; }
+    .fp-tldr-h em { font-style: normal; font-size: 10px; color: #7c8798; }
+    .fp-tldr ul { margin: 0; padding: 0; list-style: none; }
+    .fp-tldr li { position: relative; padding-left: 14px; font-size: 12.2px; line-height: 1.62; color: #dbeafe; margin-bottom: 4px; overflow-wrap: break-word; }
+    .fp-tldr li:last-child { margin-bottom: 0; }
+    .fp-tldr li::before { content: "▸"; position: absolute; left: 0; top: 2px; font-size: 10px; color: var(--cyan); }
+    .fp-tldr li strong { color: #fff; }
+
+    .fp-pane-foot { display: flex; gap: 8px; margin: 16px 0 6px; }
+    .fp-pane-foot > button { flex: 1 1 0; }
+    .fp-navbtn { background: #131a2e; border: 1px solid #2a3358; color: #cbd5e1; font-size: 12px; font-weight: 800; padding: 11px 8px; border-radius: 9px; cursor: pointer; font-family: inherit; }
+
+    /* Chapter 2 yearly cards — the year and its ten-god labels used to collide at 375px */
+    .fp-year { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+    .fp-year-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 6px; }
+    .fp-year-yr { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .fp-year-role { flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: 11px; line-height: 1.5; color: var(--cyan); overflow-wrap: break-word; }
+    .fp-year p { font-size: 12px; line-height: 1.65; color: #cbd5e1; margin: 0; }
+
+    @media (max-width: 560px) {
+      .fp-year-role { flex: 1 1 100%; margin-left: 0; text-align: left; }
+      .fp-hero-k { flex-basis: 58px; font-size: 9px; }
+      .fp-bar-row { grid-template-columns: 56px 1fr 34px; }
+      .fp-tabs { padding: 7px 16px; }
+      .fp-tab { min-width: 46px; padding: 6px 8px; }
+    }
+
     /* Classical Note Box */
     .masters-note { background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(15, 20, 36, 0.95)); border: 1px solid var(--gold); border-radius: 12px; padding: 14px; margin: 14px 0; display: flex; gap: 12px; align-items: flex-start; }
     .mn-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #b45309); display: flex; align-items: center; justify-content: center; font-size: 16px; border: 1.5px solid #fff; flex-shrink: 0; }
@@ -2342,23 +2411,23 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   };
 
   setHtml('bar-earth-label', `<span>Earth</span> · <span>${getElemTG("Earth")}</span>`);
-  setHtml('bar-earth-txt', `${elemPcts.Earth}% (${elemScores.Earth.toFixed(1)} pts)`);
+  setHtml('bar-earth-txt', `${elemPcts.Earth}% (${Math.round(elemScores.Earth)} pts)`);
   document.getElementById('bar-earth-fill')?.setAttribute('style', `width: ${elemPcts.Earth}%; background: var(--gold);`);
 
   setHtml('bar-water-label', `<span>Water</span> · <span>${getElemTG("Water")}</span>`);
-  setHtml('bar-water-txt', `${elemPcts.Water}% (${elemScores.Water.toFixed(1)} pts)`);
+  setHtml('bar-water-txt', `${elemPcts.Water}% (${Math.round(elemScores.Water)} pts)`);
   document.getElementById('bar-water-fill')?.setAttribute('style', `width: ${elemPcts.Water}%; background: var(--cyan);`);
 
   setHtml('bar-metal-label', `<span>Metal</span> · <span>${getElemTG("Metal")}</span>`);
-  setHtml('bar-metal-txt', `${elemPcts.Metal}% (${elemScores.Metal.toFixed(1)} pts)`);
+  setHtml('bar-metal-txt', `${elemPcts.Metal}% (${Math.round(elemScores.Metal)} pts)`);
   document.getElementById('bar-metal-fill')?.setAttribute('style', `width: ${elemPcts.Metal}%; background: #e2e8f0;`);
 
   setHtml('bar-fire-label', `<span>Fire</span> · <span>${getElemTG("Fire")}</span>`);
-  setHtml('bar-fire-txt', `${elemPcts.Fire}% (${elemScores.Fire.toFixed(1)} pts)`);
+  setHtml('bar-fire-txt', `${elemPcts.Fire}% (${Math.round(elemScores.Fire)} pts)`);
   document.getElementById('bar-fire-fill')?.setAttribute('style', `width: ${elemPcts.Fire}%; background: #f87171;`);
 
   setHtml('bar-wood-label', `<span>Wood</span> · <span>${getElemTG("Wood")}</span>`);
-  setHtml('bar-wood-txt', `${elemPcts.Wood}% (${elemScores.Wood.toFixed(1)} pts)`);
+  setHtml('bar-wood-txt', `${elemPcts.Wood}% (${Math.round(elemScores.Wood)} pts)`);
   document.getElementById('bar-wood-fill')?.setAttribute('style', `width: ${elemPcts.Wood}%; background: #4ade80;`);
 
   // 7. Update Circulation Loop (Numbers & Dynamic Text)
@@ -2831,7 +2900,7 @@ function buildChapter3(C) {
     hold = '<strong>Wealth is thin in the chart (' + wP + '%).</strong> Only ' + wP + '% of your chart is the element your Day Master controls, which means money rarely walks in the front door. It comes in by the side: through your output (' + F.outEl + ' at ' + oP + '%), through your resource (' + F.resEl + ' at ' + rP + '%), or through the position you hold. Thin wealth is not poverty; it is a chart that has to convert deliberately instead of collecting passively.';
   } else {
     hold = '<strong>Wealth is workable (' + wP + '%).</strong> ' + fpElWord(F.wealthEl) + ' holds ' + wP +
-      '% of your chart against a supporting base of ' + F.support + '%. You can both earn and hold, which puts you in the minority — most charts are markedly better at one than the other. The task is not to find money but to keep the two sides in proportion, because whichever side is stronger will quietly dominate the next decade.';
+      '% of your chart against a supporting base of ' + F.support + '%. You can both earn and hold, which puts you in the minority — most charts are markedly better at one than the other. The task is not to find money. It is to keep earning and holding in proportion, because whichever side is stronger will quietly set the shape of the next decade.';
   }
 
   const leaks = [];
@@ -2861,7 +2930,7 @@ function buildChapter3(C) {
 
   let risk;
   if (F.strength === 'weak' && wP >= 22) {
-    risk = '<strong>Your central money risk is capacity, not opportunity.</strong> With ' + F.wealthEl + ' at ' + wP + '% against ' + F.support + '% support, the chart is shaped to receive more than it can carry. Rules must therefore be external — automatic transfers, capped position sizes, a separate account that requires a deliberate act to touch. Willpower fails exactly when the amounts get large, and that is precisely when the rule has to hold.';
+    risk = '<strong>Your central money risk is capacity, not opportunity.</strong> With ' + F.wealthEl + ' at ' + wP + '% against ' + F.support + '% support, this chart is shaped to receive more than it can carry comfortably. So the rules have to live outside you: an automatic transfer, a capped position size, a separate account that takes a deliberate act to touch. Willpower tends to fail exactly when the amounts get large, which is when the rule matters most.';
   } else if (F.strength === 'strong' && wP <= 10) {
     risk = '<strong>Your central money risk is effort replacing leverage.</strong> You can outwork almost any problem, so you may keep choosing work over ownership: more hours, more clients, more of your own hands in the process. With wealth at only ' + wP + '%, the chart needs structure — pricing, systems, equity — far more than it needs another project.';
   } else if (F.strength === 'strong' && wP >= 28) {
@@ -2918,7 +2987,7 @@ function buildChapter3(C) {
           <p style="font-size: 12.5px; line-height: 1.7; color: #cbd5e1; margin: 0 0 10px;"><strong style="color: var(--gold);">4. Keep one illiquid floor and one liquid buffer.</strong> ${F.strength === 'weak' ? 'A light Day Master needs a buffer that can be reached in a week, because pressure arrives as a demand for cash at the worst moment.' : (F.strength === 'strong' ? 'A strong Day Master gravitates to fixed assets; the buffer is what keeps a strong chart from being forced to sell at the bottom.' : 'A balanced chart can drift into either extreme: too much locked away, or too little that survives a bad quarter. Decide the split in numbers once a year and stop renegotiating it.')}</p>
           <p style="font-size: 12.5px; line-height: 1.7; color: #cbd5e1; margin: 0;"><strong style="color: var(--gold);">5. Review on the rhythm of your money element, not on the calendar year.</strong> Your wealth element is ${F.wealthEl}, so the natural review points are the ${F.wealthEl} months: ${fpMoneyMonthText(F.wealthEl)}. Take one hour in each and ask only three questions: what arrived, what leaked, and what is now written down.</p>
         </div>
-        ${fpP('<strong>Your money months.</strong> ' + F.wealthEl + ' appears in the branches ' + fpMoneyMonthText(F.wealthEl) + '. These are the windows in which negotiation, pricing and collection tend to go your way — and also the windows in which spending feels most justified. ' + (F.strength === 'weak' ? 'In these months, decide the amount before you enter the conversation.' : 'In these months, the work is to collect rather than to expand.'))}
+        ${fpP('<strong>Your money months.</strong> ' + F.wealthEl + ' appears in these branches: ' + fpMoneyMonthText(F.wealthEl) + '. Negotiation, pricing and collection tend to go your way in them. So does spending feel justified, which is the part to watch. ' + (F.strength === 'weak' ? 'In these months, decide the amount before you enter the conversation.' : 'In these months, the work is to collect rather than to expand.'))}
         ${fpBox('ok', '<strong>The annual money ritual (three steps, once a year).</strong><br>1. <strong>Count the channels.</strong> List every source of income and mark whether it depends on your hours. If more than three quarters of it does, you own a job, not an asset.<br>2. <strong>Re-price one thing.</strong> Raise one fee, one rate or one margin by a deliberate step and hold it for a full cycle. Resource charts underbill; output charts under-own; officer charts under-ask.<br>3. <strong>Write one agreement that does not exist yet.</strong> A retainer, a royalty split, a partnership term, a client contract. One document a year compounds faster than most portfolios.')}
       </div>
     </div>
@@ -3043,7 +3112,7 @@ function buildChapter4(C) {
       <div class="mc-num">Section 1</div>
       <div class="mc-title">Spouse Palace Profile &amp; Partner Dynamics</div>
       <div class="mc-body">
-        ${fpP('<strong>Your spouse palace is the Day branch ' + F.dayZhi + ' (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + '), element ' + fpElWord(branchEl) + ', sitting at ' + ((P.day && P.day.stage) || '—') + '.</strong> In classical reading the Day pillar is the private temple: the seat you sit on when no one is watching, and therefore the seat a partner eventually has to share. This palace is at ' + (FP_STAGE[stageKey] || 'a transitional stage') + '.')}
+        ${fpP('<strong>Your spouse palace is the Day branch ' + F.dayZhi + ' (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + '), element ' + fpElWord(branchEl) + ', sitting at ' + ((P.day && P.day.stage) || '—') + '.</strong> In classical reading the Day pillar is your private temple: the seat you sit on when nobody is watching, and the seat a partner eventually shares. This palace sits at ' + (FP_STAGE[stageKey] || 'a transitional stage') + '.')}
         ${fpP(FP_BRANCH_SPOUSE[F.dayZhi] || '')}
         ${fpP('<strong>What is stored inside the palace.</strong> Its hidden stems are ' + (hides.length ? hides.join(', ') : F.dayZhi) + (tgs.length ? ', which in your chart read as ' + tgs.join(' · ') + '.' : '.') + (mainTg && FP_TG_SPOUSE[mainTg] ? ' The dominant note is ' + FP_TG_SPOUSE[mainTg] + '. That is the version of a partner your chart keeps inviting — not because it is fated, but because it is familiar, and familiarity is what the palace is built from.' : '') + (tgs.length > 1 ? ' The secondary stems add ' + tgs.slice(1).map(t => FP_TG_SPOUSE[t] || t).join(', and ') + '.' : ''))}
         ${fpP('<strong>How the palace relates to you.</strong> ' + FP_SPOUSE_ELEMENT[elKey])}
@@ -3145,7 +3214,7 @@ function buildChapter5(C) {
         </table>
         ${fpBox('', '<strong>Not medical advice.</strong> In classical Five-Element theory each element corresponds to a set of body systems, and the balances below are read as tendencies to look after rather than conditions to expect. Nothing here diagnoses, treats or predicts an illness; for any symptom or concern, see a licensed physician.')}
         ${fpBox('alert', '<strong>Three systems classical theory would have you look after.</strong><br>• ' + flagged.join('<br>• '))}
-        ${fpP('<strong>What this means in practice.</strong> You are not fragile; you are specific. (Wellness reading, not medical advice.) The same habits that keep one person well will quietly drain yours, and the correction is rarely dramatic — it is one element added deliberately, one excess reduced, and a rhythm that respects the season you were born in. ' + (cl.hot ? 'A hot chart that keeps adding heat (late nights, stimulants, summer overwork) is traditionally read as heat building — restlessness, inflammation, poor sleep — rather than plain fatigue; treat that as a reason to pace yourself, and check anything persistent with a doctor.' : 'A cool chart that keeps losing heat (cold food, cold rooms, cold company) is traditionally read as reserves running down — low energy and low mood — rather than as a specific illness; treat that as a reason to warm and rest, and check anything persistent with a doctor.'))}
+        ${fpP('<strong>What this means in practice.</strong> This is a wellness reading, not medical advice. The habits that keep one person well can quietly drain another, and yours mostly need three things: one element added on purpose, one excess trimmed, and a rhythm that respects the season you were born in. ' + (cl.hot ? 'A hot chart that keeps adding heat (late nights, stimulants, summer overwork) is traditionally read as heat building — restlessness, inflammation, poor sleep — rather than plain fatigue; treat that as a reason to pace yourself, and check anything persistent with a doctor.' : 'A cool chart that keeps losing heat (cold food, cold rooms, cold company) is traditionally read as reserves running down — low energy and low mood — rather than as a specific illness; treat that as a reason to warm and rest, and check anything persistent with a doctor.'))}
       </div>
     </div>
 
@@ -3411,7 +3480,7 @@ function buildChapter6(C) {
           '<strong style="color:#fcd34d;">Caution</strong> — punishment, harm or break against a palace: keep the day administrative.',
           '<strong style="color:#fda4af;">Clash</strong> — a ' + (clashBranch || "—") + '/' + F.dayZhi + ' day: do not sign, do not confront, keep buffers.'
         ])}
-        ${fpP('<strong>How to use it.</strong> Choose two things a month that actually matter — a signature, a launch, an application, a difficult conversation — and place them on power days. Place the recurring obligations on neutral days and leave the clash days for admin. The point is not to live by the almanac; it is to stop spending your important decisions on the days your own chart is least able to carry them.')}
+        ${fpP('<strong>How to use it.</strong> Choose two things a month that actually matter — a signature, a launch, an application, a difficult conversation — and place them on power days. Place the recurring obligations on neutral days and leave the clash days for admin. The point is not to live by an almanac. It is to stop spending your important decisions on the days your chart is least able to carry them.')}
         ${fpBox('', '<strong>Your filtering signature.</strong> Day palace ' + F.dayZhi + ' · clash branch ' + (clashBranch || "—") + ' · combination branch ' + (comboBranch || "—") + ' · remedy ' + F.yong + ' · supportive ' + F.hee + ' · noble branches ' + noble.split('').join(' / ') + '.')}
       </div>
     </div>
@@ -3550,7 +3619,7 @@ const FP_SHADOW = {
 };
 
 const FP_FIX = {
-  officer: "Put authority in writing: the grade, the scope, the fee and the decision rights, agreed before the work begins. Choose one authority as primary and let the other become advisory. Then use Resource (credentials, documents, mentors) to absorb the pressure instead of resisting it — 殺印相生, pressure converted into protection.",
+  officer: "Put authority in writing: the grade, the scope, the fee and the decision rights, agreed before the work begins. Choose one authority as primary and let the other become advisory. Then use Resource (credentials, documents, mentors) to absorb the pressure instead of resisting it. The classical name for that move is <span class='fp-hj'>殺印相生</span>, and it means pressure turned into protection.",
   wealth: "Separate earning from keeping and let a standing rule, not a monthly decision, move money between them. Cap the largest single position before it becomes the whole balance sheet, and price one thing higher each year on purpose.",
   output: "Package the output and own a share of it: a fee, a royalty, an equity stake, a byline. Give the excess a container — a product, a course, a system — so that a year of production becomes an asset rather than a memory. Resource keeps the engine from burning its own fuel.",
   resource: "Convert knowledge into a priced offer this quarter: one product, one programme, one retainer with a number on it. Let someone else judge when the preparation is finished, and take the fee that your expertise already justifies.",
@@ -3653,7 +3722,7 @@ function getDynamicChapters() {
           <strong>Your five elements (weighted scores, not probabilities):</strong> Earth ${pcts.Earth}% · Water ${pcts.Water}% · Metal ${pcts.Metal}% · Fire ${pcts.Fire}% · Wood ${pcts.Wood}%
         </p>
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
-          <strong>Reading the chart in one sentence:</strong> A ${dmProfile.name} core self, governed by the ${gyeok.en} (${gyeok.hanja}), moving with strategic precision through cosmic seasons of growth.
+          <strong>In one sentence:</strong> a ${dmProfile.name} core self inside ${gyeok.en}. You do your best work when the role and the rules are clear, and your worst when you have to invent both.
         </p>
       </div>
     </div>
@@ -3827,12 +3896,12 @@ function getDynamicChapters() {
 
   const currentAnnual = ANNUAL_PLANS[dm] || ANNUAL_PLANS["壬"];
   const annualHtml = currentAnnual.map(item => `
-    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; margin-bottom: 10px;">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
-        <strong style="color: var(--gold); font-size: 13px;">${item.yr} · ${item.gz}</strong>
-        <span style="font-size: 11px; color: var(--cyan);">${item.role}</span>
+    <div class="fp-year">
+      <div class="fp-year-head">
+        <strong class="fp-year-yr">${item.yr} · ${item.gz}</strong>
+        <span class="fp-year-role">${item.role}</span>
       </div>
-      <p style="font-size: 12px; line-height: 1.6; color: #cbd5e1; margin: 0;">${item.desc}</p>
+      <p>${item.desc}</p>
     </div>
   `).join('');
 
@@ -3842,7 +3911,7 @@ function getDynamicChapters() {
       <div class="mc-title">Your 10-Year Luck Map at a Glance (大運)</div>
       <div class="mc-body">
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
-          Luck cycles describe the changing seasonal weather your Day Master travels through. Here is your decadal progression:
+          Luck cycles are the longer weather your chart moves through. Here are your eight decades, with the years and ages each one covers:
         </p>
         <table class="pillar-table" style="margin: 14px 0; font-size: 11px; width: 100%;">
           <tr><th>Years</th><th>Ages</th><th>Pillar</th><th>Energy</th></tr>
@@ -3856,7 +3925,7 @@ function getDynamicChapters() {
       <div class="mc-title">2026–2031 Annual Luck Progression for Day Master ${dm}</div>
       <div class="mc-body">
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
-          The annual pillar interacts with your Day Master ${dm} (${prof.name}) across consecutive cosmic seasons. Here is your exact 6-year roadmap:
+          Each year has its own pillar, and each one meets your Day Master ${dm} (${prof.name}) differently. Below is the six-year map, one card per year.
         </p>
         ${annualHtml}
       </div>
@@ -3864,8 +3933,8 @@ function getDynamicChapters() {
   `;
 
   return {
-    1: { tag: "1️⃣ CORE DESTINY ENGINE", title: `Chapter 1: The Blueprint of Day Master ${dm} (${prof.name})`, body: ch1Body },
-    2: { tag: "2️⃣ 10-YEAR LIFE CYCLES", title: `Chapter 2: Decadal Epochs & Annual Timelines (${dm} ${prof.name})`, body: ch2Body },
+    1: { tag: "1️⃣ CORE DESTINY ENGINE", title: `Chapter 1: The Blueprint of Day Master ${dm} ${(typeof STEM_NAMES_EN !== "undefined" && STEM_NAMES_EN[dm]) || prof.name}`, body: ch1Body },
+    2: { tag: "2️⃣ 10-YEAR LIFE CYCLES", title: `Chapter 2: Decadal Epochs & Annual Timelines — ${dm} ${(typeof STEM_NAMES_EN !== "undefined" && STEM_NAMES_EN[dm]) || prof.name}`, body: ch2Body },
     3: { tag: "3️⃣ WEALTH & CAREER ENGINE", title: `Chapter 3: Career & Wealth Engine — ${gyeok.en} for Day Master ${dm} (${prof.name})`, body: buildChapter3(C) },
     4: { tag: "4️⃣ LOVE & RELATIONSHIP MATRIX", title: `Chapter 4: Love & Relationship Matrix — The ${(BR_EN[P.day.zhi] || "")} Spouse Palace (${P.day.zhi})`, body: buildChapter4(C) },
     5: { tag: "5️⃣ HEALTH & VITALITY BLUEPRINT", title: `Chapter 5: Health & Vitality Blueprint — ${P.month.zhi} (${BR_EN[P.month.zhi] || ""}) Climate & ${C.yongElem || ""} Remedy`, body: buildChapter5(C) },
@@ -5339,7 +5408,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       </div>
       <div class="fpv-launch-strip">
         <span class="fpv-launch-free">Free for a limited time</span>
-        <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
+        <span class="fpv-launch-reg">Reg. <s>US$2.99</s></span>
       </div>
       <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$1.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
 
@@ -5466,7 +5535,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
   <div class="fpv-launch-strip">
     <span class="fpv-launch-free">Free for a limited time</span>
-    <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
+    <span class="fpv-launch-reg">Reg. <s>US$2.99</s></span>
   </div>
 
   <div id="love-pending" class="fpv-pending">
@@ -5504,7 +5573,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
   <div class="fpv-launch-strip">
     <span class="fpv-launch-free">Free for a limited time</span>
-    <span class="fpv-launch-reg">Reg. <s>US$1.99</s></span>
+    <span class="fpv-launch-reg">Reg. <s>US$2.99</s></span>
   </div>
 
   <div id="wealth-pending" class="fpv-pending">
@@ -45631,37 +45700,351 @@ function fillDemoData() {
       renderFullUnlockedDossier();
     }
 
+    /* ============================================================================
+       Dossier v4 · a four-line dashboard on top, one tab per chapter, a 3-line
+       TL;DR at the head of each chapter, and a term tag instead of a parenthesis
+       for every Hanja word that used to sit inside English prose.
+       ============================================================================ */
+    function fpLangIsKo() {
+      try { return String(document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ko') === 0; } catch (e) { return false; }
+    }
+    function FPK(en, ko) { return fpLangIsKo() ? ko : en; }
+
+    function fpElemMeta(e) {
+      const m = {
+        Wood:  { col: 'var(--emerald)', ko: '목', hz: '木' },
+        Fire:  { col: '#f87171',        ko: '화', hz: '火' },
+        Earth: { col: 'var(--gold)',    ko: '토', hz: '土' },
+        Metal: { col: '#e2e8f0',        ko: '금', hz: '金' },
+        Water: { col: 'var(--cyan)',    ko: '수', hz: '水' }
+      };
+      return m[e] || { col: '#94a3b8', ko: e, hz: '' };
+    }
+
+    /* a branch or a term shown as a clean little tag, never inside a parenthesis */
+    function fpTagHj(hanja) {
+      return hanja ? '<span class="fp-hj">' + hanja + '</span>' : '';
+    }
+    function fpBranchTag(z) {
+      const en = (typeof BR_EN !== 'undefined' && BR_EN[z]) ? BR_EN[z] : z;
+      return en + ' ' + fpTagHj(z);
+    }
+    /* the body system an element points at, in the reader's language */
+    function fpOrganWord(el, ko) {
+      const m = {
+        Wood:  ['liver and eyes', '간과 눈'],
+        Fire:  ['heart and sleep', '심장과 수면'],
+        Earth: ['digestion', '소화기'],
+        Metal: ['lungs and skin', '폐와 피부'],
+        Water: ['kidneys and sleep', '신장과 수면']
+      };
+      const v = m[el] || [el, el];
+      return ko ? v[1] : v[0];
+    }
+
+    /* Five-Element bars: one row each, width is the weighted share */
+    function fpElemBarsHtml(pcts) {
+      const order = (typeof FP_EL_ORDER !== 'undefined') ? FP_EL_ORDER : ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+      return '<div class="fp-bars">' + order.map(function (e) {
+        const m = fpElemMeta(e), v = pcts[e] || 0;
+        return '<div class="fp-bar-row">' +
+          '<span class="fp-bar-lb" style="color:' + m.col + '">' + FPK(e, m.ko) + ' ' + m.hz + '</span>' +
+          '<span class="fp-bar-track"><i style="width:' + Math.max(2, Math.min(100, v)) + '%;background:' + m.col + '"></i></span>' +
+          '<span class="fp-bar-pc">' + v + '%</span>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    /* ---- the four-line summary dashboard ------------------------------- */
+    function fpDossierSummary(C) {
+      const F = fpFacts(C);
+      const P = F.P;
+      const gyeok = C.gyeokInfo || {};
+      const cd = C.currentDaYun || null;
+      const stemEn = (typeof STEM_NAMES_EN !== 'undefined' && STEM_NAMES_EN[F.dm]) ? STEM_NAMES_EN[F.dm] : '';
+      const strengthTxt = F.strength === 'strong'
+        ? FPK('strong self', '신강')
+        : (F.strength === 'weak' ? FPK('light self', '신약') : FPK('balanced self', '중화'));
+      const dayP = (P.day && P.day.gan && P.day.zhi) ? (P.day.gan + P.day.zhi) : '';
+      const hot = (typeof FP_CLIMATE !== 'undefined' && FP_CLIMATE[F.monthZhi]) ? !!FP_CLIMATE[F.monthZhi].hot : false;
+
+      const line1 = '<strong>' + F.dm + (stemEn ? ' ' + stemEn : '') + '</strong> · ' +
+        (gyeok.en ? gyeok.en : '—') + (gyeok.hanja ? ' ' + fpTagHj(gyeok.hanja) : '') +
+        '<br>' + FPK('responsibility arrives before the title does.', '직함보다 책임이 먼저 옵니다.');
+      const line2 = strengthTxt + ' ' + fpTagHj(F.strength === 'strong' ? '身强' : (F.strength === 'weak' ? '身弱' : '中和')) +
+        ' · ' + FPK('support', '지원') + ' <strong>' + F.support + '%</strong> (' + F.dmEl + ' ' + (F.pcts[F.dmEl] || 0) + '% + ' + F.resEl + ' ' + (F.pcts[F.resEl] || 0) + '%)' +
+        ' · ' + FPK('remedy', '보충') + ' <strong>' + FPK(F.yong, fpElemMeta(F.yong).ko) + ' ' + (F.pcts[F.yong] || 0) + '%</strong>';
+      const line3 = cd
+        ? '<strong>' + cd.gz + '</strong> ' + FPK('decade', '대운') + ' (' + cd.sYear + '–' + cd.eYear + ', ' + FPK('ages', '나이') + ' ' + cd.sAge + '–' + cd.eAge + ')' +
+          ' · ' + FPK('then 2026 Fire Horse', '이어 2026년 병오년')
+        : FPK('Your decade and the 2026–2031 timeline are laid out in Chapter 2.', '대운과 2026~2031년 흐름은 2장에 정리되어 있습니다.');
+      const line4 = FPK('spouse palace', '배우자궁') + ' <strong>' + fpBranchTag(F.dayZhi) + '</strong>' +
+        (dayP ? ' ' + fpTagHj(dayP) : '') + ' · ' + FPK('born in the', '태어난 달') + ' ' + fpBranchTag(F.monthZhi) + ' ' + FPK('month', '월') +
+        ' ' + (hot ? fpTagHj('熱') : fpTagHj('寒'));
+
+      const rows = [
+        [FPK('You', '나'), line1],
+        [FPK('Strength', '강약'), line2],
+        [FPK('Timing', '시기'), line3],
+        [FPK('Home &amp; body', '관계·몸'), line4]
+      ];
+
+      const P2 = C.pillars || {};
+      const hourP = (P2.time && P2.time.gan && P2.time.zhi && P2.time.zhi !== '—') ? (P2.time.gan + P2.time.zhi) : '';
+      const solarEl = document.getElementById('solar-display');
+      const metaLine = hourP
+        ? FPK('Hour pillar ', '시주 ') + fpTagHj(hourP) + ' · ' + FPK('city ', '도시 ') + ((typeof currentCityKey !== 'undefined' && currentCityKey) ? currentCityKey : 'Seoul') + ' · ' + FPK('true solar time ', '진태양시 ') + ((solarEl && String(solarEl.innerText).indexOf('--') < 0) ? solarEl.innerText : FPK('not entered', '미입력'))
+        : '';
+
+      return '<div class="fp-hero">' +
+        '<div class="fp-hero-h"><h3>📋 ' + FPK('At a Glance — your chart in four lines', '한눈에 보기 — 네 줄 요약') + '</h3>' +
+        '<span>' + FPK('6 chapters · 10 pages', '6장 · 10페이지') + '</span></div>' +
+        rows.map(function (r) {
+          return '<div class="fp-hero-line"><span class="fp-hero-k">' + r[0] + '</span><div class="fp-hero-v">' + r[1] + '</div></div>';
+        }).join('') +
+        fpElemBarsHtml(F.pcts) +
+        '<div class="fp-hero-note">' + FPK('Loudest: ', '가장 강한 오행: ') + '<strong>' + FPK(F.top[0], fpElemMeta(F.top[0]).ko) + ' ' + F.top[1] + '%</strong>' +
+        ' · ' + FPK('Remedy you add on purpose: ', '일부러 채우는 오행: ') + '<strong>' + FPK(F.yong, fpElemMeta(F.yong).ko) + ' ' + (F.pcts[F.yong] || 0) + '%</strong>' +
+        ' · ' + FPK('these are weight scores, not probabilities.', '비중 점수이며 확률이 아닙니다.') + '</div>' +
+        (metaLine ? '<div class="fp-hero-meta">' + metaLine + '</div>' : '') +
+        '</div>';
+    }
+
+    /* ---- 3-line TL;DR per chapter --------------------------------------- */
+    function fpTldrBox(lines) {
+      return '<div class="fp-tldr">' +
+        '<div class="fp-tldr-h"><span>⚡ ' + FPK('TL;DR', '3줄 요약') + '</span><em>' + FPK('the whole chapter in three lines', '이 장의 핵심만 세 줄로') + '</em></div>' +
+        '<ul>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+        '</div>';
+    }
+
+    function fpChapterTldr(n, C) {
+      const F = fpFacts(C);
+      const g = C.gyeokInfo || {};
+      const cd = C.currentDaYun || null;
+      const gEn = g.en || FPK('your structure', '격국');
+      const dayL = fpBranchTag(F.dayZhi), monL = fpBranchTag(F.monthZhi);
+      const hot = (typeof FP_CLIMATE !== 'undefined' && FP_CLIMATE[F.monthZhi]) ? !!FP_CLIMATE[F.monthZhi].hot : false;
+      const strong = F.strength === 'strong', weak = F.strength === 'weak';
+
+      if (n === 1) {
+        return fpTldrBox([
+          FPK('Your Day Master is <strong>' + F.dm + ' ' + ((typeof STEM_NAMES_EN !== 'undefined' && STEM_NAMES_EN[F.dm]) || F.dmEl) + '</strong> on a <strong>' + gEn + '</strong> — built to carry responsibility first, and thanked for it later.',
+              '일간은 <strong>' + F.dm + ' ' + fpElemMeta(F.dmEl).ko + '</strong>, 격국은 <strong>' + gEn + '</strong> — 책임을 먼저 지고 인정은 나중에 받는 흐름입니다.'),
+          FPK((weak ? 'The self is light' : (strong ? 'The self is strong' : 'The self is balanced')) + ' (' + F.support + '% support), so ' +
+              (weak ? 'credentials, mentors and written terms help you more than willpower does.' : (strong ? 'the risk is over-reach, so a written limit helps you more than ambition does.' : 'what decides your year is the terms you agree to, not the effort you make.')),
+              (weak ? '신약' : (strong ? '신강' : '중화')) + ' (지원 ' + F.support + '%)입니다. ' +
+              (weak ? '의지보다 자격·멘토·서면 조건이 더 큰 힘이 됩니다.' : (strong ? '위험은 과욕이라, 서면 한도가 야심보다 쓸모 있습니다.' : '한 해를 정하는 것은 노력이 아니라 합의한 조건입니다.'))),
+          FPK('Five elements: <strong>' + F.top[0] + ' ' + F.top[1] + '%</strong> is loudest and <strong>' + F.low[0] + ' ' + F.low[1] + '%</strong> is thinnest. Chapters 3 and 5 are built on that gap.',
+              '오행은 <strong>' + fpElemMeta(F.top[0]).ko + ' ' + F.top[1] + '%</strong>가 가장 강하고 <strong>' + fpElemMeta(F.low[0]).ko + ' ' + F.low[1] + '%</strong>가 가장 얇습니다. 3장과 5장이 이 간격을 다룹니다.')
+        ]);
+      }
+      if (n === 2) {
+        const clash = cd && String(cd.gz).indexOf('子') >= 0;
+        return fpTldrBox([
+          cd ? FPK('You are in the <strong>' + cd.gz + '</strong> decade (' + cd.sYear + '–' + cd.eYear + '): the ground under you is new, and movement is easier than it looks.',
+                   '지금은 <strong>' + cd.gz + '</strong> 대운(' + cd.sYear + '–' + cd.eYear + ')입니다. 발밑이 새로 깔린 시기라 움직임이 생각보다 수월합니다.')
+             : FPK('Your ten-year map is in Section 1: eight cycles with the years and ages each one covers.', '1절에 여덟 구간의 대운과 나이·연도가 정리되어 있습니다.'),
+          FPK('<strong>2026 is a Fire Horse year</strong>: money and visibility move, and the annual pillar meets your Day Master directly.',
+              '<strong>2026년은 병오(화 말)년</strong>입니다. 돈과 노출이 움직이고, 세운이 일간과 바로 맞닿습니다.'),
+          FPK((clash ? 'The year clashes with your decade branch, so <strong>consolidate</strong> rather than speculate.' : 'Use 2026 to consolidate, 2028–2029 to take the title, and 2030 to hold what you have.'),
+              (clash ? '세운이 대운 지지와 충하니 <strong>투기보다 정리</strong>가 맞습니다.' : '2026년은 정리, 2028~2029년은 직함을 얻는 해, 2030년은 지키는 해로 쓰세요.'))
+        ]);
+      }
+      if (n === 3) {
+        return fpTldrBox([
+          FPK('You earn through <strong>role and reputation</strong> — a ' + gEn + ' chart is paid for position, not for hustling.',
+              '<strong>역할과 평판</strong>으로 버는 명식입니다. ' + gEn + '은 영업력보다 직위로 값을 받습니다.'),
+          FPK('Wealth element <strong>' + F.wealthEl + '</strong> is only ' + (F.pcts[F.wealthEl] || 0) + '%, so money arrives through salary, a side channel, or a share of someone else\'s deal — rarely as a windfall.',
+              '재성인 <strong>' + fpElemMeta(F.wealthEl).ko + '</strong>가 ' + (F.pcts[F.wealthEl] || 0) + '%뿐이라, 돈은 월급·부수입·지분으로 들어옵니다. 횡재로는 거의 오지 않습니다.'),
+          FPK('Three habits protect it: separate the earning account from the holding account, put terms in writing before work starts, cap your largest single position.',
+              '지키는 습관은 셋입니다. 버는 계좌와 모으는 계좌를 나누고, 일 전에 조건을 문서로 남기고, 가장 큰 한 곳의 비중을 정해두는 것.')
+        ]);
+      }
+      if (n === 4) {
+        return fpTldrBox([
+          FPK('Spouse palace is <strong>' + F.dayZhi + ' (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || '') + ')</strong>: you want someone steady and principled, a little stricter than you are.',
+              '배우자궁은 <strong>' + F.dayZhi + ' ' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || '') + '</strong>입니다. 당신보다 조금 더 단단하고 원칙적인 사람에게 끌립니다.'),
+          FPK('The palace carries friction with other branches, so the same argument about time and duty returns — fix the procedure, not the feeling.',
+              '궁에 마찰이 걸려 있어 시간과 의무를 둘러싼 같은 논쟁이 돌아옵니다. 감정이 아니라 절차를 고치세요.'),
+          FPK('Commit in <strong>' + ((typeof FP_HE !== 'undefined' && (FP_HE.find(function (x) { return x.indexOf(F.dayZhi) >= 0; }) || '').replace(F.dayZhi, '')) || '—') + '</strong> months, avoid signing in <strong>' + ((typeof FP_CHONG !== 'undefined' && (FP_CHONG.find(function (x) { return x.indexOf(F.dayZhi) >= 0; }) || '').replace(F.dayZhi, '')) || '—') + '</strong> months, and keep one room that is only yours.',
+              '합이 되는 달에 약속하고, 충이 되는 달에는 서명을 피하세요. 그리고 당신만의 방 하나는 꼭 남겨두세요.')
+        ]);
+      }
+      if (n === 5) {
+        return fpTldrBox([
+          FPK('You were born in the <strong>' + F.monthZhi + ' (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.monthZhi]) || '') + ')</strong> month, and this chart runs ' + (hot ? 'hot' : 'cool') + ' — cooling and rhythm do more for you than effort does.',
+              '<strong>' + F.monthZhi + ' ' + ((typeof BR_EN !== 'undefined' && BR_EN[F.monthZhi]) || '') + '</strong>월에 태어났고 명식이 ' + (hot ? '뜨거운' : '서늘한') + ' 편입니다. 힘보다 식히고 리듬을 잡는 쪽이 더 듣습니다.'),
+          FPK('<strong>' + F.top[0] + ' overload</strong> presses ' + fpOrganWord(F.top[0]) + '; <strong>' + F.low[0] + ' deficit</strong> leaves its own system under-supported.',
+              '<strong>' + fpElemMeta(F.top[0]).ko + ' 과다</strong>는 ' + fpOrganWord(F.top[0], true) + '를 혹사하고, <strong>' + fpElemMeta(F.low[0]).ko + ' 부족</strong>은 그 계통을 비워 둡니다.'),
+          FPK('Four daily anchors: morning light before screens, the remedy element on the plate twice, one hard decision before ' + (weak ? '13:00' : '15:00') + ', and the same bedtime every night.',
+              '매일 지킬 네 가지: 화면보다 아침 햇빛, 보충 오행을 두 끼에, ' + (weak ? '13:00' : '15:00') + ' 전에 어려운 결정 하나, 매일 같은 취침 시간.')
+        ]);
+      }
+      if (n === 6) {
+        return fpTldrBox([
+          FPK('Every day has its own pillar. A day is good for <em>you</em> when its branch combines with your Day palace <strong>' + dayL + '</strong> or its stem carries <strong>' + F.yong + '</strong>.',
+              '날마다 자기 기둥이 있습니다. 그 지지가 일지 <strong>' + dayL + '</strong>와 합하거나 천간이 <strong>' + fpElemMeta(F.yong).ko + '</strong>를 실으면 당신에게 좋은 날입니다.'),
+          FPK('Power days: sign, launch, ask. Clash days: admin only, no signatures.',
+              '강한 날: 서명·출시·요청. 충하는 날: 행정 업무만, 서명은 피하세요.'),
+          FPK('The point is not to live by the almanac — it is to stop spending your big decisions on days your chart cannot carry them.',
+              '목적은 달력에 맞춰 사는 것이 아니라, 큰 결정을 명식이 감당하기 어려운 날에 쓰지 않는 것입니다.')
+        ]);
+      }
+      return fpTldrBox([
+        FPK('Twelve months from today, filtered by your Day palace <strong>' + dayL + '</strong>, career palace <strong>' + monL + '</strong>, remedy <strong>' + F.yong + '</strong> and your noble stars.',
+            '오늘부터 열두 달을 일지 <strong>' + dayL + '</strong>, 월지 <strong>' + monL + '</strong>, 보충 오행 <strong>' + fpElemMeta(F.yong).ko + '</strong>, 귀인성으로 걸러 보여줍니다.'),
+        FPK('Tap any date to read its pillar and the instruction for that day; the chips and arrows move you between months.',
+            '날짜를 누르면 그날의 기둥과 지침이 열립니다. 월 칩과 화살표로 달을 옮기세요.'),
+        FPK('Green is a power day, blue is supportive, amber asks for caution, red is a clash.',
+            '초록은 강한 날, 파랑은 우호적인 날, 노랑은 주의, 빨강은 충하는 날입니다.')
+      ]);
+    }
+
+    /* ---- the one line a chapter should leave you with ---------------- */
+    function fpLanding(n, C) {
+      const F = fpFacts(C);
+      const g = (C.gyeokInfo && C.gyeokInfo.en) ? C.gyeokInfo.en : FPK('your structure', '제 격국');
+      const L = {
+        1: [FPK('<strong>' + F.dm + ' ' + ((typeof STEM_NAMES_EN !== 'undefined' && STEM_NAMES_EN[F.dm]) || F.dmEl) + '</strong> with a <strong>' + F.support + '%</strong> support line is not a weak person — it is a person who is outnumbered by what the chart asks. Credentials, written terms and one clear authority are how you make the numbers work for you.',
+                '<strong>' + F.dm + ' ' + fpElemMeta(F.dmEl).ko + '</strong>에 지원 <strong>' + F.support + '%</strong>는 약한 사람이 아니라, 명식이 요구하는 양에 비해 병력이 적은 사람입니다. 자격·서면 조건·하나의 분명한 권한이 그 수를 당신 편으로 만듭니다.'),
+            FPK('Add one credential this year and one written agreement. That is the whole of chapter one, done properly.',
+                '올해 자격 하나, 서면 합의 하나. 1장은 그것으로 끝납니다.')],
+        2: [FPK('The decade is the climate and the year is the weather. You cannot change the decade; you can decide what you carry into each year of it.',
+                '대운은 기후, 세운은 날씨입니다. 기후는 바꿀 수 없지만, 각 해에 무엇을 들고 들어갈지는 정할 수 있습니다.'),
+            FPK('Use 2026 to consolidate and 2028–2029 to take the title. The years between them are not waiting — they are the paperwork that makes those two land.',
+                '2026년은 정리, 2028~2029년은 직함을 얻는 해로 쓰세요. 그 사이 해는 기다림이 아니라, 그 두 해를 성사시키는 서류 작업입니다.')],
+        3: [FPK('A <strong>' + g + '</strong> chart is paid for position, not for hustle, and ' + F.wealthEl + ' at ' + (F.pcts[F.wealthEl] || 0) + '% means money arrives in a narrow channel rather than from everywhere.',
+                '<strong>' + g + '</strong> 명식은 영업력이 아니라 직위로 값을 받고, ' + fpElemMeta(F.wealthEl).ko + '이 ' + (F.pcts[F.wealthEl] || 0) + '%라는 것은 돈이 사방이 아니라 좁은 통로로 들어온다는 뜻입니다.'),
+            FPK('Fix the ceiling before the money arrives: one automatic transfer, one written scope, one capped position.',
+                '돈이 들어오기 전에 천장부터 정하세요. 자동 이체 하나, 서면 범위 하나, 비중 한도 하나.')],
+        4: [FPK('The spouse palace is a seat, not a verdict. It describes who you invite and how the same argument returns, not who you are fated to be with.',
+                '배우자궁은 자리이지 판결이 아닙니다. 누구를 들이고 같은 논쟁이 어떻게 돌아오는지를 말할 뿐, 누구와 맺어질지를 정하지 않습니다.'),
+            FPK('Name the expectation before it is tested, and put one non-negotiable hour in the calendar. That is what a palace under friction needs.',
+                '기대를 시험받기 전에 말로 꺼내고, 협상 불가능한 한 시간을 달력에 넣으세요. 마찰이 있는 궁에 필요한 것은 그것입니다.')],
+        5: [FPK('This chart runs ' + ((typeof FP_CLIMATE !== 'undefined' && FP_CLIMATE[F.monthZhi] && FP_CLIMATE[F.monthZhi].hot) ? 'hot' : 'cool') + ': it is not fragile, it is specific. What keeps another person well can quietly drain you.',
+                '이 명식은 ' + ((typeof FP_CLIMATE !== 'undefined' && FP_CLIMATE[F.monthZhi] && FP_CLIMATE[F.monthZhi].hot) ? '뜨거운' : '서늘한') + ' 편입니다. 약한 몸이 아니라 조건이 분명한 몸입니다. 남에게 잘 듣는 습관이 당신을 조용히 지치게 할 수 있습니다.'),
+            FPK('Four anchors, every day: morning light, ' + F.yong + ' on the plate twice, one hard decision before ' + (F.strength === 'weak' ? '13:00' : '15:00') + ', the same bedtime.',
+                '매일 지킬 네 가지: 아침 햇빛, ' + fpElemMeta(F.yong).ko + '을 두 끼에, ' + (F.strength === 'weak' ? '13:00' : '15:00') + ' 전에 어려운 결정 하나, 같은 취침 시간.')],
+        6: [FPK('The almanac is a filter, not a fortune. It tells you which days carry your decisions well and which days carry them badly.',
+                '달력은 점괘가 아니라 필터입니다. 어느 날이 결정을 잘 받아주고 어느 날이 못 받아주는지 알려줍니다.'),
+            FPK('Two real decisions a month, placed on power days; admin and family logistics on the rest. That is the entire method.',
+                '한 달에 진짜 결정 두 개를 강한 날에 올리고, 나머지는 행정과 집안일로 채우세요. 방법은 그게 전부입니다.')],
+        7: [FPK('Days are read against your Day palace <strong>' + fpBranchTag(F.dayZhi) + '</strong> and your remedy element <strong>' + F.yong + '</strong>, not against a general zodiac.',
+                '날은 일반 띠가 아니라 일지 <strong>' + fpBranchTag(F.dayZhi) + '</strong>와 보충 오행 <strong>' + fpElemMeta(F.yong).ko + '</strong>에 비추어 읽습니다.'),
+            FPK('Green for a signature, red for admin. When a month looks heavy, move the decision rather than the deadline.',
+                '서명은 초록, 행정은 빨강. 달이 무거워 보이면 마감이 아니라 결정을 옮기세요.')]
+      };
+      const pair = L[n] || L[1];
+      return '<div class="fp-land"><span class="fp-land-k">' +
+        FPK('How it lands', '그래서 실제로는') + '</span><p>' + pair[0] + ' ' + pair[1] + '</p></div>';
+    }
+
+    /* ---- tab labels ------------------------------------------------------ */
+    function fpTabLabel(n) {
+      const t = {
+        1: ['Blueprint', '명식'],
+        2: ['Luck', '대운'],
+        3: ['Money', '재물'],
+        4: ['Love', '사랑'],
+        5: ['Health', '건강'],
+        6: ['Timing', '택일'],
+        7: ['Calendar', '달력']
+      };
+      const v = t[n] || ['', ''];
+      return FPK(v[0], v[1]);
+    }
+
+    /* ---- Hanja diet: (正官格) becomes a small tag, prose stays prose ----- */
+    function fpHanjaDiet(html) {
+      return String(html).split(/(<[^>]*>)/).map(function (seg) {
+        if (!seg || seg.charAt(0) === '<') return seg;
+        if (!/[\u3400-\u9FFF]/.test(seg)) return seg;
+        return seg.replace(/\(([^()]{1,20})\)/g, function (m, g) {
+          if (!/[\u3400-\u9FFF]/.test(g)) return m;          /* no Hanja: leave it */
+          if (/[A-Za-z]/.test(g)) return m;                  /* bilingual gloss: leave it */
+          return ' <span class="fp-hj">' + g + '</span>';
+        });
+      }).join('');
+    }
+
+    function fpDossierTab(n) {
+      const host = document.getElementById('modal-content-area');
+      if (!host) return;
+      n = String(n);
+      const panes = host.querySelectorAll('.fp-pane');
+      for (let i = 0; i < panes.length; i++) panes[i].classList.toggle('active', panes[i].getAttribute('data-pane') === n);
+      const tabs = host.querySelectorAll('.fp-tab');
+      for (let j = 0; j < tabs.length; j++) {
+        const on = tabs[j].getAttribute('data-ch') === n;
+        tabs[j].classList.toggle('active', on);
+        if (on && tabs[j].scrollIntoView) { try { tabs[j].scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+      }
+      const m = document.getElementById('report-modal');
+      if (m) m.scrollTo(0, 0);
+      if (Number(n) === 7) { try { initCalendarUI(); } catch (e) {} }
+    }
+    window.fpDossierTab = fpDossierTab;
+
+    /* ---- the dossier itself: dashboard, tabs, one pane per chapter ----- */
     function renderFullUnlockedDossier() {
       const modules = getDynamicChapters();
-      document.getElementById('modal-title').innerText = "👑 In-Depth 6-Chapter Sovereign Master Dossier (Full Reading)";
-      document.getElementById('modal-tag').innerText = "✨ EXCLUSIVE COMPLETE MASTER EDITION · UNRESTRICTED ACCESS";
-      
-      let fullContent = `
-        <div style="background: rgba(245, 158, 11, 0.15); border: 1.5px solid var(--gold); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center;">
-          <h3 style="font-size: 15px; color: #fff; margin-bottom: 4px;">👑 Complete Sovereign Edition Unlocked</h3>
-          <p style="font-size: 12px; color: var(--gold-light);">Hour Pillar Evaluated: <strong>${(window.ACTIVE_CHART_RESULT?.pillars?.time?.gan || "") + (window.ACTIVE_CHART_RESULT?.pillars?.time?.zhi || "")}</strong> (${window.ACTIVE_CHART_RESULT?.pillars?.time?.s_en || ""} / ${window.ACTIVE_CHART_RESULT?.pillars?.time?.b_en || ""}). City: <strong>${(typeof currentCityKey !== "undefined" && currentCityKey) ? currentCityKey : "Seoul"}</strong>. Calibrated with True Solar Time.</p>
-        </div>
-      `;
+      const C = window.ACTIVE_CHART_RESULT || {};
+      document.getElementById('modal-title').innerText = FPK("👑 In-Depth 6-Chapter Sovereign Dossier (Full Reading)", "👑 6장 심층 마스터 리포트 (전체 읽기)");
+      document.getElementById('modal-tag').innerText = FPK("✨ COMPLETE MASTER EDITION · UNRESTRICTED ACCESS", "✨ 완전판 마스터 에디션 · 무제한 열람");
 
-      for (let i = 1; i <= 6; i++) {
-        fullContent += `
-          <div style="margin: 24px 0 10px; border-bottom: 1px solid var(--border-gold); padding-bottom: 6px;">
-            <span style="font-size: 11px; font-weight: 800; color: var(--gold);">${modules[i].tag}</span>
-            <h3 style="font-size: 17px; font-weight: 900; color: #fff; margin-top: 2px;">${modules[i].title}</h3>
-          </div>
-          ${modules[i].body}
-        `;
+      /* Chapter 6 holds the calendar as its second section. Give the calendar its
+         own tab so a reader never scrolls a hundred days to find chapter 7 of 7. */
+      const six = String((modules[6] && modules[6].body) || '');
+      const cut = six.split('<div class="master-chapter">');
+      const ch6Timing = cut.length >= 3 ? '<div class="master-chapter">' + cut[1] : six;
+      const ch6Calendar = cut.length >= 3 ? '<div class="master-chapter">' + cut[2] : '';
+
+      const paneBody = {
+        1: modules[1].body, 2: modules[2].body, 3: modules[3].body,
+        4: modules[4].body, 5: modules[5].body, 6: ch6Timing, 7: ch6Calendar
+      };
+      const paneHead = {
+        1: [modules[1].tag, modules[1].title],
+        2: [modules[2].tag, modules[2].title],
+        3: [modules[3].tag, modules[3].title],
+        4: [modules[4].tag, modules[4].title],
+        5: [modules[5].tag, modules[5].title],
+        6: [modules[6].tag, modules[6].title],
+        7: ['🗓️ 365-DAY CALENDAR', FPK('Chapter 6 · Your 365-Day Auspicious Timing Selector', '6장 · 365일 길일 선택기')]
+      };
+
+      let html = fpDossierSummary(C);
+      html += '<div class="fp-tabs" id="fp-dossier-tabs">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) {
+        return '<button type="button" class="fp-tab' + (n === 1 ? ' active' : '') + '" data-ch="' + n + '" onclick="fpDossierTab(' + n + ')">' +
+          '<span class="fp-tab-n">' + (n === 7 ? '🗓️' : n) + '</span>' +
+          '<span class="fp-tab-t">' + fpTabLabel(n) + '</span></button>';
+      }).join('') + '</div>';
+
+      for (let i = 1; i <= 7; i++) {
+        const head = paneHead[i] || ['', ''];
+        html += '<section class="fp-pane' + (i === 1 ? ' active' : '') + '" data-pane="' + i + '">' +
+          '<div class="fp-chap-head"><span class="fp-chap-tag">' + head[0] + '</span>' +
+          '<h3 class="fp-chap-title">' + head[1] + '</h3></div>' +
+          fpChapterTldr(i, C) +
+          paneBody[i] +
+          fpLanding(i, C) +
+          '<div class="fp-pane-foot">' +
+            (i > 1 ? '<button type="button" class="fp-navbtn" onclick="fpDossierTab(' + (i - 1) + ')">‹ ' + FPK('Chapter ' + (i - 1), (i - 1) + '장') + '</button>' : '') +
+            (i < 7 ? '<button type="button" class="fp-navbtn" onclick="fpDossierTab(' + (i + 1) + ')">' + (i === 6 ? FPK('365-Day Calendar', '365일 달력') : FPK('Chapter ' + (i + 1), (i + 1) + '장')) + ' ›</button>' : '<button type="button" class="fp-navbtn" onclick="fpDossierTab(1)">↺ ' + FPK('Back to Chapter 1', '1장으로') + '</button>') +
+          '</div>' +
+          '</section>';
       }
 
-      document.getElementById('modal-content-area').innerHTML = fullContent;
-      tradifyTree(document.getElementById('modal-content-area'));
+      const host = document.getElementById('modal-content-area');
+      host.innerHTML = fpHanjaDiet(html);
+      tradifyTree(host);
       document.getElementById('report-modal').style.display = 'block';
       document.getElementById('report-modal').scrollTo(0, 0);
       document.body.style.overflow = 'hidden';
 
-      setTimeout(initCalendarUI, 100);
+      setTimeout(function () { try { initCalendarUI(); } catch (e) {} }, 100);
     }
-
     function openModule(num) {
       if (!isPaidCustomer()) {
         if (CHECKOUT_URL) { startCheckout(); } else { openWaitlist(); }
@@ -47838,7 +48221,7 @@ if (document.readyState === "loading") {
    VIRAL TOOLS  ·  DATA
    Three tools on the shelf: Celebrity BaZi Match (free),
    Love Red Flag & Green Flag and Wealth DNA Archetype, both FREE for a
-   limited time as a Launch Special (reg. US$1.99 each).
+   limited time as a Launch Special (reg. US$2.99 each).
    The Spirit Cat tarot card and the Personal Elemental Remedy card are no
    longer on the page. The Spirit Cat engine below stays in place, unused, so
    any caller that still reaches for it cannot break; fpvRenderCat() exits
@@ -48217,7 +48600,7 @@ function fpvChart() {
   if (timeZhi) addHide(P.time.hide, 1);
   const wTotal = Object.keys(w).reduce(function (n, k) { return n + w[k]; }, 0) || 1;
   const pct = {};
-  Object.keys(w).forEach(function (k) { pct[k] = Math.round((w[k] / wTotal) * 1000) / 10; });
+  Object.keys(w).forEach(function (k) { pct[k] = Math.round((w[k] / wTotal) * 100); });
   const groups = {
     peer: pct["比肩"] + pct["劫財"],
     output: pct["食神"] + pct["傷官"],
@@ -49370,7 +49753,7 @@ function fpvRenderLove() {
   fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
   fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">day pillar ' + fpvEsc(x.dayGz) + ' · spouse palace</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
   fpvSet("love-gate-host", fpvGateHtml("love", R));
-  fpvSet("love-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole love reading is free for a limited time (reg. US$1.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
+  fpvSet("love-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole love reading is free for a limited time (reg. US$2.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("love");
   return R;
 }
@@ -49389,7 +49772,7 @@ function fpvRenderWealth() {
   fpvSet("wealth-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
   fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dm) + " " + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' wealth</span><span class="fpv-chip dim">day branch ' + fpvEsc(x.dayZhi) + " " + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
   fpvSet("wealth-gate-host", fpvGateHtml("wealth", R));
-  fpvSet("wealth-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole wealth reading is free for a limited time (reg. US$1.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
+  fpvSet("wealth-upsell", '<div class="fpv-launch-done">✓ Launch Special: this whole wealth reading is free for a limited time (reg. US$2.99) — share it with a friend.</div><div class="fpv-upsell"><div class="fpv-upsell-k">2027 · DING WEI YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("wealth");
   return R;
 }
@@ -54808,7 +55191,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     var lockLine = document.getElementById("compat-lock-line-fpc");
     if (lockLine) {
-      lockLine.innerHTML = "✓ Launch Special: All 7 parts free for a limited time (Reg. US$1.99) · Share with your partner or friends";
+      lockLine.innerHTML = "✓ Launch Special: All 7 parts free for a limited time (Reg. US$2.99) · Share with your partner or friends";
     }
     applyGate();
     return R;
@@ -54972,7 +55355,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 </script>
 
 <!-- Multilingual layer: en (default) · ko · zh · es · ja · fr · de -->
-<script src="assets/i18n/i18n.js?v=20261202b" defer></script>
+<script src="assets/i18n/i18n.js?v=20261202c" defer></script>
 
 <!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
      in-page checkout modal; the pay buttons click them with .click(), so they
