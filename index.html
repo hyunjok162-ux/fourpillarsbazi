@@ -3910,18 +3910,18 @@ html.fps-share-mode { background:#07030f; }
 html.fps-share-mode body { margin:0; padding:0; }
 html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 #fps-share-view {
-  box-sizing:border-box; min-height:100vh; min-height:100dvh;
-  display:flex; align-items:center; justify-content:center;
+  position:fixed; inset:0; box-sizing:border-box; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  display:flex; align-items:flex-start; justify-content:center;
   padding:26px 16px 32px;
   background:
     radial-gradient(120% 80% at 12% 0%, rgba(168,85,247,.30), rgba(7,3,18,0) 60%),
     radial-gradient(130% 80% at 100% 100%, rgba(245,158,11,.22), rgba(7,3,18,0) 58%),
     linear-gradient(180deg,#0b0620 0%,#07030f 55%,#05020c 100%);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  color:#e2e8f0; line-height:1.5;
+  color:#e2e8f0; line-height:1.5; z-index:2147483000;
 }
 #fps-share-view * { box-sizing:border-box; }
-#fps-share-view .fps-wrap { width:100%; max-width:430px; }
+#fps-share-view .fps-wrap { width:100%; max-width:430px; margin:auto 0; }
 #fps-share-view .fps-brand {
   text-align:center; font-size:10px; font-weight:900; letter-spacing:2.2px;
   color:#c084fc; text-transform:uppercase; margin-bottom:12px;
