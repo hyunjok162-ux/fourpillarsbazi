@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261201a";
+  var V = "20261201b";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" },
@@ -185,7 +185,7 @@
   }
 
   /* ---- value translation: the slotted words are usually dictionary entries */
-  function translateSlot(v) {
+  function translateSlot(v, depth) {
     var d = dicts[current];
     if (!d) return v;
     var s = norm(v);
@@ -199,10 +199,18 @@
     var lower = s.charAt(0).toLowerCase() + s.slice(1);
     if (lower !== s && typeof d[lower] === "string") return lead + d[lower] + trail;
     if (/^\d/.test(s)) return v;
+    /* a value that is itself a built sentence ("a vine that finds the light
+       through a wall, and…” ) gets one more pass through the templates */
+    if (depth < 2 && s.split(" ").length >= 3) {
+      var again = applyTemplateAt(s, depth + 1);
+      if (again !== null) return lead + again + trail;
+    }
     return v;
   }
 
-  function applyTemplate(raw) {
+  function applyTemplate(raw) { return applyTemplateAt(raw, 0); }
+
+  function applyTemplateAt(raw, depth) {
     var t = norm(raw);
     if (t.length < 10 || !hasLetters(t)) return null;
     var list = candidates(t);
@@ -222,7 +230,7 @@
       var tr = entry.e[entry.e.length - 1];
       var out = tr;
       for (var s = 1; s < m.length; s++) {
-        out = out.split("{" + (s - 1) + "}").join(translateSlot(m[s]));
+        out = out.split("{" + (s - 1) + "}").join(translateSlot(m[s], depth));
       }
       if (out.indexOf("{") !== -1 && /\{\d+\}/.test(out)) continue;
       out = tidy(out);
