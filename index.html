@@ -3510,18 +3510,24 @@ function fpBranchName(z) { return (FP_ANIMAL[z] || z) + " (" + z + ")"; }
 
 /* ---- the plain name of each ten god, and the note it leaves in private ------ */
 const FP_TG_PLAIN = {
-  "比肩": "peer", "劫財": "friendly rival", "食神": "easy creativity", "傷官": "straight talk",
-  "偏財": "side money", "正財": "steady money", "七殺": "bold drive", "正官": "the rule-keeper",
-  "偏印": "offbeat know-how", "正印": "book smarts"
+  "比肩": "peer", "劫財": "friendly rival", "劫财": "friendly rival", "食神": "easy creativity",
+  "傷官": "straight talk", "伤官": "straight talk", "偏財": "side money", "偏财": "side money",
+  "正財": "steady money", "正财": "steady money", "七殺": "bold drive", "七杀": "bold drive",
+  "正官": "the rule-keeper", "偏印": "offbeat know-how", "正印": "book smarts"
 };
 const FP_TG_PRIVATE = {
   "比肩": "you trust your own judgement before anyone's approval",
   "劫財": "you compete a little even with the people you love, and you notice who else wants what you have",
+  "劫财": "you compete a little even with the people you love, and you notice who else wants what you have",
   "食神": "comfort, appetite and easy generosity are how you recover",
   "傷官": "you would rather say the honest thing than the smooth one",
+  "伤官": "you would rather say the honest thing than the smooth one",
   "偏財": "opportunity reaches you through people, and you can smell a deal at ten paces",
+  "偏财": "opportunity reaches you through people, and you can smell a deal at ten paces",
   "正財": "you want the thing to be solid, written down and actually yours",
+  "正财": "you want the thing to be solid, written down and actually yours",
   "七殺": "pressure is familiar ground, and you are calmer in it than most people",
+  "七杀": "pressure is familiar ground, and you are calmer in it than most people",
   "正官": "you hold yourself to a standard nobody else is enforcing",
   "偏印": "you need solitude to think, and you trust your own angle over the official one",
   "正印": "you are looked after by older people, by learning, and by places that take care of you"
@@ -3814,7 +3820,7 @@ function getDynamicChapters() {
       <div class="mc-title">Your Day Pillar · ${P.day.gan}${P.day.zhi}, the private seat</div>
       <div class="mc-body">
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
-          Your Day pillar is <strong>${P.day.gan}${P.day.zhi}</strong>, and it sits at ${fpStageWord(P.day.stage)}. The Day pillar is the private half of you: what you do when nobody is watching, and the seat a partner eventually shares. In classical Ziping Saju, your Day Pillar represents your private temple: your deepest instinct, intimate partnership palace, and how you behave when the public eye is turned away.
+          Your Day pillar is <strong>${P.day.gan}${P.day.zhi}</strong>, and it sits at ${fpStageWord(P.day.stage)}. The Day pillar is the private half of you: what you do when nobody is watching, and the seat a partner eventually shares.
         </p>
         <p style="margin-bottom: 12px; line-height: 1.75; font-size: 13px; color: #cbd5e1;">
           ${fpDayPillarLine(C)}
