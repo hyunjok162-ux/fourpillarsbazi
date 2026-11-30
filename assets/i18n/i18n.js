@@ -55,6 +55,7 @@
   var timer = null;
   var observer = null;
   var api = { errors: [] };
+  var maskedIndex = Object.create(null);   // "text with # for numbers" -> [source strings]
 
   function isCode(c) { return CODES.indexOf(c) !== -1; }
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
@@ -86,6 +87,21 @@
   }
 
   /* ------------------------------------------------------------- dictionary */
+    function isEmailOrUrl(s) {
+    return /^[^\s@]+@[^\s@]+$/.test(s) || /^(https?:\/\/|www\.)/i.test(s);
+  }
+
+  function buildMaskedIndex(d) {
+    var idx = Object.create(null);
+    for (var k in d) {
+      if (!/\d/.test(k)) continue;
+      var mk = k.replace(/\d+(?:[.,]\d+)?/g, "#");
+      if (mk === k) continue;
+      (idx[mk] || (idx[mk] = [])).push(k);
+    }
+    return idx;
+  }
+
   function loadDict(code) {
     if (dicts[code]) return Promise.resolve(dicts[code]);
     if (loading[code]) return loading[code];
@@ -94,7 +110,7 @@
         if (!r.ok) throw new Error("dictionary " + code + ": HTTP " + r.status);
         return r.json();
       })
-      .then(function (d) { dicts[code] = d; return d; })
+      .then(function (d) { dicts[code] = d; maskedIndex = buildMaskedIndex(d); return d; })
       .catch(function (err) { api.errors.push(String(err)); return null; });
     return loading[code];
   }
@@ -105,11 +121,44 @@
     if (!d) return null;
     var key = norm(raw);
     if (key.length < 2 || !/[A-Za-z]/.test(key)) return null;
+    if (isEmailOrUrl(key)) return null;
     var hit = d[key];
-    if (typeof hit !== "string" || !hit) return null;
     var lead = /^\s*/.exec(raw)[0];
     var trail = /\s*$/.exec(raw)[0];
-    return lead + hit + trail;
+    if (typeof hit === "string" && hit) return lead + hit + trail;
+    /* numbers inside an otherwise identical sentence: try the masked index */
+    if (/\d/.test(key)) {
+      var mk = key.replace(/\d+(?:[.,]\d+)?/g, "#");
+      var cands = maskedIndex[mk];
+      if (cands) {
+        var nums = key.match(/\d+(?:[.,]\d+)?/g) || [];
+        for (var i = 0; i < cands.length; i++) {
+          var src = cands[i], tr = d[src];
+          var srcNums = src.match(/\d+(?:[.,]\d+)?/g) || [];
+          if (srcNums.length !== nums.length) continue;
+          var out = tr;
+          for (var j = 0; j < srcNums.length; j++) out = out.replace(srcNums[j], "\u0000" + j + "\u0000");
+          for (var k2 = 0; k2 < nums.length; k2++) out = out.split("\u0000" + k2 + "\u0000").join(nums[k2]);
+          return lead + out + trail;
+        }
+      }
+    }
+    /* sentence by sentence: a paragraph that mixes fixed sentences with one
+       unmatched clause still gets most of itself translated */
+    var parts = key.split(/(?<=[.!?])\s+/);
+    if (parts.length > 1) {
+      var hits = 0, outParts = [];
+      for (var s2 = 0; s2 < parts.length; s2++) {
+        var p2 = d[parts[s2]];
+        if (typeof p2 === "string" && p2 && !isEmailOrUrl(parts[s2])) { outParts.push(p2); hits++; }
+        else outParts.push(parts[s2]);
+      }
+      if (hits >= 2 && hits / parts.length >= 0.5) {
+        var joiner = " ";
+        return lead + outParts.join(joiner) + trail;
+      }
+    }
+    return null;
   }
 
   function skipped(node) {
