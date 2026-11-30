@@ -33,7 +33,7 @@
 (function () {
   "use strict";
 
-  var V = "20261202a";
+  var V = "20261202b";
   var LANGS = [
     { code: "en", label: "EN", name: "English", html: "en" },
     { code: "ko", label: "한국어", name: "한국어", html: "ko" }
@@ -290,8 +290,9 @@
         if (pre === undefined) return m;
         var jong = hasJong(pre);
         if (jong === null) return m;
-        /* 있는 / 없는 / 그런가 are endings, not topic particles */
-        if ((p === "은" || p === "는") && "\uc788\uc5c6\uc54a".indexOf(pre) >= 0) return m;
+        /* 은/는: a noun and a verb ending are both consonant-final (물은, 읽는),
+           so guessing here corrupts more than it fixes — leave it alone */
+        if (p === "은" || p === "는") return m;
         if ((p === "이" || p === "가") && "\ub7f0".indexOf(pre) >= 0) return m;
         if (p === "은" || p === "는") return pre + (jong ? "은" : "는");
         if (p === "이" || p === "가") return pre + (jong ? "이" : "가");
