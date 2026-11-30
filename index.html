@@ -829,18 +829,26 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 .fp-conv-uni-row.rose .fp-conv-uni-v { color: #fecdd3; }
 .fp-conv-uni .fp-conv-teaser { margin-top: 4px; font-size: 11px; line-height: 1.55; }
 .fp-conv-uni-row.rose .fp-conv-teaser { color: #fecdd3; }
-/* the two extra hooks stay one line each so the card stays a teaser */
-.fp-conv-uni-row.gold .fp-conv-uni-k { color: #fbbf24; }
-.fp-conv-uni-row.violet .fp-conv-uni-k { color: #c4b5fd; }
+/* the diagnosis line: the chart's real reading, in ordinary body text, so it
+   reads as a reading and not as another label */
+.fp-conv-uni-dx {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+.fp-conv-uni-row.rose .fp-conv-uni-dx { color: #f1e4e6; }
+/* the short hook that follows each diagnosis: one line, gold on row 1,
+   lavender on row 2, and it always ends on the chapter number */
 .fp-conv-uni-hook {
-  margin-top: 2px;
+  margin-top: 6px;
   font-size: 11.5px;
   font-weight: 800;
   line-height: 1.5;
   color: #fde68a;
 }
-.fp-conv-uni-row.violet .fp-conv-uni-hook { color: #ddd6fe; }
-.fp-conv-uni-row.compact { margin-top: 8px; padding-top: 8px; }
+.fp-conv-uni-row.rose .fp-conv-uni-hook { color: #ddd6fe; }
 .fp-conv-uni-blur { margin-top: 12px; max-height: 72px; }
 .fp-conv-uni-blur .fp-conv-blur { filter: blur(3.5px); opacity: 0.66; }
 .fp-conv-uni-note {
@@ -51915,9 +51923,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       US$9.99 dossier. A master pass or a paid $9.99 reader sees everything,
       with no blur at all.
       On a phone the two cards used to stack into two full-width gold buttons;
-      a visitor now gets ONE unified teaser card instead (remedy line + branch
-      line, one blur, one quiet line into #paid-shelf below). A paid reader
-      keeps the two full cards exactly as before.
+      a visitor now gets ONE unified teaser card instead: two real diagnosis
+      lines drawn from their own chart (the element imbalance, the branch
+      friction), one short hook each, one blur, one quiet line into
+      #paid-shelf below. A paid reader keeps the two full cards as before.
    2. The 2027 card keeps the theme, the best month and the watch-out month
       visible, and hides only the "why" until the US$2.99 dossier is owned.
    3. fpConvJump() is what the one-line hooks under the two viral cards use.
@@ -51961,7 +51970,28 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
      own cut marker: the readable summary line of each, then both withheld
      tails inside a single blurred block, then the way down to #paid-shelf. */
   var ELEM_HANJA = { Wood: "木", Fire: "火", Earth: "土", Metal: "金", Water: "水" };
-  var QUIET_TEASER = "The steady-use chapter: what to keep doing, and the months an outside branch tests it.";
+
+  /* ---- 1b-1. the two diagnosis lines ------------------------------------
+     What a reader must hear before a lock makes sense: the actual imbalance
+     of THEIR chart, and the actual friction of THEIR own branches. Four
+     chapter titles only say "there is more"; the free side now gives one true
+     sentence about them and stops on the hook, not on the summary. */
+  var DOM_DIAG = {
+    Wood:  { back: "overgrowing past what you can tend", trait: "you start more than you can finish" },
+    Fire:  { back: "burning through what you build", trait: "you shine for other people and run on empty" },
+    Earth: { back: "burying your own plans", trait: "you carry every load but your own" },
+    Metal: { back: "cutting deeper than the job needs", trait: "you hold the standard high and cut yourself with it" },
+    Water: { back: "sweeping your own direction into the current", trait: "you absorb every plan but your own" }
+  };
+  var REL_DIAG = {
+    chong: "the two pull opposite ways, so change lands as a sudden switch — one half flips while the other is still deciding",
+    xing:  "it repeats from inside a system — paperwork, rules, obligations — and the same issue returns in a new form",
+    po:    "a settled plan gives way at a joint, usually where a third party hands something over",
+    hai:   "it is unspoken sensitivity rather than open conflict, and what is left unsaid is what costs you",
+    selfxing: "it turns inward: perfectionism with no external target"
+  };
+  var REL_HANJA = { chong: "沖", xing: "刑", po: "破", hai: "害", selfxing: "自刑" };
+  var POS_SHORT = { year: "roots", month: "career", day: "private life", hour: "later life" };
 
   function rawOf(el) {
     if (!el) return "";
@@ -52001,25 +52031,112 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     } catch (e) { return ""; }
   }
 
-  /* ---- 1c. the two extra hooks: routine and timing, never the answer ----
-     Both name what is inside a chapter and stop: the element is already on
-     the page, the colour / room / hour and the exact months are not. */
-  function routineHook() {
-    var el = remedyElem();
-    return "The colour, the direction and the exact hours that make " +
-      (el || "your remedy element") + " work — plus the four-item daily routine — are locked inside Chapter 1.";
+  /* ---- 1c. real diagnosis first, then one short hook -------------------- */
+  function elemRanks() {
+    try {
+      var p = (window.ACTIVE_CHART_RESULT || {}).elemPcts || {};
+      var rows = [], k;
+      for (k in p) if (p.hasOwnProperty(k) && p[k] != null) rows.push([k, p[k]]);
+      rows.sort(function (a, b) { return b[1] - a[1]; });
+      return rows;
+    } catch (e) { return []; }
   }
 
-  function clashHook(relation) {
+  /* 1-2 lines on the real imbalance: the dominant element, the remedy element
+     that is scarce, and the behaviour that comes out of that combination. */
+  function remedyDiagnosis() {
+    var rows = elemRanks();
+    var C = window.ACTIVE_CHART_RESULT || {};
+    var yong = String(C.yongElem || "");
+    if (!rows.length || !yong) return "";
+    var dom = rows[0];
+    var yPct = (C.elemPcts && C.elemPcts[yong] != null) ? C.elemPcts[yong] : null;
+    var d = DOM_DIAG[dom[0]];
+
+    if (yong === dom[0]) {
+      /* a chart whose remedy is already its heaviest force: the problem is not
+         supply but where the supply goes */
+      return yong + " is " + dom[1] + "% of this chart — more than it can use. So " +
+        (d ? d.trait : "the excess has nowhere to go") + ".";
+    }
+
+    var em = (d && d.back) ? d.back : "taking over the chart";
+    var line = dom[0] + " at " + dom[1] + "% rules your chart; " + yong +
+      (yPct != null ? " at only " + yPct + "%" : "") + " is what keeps it from " + em;
+    line += d ? " — so " + d.trait + "." : ".";
+    return line;
+  }
+
+  /* the primary branch hit, preferring the one that sits on the day palace */
+  function primaryHit() {
+    var C = window.ACTIVE_CHART_RESULT || {};
+    var rel = C.relations;
+    if (!rel || !rel.hits || !rel.hits.length) return null;
+    var rank = { chong: 0, xing: 1, po: 2, hai: 3, selfxing: 4 };
+    var best = null, bestScore = 99;
+    for (var i = 0; i < rel.hits.length; i++) {
+      var h = rel.hits[i];
+      var score = (rank[h.type] != null ? rank[h.type] : 9) + ((h.a === "day" || h.b === "day") ? 0 : 2);
+      if (score < bestScore) { bestScore = score; best = h; }
+    }
+    return best;
+  }
+
+  function zhiAt(pos) {
+    var P = (window.ACTIVE_CHART_RESULT || {}).pillars || {};
+    var k = (pos === "hour") ? "time" : pos;
+    return (P[k] && P[k].zhi) ? P[k].zhi : "";
+  }
+
+  function harmonyLabel(h) {
+    return (h.a === "full") ? (h.b + " 三合") : (zhiAt(h.a) + zhiAt(h.b) + " 六合");
+  }
+
+  /* 1-2 lines on the real friction: which palaces meet, and how that shows up
+     in a life rather than in a table. A chart with no 沖·刑·破 gets the
+     stability reading instead, so the row is never merely empty. */
+  function branchDiagnosis() {
+    var rel = (window.ACTIVE_CHART_RESULT || {}).relations;
+    var hit = primaryHit();
+
+    if (!hit) {
+      if (!rel || !rel.pos) return "";
+      var zs = rel.pos.map(function (p) { return p[1]; }).join(" · ");
+      var harm = (rel.harmonies && rel.harmonies.length)
+        ? " " + rel.harmonies.map(harmonyLabel).join(" · ") + " is what holds it together."
+        : "";
+      return "Your four branches (" + zs + ") carry no 沖 · 刑 · 破 · 害 between them — nothing in this chart " +
+        "fights itself, so the pressure you feel comes from timing and other people's schedules." + harm;
+    }
+
+    var pair = zhiAt(hit.a) + zhiAt(hit.b) + " " + (REL_HANJA[hit.type] || "");
+    var where;
+    if (hit.a === "day" || hit.b === "day") {
+      var other = (hit.a === "day") ? hit.b : hit.a;
+      where = "sits on your day palace against your " + (POS_SHORT[other] || other);
+    } else {
+      where = "runs between your " + (POS_SHORT[hit.a] || hit.a) + " and your " + (POS_SHORT[hit.b] || hit.b);
+    }
+    var line = pair + " " + where + ": " + (REL_DIAG[hit.type] || "the two palaces work against each other") + ".";
+
+    /* a 六合 in the same chart is why the friction has an exit */
+    if (rel && rel.harmonies && rel.harmonies.length && hit.type === "chong") {
+      line += " " + harmonyLabel(rel.harmonies[0]) + " still gives it somewhere to land.";
+    }
+    return line;
+  }
+
+  /* the short hook each row ends on: it names what is inside, never the answer */
+  function remedyHook() {
+    var el = remedyElem();
+    return "The daily colour, direction and two-hour window that switch on " +
+      (el || "your remedy element") + " → locked in Chapter 1.";
+  }
+
+  function branchHook(hasHit) {
     var y = new Date().getFullYear();
-    var kinds = String(relation || "").match(/[\u6c96\u5211\u7834\u5bb3]/g) || [];
-    var seen = [], i;
-    for (i = 0; i < kinds.length; i++) if (seen.indexOf(kinds[i]) < 0) seen.push(kinds[i]);
-    var what = seen.length
-      ? "your " + seen.join(" · ") + " windows fire"
-      : "an outside branch tests your day palace";
-    return "The exact months " + what + " in " + y + " and " + (y + 1) + " — and the dates to put " +
-      "everything in writing — are marked in Chapters 2 & 6.";
+    return "The exact months this " + (hasHit ? "flares" : "gets tested") + " in " + y + " and " + (y + 1) +
+      " — and when to put everything in writing → Chapters 2 &amp; 6.";
   }
 
   /* the detected branches as the friction title already spells them out */
@@ -52058,10 +52175,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     var relation = relationLine();
     var remedy = remedyLine();
-    var routine = routineHook();
-    var clash = clashHook(relation);
+    var rDx = remedyDiagnosis();
+    var bDx = branchDiagnosis();
+    var rHook = remedyHook();
+    var bHook = branchHook(!!primaryHit());
     var sig = circRaw.length + "|" + fricRaw.length + "|" + remedy + "|" + relation +
-      "|" + routine + "|" + clash;
+      "|" + rDx + "|" + bDx + "|" + rHook + "|" + bHook;
     if (box.__fpSig === sig) return;
     box.__fpSig = sig;
 
@@ -52070,28 +52189,22 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var blurHtml = circTail + (circTail && fricTail ? "<br>" : "") + fricTail;
 
     box.innerHTML =
-      '<div class="fp-conv-uni-tag"><span>🔒 WHAT THE DOSSIER ADDS</span><em>6 CHAPTERS</em></div>' +
+      '<div class="fp-conv-uni-tag"><span>🔒 YOUR READING</span><em>6 CHAPTERS LOCKED</em></div>' +
       '<div class="fp-conv-uni-row">' +
         '<div class="fp-conv-uni-k">REMEDY ELEMENT · 用神</div>' +
         '<div class="fp-conv-uni-v">' + (remedy || "Your remedy element") + "</div>" +
-        '<div class="fp-conv-teaser">' + GATES.circulation.teaser + "</div>" +
+        (rDx ? '<div class="fp-conv-uni-dx">' + rDx + "</div>" : "") +
+        '<div class="fp-conv-uni-hook">' + rHook + "</div>" +
       "</div>" +
       '<div class="fp-conv-uni-row rose">' +
         '<div class="fp-conv-uni-k">FOUR BRANCHES · 沖 刑 破 害</div>' +
         '<div class="fp-conv-uni-v">' + (relation || "No 沖 · 刑 · 破 · 害 inside your branches") + "</div>" +
-        '<div class="fp-conv-teaser">' + (relation ? GATES.friction.teaser : QUIET_TEASER) + "</div>" +
-      "</div>" +
-      '<div class="fp-conv-uni-row gold compact">' +
-        '<div class="fp-conv-uni-k">REMEDY ROUTINE · CHAPTER 1</div>' +
-        '<div class="fp-conv-uni-hook">' + routine + "</div>" +
-      "</div>" +
-      '<div class="fp-conv-uni-row violet compact">' +
-        '<div class="fp-conv-uni-k">CLASH TIMING · CHAPTERS 2 &amp; 6</div>' +
-        '<div class="fp-conv-uni-hook">' + clash + "</div>" +
+        (bDx ? '<div class="fp-conv-uni-dx">' + bDx + "</div>" : "") +
+        '<div class="fp-conv-uni-hook">' + bHook + "</div>" +
       "</div>" +
       '<div class="fp-conv-blurwrap fp-conv-uni-blur"><div class="fp-conv-blur" aria-hidden="true">' + blurHtml + "</div></div>" +
       '<div class="fp-conv-uni-note">All six chapters open in the <b>US$9.99</b> dossier — ' +
-        '<a href="javascript:void(0)" onclick="fpConvJump(\'shelf\')">see the two options just below ↓</a></div>';
+        '<a href="javascript:void(0)" onclick="fpConvJump(\'shelf\')">see the two options below ↓</a></div>';
   }
 
   function gate(el, kind) {
