@@ -1370,9 +1370,15 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 .fprv-a {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.28s ease;
+  /* hidden from screen readers and from Tab while collapsed, but revealed in
+     the same frame it opens so the height animation still plays */
+  visibility: hidden;
+  transition: max-height 0.28s ease, visibility 0s linear 0.28s;
 }
-.fprv-item.open .fprv-a { overflow: hidden; }
+.fprv-item.open .fprv-a {
+  visibility: visible;
+  transition: max-height 0.28s ease, visibility 0s;
+}
 .fprv-a-in {
   padding: 2px 14px 13px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -6658,6 +6664,7 @@ function fprvSetOpen(item, open) {
   if (open) {
     item.classList.add("open");
     q.setAttribute("aria-expanded", "true");
+    a.removeAttribute("aria-hidden");
     /* measured in pixels so the transition has a real start and end value */
     a.style.maxHeight = a.scrollHeight + "px";
   } else {
@@ -6665,6 +6672,7 @@ function fprvSetOpen(item, open) {
     void a.offsetHeight;                       /* flush the start value */
     item.classList.remove("open");
     q.setAttribute("aria-expanded", "false");
+    a.setAttribute("aria-hidden", "true");
     a.style.maxHeight = "0px";
   }
 }
@@ -6862,6 +6870,11 @@ function fprvSubmit(e) {
   var run = function () {
     try { fprvRenderApproved(); } catch (e) {}
     try { fprvCount(); } catch (e) {}
+    /* every panel starts collapsed and therefore out of the reading order */
+    try {
+      var closed = document.querySelectorAll("#fprv-faq .fprv-item:not(.open) .fprv-a");
+      for (var i = 0; i < closed.length; i++) closed[i].setAttribute("aria-hidden", "true");
+    } catch (e) {}
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
   else run();
