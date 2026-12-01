@@ -6572,12 +6572,12 @@ var FPRV_EMAIL = "hyunjok162@gmail.com";
 var FPRV_ENDPOINT = "https://formsubmit.co/ajax/" + FPRV_EMAIL;
 var FPRV_W3_URL = "https://api.web3forms.com/submit";
 
-/* Web3Forms access key (free tier: 250 submissions a month, no account, no
-   password). While this is empty the form posts to FormSubmit instead.
-   To switch it on: open https://web3forms.com → "Create your Form" → enter
-   hyunjok162@gmail.com → the key arrives by email → paste it here → rebuild
-   with `python3 src/build_fprv.py` and push. */
-var FPRV_WEB3FORMS_KEY = "";
+/* Web3Forms access key — free plan, form "The Four Pillars — Reader Takeaways",
+   created 2026-12-02 for hyunjok162@gmail.com (250 submissions a month).
+   It is a public client-side key by design. Manage it at
+   https://app.web3forms.com. If it is ever emptied, the form falls back to
+   FormSubmit below and then to the mailto block. */
+var FPRV_WEB3FORMS_KEY = "b4e9d57e-e655-45eb-a88b-d69dbf30eda0";
 var FPRV_RATING = 0;
 var FPRV_BUSY = false;
 var FPRV_WORDS = {
