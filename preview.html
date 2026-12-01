@@ -169,6 +169,7 @@
     .friction-card { background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 14px; padding: 14px; margin: 14px 0; }
     .fric-title { font-size: 12.5px; font-weight: 900; color: var(--rose); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
     .fric-body { font-size: 11.5px; line-height: 1.6; color: #fecdd3; }
+    #dyn-fric-title { display: block; line-height: 1.55; }
 
     /* 10-Year Daewun Timeline Scrollbar (ACCURATELY CALCULATED FORWARD MAJOR CYCLES) */
     .timeline-wrap { margin: 16px 0; }
@@ -2014,7 +2015,7 @@ function renderFrictionCard(P, noTime) {
     "<strong>Where it catches on you:</strong> " + FP_CAT.gears(R.hits.map(h => h.type)) + "<!--FP_CUT-->";
 
   /* Body, grouped by relation, each one carrying its signal */
-  let lines = "<strong>What to watch out for \u2014 and what to do:</strong>";
+  let lines = "<br><strong>What to watch out for — and what to do:</strong>";
   R.hits.forEach(h => {
     const info = REL_TYPE_INFO[h.type];
     const onDay = (BR_POS_NAME[h.a].toLowerCase() === "day" || BR_POS_NAME[h.b].toLowerCase() === "day");
