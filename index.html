@@ -1854,10 +1854,11 @@ function tradifyTree(root) {
   else pass();
   window.addEventListener("load", pass);
   if (window.MutationObserver) {
-    var t = null;
+    var pending = false;
     new MutationObserver(function () {
-      clearTimeout(t);
-      t = setTimeout(pass, 120);
+      if (pending) return;              // never starve: one pass per window, not per mutation
+      pending = true;
+      setTimeout(function () { pending = false; pass(); }, 150);
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
