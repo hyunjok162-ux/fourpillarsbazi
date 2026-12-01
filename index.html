@@ -1121,6 +1121,306 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 
 </style>
 <!-- FP27:FPCONVCSS:END -->
+<!-- FP27:FPRVSTYLES:START -->
+<!-- (generated from saju_work/src — edit there and re-run this script) -->
+
+<style id="fprv-styles">
+/* ===== READER TAKEAWAYS + FAQ (fprv) =====================================
+   Two closing sections above the footer: an honest reader-feedback form and
+   the buying FAQ. Everything is scoped under .fprv-* so nothing else on the
+   page moves. Colours come from the page's own :root variables (dark + gold).
+   ========================================================================= */
+
+.fprv-sec { margin: 4px 0 0; }
+
+.fprv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.fprv-head h2 { font-size: 16px; font-weight: 900; color: #fff; letter-spacing: -0.2px; }
+.fprv-head span { font-size: 10.5px; color: var(--muted); text-align: right; line-height: 1.3; }
+
+.fprv-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 15px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.fprv-lede { font-size: 12px; line-height: 1.65; color: #cbd5e1; margin: 0 0 12px; }
+.fprv-lede strong { color: #fff; font-weight: 800; }
+
+/* --- published quotes --- */
+.fprv-approved { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.fprv-quote {
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.fprv-quote-stars { font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px; }
+.fprv-quote-text { font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 0; font-style: italic; }
+.fprv-quote-who { font-size: 10.5px; color: var(--muted); margin-top: 5px; font-weight: 700; }
+
+/* --- honest empty state (no "0 reviews") --- */
+.fprv-empty {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px dashed rgba(245, 158, 11, 0.32);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+}
+.fprv-empty-t { font-size: 12px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px; }
+.fprv-empty p { font-size: 11.5px; line-height: 1.6; color: #cbd5e1; margin: 0; }
+
+/* --- form --- */
+.fprv-form { display: flex; flex-direction: column; gap: 12px; }
+.fprv-field { display: flex; flex-direction: column; }
+.fprv-field > label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+
+.fprv-stars { display: flex; align-items: center; gap: 2px; }
+.fprv-star {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: #334155;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.14s ease, transform 0.14s ease, text-shadow 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fprv-star:hover { color: #7c5a12; transform: translateY(-1px); }
+.fprv-star.on { color: var(--gold); text-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
+.fprv-star:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fprv-stars-word {
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 15px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+.fprv-stars-word.has { color: var(--gold-light); }
+
+.fprv-field textarea {
+  width: 100%;
+  background: #0b0e1b;
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  min-height: 92px;
+  font-family: inherit;
+}
+.fprv-field textarea:focus,
+.fprv-field input:focus { border-color: var(--gold); }
+.fprv-field input {
+  width: 100%;
+  background: #0b0e1b;
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+.fprv-count { font-size: 10px; color: #64748b; text-align: right; margin-top: 3px; }
+
+.fprv-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+
+.fprv-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  user-select: none;
+}
+.fprv-check input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.fprv-send {
+  width: 100%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #000;
+  font-size: 13.5px;
+  font-weight: 900;
+  padding: 13px;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.fprv-send:hover { filter: brightness(1.06); }
+.fprv-send:active { transform: scale(0.99); }
+.fprv-send[disabled] { opacity: 0.65; cursor: default; }
+
+.fprv-msg { font-size: 11.5px; line-height: 1.55; color: #fca5a5; min-height: 0; }
+.fprv-msg.ok { color: #6ee7b7; }
+
+.fprv-fine { font-size: 10px; line-height: 1.5; color: #64748b; margin: 0; }
+.fprv-fine a { color: #94a3b8; }
+
+.fprv-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* --- offline / blocked fallback --- */
+.fprv-fallback {
+  text-align: center;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.fprv-fb-t { font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 4px; }
+.fprv-fallback p { font-size: 11.5px; line-height: 1.6; color: #cbd5e1; margin: 0 0 10px; }
+.fprv-fb-row { display: flex; gap: 8px; }
+.fprv-btn-gold,
+.fprv-btn-ghost {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 11px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 42px;
+}
+.fprv-btn-gold { background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; border: none; }
+.fprv-btn-ghost { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.22); }
+.fprv-fb-copied { font-size: 10.5px; color: #6ee7b7; margin-top: 6px; min-height: 0; }
+
+/* --- success --- */
+.fprv-done {
+  text-align: center;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+.fprv-done-t { font-size: 13px; font-weight: 900; color: #6ee7b7; margin-bottom: 5px; }
+.fprv-done p { font-size: 11.5px; line-height: 1.6; color: #cbd5e1; margin: 0; }
+
+/* --- FAQ accordion --- */
+.fprv-faq { display: flex; flex-direction: column; gap: 8px; }
+.fprv-item {
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+.fprv-item.open { border-color: var(--border-gold); }
+.fprv-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 13px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.45;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.fprv-q:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.fprv-q:hover { color: var(--gold-light); }
+.fprv-chev { color: var(--gold); font-size: 12px; flex: 0 0 auto; transition: transform 0.22s ease; }
+.fprv-item.open .fprv-chev { transform: rotate(180deg); }
+.fprv-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease;
+}
+.fprv-item.open .fprv-a { overflow: hidden; }
+.fprv-a-in {
+  padding: 2px 14px 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #b6c2d4;
+}
+.fprv-a-in p { margin: 8px 0 0; }
+.fprv-a-in p:first-child { margin-top: 9px; }
+.fprv-a-in strong { color: #fff; font-weight: 800; }
+.fprv-a-in em { color: var(--gold-light); font-style: normal; font-weight: 700; }
+.fprv-mailbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  width: 100%;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-light);
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.fprv-mailbtn:hover { background: rgba(245, 158, 11, 0.2); }
+
+.fprv-tail {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  margin: 10px 0 0;
+}
+.fprv-tail a { color: var(--gold); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fprv-star,
+  .fprv-chev,
+  .fprv-a,
+  .fprv-item,
+  .fprv-send { transition: none !important; }
+}
+
+</style>
+<!-- FP27:FPRVSTYLES:END -->
 
   <!-- ZERO-SERVER LUNAR SAJU ENGINE (IN HEAD) -->
   <script>
@@ -6071,6 +6371,504 @@ else fpShelfSync();
         <div style="font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 8px;">🌐 How we calculate your luck cycles</div>
         <p style="font-size: 11.5px; line-height: 1.55; color: #94a3b8; margin-top: 8px;"><strong>How your cycle start age is set:</strong> your hour stem follows from your day stem by a fixed classical rule, and the age your first ten-year cycle begins is counted from the nearest solar term to your birth. Schools differ by up to about a year in that count, which moves when a cycle starts but never your four pillars or what a reading says.</p>
       </div>
+
+<!-- FP27:FPRV:START -->
+<!-- (generated from saju_work/src — edit there and re-run this script) -->
+
+    <!-- Reader takeaways: honest, and a form that really reaches the owner -->
+    <div class="fprv-sec" id="fprv-review">
+      <div class="fprv-head">
+        <h2>💬 Reader Takeaways</h2>
+        <span>real words, published with permission</span>
+      </div>
+      <div class="fprv-card">
+        <p class="fprv-lede">Every quote in this section is a reader's own words, shown with their first name and city only, and only if they said we could. <strong>We don't write reviews, buy them, or pad them with five stars.</strong> If something here had missed, you would see it too.</p>
+
+        <!-- approved reader quotes are drawn here from APPROVED_REVIEWS in the script -->
+        <div class="fprv-approved" id="fprv-approved" style="display:none;"></div>
+
+        <!-- honest empty state: no count, no fake stars -->
+        <div class="fprv-empty" id="fprv-empty">
+          <div class="fprv-empty-t">No published quotes yet — and we'd rather leave it blank than invent one.</div>
+          <p>This reading is new, so the honest number of published reader reviews is zero. If you have had a reading, you are the first kind of proof there is: a line or two on whether it landed — and where it didn't — is worth more than any badge.</p>
+        </div>
+
+        <form id="fprv-form" class="fprv-form" onsubmit="return fprvSubmit(event)" novalidate>
+          <div class="fprv-field">
+            <label id="fprv-stars-label">How close did it land?</label>
+            <div class="fprv-stars" id="fprv-stars" role="group" aria-labelledby="fprv-stars-label">
+              <button type="button" class="fprv-star" data-v="1" aria-label="1 star — far off" aria-pressed="false" onclick="fprvStar(1)">★</button>
+              <button type="button" class="fprv-star" data-v="2" aria-label="2 stars" aria-pressed="false" onclick="fprvStar(2)">★</button>
+              <button type="button" class="fprv-star" data-v="3" aria-label="3 stars — some of it" aria-pressed="false" onclick="fprvStar(3)">★</button>
+              <button type="button" class="fprv-star" data-v="4" aria-label="4 stars — mostly right" aria-pressed="false" onclick="fprvStar(4)">★</button>
+              <button type="button" class="fprv-star" data-v="5" aria-label="5 stars — uncannily close" aria-pressed="false" onclick="fprvStar(5)">★</button>
+            </div>
+            <div class="fprv-stars-word" id="fprv-stars-word" aria-live="polite"></div>
+          </div>
+
+          <div class="fprv-field">
+            <label for="fprv-msg">Your takeaway</label>
+            <textarea id="fprv-msg" name="message" rows="4" maxlength="1200" oninput="fprvCount()" placeholder="One or two lines: what felt true, what didn't, what you did differently."></textarea>
+            <div class="fprv-count" id="fprv-count">0 / 1200</div>
+          </div>
+
+          <div class="fprv-row">
+            <input id="fprv-name" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="First name (optional)">
+            <input id="fprv-place" name="place" type="text" maxlength="60" autocomplete="address-level2" placeholder="City, country (optional)">
+          </div>
+
+          <label class="fprv-check" for="fprv-publish">
+            <input type="checkbox" id="fprv-publish">
+            <span>You may show this on the page with my first name and city only.</span>
+          </label>
+
+          <input type="text" id="fprv-honey" name="_honey" class="fprv-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button type="submit" id="fprv-send" class="fprv-send">Send my takeaway</button>
+          <div class="fprv-msg" id="fprv-msg-line" role="status" aria-live="polite"></div>
+          <p class="fprv-fine">Goes to the owner's own inbox (<a href="mailto:hyunjok162@gmail.com">hyunjok162@gmail.com</a>), not to a mailing list. No account needed.</p>
+        </form>
+
+        <!-- shown if the direct post is blocked or the reader is offline -->
+        <div class="fprv-fallback" id="fprv-fallback" style="display:none;">
+          <div class="fprv-fb-t">Couldn't reach the inbox from this browser</div>
+          <p id="fprv-fb-p">Nothing is lost — your words are ready below. Send them with one tap:</p>
+          <div class="fprv-fb-row">
+            <a id="fprv-mailto" class="fprv-btn-gold" href="mailto:hyunjok162@gmail.com">Send by email</a>
+            <button type="button" class="fprv-btn-ghost" onclick="fprvCopy()">Copy my message</button>
+          </div>
+          <div class="fprv-fb-copied" id="fprv-copied" aria-live="polite"></div>
+        </div>
+
+        <div class="fprv-done" id="fprv-done" style="display:none;">
+          <div class="fprv-done-t">Thank you — it arrived.</div>
+          <p id="fprv-done-p">It goes to a person, not a dashboard. If you ticked the publish box and it helps the next reader, it may appear above with your first name and city only.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buying FAQ -->
+    <div class="fprv-sec" id="fprv-faq-sec">
+      <div class="fprv-head">
+        <h2>❓ Before You Buy</h2>
+        <span>the six things people ask first</span>
+      </div>
+      <div class="fprv-faq" id="fprv-faq">
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a1" onclick="fprvToggleFaq(this)">
+            <span>Do I need my exact birth time?</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a1">
+            <div class="fprv-a-in">
+              <p>No. Tick <em>“I do not know my exact birth time”</em> on the form and the reading is built from three pillars — year, month and day. Those three carry the Day Master, the element balance, the chart's structure and the ten-year luck cycles, which is most of what a reading talks about.</p>
+              <p>What the hour adds is the hour pillar itself: your later life, your legacy, and the finer timing notes. So if you know even roughly when you were born, put it in — but do not guess an exact hour to get a fourth pillar. A guessed hour produces a confidently wrong hour pillar, and the three-pillar reading is more honest than that.</p>
+              <p>Times are corrected for you: historical daylight saving and true solar time are applied from the birth year and city you enter.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a2" onclick="fprvToggleFaq(this)">
+            <span>How is BaZi different from Western astrology?</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a2">
+            <div class="fprv-a-in">
+              <p>Western astrology reads <strong>where the planets were</strong> at your birth: Sun sign, Moon sign, houses, aspects. BaZi (Four Pillars, saju) reads the same moment as a <strong>calendar</strong> instead. Your birth year, month, day and hour each become a pair of characters — a Heavenly Stem and an Earthly Branch — from the Chinese sexagenary cycle. There are no planets in it at all.</p>
+              <p>What it weighs is the five elements — Wood, Fire, Earth, Metal, Water — how much of each your chart holds, the season you were born into, and which element your chart is short of. The reading is about balance and timing rather than archetypes: which energy carries you, which one drains you, and how that shifts over ten-year cycles and single years.</p>
+              <p>Neither replaces the other. Western astrology tends to tell you <em>what kind</em> of person you are; BaZi tends to tell you <em>how much</em> of each force you have and <em>when</em> it moves.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a3" onclick="fprvToggleFaq(this)">
+            <span>What's in the $9.99 Full Reading vs the $2.99 2027 Forecast?</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a3">
+            <div class="fprv-a-in">
+              <p><strong>The US$9.99 Full Reading is the whole chart.</strong> Six chapters — about ten pages — written from your own pillars: Day Master and structure, your ten-year luck cycles, career and wealth, love and relationships, health and daily care, and an interactive 365-day calendar of your power days. Buy it once and it stays open on the device you bought it on.</p>
+              <p><strong>The US$2.99 2027 Forecast is one year only.</strong> A 13-page 2027 dossier with a 12-month calendar of your best months and your caution months, read against the cycle you are in.</p>
+              <p>If you only care about next year, $2.99 is the cheaper yes. If you want to understand the chart itself — the part that stays true after 2027 — that is the $9.99 one. Both are one-time purchases, neither is a subscription, and neither includes the other.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a4" onclick="fprvToggleFaq(this)">
+            <span>Can I open my reading later, or on another device?</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a4">
+            <div class="fprv-a-in">
+              <p><strong>On the same browser:</strong> yes, automatically. The purchase is remembered on that device, and the birth details you typed are saved there too, so the chart reopens without retyping anything.</p>
+              <p><strong>On another phone, tablet or browser:</strong> open the site, tap <em>“Already bought it? Restore access on this device”</em>, and paste the license key from your Gumroad receipt email. Keep that email — it is the key that works on every device.</p>
+              <p>If the key will not take, write to us with the email address you paid with and we restore it by hand.</p>
+              <a class="fprv-mailbtn" href="mailto:hyunjok162@gmail.com?subject=Restore%20my%20Four%20Pillars%20access">✉️ Email support about a key</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a5" onclick="fprvToggleFaq(this)">
+            <span>Checkout won't open inside Instagram or TikTok?</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a5">
+            <div class="fprv-a-in">
+              <p>Instagram, TikTok, Facebook and LINE open links in their own built-in browser, which is more limited than Safari or Chrome: Apple&nbsp;Pay and Google&nbsp;Pay may not appear, and some card forms fail without saying so.</p>
+              <p>Fix it in two taps: tap <em>⋯</em> (or <em>⋮</em>) in the corner of the app → <em>Open in browser</em> → buy there. Card payment also works inside the app if that is easier.</p>
+              <p>Nothing is charged until Gumroad's checkout screen confirms it, and your receipt — with the license key inside — arrives by email straight after.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fprv-item">
+          <button type="button" class="fprv-q" aria-expanded="false" aria-controls="fprv-a6" onclick="fprvToggleFaq(this)">
+            <span>Refunds, and how to reach a human</span>
+            <span class="fprv-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="fprv-a" id="fprv-a6">
+            <div class="fprv-a-in">
+              <p><strong>30 days, no argument.</strong> If the US$9.99 Full Reading does not give you real clarity, email within 30 days of purchase and it is refunded in full. A key that will not restore, a double charge, a $2.99 file that would not download — that gets fixed too.</p>
+              <p>One inbox, read by a person: <strong>hyunjok162@gmail.com</strong>. Tell us the email you paid with and what went wrong; no ticket number needed.</p>
+              <a class="fprv-mailbtn" href="mailto:hyunjok162@gmail.com?subject=Four%20Pillars%20support">✉️ Email hyunjok162@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="fprv-tail">Still unsure? Ask before you buy — <a href="mailto:hyunjok162@gmail.com">hyunjok162@gmail.com</a> reaches the same person who writes the readings.</p>
+    </div>
+
+<script id="fprv-script">
+/* ===== READER TAKEAWAYS + FAQ — generated from saju_work/src ===== */
+
+/* Approved reader quotes live here. One entry per quote the owner has
+   permission to publish, and nothing else:
+     { stars: 5, quote: "…", name: "Maya", place: "Austin, TX", product: "Full reading" }
+   While this list is empty the section shows an honest prompt instead of a
+   count, so the page never says "0 reviews" and never invents a five-star. */
+var APPROVED_REVIEWS = [];
+
+var FPRV_EMAIL = "hyunjok162@gmail.com";
+var FPRV_ENDPOINT = "https://formsubmit.co/ajax/" + FPRV_EMAIL;
+var FPRV_RATING = 0;
+var FPRV_BUSY = false;
+var FPRV_WORDS = {
+  1: "Far off",
+  2: "A little of it",
+  3: "Some of it landed",
+  4: "Mostly right",
+  5: "Uncannily close"
+};
+
+function fprvEl(id) { return document.getElementById(id); }
+
+function fprvTrack(name, params) {
+  try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+}
+
+/* ---- approved quotes (none shown until the owner adds one) --------------- */
+function fprvRenderApproved() {
+  var host = fprvEl("fprv-approved");
+  var empty = fprvEl("fprv-empty");
+  if (!host) return;
+  host.textContent = "";
+  var list = (typeof APPROVED_REVIEWS !== "undefined" && APPROVED_REVIEWS) || [];
+  if (!list.length) {
+    host.style.display = "none";
+    if (empty) empty.style.display = "block";
+    return;
+  }
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i] || {};
+    var card = document.createElement("div");
+    card.className = "fprv-quote";
+
+    var stars = Math.max(0, Math.min(5, parseInt(r.stars, 10) || 0));
+    if (stars) {
+      var s = document.createElement("div");
+      s.className = "fprv-quote-stars";
+      s.setAttribute("aria-label", stars + " out of 5 stars");
+      s.textContent = new Array(stars + 1).join("★") + new Array(6 - stars).join("☆");
+      card.appendChild(s);
+    }
+
+    var q = document.createElement("p");
+    q.className = "fprv-quote-text";
+    q.textContent = "“" + String(r.quote || "") + "”";
+    card.appendChild(q);
+
+    var who = document.createElement("div");
+    who.className = "fprv-quote-who";
+    var bits = [];
+    if (r.name) bits.push(String(r.name));
+    if (r.place) bits.push(String(r.place));
+    var line = bits.join(" · ");
+    if (r.product) line += (line ? " · " : "") + String(r.product);
+    who.textContent = line;
+    if (line) card.appendChild(who);
+
+    host.appendChild(card);
+  }
+  host.style.display = "flex";
+  if (empty) empty.style.display = "none";
+}
+
+/* ---- star selector ------------------------------------------------------- */
+function fprvStar(v) {
+  v = parseInt(v, 10) || 0;
+  FPRV_RATING = (FPRV_RATING === v) ? 0 : v;   /* tapping the same star clears it */
+  var btns = document.querySelectorAll("#fprv-stars .fprv-star");
+  for (var i = 0; i < btns.length; i++) {
+    var on = (parseInt(btns[i].getAttribute("data-v"), 10) <= FPRV_RATING);
+    btns[i].classList.toggle("on", on);
+    btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  var word = fprvEl("fprv-stars-word");
+  if (word) {
+    word.textContent = FPRV_RATING ? (FPRV_RATING + " / 5 · " + FPRV_WORDS[FPRV_RATING]) : "";
+    word.classList.toggle("has", !!FPRV_RATING);
+  }
+  fprvSay("", false);
+}
+
+function fprvCount() {
+  var t = fprvEl("fprv-msg");
+  var c = fprvEl("fprv-count");
+  if (t && c) c.textContent = String((t.value || "").length) + " / 1200";
+}
+
+function fprvSay(text, ok) {
+  var el = fprvEl("fprv-msg-line");
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("ok", !!ok);
+}
+
+/* ---- FAQ accordion ------------------------------------------------------- */
+function fprvSetOpen(item, open) {
+  var a = item.querySelector(".fprv-a");
+  var q = item.querySelector(".fprv-q");
+  if (!a || !q) return;
+  if (open) {
+    item.classList.add("open");
+    q.setAttribute("aria-expanded", "true");
+    /* measured in pixels so the transition has a real start and end value */
+    a.style.maxHeight = a.scrollHeight + "px";
+  } else {
+    a.style.maxHeight = a.scrollHeight + "px";
+    void a.offsetHeight;                       /* flush the start value */
+    item.classList.remove("open");
+    q.setAttribute("aria-expanded", "false");
+    a.style.maxHeight = "0px";
+  }
+}
+
+function fprvToggleFaq(btn) {
+  var item = btn && btn.parentNode;
+  if (!item) return;
+  var willOpen = !item.classList.contains("open");
+  var all = document.querySelectorAll("#fprv-faq .fprv-item");
+  for (var i = 0; i < all.length; i++) {
+    if (all[i] !== item && all[i].classList.contains("open")) fprvSetOpen(all[i], false);
+  }
+  fprvSetOpen(item, willOpen);
+  if (willOpen) {
+    var label = btn.querySelector("span");
+    fprvTrack("faq_open", { question: label ? label.textContent.slice(0, 80) : "" });
+  }
+}
+
+/* the open panel keeps a fixed pixel height; re-measure when the box changes */
+(function fprvFaqResize() {
+  var refit = function () {
+    var open = document.querySelectorAll("#fprv-faq .fprv-item.open .fprv-a");
+    for (var i = 0; i < open.length; i++) open[i].style.maxHeight = open[i].scrollHeight + "px";
+  };
+  window.addEventListener("resize", refit);
+  window.addEventListener("orientationchange", function () { setTimeout(refit, 250); });
+})();
+
+/* ---- the message, ready to leave the page -------------------------------- */
+function fprvMessageText() {
+  var msg = (fprvEl("fprv-msg") && fprvEl("fprv-msg").value || "").trim();
+  var name = (fprvEl("fprv-name") && fprvEl("fprv-name").value || "").trim();
+  var place = (fprvEl("fprv-place") && fprvEl("fprv-place").value || "").trim();
+  var publish = !!(fprvEl("fprv-publish") && fprvEl("fprv-publish").checked);
+  var lines = [];
+  if (FPRV_RATING) lines.push("Rating: " + FPRV_RATING + "/5");
+  lines.push(msg || "(no comment)");
+  if (name || place) lines.push("From: " + [name, place].filter(Boolean).join(", "));
+  if (publish) lines.push("You may publish this with my first name and city only.");
+  lines.push("");
+  lines.push("Sent from " + (location.href.split("#")[0] || "fourpillarsbazi.com"));
+  return lines.join("\n");
+}
+
+function fprvMailto() {
+  var subject = "My takeaway on the " + (FPRV_RATING ? FPRV_RATING + "-star " : "") + "Four Pillars reading";
+  return "mailto:" + FPRV_EMAIL + "?subject=" + encodeURIComponent(subject) +
+         "&body=" + encodeURIComponent(fprvMessageText());
+}
+
+function fprvCopy() {
+  var text = fprvMessageText();
+  var note = fprvEl("fprv-copied");
+  var done = function () {
+    if (note) note.textContent = "Copied. Paste it into any email to " + FPRV_EMAIL + ".";
+  };
+  var fail = function () {
+    if (note) note.textContent = "Couldn't copy automatically — select the text above and copy it by hand.";
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fprvLegacyCopy(text, done, fail); });
+      return;
+    }
+  } catch (e) {}
+  fprvLegacyCopy(text, done, fail);
+}
+
+function fprvLegacyCopy(text, done, fail) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (ok) done(); else fail();
+  } catch (e) { fail(); }
+}
+
+/* ---- states -------------------------------------------------------------- */
+function fprvFallback(reason) {
+  var fb = fprvEl("fprv-fallback");
+  var send = fprvEl("fprv-send");
+  /* the form stays on screen with everything the reader typed in it; the
+     fallback sits directly under the button so nothing looks lost */
+  if (send) { send.disabled = false; send.textContent = "Try again"; }
+  FPRV_BUSY = false;
+  var p = fprvEl("fprv-fb-p");
+  if (p) {
+    p.textContent = reason === "offline"
+      ? "You look offline. Your words are kept below — one tap sends them by email when you have a signal."
+      : "The form couldn't reach the inbox from this browser. Nothing is lost: your words are below, ready to send in one tap.";
+  }
+  var a = fprvEl("fprv-mailto");
+  if (a) a.setAttribute("href", fprvMailto());
+  if (fb) fb.style.display = "block";
+  fprvTrack("review_submit_fallback", { reason: reason || "blocked" });
+}
+
+function fprvThanks() {
+  var form = fprvEl("fprv-form");
+  var fb = fprvEl("fprv-fallback");
+  var done = fprvEl("fprv-done");
+  var empty = fprvEl("fprv-empty");
+  if (form) form.style.display = "none";
+  if (fb) fb.style.display = "none";
+  if (empty) empty.style.display = "none";
+  if (done) done.style.display = "block";
+  FPRV_BUSY = false;
+  fprvTrack("review_submit", { rating: FPRV_RATING });
+}
+
+/* ---- submit -------------------------------------------------------------- */
+function fprvSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (FPRV_BUSY) return false;
+
+  var msg = (fprvEl("fprv-msg") && fprvEl("fprv-msg").value || "").trim();
+  var name = (fprvEl("fprv-name") && fprvEl("fprv-name").value || "").trim();
+  var place = (fprvEl("fprv-place") && fprvEl("fprv-place").value || "").trim();
+  var publish = !!(fprvEl("fprv-publish") && fprvEl("fprv-publish").checked);
+  var honey = (fprvEl("fprv-honey") && fprvEl("fprv-honey").value) || "";
+
+  if (!FPRV_RATING && !msg) {
+    fprvSay("Pick a star rating or write a line — either one is enough.", false);
+    var t = fprvEl("fprv-msg");
+    if (t) t.focus();
+    return false;
+  }
+  if (msg.length > 1200) msg = msg.slice(0, 1200);
+  /* a filled honeypot is a bot: show the thank-you, send nothing */
+  if (honey) { fprvThanks(); return false; }
+
+  var payload = {
+    _subject: "Four Pillars — new reader takeaway" + (FPRV_RATING ? " (" + FPRV_RATING + "/5)" : ""),
+    _template: "table",
+    _captcha: "false",
+    name: name || "(not given)",
+    place: place || "(not given)",
+    rating: FPRV_RATING ? FPRV_RATING + " / 5" : "(no rating)",
+    message: msg || "(no comment)",
+    may_publish: publish ? "YES — first name and city only" : "no",
+    page: (location.href || "").split("#")[0],
+    sent_at: new Date().toISOString()
+  };
+
+  FPRV_BUSY = true;
+  var send = fprvEl("fprv-send");
+  if (send) { send.disabled = true; send.textContent = "Sending…"; }
+  var fb0 = fprvEl("fprv-fallback");
+  if (fb0) fb0.style.display = "none";
+  fprvSay("", false);
+
+  if (!navigator.onLine) { fprvFallback("offline"); return false; }
+
+  var opts = {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  };
+  var timer = null;
+  try {
+    if (window.AbortController) {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000);
+    }
+  } catch (e) {}
+
+  fetch(FPRV_ENDPOINT, opts).then(function (r) {
+    if (timer) clearTimeout(timer);
+    return r.text().then(function (body) {
+      var ok = false;
+      try {
+        var d = JSON.parse(body);
+        ok = !!(d && (d.success === true || d.success === "true"));
+      } catch (e) {}
+      if (r.ok && ok) { fprvThanks(); return; }
+      fprvFallback(r.status === 401 || r.status === 403 ? "blocked" : "server");
+    });
+  }).catch(function () {
+    if (timer) clearTimeout(timer);
+    fprvFallback(navigator.onLine ? "network" : "offline");
+  });
+  return false;
+}
+
+/* ---- boot ---------------------------------------------------------------- */
+(function fprvBoot() {
+  var run = function () {
+    try { fprvRenderApproved(); } catch (e) {}
+    try { fprvCount(); } catch (e) {}
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+
+</script>
+<!-- FP27:FPRV:END -->
 
 <footer>
       <div class="trust-links">
