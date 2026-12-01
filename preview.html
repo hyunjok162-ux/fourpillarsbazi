@@ -45707,7 +45707,7 @@ function fillDemoData() {
       tip.className = "fp-ia-tip" + (compact ? " fp-ia-tip-compact" : "");
       tip.setAttribute("role", "note");
       tip.innerHTML = compact
-        ? '<span class="fp-ia-ico" aria-hidden="true">\ud83d\udcf1</span><span><b>In ' + app + '?</b> Tap <b>\u22ef</b> \u2192 <b>Open in browser</b> for Apple\u00a0Pay / Google\u00a0Pay.</span>'
+        ? '<span class="fp-ia-ico" aria-hidden="true">\ud83d\udcf1</span><span><b>In ' + app + '?</b> Tap <b>\u22ef</b> or <b>\u22ee</b> \u2192 <b>Open in browser</b> for Apple\u00a0Pay / Google\u00a0Pay.</span>'
         : '<span class="fp-ia-ico" aria-hidden="true">\ud83d\udcf1</span><span><b>In ' + app + '?</b> ' +
           'Tap <b>\u22ef</b> (or <b>\u22ee</b> on Android) at the top right \u2192 <b>Open in browser</b> ' +
           'for the smoothest checkout and Apple\u00a0Pay / Google\u00a0Pay. Card payment works here too.</span>';
@@ -45722,7 +45722,8 @@ function fillDemoData() {
         var el = nodes[i];
         if (el.__fpIaTip) continue;
         if (el.tagName !== "BUTTON" && el.tagName !== "A") continue;
-        var tip = fpCheckoutTip(FP_INAPP.name, added > 0);
+        /* the primary pay button always gets the full instruction */
+        var tip = fpCheckoutTip(FP_INAPP.name, added > 0 && el.id !== "main-cta-btn");
         if (el.parentNode) {
           el.parentNode.insertBefore(tip, el.nextSibling);
           el.__fpIaTip = tip;
