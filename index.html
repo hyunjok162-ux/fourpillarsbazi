@@ -6570,6 +6570,14 @@ var APPROVED_REVIEWS = [];
 
 var FPRV_EMAIL = "hyunjok162@gmail.com";
 var FPRV_ENDPOINT = "https://formsubmit.co/ajax/" + FPRV_EMAIL;
+var FPRV_W3_URL = "https://api.web3forms.com/submit";
+
+/* Web3Forms access key (free tier: 250 submissions a month, no account, no
+   password). While this is empty the form posts to FormSubmit instead.
+   To switch it on: open https://web3forms.com → "Create your Form" → enter
+   hyunjok162@gmail.com → the key arrives by email → paste it here → rebuild
+   with `python3 src/build_fprv.py` and push. */
+var FPRV_WEB3FORMS_KEY = "";
 var FPRV_RATING = 0;
 var FPRV_BUSY = false;
 var FPRV_WORDS = {
@@ -6849,36 +6857,61 @@ function fprvSubmit(e) {
 
   if (!navigator.onLine) { fprvFallback("offline"); return false; }
 
-  var opts = {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(payload)
+  /* Web3Forms keeps every field we send, so the owner's email arrives in the
+     same order whichever relay answers. */
+  var w3 = {
+    access_key: FPRV_WEB3FORMS_KEY,
+    subject: payload._subject,
+    from_name: "The Four Pillars · reader takeaway",
+    botcheck: "",
+    name: payload.name,
+    place: payload.place,
+    rating: payload.rating,
+    message: payload.message,
+    may_publish: payload.may_publish,
+    page: payload.page,
+    sent_at: payload.sent_at
   };
-  var timer = null;
-  try {
-    if (window.AbortController) {
-      var ctrl = new AbortController();
-      opts.signal = ctrl.signal;
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 9000);
-    }
-  } catch (e) {}
 
-  fetch(FPRV_ENDPOINT, opts).then(function (r) {
-    if (timer) clearTimeout(timer);
-    return r.text().then(function (body) {
-      var ok = false;
-      try {
-        var d = JSON.parse(body);
-        ok = !!(d && (d.success === true || d.success === "true"));
-      } catch (e) {}
-      if (r.ok && ok) { fprvThanks(); return; }
-      fprvFallback(r.status === 401 || r.status === 403 ? "blocked" : "server");
-    });
-  }).catch(function () {
-    if (timer) clearTimeout(timer);
-    fprvFallback(navigator.onLine ? "network" : "offline");
+  var attempt = FPRV_WEB3FORMS_KEY
+    ? fprvPostJson(FPRV_W3_URL, w3, 10000)
+    : fprvPostJson(FPRV_ENDPOINT, payload, 9000);
+
+  attempt.then(function (ok) {
+    if (ok) { fprvThanks(); return; }
+    fprvFallback(navigator.onLine ? "blocked" : "offline");
   });
   return false;
+}
+
+/* POST JSON to a form relay and resolve true only when it says it accepted it. */
+function fprvPostJson(url, body, ms) {
+  return new Promise(function (resolve) {
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body)
+    };
+    var timer = null;
+    var done = function (ok) { if (timer) clearTimeout(timer); resolve(!!ok); };
+    try {
+      if (window.AbortController) {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
+      }
+    } catch (e) {}
+    fetch(url, opts).then(function (r) {
+      return r.text().then(function (text) {
+        var ok = false;
+        try {
+          var d = JSON.parse(text);
+          ok = !!(d && (d.success === true || d.success === "true"));
+        } catch (e) {}
+        done(r.ok && ok);
+      });
+    }).catch(function () { done(false); });
+  });
 }
 
 /* ---- boot ---------------------------------------------------------------- */
