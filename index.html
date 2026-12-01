@@ -169,6 +169,7 @@
     .friction-card { background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 14px; padding: 14px; margin: 14px 0; }
     .fric-title { font-size: 12.5px; font-weight: 900; color: var(--rose); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
     .fric-body { font-size: 11.5px; line-height: 1.6; color: #fecdd3; }
+    #dyn-fric-title { display: block; line-height: 1.55; }
 
     /* 10-Year Daewun Timeline Scrollbar (ACCURATELY CALCULATED FORWARD MAJOR CYCLES) */
     .timeline-wrap { margin: 16px 0; }
@@ -1890,11 +1891,16 @@ const RI_HAI = pairs("子未 丑午 寅巳 卯辰 申亥 酉戌");
 const RI_HE = pairs("子丑 寅亥 卯戌 辰酉 巳申 午未");
 const RI_TRINE = ["申子辰", "寅午戌", "巳酉丑", "亥卯未"];
 const REL_TYPE_INFO = {
-  chong:  { hanja: "沖", en: "Clash",            adv: "Two palaces pull in opposite directions, so change arrives as a sudden switch rather than a gradual turn. Keep buffer time and buffer money, avoid decisions taken in the first 48 hours of a surprise, and keep the two life areas on separate calendars and separate budgets." },
-  xing:   { hanja: "刑", en: "Punishment",       adv: "This is friction that repeats from inside a system: paperwork, rules, obligations and self-criticism. Put agreements in writing, read the clauses line by line, and expect the same issue to return in a slightly different form until a fixed procedure exists for it." },
-  po:     { hanja: "破", en: "Break",            adv: "A quiet structural crack: a plan that looks settled gives way at a joint halfway through. Double-check every hand-off (a third party, a signature, a delivery), keep a backup, and confirm in writing what was agreed out loud." },
-  hai:    { hanja: "害", en: "Harm",             adv: "This is unspoken sensitivity rather than open conflict. Say the expectation out loud early, especially with the person or institution in that palace; small misunderstandings are the price of leaving it unsaid." },
-  selfxing:{ hanja: "自刑", en: "Self-Punishment", adv: "The same branch twice turns the friction inward: perfectionism and self-criticism with no external target. Set the finish line before you start, and let one other person judge the work." }
+  chong:  { hanja: "\u6c96", en: "Sudden Shift",      sentence: "sudden shift",      classical: "Clash",          signal: "caution",
+            adv: "Two parts of your life pull in opposite directions, so change arrives as a sudden switch rather than a gradual turn. Keep buffer time and buffer money, avoid decisions taken in the first 48 hours of a surprise, and keep the two areas on separate calendars and separate budgets." },
+  xing:   { hanja: "\u5211", en: "Repeat Friction",   sentence: "repeat friction",   classical: "Punishment",     signal: "caution",
+            adv: "This is friction that repeats from inside a system: paperwork, rules, obligations and self-criticism. Put agreements in writing, read the clauses line by line, and expect the same issue to return in a slightly different form until a fixed procedure exists for it." },
+  po:     { hanja: "\u7834", en: "Weak Joint",        sentence: "weak joint",        classical: "Break",          signal: "caution",
+            adv: "A quiet crack in something that looks solid: a plan that seems settled gives way at a joint halfway through. Double-check every hand-off (a third party, a signature, a delivery), keep a backup, and confirm in writing what was agreed out loud." },
+  hai:    { hanja: "\u5bb3", en: "Hidden Drain",      sentence: "hidden drain",      classical: "Harm",           signal: "caution",
+            adv: "This is unspoken sensitivity rather than open conflict: the cost sits in what nobody says. Say the expectation out loud early, especially with the person or institution in that palace; small misunderstandings are the price of leaving it unsaid." },
+  selfxing:{ hanja: "\u81ea\u5211", en: "Overthinking Loop", sentence: "overthinking loop", classical: "Self-Punishment", signal: "caution",
+            adv: "The same branch twice turns the friction inward: perfectionism and self-criticism with no external target. Set the finish line before you start, and let one other person judge the work." }
 };
 
 function analyzeBranchRelations(P, noTime) {
@@ -1934,9 +1940,18 @@ function analyzeBranchRelations(P, noTime) {
 }
 
 function relationLabel(h, P) {
-  return BR_POS_NAME[h.a] + " " + zhiOfSafe(P, h.a) + " (" + (BR_EN[zhiOfSafe(P, h.a)] || "") + ") ↔ " +
-         BR_POS_NAME[h.b] + " " + zhiOfSafe(P, h.b) + " (" + (BR_EN[zhiOfSafe(P, h.b)] || "") + ")";
+  return BR_POS_NAME[h.a] + " " + (BR_EN[zhiOfSafe(P, h.a)] || "") + " (" + zhiOfSafe(P, h.a) + ") \u2194 " +
+         BR_POS_NAME[h.b] + " " + (BR_EN[zhiOfSafe(P, h.b)] || "") + " (" + zhiOfSafe(P, h.b) + ")";
 }
+function fpPlainRelText(s) {
+  return String(s == null ? "" : s)
+    .replace(/triple punishment/gi, "triple repeat friction")
+    .replace(/mutual harm/gi, "hidden drain")
+    .replace(/punishment/gi, "repeat friction")
+    .replace(/stem clash/gi, "stem sudden shift")
+    .replace(/clash/gi, "sudden shift");
+}
+
 function zhiOfSafe(P, k) {
   const key = (k === "hour") ? "time" : k;
   return (P[key] && P[key].zhi) ? P[key].zhi : "—";
@@ -1951,6 +1966,11 @@ function renderFrictionCard(P, noTime) {
   const kindSet = {};
   R.hits.forEach(h => { kindSet[h.type] = true; });
 
+  /* one harmony in plain English: "Year \u2194 Day supportive bond" */
+  const harmonyText = h => (h.a === "full")
+    ? (h.b.split("").map(z => BR_EN[z] || z).join("\u2013") + " supportive trine")
+    : (BR_POS_NAME[h.a] + " \u2194 " + BR_POS_NAME[h.b] + " supportive bond");
+
   if (!R.hits.length) {
     const zs = R.pos.map(p => p[1]);
     const dz = P.day.zhi;
@@ -1958,19 +1978,17 @@ function renderFrictionCard(P, noTime) {
     const clashBranch = clashOfDay.replace(dz, "");
     let watch = "";
     if (clashBranch) {
-      watch = "The one window to keep an eye on is the " + clashBranch + " (" + (BR_EN[clashBranch] || "") + ") month and year, roughly " + (BR_MONTH_RANGE[clashBranch] || "") + ", when an outside branch forms a clash with your Day palace.";
+      watch = "The one window to keep an eye on is the " + (BR_EN[clashBranch] || "") + " (" + clashBranch + ") month and year, roughly " + (BR_MONTH_RANGE[clashBranch] || "") + ", when an outside branch forms a sudden-shift pair with your Day palace.";
     }
-    titleEl.innerHTML = "<span>🕊️</span> No Clashing Gears — Your Branches Actually Agree & What To Do About It";
-    bodyEl.innerHTML = "<strong>Where it catches on you:</strong> nowhere — your own branches agree with each other. The pressure you feel comes from timing, not from your structure fighting itself." +
-      "<!--FP_CUT-->" +
-      "Your branches (" + zs.join(" · ") + ") carry no 沖 · 刑 · 破 · 害 between them.<br>" +
-      (R.harmonies.length ? "• <strong>Active harmonies:</strong> " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " — these are alliance channels. Use them on purpose for partnerships, hiring and long-term commitments.<br>" : "") +
-      "• <strong>How it shows up:</strong> fewer abrupt reversals in your own plans; the risk shifts outward, to other people's timing and external deadlines.<br>" +
-      "• <strong>Actionable defense:</strong> Keep the disciplines that a quiet chart still needs: written agreements, one calendar for work and family, and a monthly review of commitments you did not choose. " + watch;
+    titleEl.innerHTML = "<span>\ud83d\udfe2</span> No Watch-out Patterns \u2014 Your Branches Actually Agree & What To Do About It";
+    bodyEl.innerHTML = '<div class="fp-signal-key"><span class="fp-sig good">\ud83d\udfe2 Your edge</span> <strong>Supportive flow</strong> \u2014 nothing inside your chart works against itself, so the pressure you feel comes from timing and other people, not from your own structure.</div>' +
+      "Your branches (" + zs.join(" \u00b7 ") + ") carry no sudden shift, repeat friction, weak joint or hidden drain between them.<br>" +
+      (R.harmonies.length ? '<span class="fp-sig good">\ud83d\udfe2 Your edge</span> <strong>Supportive bonds:</strong> ' + R.harmonies.map(harmonyText).join(" \u00b7 ") + " \u2014 these are alliance channels. Use them on purpose for partnerships, hiring and long-term commitments.<br>" : "") +
+      "<strong>What to do:</strong> Keep the disciplines that a quiet chart still needs: written agreements, one calendar for work and family, and a monthly review of commitments you did not choose. " + watch;
     return;
   }
 
-  // Title: cluster the detected relations, e.g. "未戌 刑·破 · 子午 沖"
+  /* Title: cluster the detected relations, e.g. "Goat\u2013Dog repeat friction \u00b7 weak joint \u00b7 Rat\u2013Horse sudden shift" */
   const clusters = [];
   const seen = {};
   R.hits.forEach(h => {
@@ -1980,38 +1998,58 @@ function renderFrictionCard(P, noTime) {
     if (!seen[key]) { seen[key] = { za: za, zb: zb, types: [info] }; clusters.push(seen[key]); }
     else if (seen[key].types.indexOf(info) < 0) seen[key].types.push(info);
   });
-  const parts = clusters.map(c => c.za + c.zb + " " + c.types.map(t => t.hanja).join("·"));
-  if (R.triple) parts.push(R.triple + " 三刑");
-  titleEl.innerHTML = "<span>⚔️</span> <span>Where Your Gears Grind</span> — " + parts.join(" · ") + " <span>&amp; What To Do About It</span>";
+  const parts = clusters.map(c => (BR_EN[c.za] || c.za) + "\u2013" + (BR_EN[c.zb] || c.zb) + " " + c.types.map(t => t.sentence).join(" \u00b7 "));
+  if (R.triple) parts.push(R.triple.split("").map(z => BR_EN[z] || z).join("\u2013") + " triple repeat friction");
+  titleEl.innerHTML = '<span>\u26a0\ufe0f</span> Where It Grinds \u2014 ' + parts.join(" \u00b7 ") + ' <span>&amp; What To Do About It</span>';
 
-  // Body lines, grouped by relation
-  let lines = "";
+  const kinds = order.filter(k => kindSet[k]);
+  const warnNames = kinds.map(k => REL_TYPE_INFO[k].en);
+  const goodNames = R.harmonies.map(h => (h.a === "full") ? "supportive trine" : "supportive bond").filter((v, i, a) => a.indexOf(v) === i);
+
+  /* The head is what a free reader sees: name the two signals before the
+     chart-specific diagnosis, so no pattern is just a scary word. */
+  let headHtml = '<div class="fp-signal-key">' +
+      '<span class="fp-sig warn">\u26a0\ufe0f Watch-out</span> <strong>' + warnNames.join(" \u00b7 ") + '</strong> \u2014 friction to plan around, not a verdict.<br>' +
+      (goodNames.length ? '<span class="fp-sig good">\ud83d\udfe2 Your edge</span> <strong>' + goodNames.join(" \u00b7 ") + '</strong> \u2014 support to lean on when you act.' : '') +
+    '</div>' +
+    "<strong>Where it catches on you:</strong> " + FP_CAT.gears(R.hits.map(h => h.type)) + "<!--FP_CUT-->";
+
+  /* Body, grouped by relation, each one carrying its signal */
+  let lines = "<br><strong>What to watch out for — and what to do:</strong>";
   R.hits.forEach(h => {
     const info = REL_TYPE_INFO[h.type];
-    lines += "<strong>" + info.hanja + " " + info.en + " · " + relationLabel(h, P) + ":</strong> " +
-      (BR_POS_NAME[h.a].toLowerCase() === "day" || BR_POS_NAME[h.b].toLowerCase() === "day"
-        ? "this sits on your own palace, so it touches " + BR_POS_DOMAIN.day + " directly. "
-        : "it links " + BR_POS_DOMAIN[h.a] + " with " + BR_POS_DOMAIN[h.b] + ". ") +
-      info.adv + "<br>";
+    const onDay = (BR_POS_NAME[h.a].toLowerCase() === "day" || BR_POS_NAME[h.b].toLowerCase() === "day");
+    lines += '<div class="fp-rel-line">' +
+      '<div class="fp-rel-head"><span class="fp-sig warn">\u26a0\ufe0f Watch-out</span> ' + info.en +
+        '<span class="fp-rel-sub">' + relationLabel(h, P) + " \u00b7 classical name: " + info.classical + '</span></div>' +
+      '<div class="fp-rel-body">' +
+        (onDay ? "This one sits on your own palace, so it touches " + BR_POS_DOMAIN.day + " directly. " : "It links " + BR_POS_DOMAIN[h.a] + " with " + BR_POS_DOMAIN[h.b] + ". ") +
+        info.adv + '</div></div>';
   });
   if (R.triple) {
-    lines += "<strong>Full Punishment · " + R.triple + ":</strong> all three branches of the classical punishment are present, which concentrates the pattern. Expect paperwork, obligations and family expectations to compound each other. Keep one documented procedure for anything that involves a signature, and do not let two obligations share a deadline.<br>";
+    lines += '<div class="fp-rel-line">' +
+      '<div class="fp-rel-head"><span class="fp-sig warn">\u26a0\ufe0f Watch-out</span> Full repeat friction' +
+        '<span class="fp-rel-sub">' + R.triple.split("").map(z => BR_EN[z] || z).join("\u2013") + " \u00b7 all three branches of the classical triple punishment are present, which concentrates the pattern</span></div>" +
+      '<div class="fp-rel-body">Expect paperwork, obligations and family expectations to compound each other. Keep one documented procedure for anything that involves a signature, and do not let two obligations share a deadline.</div></div>';
+  }
+  if (R.harmonies.length) {
+    lines += '<div class="fp-rel-line good">' +
+      '<div class="fp-rel-head"><span class="fp-sig good">\ud83d\udfe2 Your edge</span> Supportive flow' +
+        '<span class="fp-rel-sub">' + R.harmonies.map(harmonyText).join(" \u00b7 ") + '</span></div>' +
+      '<div class="fp-rel-body">This is the part of the chart that works in your favor. When the harmony channel is active, use it: alliances close faster than arguments do. Put partnerships, hiring and long-term commitments on these channels on purpose.</div></div>';
   }
 
-  const kinds = order.filter(k => kindSet[k]).map(k => REL_TYPE_INFO[k].hanja);
   const dz = P.day.zhi;
   const clashOfDay = RI_CHONG.find(p => p.indexOf(dz) >= 0) || "";
   const clashBranch = clashOfDay.replace(dz, "");
   const watch = clashBranch
-    ? "Expect the pattern to flare in " + clashBranch + " (" + (BR_EN[clashBranch] || "") + ") months and years, roughly " + (BR_MONTH_RANGE[clashBranch] || "") + "."
+    ? "Expect the pattern to flare in " + (BR_EN[clashBranch] || "") + " (" + clashBranch + ") months and years, roughly " + (BR_MONTH_RANGE[clashBranch] || "") + "."
     : "";
 
   bodyEl.innerHTML =
-    "<strong>Where it catches on you:</strong> " + FP_CAT.gears(R.hits.map(h => h.type)) + "<!--FP_CUT-->" +
-    (R.harmonies.length ? "It is not all friction — " + R.harmonies.map(h => (h.a === "full" ? (h.b + " 三合") : (BR_POS_NAME[h.a] + " ↔ " + BR_POS_NAME[h.b] + " 六合"))).join(", ") + " also holds the chart together, so the friction has somewhere to resolve.<br>" : "") +
-    "<br><strong>Where it shows up in daily reality:</strong><br>" + lines +
-    "<strong>Actionable defense:</strong> Treat friction as a design problem, not a personal failure. Write it down, name the owner of each obligation, and put a review date on it. " + watch +
-    (R.harmonies.length ? " When the harmony channel is active, use it: alliances close faster than arguments do." : "");
+    headHtml +
+    "<br><strong>Where it shows up in daily reality:</strong>" + lines +
+    "<strong>Actionable defense:</strong> Treat friction as a design problem, not a personal failure. Write it down, name the owner of each obligation, and put a review date on it. " + watch;
 }
 
 // ===== Six-volume sales cards: dynamic after a chart is calculated =====
@@ -2019,10 +2057,10 @@ function describeDayMonthRelation(P) {
   const dz = P.day.zhi, mz = P.month.zhi;
   if (!dz || !mz || dz === "—") return "";
   const fwd = dz + mz, rev = mz + dz;
-  if (RI_CHONG.indexOf(fwd) >= 0 || RI_CHONG.indexOf(rev) >= 0) return ", which is in a 沖 (clash) with the career palace — the private and public sides compete for the same hours";
-  if (RI_HE.indexOf(fwd) >= 0 || RI_HE.indexOf(rev) >= 0) return ", which forms a 六合 (combination) with the career palace — partnership and duty tend to reinforce each other";
-  if (RI_HAI.indexOf(fwd) >= 0 || RI_HAI.indexOf(rev) >= 0) return ", which forms a 害 (harm) with the career palace — unspoken expectations are the usual blind spot";
-  return ", with no direct clash against the career palace";
+  if (RI_CHONG.indexOf(fwd) >= 0 || RI_CHONG.indexOf(rev) >= 0) return ", which is in a sudden-shift pattern with the career palace — the private and public sides compete for the same hours";
+  if (RI_HE.indexOf(fwd) >= 0 || RI_HE.indexOf(rev) >= 0) return ", which forms a supportive bond with the career palace — partnership and duty tend to reinforce each other";
+  if (RI_HAI.indexOf(fwd) >= 0 || RI_HAI.indexOf(rev) >= 0) return ", which forms a hidden-drain pattern with the career palace — unspoken expectations are the usual blind spot";
+  return ", with no sudden-shift pattern against the career palace";
 }
 
 function updateVolumeCards() {
@@ -2075,8 +2113,8 @@ function updateVolumeCards() {
   setV("dyn-card-5-desc", P.month.zhi + " month climate · remedy " + yongLabel + " · weakest element " + weak[0] + " at " + weak[1] + "% — the daily regimen that rebalances this chart.");
   setV("dyn-card-5-sub", yongElem + " Regimen & " + weak[0] + " Replenishment");
 
-  setV("dyn-card-6-desc", "A live 365-day calendar of power days and clash-free windows, filtered by your branches " + zhis.filter(z => z && z !== "—").join("·") + (nHits ? " and the " + nHits + " internal friction pattern" + (nHits > 1 ? "s" : "") + " found in your chart." : " (no internal clash, punishment or break found)."));
-  setV("dyn-card-6-sub", "Clash-Filtered 365-Day Calendar");
+  setV("dyn-card-6-desc", "A live 365-day calendar of power days and sudden-shift-free windows, filtered by your branches " + zhis.filter(z => z && z !== "—").join("·") + (nHits ? " and the " + nHits + " watch-out pattern" + (nHits > 1 ? "s" : "") + " found in your chart." : " (no sudden shift, repeat friction or weak joint found)."));
+  setV("dyn-card-6-sub", "365-Day Calendar \u2014 Sudden Shifts Flagged");
 }
 
 // ===== Sample report preview modal =====
@@ -3455,12 +3493,12 @@ function fpCalRender() {
   const badList = data.clash.slice(0, 6).map(x => {
     const wd = FP_WD[new Date(mm.y, mm.m, x.d).getDay()];
     return '<div style="margin-bottom: 4px;">🔴 <strong>' + FP_MONTH_AB[mm.m] + ' ' + x.d + ' (' + wd + ') ' + x.gz + '</strong> — ' + (x.bad[0] || "clash day") + '</div>';
-  }).join("") || '<div style="color:#94a3b8;">No clash days against your Day palace this month.</div>';
+  }).join("") || '<div style="color:#94a3b8;">No sudden-shift days against your Day palace this month.</div>';
 
   const summary = '<div class="fpcal-summary">' +
     '<div style="font-size: 11px; font-weight: 800; color: var(--emerald); margin-bottom: 5px;">🏆 TOP 3 POWER DAYS THIS MONTH</div>' + (topList || '<div style="color:#94a3b8;">None this month — carry the work into next month.</div>') +
     '<div style="font-size: 11px; font-weight: 800; color: var(--rose); margin: 10px 0 5px;">⚠️ DAYS TO KEEP CLEAR</div>' + badList +
-    '<div style="font-size: 10.5px; color: #94a3b8; margin-top: 9px;">' + data.power.length + ' power · ' + data.caution.length + ' caution · ' + data.clash.length + ' clash days across ' + data.daysInMonth + ' days.</div>' +
+    '<div style="font-size: 10.5px; color: #94a3b8; margin-top: 9px;">' + data.power.length + ' power · ' + data.caution.length + ' caution · ' + data.clash.length + ' sudden-shift days across ' + data.daysInMonth + ' days.</div>' +
     '</div>';
 
   root.innerHTML =
@@ -3475,7 +3513,7 @@ function fpCalRender() {
       '<span><span class="fpcal-dot" style="background:#38bdf8;"></span>Supportive</span>' +
       '<span><span class="fpcal-dot" style="background:#334155;"></span>Neutral</span>' +
       '<span><span class="fpcal-dot" style="background:#f59e0b;"></span>Caution</span>' +
-      '<span><span class="fpcal-dot" style="background:#f43f5e;"></span>Clash</span>' +
+      '<span><span class="fpcal-dot" style="background:#f43f5e;"></span>Sudden shift</span>' +
     '</div>' +
     '<div class="fpcal-grid">' +
       FP_WD_SHORT.map(w => '<div class="fpcal-wd">' + w + '</div>').join("") + cells +
@@ -3560,17 +3598,17 @@ function buildChapter6(C) {
       <div class="mc-title">How This Calendar Is Built For You</div>
       <div class="mc-body">
         ${fpP('Every day has a pillar of its own: a Heavenly Stem over an Earthly Branch, cycling through sixty combinations. That daily pillar meets the fixed architecture of your birth chart, and the meeting is what a classical almanac is really measuring. A day is favourable to <em>you</em> not because it is lucky in general, but because its branch combines with your Day palace ' + F.dayZhi + ', or its stem carries your remedy element ' + F.yong + ', or its branch is one of the noble-star branches ' + noble.split('').join(' / ') + ' that classical readers call 天乙貴人.')}
-        ${fpP('The calendar below is filtered by four things: <strong>your Day palace ' + F.dayZhi + '</strong> (the private seat, and the first thing a day can clash with), <strong>your career palace ' + F.monthZhi + '</strong>, <strong>your remedy element ' + F.yong + '</strong>, and the <strong>noble star</strong> for a ' + F.dm + ' Day Master. Which branch clashes with your palace depends on the chart: for you it is ' + (clashBranch || "—") + ', so any day carrying ' + (clashBranch || "") + ' activates that reaction.')}
+        ${fpP('The calendar below is filtered by four things: <strong>your Day palace ' + F.dayZhi + '</strong> (the private seat, and the first thing a day can meet with a sudden shift), <strong>your career palace ' + F.monthZhi + '</strong>, <strong>your remedy element ' + F.yong + '</strong>, and the <strong>noble star</strong> for a ' + F.dm + ' Day Master. Which branch brings a sudden shift to your palace depends on the chart: for you it is ' + (clashBranch || "—") + ', so any day carrying ' + (clashBranch || "") + ' activates that reaction.')}
         ${fpH4('Reading the five colours')}
         ${fpUl([
           '<strong style="color:#6ee7b7;">Power</strong> — a combination, a noble star or the remedy element sits on the day: sign, launch, propose, ask.',
           '<strong style="color:#7dd3fc;">Supportive</strong> — a mild benefit: good for steady work, follow-ups and fair hearings.',
           '<strong style="color:#cbd5e1;">Neutral</strong> — ordinary ground; nothing is amplified. Use it for maintenance.',
-          '<strong style="color:#fcd34d;">Caution</strong> — punishment, harm or break against a palace: keep the day administrative.',
-          '<strong style="color:#fda4af;">Clash</strong> — a ' + (clashBranch || "—") + '/' + F.dayZhi + ' day: do not sign, do not confront, keep buffers.'
+          '<strong style="color:#fcd34d;">Caution</strong> — repeat friction, hidden drain or a weak joint against a palace: keep the day administrative.',
+          '<strong style="color:#fda4af;">Sudden shift</strong> — a ' + (clashBranch || "—") + '/' + F.dayZhi + ' day: do not sign, do not confront, keep buffers.'
         ])}
-        ${fpP('<strong>How to use it.</strong> Choose two things a month that actually matter — a signature, a launch, an application, a difficult conversation — and place them on power days. Place the recurring obligations on neutral days and leave the clash days for admin. The point is not to live by an almanac. It is to stop spending your important decisions on the days your chart is least able to carry them.')}
-        ${fpBox('', '<strong>Your filtering signature.</strong> Day palace ' + F.dayZhi + ' · clash branch ' + (clashBranch || "—") + ' · combination branch ' + (comboBranch || "—") + ' · remedy ' + F.yong + ' · supportive ' + F.hee + ' · noble branches ' + noble.split('').join(' / ') + '.')}
+        ${fpP('<strong>How to use it.</strong> Choose two things a month that actually matter — a signature, a launch, an application, a difficult conversation — and place them on power days. Place the recurring obligations on neutral days and leave the sudden-shift days for admin. The point is not to live by an almanac. It is to stop spending your important decisions on the days your chart is least able to carry them.')}
+        ${fpBox('', '<strong>Your filtering signature.</strong> Day palace ' + F.dayZhi + ' · sudden-shift branch ' + (clashBranch || "—") + ' · combination branch ' + (comboBranch || "—") + ' · remedy ' + F.yong + ' · supportive ' + F.hee + ' · noble branches ' + noble.split('').join(' / ') + '.')}
       </div>
     </div>
 
@@ -4496,6 +4534,32 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
      gumroad.com/l/… product; the hidden links near the end of <body> are the
      triggers the pay buttons click (see fpGumroadOverlay below). -->
 <script src="https://gumroad.com/js/gumroad.js" defer></script>
+    <style id="fp-checkout-ux">
+    /* in-app browser tip beside each pay button (Instagram, TikTok, LINE, ...) */
+    .fp-ia-tip{display:flex;align-items:flex-start;gap:8px;margin:9px 0 2px;padding:9px 11px;border-radius:10px;
+      background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(245,158,11,.05));
+      border:1px dashed rgba(245,158,11,.5);color:#fde68a;font-size:11.5px;line-height:1.55;text-align:left}
+    .fp-ia-tip b{color:#fff;font-weight:900}
+    .fp-ia-tip-compact{padding:7px 10px;font-size:11px;opacity:.9;margin-top:7px}
+    .fp-ia-ico{font-size:14px;line-height:1.25}
+    /* shown only when Gumroad's overlay never appeared */
+    .fp-gm-fallback{position:fixed;left:10px;right:10px;bottom:12px;z-index:2147483600;display:flex;align-items:center;gap:9px;
+      padding:11px 12px;border-radius:12px;background:#101423;border:1px solid rgba(245,158,11,.6);
+      box-shadow:0 14px 40px rgba(0,0,0,.65);color:#e2e8f0;font-size:12px;line-height:1.45;text-align:left}
+    .fp-gm-fallback a{color:#ffd700;font-weight:900;text-decoration:underline;white-space:nowrap;margin-left:auto}
+    .fp-gm-fallback button{background:none;border:0;color:#94a3b8;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+    @media (max-width:420px){.fp-gm-fallback{flex-wrap:wrap}.fp-gm-fallback a{margin-left:0}}
+    /* branch patterns: a green edge vs an amber watch-out, never a naked jargon word */
+    .fp-sig{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.35px;line-height:1.2;padding:3px 8px;border-radius:20px;white-space:nowrap;vertical-align:1px}
+    .fp-sig.warn{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.45);color:#fecdd3}
+    .fp-sig.good{background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
+    .fp-signal-key{font-size:11px;line-height:1.6;color:#e2e8f0;background:rgba(0,0,0,.28);border:1px dashed rgba(148,163,184,.35);border-radius:9px;padding:8px 10px;margin:2px 0 9px;text-align:left}
+    .fp-rel-line{margin:8px 0 0;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.035);border-left:3px solid rgba(244,63,94,.55);text-align:left}
+    .fp-rel-line.good{border-left-color:rgba(16,185,129,.7);background:rgba(16,185,129,.06)}
+    .fp-rel-head{font-size:12.5px;font-weight:900;color:#fff;line-height:1.45}
+    .fp-rel-sub{display:block;font-size:10.5px;font-weight:700;color:#cbd5e1;margin-top:3px;line-height:1.45}
+    .fp-rel-body{font-size:11.5px;line-height:1.6;color:#e2e8f0;margin-top:5px}
+    </style>
 </head>
 
 <body>
@@ -5112,10 +5176,10 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
       <!-- Real-World Goat-Dog Clash & Friction Card -->
       <div class="friction-card">
         <div class="fric-title" id="dyn-fric-title">
-          <span>⚔️</span> Where It Grinds: Goat–Dog Clash & Friction
+          <span>⚠️</span> Where It Grinds: Goat–Dog Repeat Friction & Weak Joint
         </div>
         <div class="fric-body" id="dyn-fric-body" data-fp-gate="friction">
-          <strong>How It Manifests in Daily Reality:</strong> The structural friction between Month Branch (未 Goat) and Day Branch (戌 Dog) creates internal perfectionism, unexpected complications in contracts or partnerships, and administrative delays.<br>
+          <strong>⚠️ Watch-out · how it shows up in daily reality:</strong> The structural friction between Month Branch (未 Goat) and Day Branch (戌 Dog) creates internal perfectionism, unexpected complications in contracts or partnerships, and administrative delays.<br>
           • <strong>Actionable Defense:</strong> Never rely on verbal agreements or informal understandings. Enforce written, line-by-line documentation. Treat administrative audits as protective mechanisms that filter out unreliable partners.
         </div>
       </div>
@@ -5974,7 +6038,7 @@ else fpShelfSync();
           
         </div>
         <div class="engine-title">🗓️ 6. Auspicious Dates & Timing Selector</div>
-        <div class="engine-desc" id="dyn-card-6-desc">A live 365-day calendar of power days and clash-free windows, filtered by your own four branches.</div>
+        <div class="engine-desc" id="dyn-card-6-desc">A live 365-day calendar of power days and sudden-shift-free windows, filtered by your own four branches.</div>
         <div class="engine-foot">
           <span id="dyn-card-6-sub" style="font-size: 11px; color: var(--muted);">Interactive 365-Day Calendar Engine</span>
           <span class="engine-btn" style="background: var(--purple); color: #fff;">Open chapter ➔</span>
@@ -45431,7 +45495,7 @@ function fillDemoData() {
               <span class="cal-day-date">⚠️ ${d.date} (${d.ganzhi})</span>
               <span class="cal-day-score score-avoid">Friction Alert</span>
             </div>
-            <div style="font-size: 11px; color: #fca5a5; margin-top: 3px;">${d.why}</div>
+            <div style="font-size: 11px; color: #fca5a5; margin-top: 3px;">${fpPlainRelText(d.why)}</div>
           </div>
         `;
       });
@@ -45519,23 +45583,181 @@ function fillDemoData() {
       wealth: { anchor: "fp-gr-wealth", url: "https://hyunjok.gumroad.com/l/wealth-dna-reading" }
     };
 
+    /* ---- in-app browser: detect, guide, and skip the fragile overlay -------
+       Instagram, TikTok, Facebook, LINE and the other in-app webviews run a
+       stripped browser: Gumroad's overlay iframe often fails there and the
+       wallet buttons (Apple Pay / Google Pay) are not available. Inside one of
+       them the pay button goes straight to the Gumroad page, where the same
+       card form opens, and a one-line tip sits beside every pay button so the
+       buyer can move to Safari or Chrome for the smooth path if they want to.
+       Nothing here renders in a normal browser. */
+    function fpInAppInfo() {
+      try {
+        var forced = new URLSearchParams(window.location.search).get("fp_inapp");
+        if (forced) return { name: (forced === "1" ? "Instagram" : forced) };
+      } catch (e) {}
+      var ua = "";
+      try { ua = String(navigator.userAgent || ""); } catch (e) { return null; }
+      var tests = [
+        ["Threads", /Barcelona/i],
+        ["Instagram", /Instagram/i],
+        ["Facebook", /FBAN|FBAV|FB_IAB|FBIOS/i],
+        ["TikTok", /BytedanceWebview|musical_ly|TikTok|zhiliaoapp/i],
+        ["LINE", /Line\/\d/i],
+        ["KakaoTalk", /KAKAOTALK/i],
+        ["NAVER", /NAVER\(inapp/i],
+        ["Snapchat", /Snapchat/i],
+        ["Pinterest", /Pinterest/i],
+        ["X", /Twitter for (iPhone|Android)/i],
+        ["Telegram", /Telegram/i],
+        ["Google app", /GSA\/\d/i]
+      ];
+      for (var i = 0; i < tests.length; i++) {
+        if (tests[i][1].test(ua)) return { name: tests[i][0] };
+      }
+      return null;
+    }
+    var FP_INAPP = fpInAppInfo();
+    window.fpInAppBrowser = function () { return !!FP_INAPP; };
+    window.fpInAppName = function () { return FP_INAPP ? FP_INAPP.name : ""; };
+    if (FP_INAPP) { try { document.documentElement.className += " fp-inapp"; } catch (e) {} }
+
+    /* the Gumroad page with its checkout panel already open */
+    function fpCheckoutDirect(url) {
+      try {
+        var u = new URL(url, window.location.href);
+        if (!u.searchParams.get("wanted")) u.searchParams.set("wanted", "true");
+        return u.toString();
+      } catch (e) { return url; }
+    }
+
+    function fpGumroadOverlayShowing() {
+      try {
+        var frames = document.querySelectorAll("iframe");
+        for (var i = 0; i < frames.length; i++) {
+          var src = String(frames[i].getAttribute("src") || frames[i].src || "");
+          if (src.indexOf("gumroad.com") >= 0) return true;
+        }
+        if (document.querySelector('[class*="gumroad-overlay"],[id*="gumroad-overlay"],[class*="gumroad_overlay"]')) return true;
+        /* gumroad.js mounts its modal in a shadow root on a bare div */
+        var kids = document.body ? document.body.children : [];
+        for (var j = 0; j < kids.length; j++) {
+          var sr = kids[j].shadowRoot;
+          if (sr && sr.querySelector("iframe")) return true;
+        }
+        return false;
+      } catch (e) { return false; }
+    }
+
+    /* the straight-to-Gumroad escape hatch, only when the overlay never came */
+    function fpCheckoutFallback(url) {
+      if (!url || document.getElementById("fp-gm-fallback")) return;
+      var box = document.createElement("div");
+      box.id = "fp-gm-fallback";
+      box.className = "fp-gm-fallback";
+      box.setAttribute("role", "status");
+      box.innerHTML = "<span>Checkout didn\u2019t open? Use the secure Gumroad page.</span>" +
+        '<a href="' + String(url).replace(/"/g, "&quot;") + '" target="_blank" rel="noopener">Open checkout \u2192</a>' +
+        '<button type="button" aria-label="Dismiss">\u00d7</button>';
+      var close = box.querySelector("button");
+      if (close) close.onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+      document.body.appendChild(box);
+      var waited = 0;
+      var timer = setInterval(function () {
+        waited += 1000;
+        if (fpGumroadOverlayShowing()) {
+          clearInterval(timer);
+          if (box.parentNode) box.parentNode.removeChild(box);
+        } else if (waited > 20000) {
+          clearInterval(timer);
+        }
+      }, 1000);
+    }
+
+    var fpCheckoutWatchTimer = null;
+    function fpWatchCheckout(url) {
+      if (!url) return;
+      if (fpCheckoutWatchTimer) clearTimeout(fpCheckoutWatchTimer);
+      fpCheckoutWatchTimer = setTimeout(function () {
+        if (!fpGumroadOverlayShowing()) fpCheckoutFallback(url);
+      }, 4200);
+    }
+
     window.fpGumroadOverlay = function (which, fallbackUrl) {
       const p = GUMROAD_OVERLAY_LINKS[which] || null;
       const url = (p && p.url) || fallbackUrl || "";
+      if (!url) return;
+      const direct = fpCheckoutDirect(url);
+
+      /* an in-app webview cannot hold Gumroad's overlay iframe, so skip it */
+      if (FP_INAPP) {
+        try { window.location.href = direct; } catch (e) {}
+        return;
+      }
+
       let waited = 0;
       (function attempt() {
         const a = p ? document.getElementById(p.anchor) : null;
         if (a && a.querySelector(".logo-full")) {
-          try { a.click(); return; } catch (e) {}
+          try { a.click(); fpWatchCheckout(direct); return; } catch (e) {}
         }
         if (waited < 900) { waited += 150; setTimeout(attempt, 150); return; }
-        if (!url) return;
         try {
-          const w = window.open(url, "_blank", "noopener");
-          if (!w) window.location.href = url;
-        } catch (e) { window.location.href = url; }
+          const w = window.open(direct, "_blank", "noopener");
+          if (!w) window.location.href = direct;
+        } catch (e) { window.location.href = direct; }
       })();
     };
+
+    /* ---- the tip that sits beside every pay button in an in-app browser --- */
+    function fpCheckoutTip(app, compact) {
+      var tip = document.createElement("div");
+      tip.className = "fp-ia-tip" + (compact ? " fp-ia-tip-compact" : "");
+      tip.setAttribute("role", "note");
+      tip.innerHTML = compact
+        ? '<span class="fp-ia-ico" aria-hidden="true">\ud83d\udcf1</span><span><b>In ' + app + '?</b> Tap <b>\u22ef</b> or <b>\u22ee</b> \u2192 <b>Open in browser</b> for Apple\u00a0Pay / Google\u00a0Pay.</span>'
+        : '<span class="fp-ia-ico" aria-hidden="true">\ud83d\udcf1</span><span><b>In ' + app + '?</b> ' +
+          'Tap <b>\u22ef</b> (or <b>\u22ee</b>) \u2192 <b>Open in browser</b> for the smoothest checkout ' +
+          'and Apple\u00a0Pay / Google\u00a0Pay. Card payment works here too.</span>';
+      return tip;
+    }
+
+    function fpAttachCheckoutTips() {
+      if (!FP_INAPP) return;
+      var nodes = document.querySelectorAll('[onclick*="heckout"], [onclick*="Checkout"]');
+      var added = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.__fpIaTip) continue;
+        if (el.tagName !== "BUTTON" && el.tagName !== "A") continue;
+        /* the primary pay button always gets the full instruction */
+        var tip = fpCheckoutTip(FP_INAPP.name, added > 0 && el.id !== "main-cta-btn");
+        if (el.parentNode) {
+          el.parentNode.insertBefore(tip, el.nextSibling);
+          el.__fpIaTip = tip;
+          added++;
+        }
+      }
+    }
+
+    (function fpBootInAppTips() {
+      if (!FP_INAPP) return;
+      var run = function () { try { fpAttachCheckoutTips(); } catch (e) {} };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+      else run();
+      window.addEventListener("load", run);
+      /* the upsell buttons are drawn after a tool renders */
+      if (window.MutationObserver) {
+        var pending = false;
+        try {
+          new MutationObserver(function () {
+            if (pending) return;
+            pending = true;
+            setTimeout(function () { pending = false; run(); }, 300);
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        } catch (e) {}
+      }
+    })();
 
     function startCheckout() {
       if (!CHECKOUT_URL) { openWaitlist(); return; }
@@ -53164,7 +53386,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function harmonyLabel(h) {
-    return (h.a === "full") ? (h.b + " trine") : (zhiAt(h.a) + zhiAt(h.b) + " combination");
+    return (h.a === "full") ? (h.b.split("").map(function (z) { return BR_EN[z] || z; }).join("\u2013") + " supportive trine") : (BR_EN[zhiAt(h.a)] + "\u2013" + BR_EN[zhiAt(h.b)] + " supportive bond");
   }
 
   /* 1-2 lines on the real friction: which palaces meet, and how that shows up
@@ -53178,13 +53400,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (!rel || !rel.pos) return "";
       var zs = rel.pos.map(function (p) { return p[1]; }).join(" · ");
       var harm = (rel.harmonies && rel.harmonies.length)
-        ? " " + rel.harmonies.map(harmonyLabel).join(" · ") + " is what holds it together."
+        ? " 🟢 Your edge · " + rel.harmonies.map(harmonyLabel).join(" · ") + " is what holds it together."
         : "";
-      return "Your four branches (" + zs + ") carry no clash, punishment, break or harm between them — nothing in this chart " +
+      return "\ud83d\udfe2 Your edge \u00b7 your four branches (" + zs + ") carry no watch-out pattern (no sudden shift, repeat friction, weak joint or hidden drain) between them — nothing in this chart " +
         "fights itself, so the pressure you feel comes from timing and other people's schedules." + harm;
     }
 
-    var pair = zhiAt(hit.a) + zhiAt(hit.b) + " " + ((REL_TYPE_INFO[hit.type] && REL_TYPE_INFO[hit.type].en) || "");
+    var pair = "⚠️ Watch-out · " + (BR_EN[zhiAt(hit.a)] || zhiAt(hit.a)) + "–" + (BR_EN[zhiAt(hit.b)] || zhiAt(hit.b)) + " " + ((REL_TYPE_INFO[hit.type] && REL_TYPE_INFO[hit.type].sentence) || "");
     var where;
     if (hit.a === "day" || hit.b === "day") {
       var other = (hit.a === "day") ? hit.b : hit.a;
@@ -53196,7 +53418,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     /* a 六合 in the same chart is why the friction has an exit */
     if (rel && rel.harmonies && rel.harmonies.length && hit.type === "chong") {
-      line += " " + harmonyLabel(rel.harmonies[0]) + " still gives it somewhere to land.";
+      line += " 🟢 Your edge · " + harmonyLabel(rel.harmonies[0]) + " still gives it somewhere to land.";
     }
     return line;
   }
@@ -53288,7 +53510,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       "</div>" +
       '<div class="fp-conv-uni-row rose">' +
         '<div class="fp-conv-uni-k">WHERE YOUR GEARS GRIND</div>' +
-        '<div class="fp-conv-uni-v">' + (relation || "No clash, punishment, break or harm inside your branches") + "</div>" +
+        '<div class="fp-conv-uni-v">' + (relation ? ('<span class="fp-sig warn">\u26a0\ufe0f Watch-out</span> ' + relation) : '<span class="fp-sig good">\ud83d\udfe2 Your edge</span> No watch-out patterns inside your branches') + "</div>" +
         (bDx ? '<div class="fp-conv-uni-dx">' + bDx + "</div>" : "") +
         '<div class="fp-conv-uni-hook">' + bHook + "</div>" +
       "</div>" +
@@ -55038,12 +55260,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   function crossLine(R) {
     var bits = [];
-    if (R.cHe) bits.push(R.cHe + " combination" + (R.cHe > 1 ? "s" : ""));
-    if (R.cTrine) bits.push(R.cTrine + " trine link" + (R.cTrine > 1 ? "s" : ""));
-    if (R.cChong) bits.push(R.cChong + " clash" + (R.cChong > 1 ? "es" : ""));
-    if (R.cXing) bits.push(R.cXing + " punishment" + (R.cXing > 1 ? "s" : ""));
-    if (R.cHai) bits.push(R.cHai + " harm" + (R.cHai > 1 ? "s" : ""));
-    if (R.cPo) bits.push(R.cPo + " break" + (R.cPo > 1 ? "s" : ""));
+    if (R.cHe) bits.push(R.cHe + " supportive bond" + (R.cHe > 1 ? "s" : ""));
+    if (R.cTrine) bits.push(R.cTrine + " supportive trine" + (R.cTrine > 1 ? "s" : ""));
+    if (R.cChong) bits.push(R.cChong + " sudden shift" + (R.cChong > 1 ? "s" : ""));
+    if (R.cXing) bits.push(R.cXing + " repeat friction" + (R.cXing > 1 ? "s" : ""));
+    if (R.cHai) bits.push(R.cHai + " hidden drain" + (R.cHai > 1 ? "s" : ""));
+    if (R.cPo) bits.push(R.cPo + " weak joint" + (R.cPo > 1 ? "s" : ""));
     if (!bits.length) {
       return "Across all " + (R.A.branches.length + R.B.branches.length) + " branches in the two charts, no branch pairs form a classical relation at all. That is rarer than it sounds, and it means the " + R.M.rel + " does not run on inherited chemistry: everything in it is chosen, repeated, and therefore yours.";
     }
