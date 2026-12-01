@@ -15,7 +15,16 @@
 <p>Two ways of posting to <code>formsubmit.co/ajax/hyunjok162@gmail.com</code>. Safe to delete.</p>
 <button id="b1" type="button">1 · JSON fetch (preflight)</button>
 <button id="b2" type="button">2 · urlencoded simple POST (no preflight)</button>
+<button id="b3" type="submit" form="f3">3 · native form POST into a hidden iframe</button>
 <pre id="out">ready</pre>
+<iframe name="sink" id="sink" title="sink" style="width:2px;height:2px;border:0;opacity:0"></iframe>
+<form id="f3" action="https://formsubmit.co/hyunjok162@gmail.com" method="POST" target="sink" style="display:none">
+  <input type="hidden" name="_subject" value="[TEST] Four Pillars review form probe 3 - please ignore">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="rating" value="5 / 5">
+  <input type="hidden" name="message" value="Native form POST probe for the reader feedback form. Safe to delete.">
+</form>
 <script>
   const ENDPOINT = "https://formsubmit.co/ajax/hyunjok162@gmail.com";
   const out = document.getElementById("out");
@@ -26,6 +35,10 @@
     name: "Pickle QA probe", rating: "5",
     message: "Automated delivery probe for the reader feedback form. Safe to delete."
   };
+
+  document.getElementById("sink").addEventListener("load", () => {
+    log("iframe loaded at " + Date.now() + " (native post answered)");
+  });
 
   document.getElementById("b1").addEventListener("click", async () => {
     const t0 = Date.now();
