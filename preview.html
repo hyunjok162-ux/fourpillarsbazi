@@ -45637,7 +45637,14 @@ function fillDemoData() {
           var src = String(frames[i].getAttribute("src") || frames[i].src || "");
           if (src.indexOf("gumroad.com") >= 0) return true;
         }
-        return !!document.querySelector('[class*="gumroad-overlay"],[id*="gumroad-overlay"],[class*="gumroad_overlay"]');
+        if (document.querySelector('[class*="gumroad-overlay"],[id*="gumroad-overlay"],[class*="gumroad_overlay"]')) return true;
+        /* gumroad.js mounts its modal in a shadow root on a bare div */
+        var kids = document.body ? document.body.children : [];
+        for (var j = 0; j < kids.length; j++) {
+          var sr = kids[j].shadowRoot;
+          if (sr && sr.querySelector("iframe")) return true;
+        }
+        return false;
       } catch (e) { return false; }
     }
 
@@ -45672,7 +45679,7 @@ function fillDemoData() {
       if (fpCheckoutWatchTimer) clearTimeout(fpCheckoutWatchTimer);
       fpCheckoutWatchTimer = setTimeout(function () {
         if (!fpGumroadOverlayShowing()) fpCheckoutFallback(url);
-      }, 2800);
+      }, 4200);
     }
 
     window.fpGumroadOverlay = function (which, fallbackUrl) {
