@@ -16,6 +16,8 @@
 <button id="b1" type="button">1 · JSON fetch (preflight)</button>
 <button id="b2" type="button">2 · urlencoded simple POST (no preflight)</button>
 <button id="b3" type="submit" form="f3">3 · native form POST into a hidden iframe</button>
+<button id="b4" type="button">4 · web3forms with a dummy key</button>
+<button id="b5" type="button">5 · httpbin echo</button>
 <pre id="out">ready</pre>
 <iframe name="sink" id="sink" title="sink" style="width:2px;height:2px;border:0;opacity:0"></iframe>
 <form id="f3" action="https://formsubmit.co/hyunjok162@gmail.com" method="POST" target="sink" style="display:none">
@@ -38,6 +40,30 @@
 
   document.getElementById("sink").addEventListener("load", () => {
     log("iframe loaded at " + Date.now() + " (native post answered)");
+  });
+
+  document.getElementById("b4").addEventListener("click", async () => {
+    const t0 = Date.now();
+    out.textContent = "web3forms …";
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ access_key: "00000000-0000-0000-0000-000000000000", message: "probe" })
+      });
+      log("status " + r.status + " after " + (Date.now() - t0) + "ms");
+      log((await r.text()).slice(0, 300));
+    } catch (e) { log("ERROR after " + (Date.now() - t0) + "ms: " + e); }
+  });
+
+  document.getElementById("b5").addEventListener("click", async () => {
+    const t0 = Date.now();
+    out.textContent = "httpbin …";
+    try {
+      const r = await fetch("https://httpbin.org/post", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ hi: "there" }) });
+      log("status " + r.status + " after " + (Date.now() - t0) + "ms");
+      log((await r.text()).slice(0, 200));
+    } catch (e) { log("ERROR after " + (Date.now() - t0) + "ms: " + e); }
   });
 
   document.getElementById("b1").addEventListener("click", async () => {
