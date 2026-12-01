@@ -57243,7 +57243,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var nm = document.getElementById("fp-tool-back-name");
     if (nm) nm.textContent = TOOL_NAMES[tool] || "";
     if (!quiet) ga("fp_free_tool_open", { tool: tool });
-    if (scroll !== false) scrollToEl(el);
+    if (scroll !== false) scrollToEl(document.querySelector(".fp-tool-back") || el);
   };
 
   window.fpFreeIndex = function () {
