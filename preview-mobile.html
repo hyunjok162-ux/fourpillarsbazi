@@ -7,5 +7,11 @@
 </style></head>
 <body>
   <div class="bar">375 × 812 preview</div>
-  <iframe class="phone" src="./preview.html" title="375px preview"></iframe>
+  <iframe class="phone" id="phone" src="./preview.html" title="375px preview"></iframe>
+  <script>
+    try {
+      var src = new URLSearchParams(location.search).get("src");
+      if (src) document.getElementById("phone").src = src;
+    } catch (e) {}
+  </script>
 </body></html>
