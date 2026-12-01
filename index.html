@@ -5025,11 +5025,12 @@ body.fp-freeone .fp-fulltool:not(.fp-on) { display: none !important; }
 @media (max-width: 560px) {
   .sec-head { flex-direction: column; align-items: flex-start; gap: 3px; }
 }
-body.fp-cat-free #free-tools-heading { margin-top: 12px; }
+body.fp-cat-free #free-tools-heading { margin-top: 0; }
 
 /* --- 5. back link over an opened free reading ---------------------------- */
 .fp-tool-back { display: none; align-items: center; gap: 8px; margin: 0 0 10px; }
 body.fp-freeone .fp-tool-back { display: flex; }
+body.fp-freeone .fp-free-index { display: none !important; }
 .fp-tool-back button {
   font-family: inherit;
   font-size: 11.5px;
@@ -57187,6 +57188,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       tabs[j].setAttribute("tabindex", on ? "0" : "-1");
     }
     if (note) note.innerHTML = NOTES[cat];
+    if (bar) {
+      var row = bar.querySelector(".fp-cat-scroll");
+      var chosen = bar.querySelector('.fp-cat-tab[data-cat="' + cat + '"]');
+      if (row && chosen) {
+        var want = chosen.offsetLeft - row.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
+        try { row.scrollTo({ left: Math.max(0, want), behavior: "smooth" }); }
+        catch (e) { row.scrollLeft = Math.max(0, want); }
+      }
+    }
     /* love and money ARE one tool each: their full card stays on screen.
        every other lane starts at the free index. */
     if (cat === "love" || cat === "money") {
