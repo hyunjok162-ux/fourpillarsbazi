@@ -44824,7 +44824,7 @@ else fpShelfSync();
         el.style.color = '#86efac';
         el.innerHTML = '\u2713 <strong>' + key + '</strong> \u00b7 ' + c.tz + ' \u00b7 ' +
           Math.abs(c.lon).toFixed(2) + '\u00b0' + (c.lon >= 0 ? 'E' : 'W') +
-          ' \u2014 true-solar correction applied live below.';
+          ' \u2014 true-solar correction applied automatically.';
       } else if (typed && String(typed).trim()) {
         el.style.color = '#fca5a5';
         el.innerHTML = '\u26a0 City not found in the list. Pick a suggestion as you type, or fill in longitude and UTC offset under <strong>Manual coordinates</strong>.';
