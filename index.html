@@ -5016,9 +5016,16 @@ body.fp-freeone .fp-fulltool:not(.fp-on) { display: none !important; }
   background: rgba(255, 255, 255, 0.045);
 }
 .fp-mini:active { background: rgba(255, 255, 255, 0.09); }
-.fp-mini-ico { font-size: 15px; line-height: 1; margin-bottom: 3px; }
+.fp-mini-ico { font-size: 17px; line-height: 1; margin-bottom: 3px; }
 .fp-mini b { display: block; font-size: 12.5px; font-weight: 900; color: #fff; line-height: 1.3; }
 .fp-mini span { display: block; font-size: 10px; line-height: 1.35; color: #94a3b8; }
+
+/* section heads stack on a phone: a two-line title never sits beside a
+   two-line subtitle */
+@media (max-width: 560px) {
+  .sec-head { flex-direction: column; align-items: flex-start; gap: 3px; }
+}
+body.fp-cat-free #free-tools-heading { margin-top: 12px; }
 
 /* --- 5. back link over an opened free reading ---------------------------- */
 .fp-tool-back { display: none; align-items: center; gap: 8px; margin: 0 0 10px; }
@@ -6078,7 +6085,7 @@ else fpShelfSync();
             <span>What you are made of</span>
           </button>
           <button type="button" class="fp-mini" onclick="fpCatGo('y2027')">
-            <span class="fp-mini-ico">🗓</span>
+            <span class="fp-mini-ico">📅</span>
             <b>2027 Teaser</b>
             <span>Your two key months</span>
           </button>
