@@ -53082,8 +53082,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var head = (m[2].split("/")[0] || "").trim();
       var stems = (head.match(/^([\u4e00-\u9fff·]+)/) || [])[1] || "";
       var pct = (C.elemPcts && C.elemPcts[elem] != null) ? C.elemPcts[elem] : null;
-      return elem + (ELEM_HANJA[elem] ? " " + ELEM_HANJA[elem] : "") +
-        (stems ? " (" + stems + ")" : "") + (pct ? " · " + pct + "%" : "");
+      return elem + (pct ? " · " + pct + "%" : "");
     } catch (e) { return ""; }
   }
 
@@ -53093,7 +53092,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var C = window.ACTIVE_CHART_RESULT || {};
       var m = String(C.yongStr || "").match(/^\s*([A-Za-z]+)/);
       if (!m) return "";
-      return m[1] + (ELEM_HANJA[m[1]] ? " " + ELEM_HANJA[m[1]] : "");
+      return m[1];
     } catch (e) { return ""; }
   }
 
@@ -53161,7 +53160,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function harmonyLabel(h) {
-    return (h.a === "full") ? (h.b + " 三合") : (zhiAt(h.a) + zhiAt(h.b) + " 六合");
+    return (h.a === "full") ? (h.b + " trine") : (zhiAt(h.a) + zhiAt(h.b) + " combination");
   }
 
   /* 1-2 lines on the real friction: which palaces meet, and how that shows up
@@ -53177,11 +53176,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var harm = (rel.harmonies && rel.harmonies.length)
         ? " " + rel.harmonies.map(harmonyLabel).join(" · ") + " is what holds it together."
         : "";
-      return "Your four branches (" + zs + ") carry no 沖 · 刑 · 破 · 害 between them — nothing in this chart " +
+      return "Your four branches (" + zs + ") carry no clash, punishment, break or harm between them — nothing in this chart " +
         "fights itself, so the pressure you feel comes from timing and other people's schedules." + harm;
     }
 
-    var pair = zhiAt(hit.a) + zhiAt(hit.b) + " " + (REL_HANJA[hit.type] || "");
+    var pair = zhiAt(hit.a) + zhiAt(hit.b) + " " + ((REL_TYPE_INFO[hit.type] && REL_TYPE_INFO[hit.type].en) || "");
     var where;
     if (hit.a === "day" || hit.b === "day") {
       var other = (hit.a === "day") ? hit.b : hit.a;
@@ -53278,14 +53277,14 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         (bossyLine ? '<div class="fp-conv-uni-dx">' + bossyLine + "</div>" : "") +
       "</div>" +
       '<div class="fp-conv-uni-row">' +
-        '<div class="fp-conv-uni-k">YOUR SECRET WEAPON · 用神</div>' +
+        '<div class="fp-conv-uni-k">YOUR SECRET WEAPON</div>' +
         '<div class="fp-conv-uni-v">' + (remedy || "Your remedy element") + "</div>" +
         (rDx ? '<div class="fp-conv-uni-dx">' + rDx + "</div>" : "") +
         '<div class="fp-conv-uni-hook">' + rHook + "</div>" +
       "</div>" +
       '<div class="fp-conv-uni-row rose">' +
-        '<div class="fp-conv-uni-k">WHERE YOUR GEARS GRIND · 沖 刑 破 害</div>' +
-        '<div class="fp-conv-uni-v">' + (relation || "No 沖 · 刑 · 破 · 害 inside your branches") + "</div>" +
+        '<div class="fp-conv-uni-k">WHERE YOUR GEARS GRIND</div>' +
+        '<div class="fp-conv-uni-v">' + (relation || "No clash, punishment, break or harm inside your branches") + "</div>" +
         (bDx ? '<div class="fp-conv-uni-dx">' + bDx + "</div>" : "") +
         '<div class="fp-conv-uni-hook">' + bHook + "</div>" +
       "</div>" +
