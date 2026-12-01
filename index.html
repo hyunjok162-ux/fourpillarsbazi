@@ -1813,7 +1813,7 @@ function plainText(s) {
   // "(未 Goat)" / "(丁未 Fire Goat)" -> the English half of the bracket
   v = v.replace(/\(\s*[\u4e00-\u9fff]{1,3}\s+(?=[A-Za-z])/g, "(");
   // a pillar pair used as a gloss ("未戌 punishment with the month branch") -> the English half
-  v = v.replace(/[\u4e00-\u9fff]{2,4}\s*(?=[·]?\s*[A-Za-z])/g, "");
+  v = v.replace(/[\u4e00-\u9fff]{2,4}\s*(?=(?:[·]?\s*[A-Z][a-z])|(?:mutual harm|clash|punishment|break|harm|friction|stem clash|triple punishment)\b)/g, "");
   v = v.replace(/[\u4e00-\u9fff]{2}\s*[—–]\s*/g, "");
   // whatever is left of a named term
   v = v.replace(/[\u4e00-\u9fff]{2,6}/g, m => FP_PLAIN_TERMS[m] || m);
@@ -47301,7 +47301,7 @@ function fp27HtmlYear(R) {
   h += '<h3 class="fp27-sec-title">How 丁未 meets your chart</h3>';
   h += '<p class="fp27-p">2027 is <strong>丁未</strong> — Yin Fire standing on 未, the late-summer Earth that also acts as the wood tomb. Fire here is a candle rather than a bonfire: it works by attention, not by heat. Earth underneath it is storage: what the year builds is kept, and what the year postpones is also kept. Read against your Day Master <strong>' + ch.dm + " " + ch.dmEn + "</strong>, that combination gives the year its tone: " + inter.stemTG + ", the " + inter.stemTGEn + " role.</p>";
   h += '<p class="fp27-p">' + inter.stemNote + "</p>";
-  h += '<p class="fp27-p">At branch level 未 carries ' + FP27_HIDDEN_MAIN["未"] + " (" + FP27_STEM_EN[FP27_HIDDEN_MAIN["未"]] + ") as its main stem — the " + inter.branchTG + " (" + inter.branchTGEn + ") field under everything the year does. " + inter.trineNote + "</p>";
+  h += '<p class="fp27-p">At branch level 未 carries ' + FP27_HIDDEN_MAIN["未"] + " (" + FP27_STEM_EN[FP27_HIDDEN_MAIN["未"]] + ") as its main stem — the " + inter.branchTGEn + " field under everything the year does. " + inter.trineNote + "</p>";
   h += '<div class="fp27-grid2">';
   h += '<div class="fp27-mini"><div class="fp27-mini-k">YEAR STEM 丁</div><div class="fp27-mini-v">Fire · Yin</div><div class="fp27-mini-s">visibility, refinement, small precise heat</div></div>';
   h += '<div class="fp27-mini"><div class="fp27-mini-k">YEAR BRANCH 未</div><div class="fp27-mini-v">Earth · Goat</div><div class="fp27-mini-s">storage, summer earth, the wood tomb</div></div>';
@@ -47947,7 +47947,7 @@ function fp27BuildPdf(R, pageTargetLabel) {
 
   doc.para("2027 is Ding Wei — Yin Fire standing on Wei, the late-summer Earth that also acts as the wood tomb. Fire here is a candle rather than a bonfire: it works by attention, not by heat. Earth underneath is storage: what the year builds is kept, and what the year postpones is also kept.", { size: 9.6, lh: 13.6 });
   doc.y += 4;
-  doc.para("Read against your Day Master " + ch.dm + " (" + ch.dmEn + "), that combination gives the year its tone: " + R.interaction.stemTG + ", the " + R.interaction.stemTGEn + " role.", { size: 9.6, lh: 13.6 });
+  doc.para("Read against your Day Master " + ch.dm + " (" + ch.dmEn + "), that combination gives the year its tone: " + R.interaction.stemTGEn + " role.", { size: 9.6, lh: 13.6 });
   doc.y += 8;
   doc.para(R.interaction.stemNote, { size: 9.6, lh: 13.6 });
   doc.y += 8;
@@ -49619,7 +49619,7 @@ function fpvWealthTiming(x) {
     const w = sign.windows[0];
     items.push({
       title: "Sign and price · " + w.month.gz,
-      body: "From " + w.month.monthsLabel + " the month's Ten God for your chart is " + w.month.tg + " (" + w.month.tgEn + "), the configuration in which contracts and numbers behave. Your chart's gauge for that month is " + w.month.gauge + "/100. " + (w.dates.length ? "The days to put ink on paper: " + w.dates.join(" · ") + ". " : "") + "This is the window for the raise, the rewritten scope, the invoice you have been softening, and any agreement that must still be true next year.",
+      body: "From " + w.month.monthsLabel + " the month's Ten God for your chart is " + w.month.tgEn + ", the configuration in which contracts and numbers behave. Your chart's gauge for that month is " + w.month.gauge + "/100. " + (w.dates.length ? "The days to put ink on paper: " + w.dates.join(" · ") + ". " : "") + "This is the window for the raise, the rewritten scope, the invoice you have been softening, and any agreement that must still be true next year.",
       note: "Best for: contracts, pricing, deposits, salary conversations."
     });
   }
@@ -49627,7 +49627,7 @@ function fpvWealthTiming(x) {
     const w = launch.windows[1] || launch.windows[0];
     items.push({
       title: "Launch and sell · " + w.month.gz,
-      body: "The launch window opens in " + w.month.monthsLabel + ", carried by " + w.month.tg + " (" + w.month.tgEn + ") against your chart at " + w.month.gauge + "/100. " + (w.dates.length ? "Amplified dates: " + w.dates.join(" · ") + ". " : "") + "Output months convert attention into revenue, which is why a product, a publication or a price change belongs here rather than in a quiet month. Launch once, then spend the rest of the window selling the same thing instead of rebuilding it.",
+      body: "The launch window opens in " + w.month.monthsLabel + ", carried by " + w.month.tgEn + " against your chart at " + w.month.gauge + "/100. " + (w.dates.length ? "Amplified dates: " + w.dates.join(" · ") + ". " : "") + "Output months convert attention into revenue, which is why a product, a publication or a price change belongs here rather than in a quiet month. Launch once, then spend the rest of the window selling the same thing instead of rebuilding it.",
       note: "Best for: launches, publication, raising a price, going visible."
     });
   }
