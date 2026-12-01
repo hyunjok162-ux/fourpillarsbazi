@@ -1323,6 +1323,14 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 .fprv-btn-gold { background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; border: none; }
 .fprv-btn-ghost { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.22); }
 .fprv-fb-copied { font-size: 10.5px; color: #6ee7b7; margin-top: 6px; min-height: 0; }
+.fprv-fb-alt {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #94a3b8;
+  text-decoration: underline;
+}
 
 /* --- success --- */
 .fprv-done {
@@ -6443,14 +6451,14 @@ else fpShelfSync();
             <a id="fprv-mailto" class="fprv-btn-gold" href="mailto:hyunjok162@gmail.com">Send by email</a>
             <button type="button" class="fprv-btn-ghost" onclick="fprvCopy()">Copy my message</button>
           </div>
+          <a id="fprv-gmail" class="fprv-fb-alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hyunjok162@gmail.com" target="_blank" rel="noopener">No mail app on this device? Write it in Gmail instead</a>
           <div class="fprv-fb-copied" id="fprv-copied" aria-live="polite"></div>
         </div>
 
         <div class="fprv-done" id="fprv-done" style="display:none;">
           <div class="fprv-done-t">Thank you — it arrived.</div>
           <p id="fprv-done-p">It goes to a person, not a dashboard. If you ticked the publish box and it helps the next reader, it may appear above with your first name and city only.</p>
-        </div>
-      </div>
+        </div>      </div>
     </div>
 
     <!-- Buying FAQ -->
@@ -6724,6 +6732,12 @@ function fprvMailto() {
          "&body=" + encodeURIComponent(fprvMessageText());
 }
 
+function fprvGmailUrl() {
+  var subject = "My takeaway on the " + (FPRV_RATING ? FPRV_RATING + "-star " : "") + "Four Pillars reading";
+  return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(FPRV_EMAIL) +
+         "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(fprvMessageText());
+}
+
 function fprvCopy() {
   var text = fprvMessageText();
   var note = fprvEl("fprv-copied");
@@ -6773,6 +6787,8 @@ function fprvFallback(reason) {
   }
   var a = fprvEl("fprv-mailto");
   if (a) a.setAttribute("href", fprvMailto());
+  var g = fprvEl("fprv-gmail");
+  if (g) g.setAttribute("href", fprvGmailUrl());
   if (fb) fb.style.display = "block";
   fprvTrack("review_submit_fallback", { reason: reason || "blocked" });
 }
@@ -6843,7 +6859,7 @@ function fprvSubmit(e) {
     if (window.AbortController) {
       var ctrl = new AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000);
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 9000);
     }
   } catch (e) {}
 
