@@ -4874,6 +4874,273 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
     .fp-rel-sub{display:block;font-size:10.5px;font-weight:700;color:#cbd5e1;margin-top:3px;line-height:1.45}
     .fp-rel-body{font-size:11.5px;line-height:1.6;color:#e2e8f0;margin-top:5px}
     </style>
+
+<style id="fp-cat-styles">
+/* ==========================================================================
+   CATEGORY SHELF — the reading area is browsed by tapping a tab, not by
+   scrolling one very long page.  Written for the 375px phone first.
+   Nothing here touches a calculation, a price, a Gumroad link or the artwork.
+   ========================================================================== */
+
+/* --- 1. the tab bar ------------------------------------------------------ */
+#fp-catbar { margin: 6px 0 12px; }
+#fp-catbar .fp-cat-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 9px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+#fp-catbar .fp-cat-scroll::-webkit-scrollbar { display: none; }
+.fp-cat-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.fp-cat-tab[aria-selected="true"] {
+  color: #1b1305;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: #f59e0b;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+.fp-cat-note {
+  margin: 0 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.fp-cat-note b { color: #fde68a; }
+
+/* --- 2. category filtering ---------------------------------------------- */
+body.fp-cat-full [data-fp-cats]:not([data-fp-cats~="full"]),
+body.fp-cat-love [data-fp-cats]:not([data-fp-cats~="love"]),
+body.fp-cat-money [data-fp-cats]:not([data-fp-cats~="money"]),
+body.fp-cat-y2027 [data-fp-cats]:not([data-fp-cats~="y2027"]),
+body.fp-cat-free [data-fp-cats]:not([data-fp-cats~="free"]) { display: none !important; }
+
+/* the two-column index replaces the long stack of free-tool cards */
+body.fp-freeclosed .fp-fulltool { display: none !important; }
+body.fp-freeone .fp-fulltool:not(.fp-on) { display: none !important; }
+#tool-tabs-bar { display: none !important; }
+.sec-head.fpv-head { display: none !important; }
+
+/* --- 3. the swipe rail of featured free cards ---------------------------- */
+.fp-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 10px;
+  margin: 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+.fp-rail::-webkit-scrollbar { display: none; }
+.fp-rail-card {
+  flex: 0 0 76%;
+  max-width: 290px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 13px 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(150deg, rgba(35, 44, 66, 0.95), rgba(13, 18, 32, 0.98));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}
+.fp-rail-card:active { transform: scale(0.985); }
+.fp-rail-top { display: flex; align-items: center; gap: 9px; }
+.fp-rail-art {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.fp-rail-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fp-rail-badge {
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+  color: #86efac;
+}
+.fp-rail-t { font-size: 13.5px; font-weight: 900; color: #fff; line-height: 1.28; }
+.fp-rail-s { font-size: 11px; line-height: 1.45; color: #94a3b8; }
+.fp-rail-go { margin-top: 2px; font-size: 11px; font-weight: 900; color: #fbbf24; }
+
+/* --- 4. the two-column index of everything else -------------------------- */
+.fp-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin: 6px 0 2px;
+}
+.fp-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 84px;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 11px 11px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.045);
+}
+.fp-mini:active { background: rgba(255, 255, 255, 0.09); }
+.fp-mini-ico { font-size: 15px; line-height: 1; margin-bottom: 3px; }
+.fp-mini b { display: block; font-size: 12.5px; font-weight: 900; color: #fff; line-height: 1.3; }
+.fp-mini span { display: block; font-size: 10px; line-height: 1.35; color: #94a3b8; }
+
+/* --- 5. back link over an opened free reading ---------------------------- */
+.fp-tool-back { display: none; align-items: center; gap: 8px; margin: 0 0 10px; }
+body.fp-freeone .fp-tool-back { display: flex; }
+.fp-tool-back button {
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.fp-tool-back span { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
+
+/* --- 6. "who it is for" line on a card ----------------------------------- */
+.fp-who {
+  margin: 9px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: #fde68a;
+}
+.fp-who b { color: #fbbf24; font-weight: 900; }
+
+/* --- 7. pointer from a category to the paid reading ---------------------- */
+.fp-catptr {
+  margin: 14px 0 4px;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: linear-gradient(150deg, rgba(245, 158, 11, 0.13), rgba(15, 20, 36, 0.96));
+}
+.fp-catptr-k { font-size: 11px; font-weight: 900; color: #fbbf24; letter-spacing: 0.4px; }
+.fp-catptr p { margin: 5px 0 10px; font-size: 11.5px; line-height: 1.55; color: #e2e8f0; }
+.fp-catptr button {
+  width: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1b1305;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  cursor: pointer;
+}
+
+/* --- 8. the two paid cards become one swipe rail on a phone -------------- */
+@media (max-width: 899px) {
+  .fp-conv-compare {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+  .fp-conv-compare::-webkit-scrollbar { display: none; }
+  .fp-conv-compare > .fp-conv-col { flex: 0 0 88%; scroll-snap-align: start; }
+  body.fp-cat-full .fp-conv-compare,
+  body.fp-cat-y2027 .fp-conv-compare { display: block; overflow: visible; }
+  body.fp-cat-full .fp-conv-compare > .fp-conv-col,
+  body.fp-cat-y2027 .fp-conv-compare > .fp-conv-col { width: 100%; }
+}
+
+/* --- 9. the fixed purchase bar ------------------------------------------- */
+#fp-buy-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(13, 9, 4, 0.97), rgba(6, 5, 4, 0.99));
+  border-top: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+  font-family: inherit;
+}
+#fp-buy-bar .fp-bb-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+}
+.fp-bb-price { display: flex; align-items: baseline; gap: 7px; line-height: 1; }
+.fp-bb-price s { font-size: 12px; color: #7c8598; }
+.fp-bb-price b { font-size: 19px; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
+.fp-bb-timer {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fbbf24;
+  letter-spacing: 0.2px;
+}
+.fp-bb-cta {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #180f02;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: none;
+  border-radius: 11px;
+  padding: 13px 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+body.fp-barb { padding-bottom: 172px !important; }
+body.fp-barb #fp-analytics-badge { bottom: 88px; }
+body.fp-barb #saju-toast { bottom: 92px !important; }
+body.fp-bb-hidden #fp-buy-bar { display: none !important; }
+</style>
 </head>
 
 <body>
@@ -5498,8 +5765,23 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div>
       </div>
 
+      <!-- FP:CATTABS:START — one shelf, browsed by tab. Each lane leaves
+           only its own cards on the page. -->
+      <nav id="fp-catbar" aria-label="Browse readings and tools">
+        <div class="fp-cat-scroll" role="tablist" aria-label="Categories">
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="all" aria-selected="true">All</button>
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="full" aria-selected="false" tabindex="-1">Full Reading</button>
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="love" aria-selected="false" tabindex="-1">Love</button>
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="money" aria-selected="false" tabindex="-1">Money</button>
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="y2027" aria-selected="false" tabindex="-1">2027</button>
+          <button type="button" class="fp-cat-tab" role="tab" data-cat="free" aria-selected="false" tabindex="-1">Free Tools</button>
+        </div>
+        <div class="fp-cat-note" id="fp-cat-note"><b>Every reading on one shelf.</b> Pick a lane above, or keep scrolling.</div>
+      </nav>
+      <!-- FP:CATTABS:END -->
+
       <!-- the two paid offers: the cat bundle, then 2027 -->
-      <div id="paid-shelf" class="paid-shelf fp-conv-breakout">
+      <div id="paid-shelf" class="paid-shelf fp-conv-breakout" data-fp-cats="full y2027">
         <div class="paid-shelf-head">
           <h3>🔓 Unlock the full reading</h3>
           <span>One-time · no subscription</span>
@@ -5508,7 +5790,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         <!-- THE TWO PAID OFFERS, SIDE BY SIDE — $9.99 full reading first, then
              $2.99 for 2027 alone. Stacked on a phone, two columns on a desk. -->
         <div class="fp-conv-compare" id="fp-conv-compare">
-        <div class="fp-conv-col best" id="fp-conv-col-lifetime">
+        <div class="fp-conv-col best" id="fp-conv-col-lifetime" data-fp-cats="full">
           <div class="fp-conv-colhead"><b>$9.99 · ALL SIX CHAPTERS</b><span>BEST VALUE</span></div>
 
         <!-- The paid bundle: a cat reading under an astrolabe, then the offer -->
@@ -5522,6 +5804,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
       <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Cat Oracle: Your 6-Chapter Full Reading</h3>
       <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">Your whole chart in one 10-page read: who you are and what you are made of, your ten-year cycles, career and money, love and the spouse palace, health, and a 365-day calendar of good days.</p>
+      <div class="fp-who"><b>Best for:</b> a first full read — one purchase, the whole chart, ten pages.</div>
       
       <!-- Free sample: one strip of the 365-day calendar -->
       <div id="fp-sample-box" style="margin: 14px 0 4px; background: rgba(0,0,0,0.4); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 12px 11px; text-align: left;">
@@ -5572,7 +5855,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
 
         </div><!-- /fp-conv-col-lifetime -->
 
-        <div class="fp-conv-col" id="fp-conv-col-2027">
+        <div class="fp-conv-col" id="fp-conv-col-2027" data-fp-cats="y2027">
           <div class="fp-conv-colhead"><b>$2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
 
     <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
@@ -5593,6 +5876,7 @@ html.fps-share-mode body > *:not(#fps-share-view) { display:none !important; }
         </div>
       </div>
       <p style="font-size: 12px; color: #86efac; line-height: 1.5; margin-bottom: 12px;">Picture the heat turned up and the volume with it: 2027 is Yin Fire over summer Earth — fast sparks, loud opportunities, and a few months where hiding in the corner stops working. Your theme and your two key months are free. The rest of the year is in the full forecast.</p>
+      <div class="fp-who"><b>Best for:</b> planners who want 2027’s dates and windows before January.</div>
       
       <div id="ph-tool-4" style="text-align: center; padding: 22px 16px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px dashed rgba(74, 222, 128, 0.3);">
         <div style="display: inline-block; width: 72px; height: 72px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, #4ade80, #22c55e); margin-bottom: 10px; box-shadow: 0 4px 18px rgba(74, 222, 128, 0.35);">
@@ -5711,7 +5995,7 @@ else fpShelfSync();
     <!-- ========================================== -->
     <!-- FREE DISCOVERY &amp; VIRAL TOOLS -->
     <!-- ========================================== -->
-    <div class="sec-head" style="margin-top: 36px;">
+    <div class="sec-head" id="free-tools-heading" data-fp-cats="free" style="margin-top: 36px;">
       <h2 style="color: #38bdf8;">✨ Free Discovery Tools</h2>
       <span style="color: #94a3b8;">100% Free · Shareable · Instant Insights</span>
     </div>
@@ -5721,8 +6005,91 @@ else fpShelfSync();
     <!-- ========================================== -->
     <!-- UNIFIED DISCOVERY TOOLS: TOOL 1 & TOOL 2   -->
     <!-- ========================================== -->
-    <div id="unified-tools-section" style="margin-top: 32px;">
-      
+    <div id="unified-tools-section" style="margin-top: 32px;" data-fp-cats="free love money">
+
+      <!-- FP:FREEINDEX:START — the featured free readings in one swipe rail,
+           then everything else as a two-column index. A card opens its own
+           reading below; the long stack is gone on a phone. -->
+      <div class="fp-tool-back">
+        <button type="button" onclick="fpFreeIndex()">← All free tools</button>
+        <span id="fp-tool-back-name"></span>
+      </div>
+
+      <div class="fp-free-index" data-fp-cats="free">
+        <div class="fp-rail" role="list" aria-label="Featured free readings">
+          <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('exposed')">
+            <div class="fp-rail-top">
+              <span class="fp-rail-art"><img src="./assets/img_03.webp" alt="Cat Oracle" loading="lazy" decoding="async"></span>
+              <span class="fp-rail-badge">FREE · TOOL 1</span>
+            </div>
+            <div class="fp-rail-t">Your Saju Exposes You</div>
+            <div class="fp-rail-s">The habit you hide in public, named by your own chart.</div>
+            <div class="fp-rail-go">Open the reading →</div>
+          </button>
+          <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('pastlife')">
+            <div class="fp-rail-top">
+              <span class="fp-rail-art"><img src="./assets/img_05.webp" alt="Past Life Oracle" loading="lazy" decoding="async"></span>
+              <span class="fp-rail-badge">FREE · TOOL 2</span>
+            </div>
+            <div class="fp-rail-t">Who Were You in a Past Life?</div>
+            <div class="fp-rail-s">The soul lesson your chart keeps bringing back.</div>
+            <div class="fp-rail-go">Open the reading →</div>
+          </button>
+          <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('compat')">
+            <div class="fp-rail-top">
+              <span class="fp-rail-art"><img src="./assets/img_07.jpg" alt="Soulmate Cats" loading="lazy" decoding="async"></span>
+              <span class="fp-rail-badge">FREE · COUPLE</span>
+            </div>
+            <div class="fp-rail-t">Soul Resonance &amp; Chemistry</div>
+            <div class="fp-rail-s">You and your person, side by side — all seven parts open.</div>
+            <div class="fp-rail-go">Open the reading →</div>
+          </button>
+          <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('celeb')">
+            <div class="fp-rail-top">
+              <span class="fp-rail-art"><img src="./assets/icon_celeb_match.webp?v=2" alt="Celebrity match cats" loading="lazy" decoding="async"></span>
+              <span class="fp-rail-badge">FREE · FANDOM</span>
+            </div>
+            <div class="fp-rail-t">Celebrity BaZi Match</div>
+            <div class="fp-rail-s">Your day pillar against sixteen public birth dates.</div>
+            <div class="fp-rail-go">Open the reading →</div>
+          </button>
+        </div>
+
+        <div class="fp-mini-grid" aria-label="All free tools">
+          <button type="button" class="fp-mini" onclick="fpFreeOpen('love')">
+            <span class="fp-mini-ico">❤️</span>
+            <b>Love Red Flag</b>
+            <span>Six reads on who you pick</span>
+          </button>
+          <button type="button" class="fp-mini" onclick="fpFreeOpen('wealth')">
+            <span class="fp-mini-ico">💰</span>
+            <b>Wealth DNA</b>
+            <span>Your money structure &amp; leaks</span>
+          </button>
+          <button type="button" class="fp-mini" onclick="fpCatChart()">
+            <span class="fp-mini-ico">🪐</span>
+            <b>Free Saju Chart</b>
+            <span>Four pillars &amp; weights</span>
+          </button>
+          <button type="button" class="fp-mini" onclick="fpCatElements()">
+            <span class="fp-mini-ico">🎯</span>
+            <b>Five Elements</b>
+            <span>What you are made of</span>
+          </button>
+          <button type="button" class="fp-mini" onclick="fpCatGo('y2027')">
+            <span class="fp-mini-ico">🗓</span>
+            <b>2027 Teaser</b>
+            <span>Your two key months</span>
+          </button>
+          <button type="button" class="fp-mini" onclick="fpCatMethod()">
+            <span class="fp-mini-ico">📜</span>
+            <b>How We Calculate</b>
+            <span>Classical method, no server</span>
+          </button>
+        </div>
+      </div>
+      <!-- FP:FREEINDEX:END -->
+
       <!-- 2-Tab Navigation (Visible after birth date is entered) -->
       <div id="tool-tabs-bar" style="display: none; gap: 10px; margin-bottom: 20px;">
         <button type="button" id="tab-btn-exposed" class="tab-btn active" data-tab="exposed" onclick="openTool('exposed')" style="flex: 1; padding: 14px 10px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.15)); border: 1.5px solid var(--gold); border-radius: 12px; color: var(--gold); font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s ease;">
@@ -5750,7 +6117,7 @@ else fpShelfSync();
       </style>
 
       <!-- TOOL 1: YOUR SAJU EXPOSES YOU -->
-      <div class="card" id="free-tool-exposed" data-tool="exposed" style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; padding: 22px; margin-bottom: 24px;">
+      <div class="card fp-fulltool" id="free-tool-exposed" data-tool="exposed" data-fp-cats="free" style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; padding: 22px; margin-bottom: 24px;">
         <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
           <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);">
             <img src="./assets/img_03.webp" alt="Cat Oracle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
@@ -5759,6 +6126,7 @@ else fpShelfSync();
             <div style="font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;">TOOL 1 · CANDID INSIGHT</div>
             <div style="font-size: 17px; font-weight: 900; color: #fff; line-height: 1.3;">Your Saju Exposes You 🔮</div>
             <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">What your chart reveals about the habits you hide in public. Zero fluff.</div>
+<div class="fp-who"><b>Who it's for:</b> anyone who wants the honest read on themselves, not the flattering one.</div>
           </div>
         </div>
 
@@ -5853,7 +6221,7 @@ else fpShelfSync();
         </div><!-- /res-tool-1 -->
       </div><!-- /free-tool-exposed -->
 
-      <div class="card" id="free-tool-pastlife" data-tool="past-life" style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 16px; padding: 22px; margin-bottom: 24px; display: block;">
+      <div class="card fp-fulltool" id="free-tool-pastlife" data-tool="past-life" data-fp-cats="free" style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 16px; padding: 22px; margin-bottom: 24px; display: block;">
         <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
           <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 4px 18px rgba(168, 85, 247, 0.4);">
             <img src="./assets/img_05.webp" alt="Past Life Oracle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
@@ -5862,6 +6230,7 @@ else fpShelfSync();
             <div style="font-size: 10px; font-weight: 800; color: #c084fc; letter-spacing: 1.5px; text-transform: uppercase;">TOOL 2 · SOUL ARCHETYPE</div>
             <div style="font-size: 17px; font-weight: 900; color: #fff; line-height: 1.3;">Who Were You in a Past Life? 🏛</div>
             <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Your ancient Eastern Karmic career and unfinished soul lessons.</div>
+<div class="fp-who"><b>Who it's for:</b> the ones who feel a pull toward a place or an era they have never seen.</div>
           </div>
         </div>
 
@@ -6012,7 +6381,7 @@ else fpShelfSync();
 }
 </style>
 
-      <div class="card" id="free-tool-compat" style="background: linear-gradient(145deg, #1f1220, #2d1830); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+      <div class="card fp-fulltool" id="free-tool-compat" data-fp-cats="free love" style="background: linear-gradient(145deg, #1f1220, #2d1830); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
       <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 10px;">
         <div style="flex-shrink: 0; width: 68px; height: 68px; border-radius: 16px; padding: 2px; background: linear-gradient(135deg, #fb7185, #f43f5e); box-shadow: 0 4px 18px rgba(244, 63, 94, 0.4);">
           <img src="./assets/img_07.jpg" alt="Soulmate Cats" style="width: 100%; height: 100%; border-radius: 14px; object-fit: cover; display: block;">
@@ -6027,6 +6396,7 @@ else fpShelfSync();
         <span class="fpv-launch-reg">Reg. <s>US$2.99</s></span>
       </div>
       <p style="font-size: 12px; color: #fda4af; line-height: 1.5; margin-bottom: 12px;">Enter your partner, friend, or business colleague's birth date and the whole Couple BaZi dossier opens: your compatibility score, couple archetype, first spark, surface vs. real-life rhythm, five-element balance, power dynamics, red flags and 2027 timing. <strong style="color: #fff;">Launch Special — all seven parts free for a limited time (reg. US$2.99)</strong>, no sign-up. Read it together, then send it to your partner or friends.</p>
+<div class="fp-who"><b>Who it's for:</b> couples who feel right together but keep fighting over the same thing.</div>
 
       <div style="background: rgba(0,0,0,0.4); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="font-size: 11px; font-weight: 800; color: #fb7185; margin-bottom: 6px; text-transform: uppercase;">Partner's Birth Date</div>
@@ -6083,13 +6453,14 @@ else fpShelfSync();
 </div>
 
 <!-- ============================ TOOL A · CELEBRITY MATCH ============================ -->
-<div class="card fpv-tool free-occult" id="free-tool-celeb">
+<div class="card fpv-tool free-occult fp-fulltool" id="free-tool-celeb" data-fp-cats="free">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art free-occult"><img src="./assets/icon_celeb_match.webp?v=2" alt="Two violet-eyed black occult cats — one cupping a crystal ball, one holding the red thread of fate" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge">FREE TOOL · FANDOM FRIENDSHIP</div>
       <h3>Celebrity BaZi Match</h3>
       <p>Your day pillar — the animal of the day you were born — against sixteen public birth dates. Not the birth-year zodiac. No photos, no gossip, just the classical comparison.</p>
+<div class="fp-who"><b>Who it's for:</b> the fan who wants their bias's day pillar next to their own.</div>
     </div>
   </div>
 
@@ -6133,13 +6504,14 @@ else fpShelfSync();
 </div>
 
 <!-- ============================ TOOL C · LOVE (LAUNCH-FREE) ============================ -->
-<div class="card fpv-tool fpv-launch" id="free-tool-love199">
+<div class="card fpv-tool fpv-launch fp-fulltool" id="free-tool-love199" data-fp-cats="free love">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art"><img src="./assets/icon_love_flags.webp?v=2" alt="Black cat in a gold-trimmed hood holding a red rose and an emerald pendant" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge launch">FREE · LAUNCH SPECIAL</div>
       <h3>Love Red Flag &amp; Green Flag</h3>
       <p>Six deep sections read from your spouse palace, your spouse star and your conflict instinct — all six open now, no sign-up.</p>
+<div class="fp-who"><b>Who it's for:</b> anyone who keeps falling for the same type and wants to know why.</div>
     </div>
   </div>
 
@@ -6171,13 +6543,14 @@ else fpShelfSync();
 </div>
 
 <!-- ============================ TOOL D · WEALTH (LAUNCH-FREE) ============================ -->
-<div class="card fpv-tool fpv-launch" id="free-tool-wealth199">
+<div class="card fpv-tool fpv-launch fp-fulltool" id="free-tool-wealth199" data-fp-cats="free money">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art"><img src="./assets/icon_wealth_dna.webp?v=2" alt="Cream-and-ginger cat in a gold robe holding a golden coin and a celestial compass" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge launch">FREE · LAUNCH SPECIAL</div>
       <h3>Wealth DNA Archetype</h3>
       <p>Your money structure, your three real leaks, the channel that fits and the 2027 windows — all six open now, no sign-up.</p>
+<div class="fp-who"><b>Who it's for:</b> the person who earns okay but never sees where the money went.</div>
     </div>
   </div>
 
@@ -6208,10 +6581,27 @@ else fpShelfSync();
 </div>
 
 <!-- FP27:FPVTOOLS:END -->
-  </div><!-- /unified-tools-section -->
+      <div class="fp-catptr" data-fp-cats="love">
+        <div class="fp-catptr-k">💞 Deeper in the full reading</div>
+        <p>Chapter 4 is the spouse palace: who you attract, the pattern you keep repeating, and the year it shifts.</p>
+        <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
+      </div>
+
+      <div class="fp-catptr" data-fp-cats="money">
+        <div class="fp-catptr-k">💰 Deeper in the full reading</div>
+        <p>Chapter 3 reads career and money together — the channels that pay you and the years the current runs.</p>
+        <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
+      </div>
+
+      <div class="fp-catptr" data-fp-cats="free">
+        <div class="fp-catptr-k">📖 Everything above runs on your own chart</div>
+        <p>The full reading writes it out in ten pages: your day master, ten-year cycles, career and money, love, health, and 365 good days.</p>
+        <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
+      </div>
+    </div><!-- /unified-tools-section -->
 
     <!-- What is inside the 6-Chapter Full Reading -->
-    <div class="timeline-wrap">
+    <div class="timeline-wrap" data-fp-cats="full">
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
           <h4 style="font-size: 12.5px; color: #fff;">10-Year Major Luck Cycles</h4>
           <span id="dyn-daewoon-dir-tag" style="font-size: 10px; color: var(--gold);">Forward sequence</span>
@@ -6256,7 +6646,7 @@ else fpShelfSync();
       </div>
 
       <!-- Interactive Year Forecast Simulator -->
-      <div class="sim-box">
+      <div class="sim-box" data-fp-cats="full y2027">
         <div class="sim-header">
           <span style="font-size: 12px; font-weight: 800; color: #fff;">🗓️ Annual Forecast Simulator</span>
           <div class="sim-toggles">
@@ -6269,12 +6659,12 @@ else fpShelfSync();
         </div>
       </div>
 
-    <div class="sec-head" style="margin-top: 36px;">
+    <div class="sec-head" data-fp-cats="full" style="margin-top: 36px;">
       <h2 style="color: var(--gold);">📚 What's Inside the 6-Chapter Full Reading</h2>
       <span style="color: var(--gold);">Six chapters · 10 pages · US$9.99 once</span>
     </div>
 
-    <div class="engines-grid">
+    <div class="engines-grid" data-fp-cats="full">
       <!-- 1. Core Destiny Analyzer -->
       <div class="engine-card" onclick="handleEngineClick(1)">
         <div class="engine-top">
@@ -6361,7 +6751,7 @@ else fpShelfSync();
     </div>
 
       <!-- the close of the paid path: one button, at the end of the contents -->
-      <div id="fp-contents-cta" style="margin: 16px 0 6px; padding: 15px 14px; border-radius: 14px; background: linear-gradient(150deg, rgba(245,158,11,0.14), rgba(15,20,36,0.95)); border: 1.5px solid rgba(245,158,11,0.45); text-align: center;">
+      <div id="fp-contents-cta" data-fp-cats="full" style="margin: 16px 0 6px; padding: 15px 14px; border-radius: 14px; background: linear-gradient(150deg, rgba(245,158,11,0.14), rgba(15,20,36,0.95)); border: 1.5px solid rgba(245,158,11,0.45); text-align: center;">
         <div style="font-size: 13px; font-weight: 900; color: #fff; line-height: 1.45;">All six chapters, 10 pages, written from your chart.</div>
         <div style="font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.5;">US$9.99 once · 30-day refund · no subscription</div>
         <button type="button" id="fp-contents-cta-btn" onclick="startCheckout()" style="margin-top: 11px; width: 100%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-size: 13.5px; font-weight: 900; padding: 13px; border: none; border-radius: 10px; cursor: pointer;">Unlock My Full Reading — $9.99</button>
@@ -6370,7 +6760,7 @@ else fpShelfSync();
 
     <!-- Trust & Legal Compliance Footer -->
     
-    <div class="card" style="background: var(--card-inner); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; margin: 16px 0;">
+    <div class="card" id="fp-method-card" style="background: var(--card-inner); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; margin: 16px 0;">
         <div style="font-size: 13.5px; font-weight: 800; color: var(--gold); margin-bottom: 8px;">📜 About Our Classical Engine & Methodology</div>
         <p style="font-size: 12.5px; line-height: 1.65; color: #e2e8f0; margin: 0 0 8px 0;">
           Your chart is calculated by our engine using true solar time, historical time zones, and the 24 solar terms. Interpretations are written with the help of AI, guided by the classical Ziping texts — the Di Tian Sui, Zi Ping Zhen Quan and Qiong Tong Bao Jian. Saju describes tendencies and timing, not fixed fate. For entertainment and self-reflection only.
@@ -56699,6 +57089,19 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 <!-- Gumroad overlay triggers. gumroad.js turns each of these links into an
      in-page checkout modal; the pay buttons click them with .click(), so they
      are kept out of sight and out of the tab order. -->
+<!-- FP:BUYBAR:START — one fixed offer bar. Hidden while a modal or the
+     Gumroad overlay is open, and it never covers the footer (body padding). -->
+<div id="fp-buy-bar" role="region" aria-label="Full reading offer">
+  <div class="fp-bb-in">
+    <div class="fp-bb-left">
+      <div class="fp-bb-price"><s>$29.00</s><b>$9.99</b></div>
+      <div class="fp-bb-timer" id="fp-bb-timer">Ends tonight · <span id="fp-bb-clock">--:--:--</span></div>
+    </div>
+    <button type="button" class="fp-bb-cta" id="fp-bb-cta" onclick="fpBuyBarClick()">Unlock Full Reading →</button>
+  </div>
+</div>
+<!-- FP:BUYBAR:END -->
+
 <div id="fp-gumroad-links" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
   <a id="fp-gr-full" href="https://hyunjok.gumroad.com/l/the-four-pillars-bazi-reading" tabindex="-1">Full 10-page BaZi reading — US$9.99</a>
   <a id="fp-gr-2027" href="https://hyunjok.gumroad.com/l/2027-bazi-forecast" tabindex="-1">2027 Full Forecast — US$2.99</a>
@@ -56706,6 +57109,268 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   <a id="fp-gr-love" href="https://hyunjok.gumroad.com/l/love-redflag-reading" tabindex="-1">Love Red Flag reading</a>
   <a id="fp-gr-wealth" href="https://hyunjok.gumroad.com/l/wealth-dna-reading" tabindex="-1">Wealth DNA reading</a>
 </div>
+
+<script id="fp-cat-script">
+/* ==========================================================================
+   CATEGORY SHELF + PURCHASE BAR
+   The reading area is browsed by tab; the free tools open one at a time from a
+   swipe rail and a two-column index.  No calculation, price, Gumroad link or
+   piece of artwork is changed here — only which cards are on screen.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var CAT_CLASSES = ["fp-cat-all", "fp-cat-full", "fp-cat-love", "fp-cat-money", "fp-cat-y2027", "fp-cat-free"];
+  var NOTES = {
+    all: "<b>Every reading on one shelf.</b> Pick a lane above, or keep scrolling.",
+    full: "<b>The full 6-chapter reading \u2014 $9.99 once.</b> Best for a first full read of your own chart.",
+    love: "<b>Love, chemistry and the spouse palace.</b> For anyone who keeps asking \u201care we actually compatible?\u201d",
+    money: "<b>Money structure and the years it moves.</b> For the person who earns fine but never sees where it goes.",
+    y2027: "<b>2027, month by month.</b> For planners who want next year\u2019s dates before January.",
+    free: "<b>Six free readings from your own chart.</b> No sign-up \u2014 tap a card to open it."
+  };
+  var TOOL_CARDS = {
+    exposed: "free-tool-exposed",
+    pastlife: "free-tool-pastlife",
+    compat: "free-tool-compat",
+    celeb: "free-tool-celeb",
+    love: "free-tool-love199",
+    wealth: "free-tool-wealth199"
+  };
+  var TOOL_NAMES = {
+    exposed: "Your Saju Exposes You",
+    pastlife: "Past Life Oracle",
+    compat: "Soul Resonance & Chemistry",
+    celeb: "Celebrity BaZi Match",
+    love: "Love Red Flag & Green Flag",
+    wealth: "Wealth DNA Archetype"
+  };
+
+  var bar = document.getElementById("fp-catbar");
+  var note = document.getElementById("fp-cat-note");
+  var tabs = bar ? Array.prototype.slice.call(bar.querySelectorAll(".fp-cat-tab")) : [];
+
+  function ga(name, params) {
+    try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+  }
+  function scrollTo(y) {
+    try { window.scrollTo({ top: y, behavior: "smooth" }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 12;
+    scrollTo(y < 0 ? 0 : y);
+  }
+  function clearOn() {
+    for (var k in TOOL_CARDS) {
+      var el = document.getElementById(TOOL_CARDS[k]);
+      if (el) el.classList.remove("fp-on");
+    }
+  }
+
+  function setCat(cat, opts) {
+    if (!NOTES[cat]) cat = "all";
+    for (var i = 0; i < CAT_CLASSES.length; i++) document.body.classList.remove(CAT_CLASSES[i]);
+    document.body.classList.add("fp-cat-" + cat);
+    for (var j = 0; j < tabs.length; j++) {
+      var on = tabs[j].getAttribute("data-cat") === cat;
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[j].setAttribute("tabindex", on ? "0" : "-1");
+    }
+    if (note) note.innerHTML = NOTES[cat];
+    /* love and money ARE one tool each: their full card stays on screen.
+       every other lane starts at the free index. */
+    if (cat === "love" || cat === "money") {
+      document.body.classList.remove("fp-freeclosed", "fp-freeone");
+      clearOn();
+    } else {
+      document.body.classList.add("fp-freeclosed");
+      document.body.classList.remove("fp-freeone");
+      clearOn();
+    }
+    if (opts && opts.event) ga("fp_cat_tab", { category: cat });
+    if (opts && opts.scroll === false) return;
+    if (bar) {
+      var r = bar.getBoundingClientRect();
+      var top = r.top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
+      if (r.top < 0 || r.top > window.innerHeight * 0.55) scrollTo(top < 0 ? 0 : top);
+    }
+  }
+
+  window.fpCatGo = function (cat, scroll) {
+    setCat(cat, { event: true, scroll: scroll !== false });
+  };
+
+  window.fpFreeOpen = function (tool, scroll, quiet) {
+    var id = TOOL_CARDS[tool];
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    document.body.classList.remove("fp-freeclosed");
+    document.body.classList.add("fp-freeone");
+    for (var k in TOOL_CARDS) {
+      var c = document.getElementById(TOOL_CARDS[k]);
+      if (!c) continue;
+      var mine = TOOL_CARDS[k] === id;
+      c.classList.toggle("fp-on", mine);
+      if (mine) {
+        if (c.style.display === "none") c.style.display = "";
+      } else if (k === "exposed" || k === "pastlife") {
+        c.style.display = "none";           /* keeps the site's two-tool switch honest */
+      } else if (c.style.display === "none") {
+        c.style.display = "";
+      }
+    }
+    var nm = document.getElementById("fp-tool-back-name");
+    if (nm) nm.textContent = TOOL_NAMES[tool] || "";
+    if (!quiet) ga("fp_free_tool_open", { tool: tool });
+    if (scroll !== false) scrollToEl(el);
+  };
+
+  window.fpFreeIndex = function () {
+    document.body.classList.remove("fp-freeone");
+    document.body.classList.add("fp-freeclosed");
+    clearOn();
+    scrollToEl(document.querySelector(".fp-free-index"));
+  };
+
+  window.fpCatChart = function () {
+    var el = document.getElementById("dashboard-box");
+    if (el && el.style.display !== "none") scrollToEl(el);
+    else window.fpCatGo("all");
+  };
+  window.fpCatElements = function () {
+    var el = document.querySelector(".elements-box");
+    if (el) scrollToEl(el); else window.fpCatGo("all");
+  };
+  window.fpCatMethod = function () {
+    scrollToEl(document.getElementById("fp-method-card"));
+  };
+
+  for (var t = 0; t < tabs.length; t++) {
+    (function (tab) {
+      tab.addEventListener("click", function () {
+        window.fpCatGo(tab.getAttribute("data-cat"));
+      });
+      tab.addEventListener("keydown", function (ev) {
+        var i = tabs.indexOf(tab), next = null;
+        if (ev.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (ev.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) {
+          ev.preventDefault();
+          next.focus();
+          window.fpCatGo(next.getAttribute("data-cat"));
+        }
+      });
+    })(tabs[t]);
+  }
+
+  /* The site's own switches keep working and land in the right state:
+     openTool() picks Tool 1 or 2; fpConvJump() targets the 2027 card. */
+  function wrapSiteHooks() {
+    var origOpen = window.openTool;
+    if (typeof origOpen === "function" && !origOpen.__fpCatWrapped) {
+      window.openTool = function (name) {
+        var out = origOpen.apply(this, arguments);
+        try { window.fpFreeOpen(name === "past-life" ? "pastlife" : "exposed", false, true); } catch (e) {}
+        return out;
+      };
+      window.openTool.__fpCatWrapped = true;
+    }
+    var origJump = window.fpConvJump;
+    if (typeof origJump === "function" && !origJump.__fpCatWrapped) {
+      window.fpConvJump = function (target) {
+        try { window.fpCatGo(target === "2027" ? "y2027" : "full", false); } catch (e) {}
+        return origJump.apply(this, arguments);
+      };
+      window.fpConvJump.__fpCatWrapped = true;
+    }
+  }
+
+  function init() {
+    if (!bar) return;
+    setCat("all", { scroll: false });
+    wrapSiteHooks();
+    /* a ?tool= deep link opens that card instead of sitting on the index */
+    var m = (window.location.search.match(/[?&]tool=([a-z0-9-]+)/i) || [])[1];
+    if (m && TOOL_CARDS[m]) setTimeout(function () { window.fpFreeOpen(m, false, true); }, 60);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.addEventListener("load", wrapSiteHooks);
+})();
+
+/* ---- the fixed purchase bar ------------------------------------------- */
+(function () {
+  "use strict";
+  var barEl = document.getElementById("fp-buy-bar");
+  if (!barEl) return;
+  var clock = document.getElementById("fp-bb-clock");
+  var cta = document.getElementById("fp-bb-cta");
+  var MODALS = [
+    "#report-modal", "#fp27-modal", "#report-2027-modal", "#sample-modal", "#paywall-modal",
+    "#policy-modal", "#duo-modal", "#waitlist-modal", "#fp27-restore-modal",
+    "#fpv-restore-modal", "#card-save-modal", "#checkout-modal",
+    "#gumroad-overlay", ".gumroad-overlay", "gumroad-overlay"
+  ];
+
+  function showing(el) {
+    if (!el) return false;
+    var s = window.getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || s.opacity === "0") return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 40 && r.height > 40;
+  }
+  function blocked() {
+    for (var i = 0; i < MODALS.length; i++) {
+      if (showing(document.querySelector(MODALS[i]))) return true;
+    }
+    /* the page's own overlay test also looks inside gumroad.js's shadow root */
+    try {
+      if (typeof fpGumroadOverlayShowing === "function" && fpGumroadOverlayShowing()) return true;
+    } catch (e) {}
+    /* the straight-to-Gumroad escape hatch that appears when the overlay never came */
+    if (document.getElementById("fp-gm-fallback")) return true;
+    if (showing(document.querySelector("iframe[src*='gumroad.com']"))) return true;
+    if (document.documentElement.classList.contains("fps-share-mode")) return true;
+    return false;
+  }
+  function tick() {
+    var now = new Date();
+    var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    var left = Math.max(0, Math.floor((mid.getTime() - now.getTime()) / 1000));
+    if (clock) {
+      clock.textContent =
+        ("0" + Math.floor(left / 3600)).slice(-2) + ":" +
+        ("0" + Math.floor((left % 3600) / 60)).slice(-2) + ":" +
+        ("0" + (left % 60)).slice(-2);
+    }
+    document.body.classList.toggle("fp-bb-hidden", blocked());
+    try {
+      var paid = (typeof isPaidCustomer === "function") && isPaidCustomer();
+      if (cta) cta.textContent = paid ? "Open My Full Reading \u2192" : "Unlock Full Reading \u2192";
+    } catch (e) {}
+  }
+
+  window.fpBuyBarClick = function () {
+    try { if (typeof gtag === "function") gtag("event", "fp_buy_bar_click", { product: "full" }); } catch (e) {}
+    try {
+      if (typeof isPaidCustomer === "function" && isPaidCustomer() && typeof openFullDossier === "function") {
+        openFullDossier();
+        return;
+      }
+    } catch (e) {}
+    if (typeof startCheckout === "function") startCheckout();
+    else window.location.href = "https://hyunjok.gumroad.com/l/the-four-pillars-bazi-reading";
+  };
+
+  document.body.classList.add("fp-barb");
+  tick();
+  setInterval(tick, 900);
+})();
+</script>
 </body>
 
 </html>
