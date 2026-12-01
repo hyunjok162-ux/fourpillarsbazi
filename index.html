@@ -1844,6 +1844,24 @@ function tradifyTree(root) {
   } catch (e) { /* non-critical */ }
 }
 
+/* Sections the page fills in after the first parse (the timeline shelf, a revealed
+   chart, the report) go through the same pass, so nothing a visitor reads is left
+   in a script they cannot read. Only childList is watched: rewriting a text node
+   does not retrigger it. */
+(function () {
+  function pass() { try { tradifyTree(document.body); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pass, { once: true });
+  else pass();
+  window.addEventListener("load", pass);
+  if (window.MutationObserver) {
+    var t = null;
+    new MutationObserver(function () {
+      clearTimeout(t);
+      t = setTimeout(pass, 120);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+
 // ===== Earthly Branch relation engine (沖 · 刑 · 破 · 害 · 合) =====
 const BR_EN = {"子":"Rat","丑":"Ox","寅":"Tiger","卯":"Rabbit","辰":"Dragon","巳":"Snake","午":"Horse","未":"Goat","申":"Monkey","酉":"Rooster","戌":"Dog","亥":"Boar"};
 const BR_POS_NAME = { year: "Year", month: "Month", day: "Day", hour: "Hour" };
