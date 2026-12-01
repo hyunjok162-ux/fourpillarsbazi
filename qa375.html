@@ -12,5 +12,13 @@
 </head>
 <body>
 <div id="stage"><iframe id="fp" src="./index.html"></iframe></div>
+<script>
+  /* the harness forwards its own query string, so a cache-busted check is
+     just qa375.html?v=7 */
+  (function () {
+    var q = window.location.search;
+    if (q) document.getElementById('fp').src = './index.html' + q;
+  })();
+</script>
 </body>
 </html>
