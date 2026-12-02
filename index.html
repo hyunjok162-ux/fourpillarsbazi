@@ -5150,12 +5150,123 @@ body.fp-barb #fp-analytics-badge { bottom: 88px; }
 body.fp-barb #saju-toast { bottom: 92px !important; }
 body.fp-bb-hidden #fp-buy-bar { display: none !important; }
 </style>
+<!-- FP27:FPMENU_CSS:START -->
+<style id="fp-menu-css">
+/* ==========================================================================
+   MENU FIRST  ·  the landing is a menu, and every reading asks for the birth
+   details inside its own screen.  Only layout is set here; no calculation,
+   price or artwork is touched.
+   ========================================================================== */
+
+/* hidden helpers used by the view switcher (JS adds/removes them) */
+.fp-hide { display: none !important; }
+
+/* --- 1. the menu on the landing ----------------------------------------- */
+#fp-home-menu { margin: 14px 0 4px; }
+.fp-hm-kicker { text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: 1.7px; color: #fbbf24; }
+.fp-hm-title { text-align: center; font-size: 19px; font-weight: 900; color: #fff; margin: 4px 0 3px; letter-spacing: -0.3px; line-height: 1.25; }
+.fp-hm-sub { text-align: center; font-size: 11.5px; color: #94a3b8; margin: 0 auto 12px; line-height: 1.5; max-width: 320px; }
+.fp-hm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.fp-hm-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  text-align: left; font-family: inherit; padding: 12px 11px 11px; border-radius: 14px; min-height: 104px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(15, 20, 36, 0.96));
+  color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.fp-hm-card:active { transform: scale(0.985); }
+.fp-hm-card .fp-hm-emoji { font-size: 19px; line-height: 1; margin-bottom: 2px; }
+.fp-hm-card .fp-hm-name { font-size: 12.5px; font-weight: 900; line-height: 1.25; color: #fff; padding-right: 30px; }
+.fp-hm-card .fp-hm-line { font-size: 10px; line-height: 1.4; color: #94a3b8; font-weight: 600; }
+.fp-hm-card .fp-hm-tag { position: absolute; top: 9px; right: 8px; font-size: 8px; font-weight: 900; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+.fp-hm-card.free .fp-hm-tag { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
+.fp-hm-card.gold { border-color: rgba(245, 158, 11, 0.5); background: linear-gradient(155deg, rgba(245, 158, 11, 0.17), rgba(15, 20, 36, 0.97)); }
+.fp-hm-card.gold .fp-hm-tag { color: #fde68a; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); }
+.fp-hm-card.green { border-color: rgba(74, 222, 128, 0.45); background: linear-gradient(155deg, rgba(34, 197, 94, 0.14), rgba(15, 20, 36, 0.97)); }
+.fp-hm-card.green .fp-hm-tag { color: #86efac; background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.4); }
+.fp-hm-card.wide { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 11px 12px; }
+.fp-hm-card.wide .fp-hm-emoji { font-size: 17px; margin: 0; }
+.fp-hm-card.wide .fp-hm-name { padding-right: 54px; font-size: 12px; }
+.fp-hm-card.wide .fp-hm-line { font-size: 9.5px; }
+.fp-hm-note { text-align: center; font-size: 9.5px; color: #64748b; margin: 9px 0 0; line-height: 1.5; }
+
+@media (max-width: 360px) {
+  .fp-hm-grid { gap: 7px; }
+  .fp-hm-card { padding: 10px 9px; min-height: 98px; }
+  .fp-hm-card .fp-hm-name { font-size: 11.5px; }
+}
+
+/* --- 2. the fixed bar of an opened reading ------------------------------ */
+/* the old inline "← All free tools" row becomes the one bar every view
+   carries; JS moves it to <body> so a lane can never hide it */
+.fp-tool-back { display: none; }
+body.fp-view .fp-tool-back {
+  display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+  align-items: center; gap: 8px; margin: 0;
+  padding: 8px 10px; background: rgba(7, 3, 18, 0.97);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+body.fp-view { padding-top: 48px; }
+.fp-tool-back button {
+  font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+  color: #0b1020; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 1px solid rgba(245, 158, 11, 0.6); border-radius: 999px; padding: 8px 13px;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.fp-tool-back .fp-vb-name {
+  flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 900; color: #fff;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fp-tool-back .fp-vb-edit {
+  font-size: 10.5px; font-weight: 800; color: #fbbf24; background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 999px; padding: 7px 10px;
+}
+.fp-tool-back .fp-vb-edit[hidden] { display: none; }
+
+/* --- 3. the birth-details step inside a reading ------------------------- */
+#fp-gate-park { display: none; }
+body.fp-gate-on #input-box {
+  display: block !important; margin: 0 0 16px; padding: 16px 13px 14px;
+  border: 1.5px solid rgba(245, 158, 11, 0.55); border-radius: 16px;
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.10), rgba(15, 20, 36, 0.98));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+#fp-gate-head { margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px dashed rgba(245, 158, 11, 0.35); }
+.fp-gate-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 1.5px; color: #fbbf24; }
+.fp-gate-title { font-size: 17px; font-weight: 900; color: #fff; margin: 3px 0 5px; line-height: 1.25; }
+.fp-gate-sub { font-size: 11.5px; line-height: 1.55; color: #cbd5e1; }
+.fp-gate-foot { font-size: 9.5px; color: #64748b; margin-top: 9px; line-height: 1.5; text-align: center; }
+body.fp-gate-on #fp-gate-cta { font-size: 14px; }
+
+/* the scan animation becomes a small overlay so the reading does not jump */
+body.fp-view #scan-overlay {
+  position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  z-index: 90; width: min(330px, calc(100% - 44px));
+  background: rgba(10, 14, 26, 0.98); border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7); padding: 22px 12px;
+}
+
+/* --- 4. what the landing keeps, and what a view hides ------------------- */
+/* the duplicate paid block right under the old form: the same two offers live
+   inside the Full / 2027 lanes, so the menu does not repeat them */
+#paid-top { display: none !important; }
+body.fp-view #fp-home-menu,
+body.fp-view .fp-hero,
+body.fp-view .fp-hero-compare,
+body.fp-view #fp-catbar { display: none !important; }
+
+/* the chart dashboard is one of the menus now, not a wall under the hero */
+body:not(.fp-chart) #dashboard-box { display: none !important; }
+
+</style>
+<!-- FP27:FPMENU_CSS:END -->
 </head>
 
 <body>
   <div class="container">
         <!-- Mystical Sorcery Cat Oracle Hero Header -->
-    <header style="text-align: center; padding: 12px 4px 6px;">
+    <header class="fp-hero" style="text-align: center; padding: 12px 4px 6px;">
       <div class="master-badge" style="background: linear-gradient(90deg, rgba(168,85,247,0.25), rgba(255,215,0,0.25)); border: 1.5px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 800; padding: 6px 18px; border-radius: 30px; letter-spacing: 2px; box-shadow: 0 0 25px rgba(168,85,247,0.35);">
         🔮 THE CAT ORACLE · YOUR CHART, IN PLAIN ENGLISH
       </div>
@@ -5186,9 +5297,104 @@ body.fp-bb-hidden #fp-buy-bar { display: none !important; }
         <span style="color: #cbd5e1; font-size: 12px; font-weight: 600;">Rooted in Classical Ziping Texts · True Solar Engine</span>
       </div>
     </header>
+<!-- FP27:FPMENU_MARKUP:START -->
+<!-- ==========================================================================
+     MENU FIRST  ·  the landing is a list of readings; the birth details are
+     asked for inside the reading the visitor picked, and the answer opens in
+     that same screen.  Generated from saju_work/src — edit there and re-run
+     build_menu.py.
+     ========================================================================== -->
+<section id="fp-home-menu" aria-label="Choose a reading">
+  <div class="fp-hm-kicker">START HERE · PICK A READING</div>
+  <h2 class="fp-hm-title">What do you want to know?</h2>
+  <p class="fp-hm-sub">Tap a reading. It asks for your birth details inside, then writes the answer from your own four pillars.</p>
+
+  <div class="fp-hm-grid">
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('wealth')">
+      <span class="fp-hm-emoji">💰</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Wealth DNA</span>
+      <span class="fp-hm-line">Your money structure and the three leaks</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('love')">
+      <span class="fp-hm-emoji">❤️</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Love Red Flags</span>
+      <span class="fp-hm-line">Red flags, green flags and who you pick</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('exposed')">
+      <span class="fp-hm-emoji">🐈</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Your Saju Exposes You</span>
+      <span class="fp-hm-line">The habit you hide in public</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('pastlife')">
+      <span class="fp-hm-emoji">🏛️</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Past Life Oracle</span>
+      <span class="fp-hm-line">The soul lesson your chart repeats</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('compat')">
+      <span class="fp-hm-emoji">💞</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Soul Resonance</span>
+      <span class="fp-hm-line">You and your person, side by side</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('celeb')">
+      <span class="fp-hm-emoji">🌟</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Celebrity BaZi Match</span>
+      <span class="fp-hm-line">Your day pillar against sixteen stars</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('chart')">
+      <span class="fp-hm-emoji">🪐</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Your Four Pillars</span>
+      <span class="fp-hm-line">Chart, element weights and day master</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('freeidx')">
+      <span class="fp-hm-emoji">🗂️</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">All Free Readings</span>
+      <span class="fp-hm-line">Everything free on one list</span>
+    </button>
+
+    <button type="button" class="fp-hm-card gold" onclick="fpMenuOpen('full')">
+      <span class="fp-hm-emoji">📖</span>
+      <span class="fp-hm-tag">$9.99</span>
+      <span class="fp-hm-name">6-Chapter Full Reading</span>
+      <span class="fp-hm-line">10 pages written from your chart</span>
+    </button>
+
+    <button type="button" class="fp-hm-card green" onclick="fpMenuOpen('y2027')">
+      <span class="fp-hm-emoji">📅</span>
+      <span class="fp-hm-tag">$2.99</span>
+      <span class="fp-hm-name">2027 Forecast</span>
+      <span class="fp-hm-line">Your theme, best month and month to watch</span>
+    </button>
+
+    <button type="button" class="fp-hm-card wide" onclick="fpMenuOpen('method')">
+      <span class="fp-hm-emoji">📜</span>
+      <span class="fp-hm-name">How We Calculate</span>
+      <span class="fp-hm-tag">INFO</span>
+      <span class="fp-hm-line">Classical method · true solar time · nothing leaves your device</span>
+    </button>
+  </div>
+
+  <p class="fp-hm-note">Your birth details are worked out in this browser only and remembered on this device, so the next reading opens straight away.</p>
+</section>
+
+<!-- FP27:FPMENU_MARKUP:END -->
 
     <!-- Free vs Full comparison -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0 2px;">
+    <div class="fp-hero-compare" style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0 2px;">
       <div style="background: #0f1424; border: 1px solid #334155; border-radius: 12px; padding: 11px 10px;">
         <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: #94a3b8;">FREE · NO SIGN-UP</div>
         <div style="font-size: 12.5px; font-weight: 900; color: #fff; margin: 3px 0 6px; line-height: 1.3;">Four Pillars Chart + Summary</div>
@@ -53883,7 +54089,7 @@ function fpuxInitSavedChart() {
   }
 
   function mark(id) {
-    try { history.replaceState({ fpModal: id }, ""); } catch (e) {}
+    try { var _s = {}; var _o = history.state || {}; for (var _k in _o) { if (Object.prototype.hasOwnProperty.call(_o, _k)) _s[_k] = _o[_k]; } _s.fpModal = id; history.replaceState(_s, ""); } catch (e) {}
   }
 
   function openModal(id) {
@@ -57415,6 +57621,373 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   setInterval(tick, 900);
 })();
 </script>
+<!-- FP27:FPMENU_JS:START -->
+<script id="fp-menu-js">
+/* ==========================================================================
+   MENU FIRST  ·  pick a reading, type the birth details inside it, and the
+   answer opens in that same screen.
+   --------------------------------------------------------------------------
+   What this fixes:
+   1. The big birth form used to sit at the top of the landing and the whole
+      site was one long page. The form now lives in the reading the visitor
+      opened and appears there as "STEP 1".
+   2. Opening a reading used to add no history entry, so the phone's back
+      button closed the in-app browser instead of returning to the site. Every
+      reading now holds exactly one entry, and back pops it to the menu.
+   Only layout and navigation live here: the calculation engine, prices and
+   Gumroad links are the site's own and are called, never re-implemented.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var MENUS = {
+    wealth:   { kind: "tool",  tool: "wealth",   card: "free-tool-wealth199",   name: "Wealth DNA Archetype" },
+    love:     { kind: "tool",  tool: "love",     card: "free-tool-love199",     name: "Love Red Flag & Green Flag" },
+    exposed:  { kind: "tool",  tool: "exposed",  card: "free-tool-exposed",     name: "Your Saju Exposes You" },
+    pastlife: { kind: "tool",  tool: "pastlife", card: "free-tool-pastlife",    name: "Past Life Oracle" },
+    compat:   { kind: "tool",  tool: "compat",   card: "free-tool-compat",      name: "Soul Resonance & Chemistry" },
+    celeb:    { kind: "tool",  tool: "celeb",    card: "free-tool-celeb",       name: "Celebrity BaZi Match" },
+    chart:    { kind: "chart",                   card: "dashboard-box",         name: "Your Four Pillars" },
+    freeidx:  { kind: "index",                   card: "unified-tools-section", name: "All Free Readings" },
+    method:   { kind: "method",                  card: "fp-method-card",        name: "How We Calculate" },
+    full:     { kind: "lane",  lane: "full",     card: "fp-conv-col-lifetime",  name: "The 6-Chapter Full Reading" },
+    y2027:    { kind: "lane",  lane: "y2027",    card: "fp-conv-col-2027",      name: "2027 Forecast" }
+  };
+
+  /* the site's own ?tool= names → a menu */
+  var TOOL_KEY = {
+    wealth: "wealth", love: "love", exposed: "exposed", pastlife: "pastlife",
+    compat: "compat", celeb: "celeb", chart: "chart"
+  };
+
+  var current = null;      // the menu on screen, null on the home screen
+  var ours = false;        // one of our history entries is the current one
+  var gateHost = null;     // the card the birth form is sitting in
+  var revealTimer = 0;
+  var internal = false;    // true while this module drives the site's own switch
+
+  var rawFreeOpen = window.fpFreeOpen;
+  var rawCatGo = window.fpCatGo;
+
+  function el(id) { return document.getElementById(id); }
+  function body() { return document.body; }
+
+  function chartReady() {
+    try { return !!window.ACTIVE_CHART_RESULT; } catch (e) { return false; }
+  }
+
+  function fieldValue(id) {
+    var f = el(id);
+    return f ? String(f.value || "") : "";
+  }
+
+  /* ---- what a view hides ------------------------------------------------- */
+  function hideOthers(target, keepInside) {
+    if (!target) return;
+    var all = document.querySelectorAll("[data-fp-cats]");
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e === target || e.contains(target)) continue;
+      if (keepInside && target.contains(e)) continue;
+      e.classList.add("fp-hide");
+    }
+  }
+
+  function clearHide() {
+    var all = document.querySelectorAll(".fp-hide");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("fp-hide");
+  }
+
+  function scrollToY(y) {
+    y = Math.max(0, y);
+    try { window.scrollTo({ top: y, behavior: "smooth" }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+
+  function scrollToView(node) {
+    if (!node) return;
+    var top = node.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 54;
+    scrollToY(top);
+  }
+
+  function scrollToMenu() {
+    var m = el("fp-home-menu");
+    if (m) scrollToView(m); else scrollToY(0);
+  }
+
+  /* ---- the birth-details step ------------------------------------------- */
+  function mountGate(host, menu) {
+    var gate = el("input-box");
+    if (!gate || !host) return;
+    if (host.firstChild !== gate) host.insertBefore(gate, host.firstChild);
+    gateHost = host;
+    var t = el("fp-gate-title");
+    if (t && menu) t.textContent = menu.name;
+    var cta = el("fp-gate-cta");
+    if (cta) cta.textContent = "Show my reading \u2728";
+    var edit = el("fp-vb-edit");
+    if (edit) edit.hidden = true;
+    body().classList.add("fp-gate-on");
+  }
+
+  function unmountGate() {
+    var gate = el("input-box");
+    var park = el("fp-gate-park");
+    if (gate && park && gate.parentNode !== park) park.appendChild(gate);
+    gateHost = null;
+    body().classList.remove("fp-gate-on");
+    var edit = el("fp-vb-edit");
+    if (edit) edit.hidden = false;
+  }
+
+  /* the reading is drawn: put the form away and stay on the reading */
+  function afterReveal() {
+    if (!body().classList.contains("fp-gate-on")) return;
+    var menu = current ? MENUS[current] : null;
+    unmountGate();
+    var target = menu ? el(menu.card) : null;
+    if (target) scrollToView(target);
+  }
+
+  function watchReveal() {
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(afterReveal, 1900);
+  }
+
+  /* ---- the view itself --------------------------------------------------- */
+  function pushView(key) {
+    try {
+      if (ours) {
+        var s = {};
+        var old = history.state || {};
+        for (var k in old) { if (Object.prototype.hasOwnProperty.call(old, k)) s[k] = old[k]; }
+        s.fpView = key;
+        history.replaceState(s, "");
+      } else {
+        history.pushState({ fpView: key }, "");
+        ours = true;
+      }
+    } catch (e) { ours = false; }
+  }
+
+  window.fpMenuOpen = function (key) {
+    var m = MENUS[key];
+    if (!m) return false;
+    var target = el(m.card);
+    if (!target) return false;
+    if (current === key && body().classList.contains("fp-view")) {
+      scrollToView(target);
+      return true;
+    }
+
+    clearHide();
+    unmountGate();
+    body().classList.add("fp-view");
+    body().classList.remove("fp-chart");
+
+    if (m.kind === "lane") {
+      internal = true;
+      try { if (typeof rawCatGo === "function") rawCatGo(m.lane, false); } finally { internal = false; }
+    } else if (m.kind === "tool") {
+      internal = true;
+      try {
+        if (typeof rawCatGo === "function") rawCatGo("all", false);
+        if (typeof rawFreeOpen === "function") rawFreeOpen(m.tool, false, true);
+      } finally { internal = false; }
+      hideOthers(target);
+    } else if (m.kind === "index") {
+      internal = true;
+      try { if (typeof rawCatGo === "function") rawCatGo("all", false); } finally { internal = false; }
+      body().classList.remove("fp-freeone");
+      body().classList.add("fp-freeclosed");
+      hideOthers(target, true);
+    } else if (m.kind === "chart") {
+      internal = true;
+      try { if (typeof rawCatGo === "function") rawCatGo("all", false); } finally { internal = false; }
+      body().classList.add("fp-chart");
+      target.style.display = "block";
+      hideOthers(target);
+    } else if (m.kind === "method") {
+      internal = true;
+      try { if (typeof rawCatGo === "function") rawCatGo("all", false); } finally { internal = false; }
+      body().classList.add("fp-freeclosed");
+      hideOthers(target);
+    }
+
+    current = key;
+    pushView(key);
+    var nm = el("fp-vb-name");
+    if (nm) nm.textContent = m.name;
+
+    /* the form is asked for only when there is no chart yet */
+    if (m.kind !== "index" && !chartReady()) mountGate(kindHost(m), m);
+    else unmountGate();
+
+    scrollToView(m.kind === "lane" && m.lane === "y2027" ? target : target);
+    return true;
+  };
+
+  function kindHost(m) {
+    var t = el(m.card);
+    if (!t) return null;
+    if (m.kind === "lane") return t;
+    if (m.kind === "chart") return t;
+    return t;
+  }
+
+  function closeView() {
+    clearHide();
+    unmountGate();
+    body().classList.remove("fp-view", "fp-chart");
+    current = null;
+    ours = false;
+    internal = true;
+    try {
+      if (typeof rawCatGo === "function") rawCatGo("all", false);
+      if (typeof window.fpFreeIndex === "function") window.fpFreeIndex();
+    } finally { internal = false; }
+    scrollToMenu();
+  }
+
+  window.fpHome = function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!current) { scrollToMenu(); return; }
+    if (ours) {
+      try { history.back(); } catch (e) { closeView(); return; }
+      setTimeout(function () { if (current) closeView(); }, 320);
+    } else {
+      closeView();
+    }
+  };
+
+  window.fpEditBirth = function () {
+    if (!current) return;
+    var m = MENUS[current];
+    if (!m) return;
+    mountGate(kindHost(m), m);
+    var gate = el("input-box");
+    if (gate) scrollToView(gate);
+  };
+
+  /* back button / gesture */
+  window.addEventListener("popstate", function (ev) {
+    var s = ev && ev.state ? ev.state : (history.state || null);
+    if (s && s.fpView) {
+      ours = true;
+      if (s.fpView !== current && MENUS[s.fpView]) window.fpMenuOpen(s.fpView);
+      return;
+    }
+    ours = false;
+    if (current) closeView();
+  });
+
+  /* ---- the site's own switches now open a menu --------------------------- */
+  function wrapSwitches() {
+    if (typeof window.fpFreeOpen === "function" && !window.fpFreeOpen.__fpMenu) {
+      var fo = window.fpFreeOpen;
+      var wfo = function (tool) {
+        if (internal || this.__fpMenuBusy) return fo.apply(this, arguments);
+        var key = TOOL_KEY[tool];
+        if (key) return window.fpMenuOpen(key);
+        return fo.apply(this, arguments);
+      };
+      wfo.__fpMenu = true;
+      window.fpFreeOpen = wfo;
+    }
+
+    if (typeof window.fpCatGo === "function" && !window.fpCatGo.__fpMenu) {
+      var cg = window.fpCatGo;
+      var wcg = function (cat, scroll) {
+        if (internal) return cg.call(this, cat, scroll);
+        if (cat === "all" || !cat) return window.fpHome();
+        if (cat === "free") return window.fpMenuOpen("freeidx");
+        if (cat === "money") return window.fpMenuOpen("wealth");
+        if (cat === "love") return window.fpMenuOpen("love");
+        if (cat === "full") return window.fpMenuOpen("full");
+        if (cat === "y2027") return window.fpMenuOpen("y2027");
+        return cg.call(this, cat, scroll);
+      };
+      wcg.__fpMenu = true;
+      window.fpCatGo = wcg;
+    }
+
+    window.fpCatChart = function () { window.fpMenuOpen("chart"); };
+    window.fpCatElements = function () {
+      if (window.fpMenuOpen("chart")) setTimeout(function () { scrollToView(document.querySelector(".elements-box")); }, 80);
+    };
+    window.fpCatMethod = function () { window.fpMenuOpen("method"); };
+  }
+
+  /* ---- the reveal button ------------------------------------------------ */
+  function wrapReveal() {
+    if (typeof window.triggerScan !== "function" || window.triggerScan.__fpGate) return;
+    var run = window.triggerScan;
+    var wrapped = function () {
+      var ready = fieldValue("byear") && fieldValue("bmonth") && fieldValue("bday");
+      var out = run.apply(this, arguments);
+      if (ready && body().classList.contains("fp-gate-on")) watchReveal();
+      return out;
+    };
+    wrapped.__fpGate = true;
+    window.triggerScan = wrapped;
+  }
+
+  /* ---- build the bar, park the form, open a deep link -------------------- */
+  function buildBar() {
+    var bar = document.querySelector(".fp-tool-back");
+    if (!bar) return;
+    bar.innerHTML =
+      '<button type="button" id="fp-vb-home" onclick="fpHome()">\u2190 Home</button>' +
+      '<span class="fp-vb-name" id="fp-vb-name">Reading</span>' +
+      '<button type="button" class="fp-vb-edit" id="fp-vb-edit" hidden onclick="fpEditBirth()">Birth details</button>';
+    if (bar.parentNode !== body()) body().appendChild(bar);
+  }
+
+  function parkForm() {
+    var gate = el("input-box");
+    if (!gate) return;
+    if (!el("fp-gate-park")) {
+      var park = document.createElement("div");
+      park.id = "fp-gate-park";
+      gate.parentNode.insertBefore(park, gate);
+      park.appendChild(gate);
+    }
+    if (!el("fp-gate-head")) {
+      var head = document.createElement("div");
+      head.id = "fp-gate-head";
+      head.innerHTML =
+        '<div class="fp-gate-kicker">STEP 1 \u00b7 YOUR BIRTH DETAILS</div>' +
+        '<div class="fp-gate-title" id="fp-gate-title">Your reading</div>' +
+        '<div class="fp-gate-sub">The reading is written from your own four pillars. Type these once \u2014 every other reading opens straight away after this.</div>';
+      gate.insertBefore(head, gate.firstChild);
+    }
+    var cta = gate.querySelector(".btn-reveal");
+    if (cta && !cta.id) cta.id = "fp-gate-cta";
+  }
+
+  function openDeepLink() {
+    var m = (window.location.search.match(/[?&]tool=([a-z0-9-]+)/i) || [])[1];
+    if (!m) return;
+    var key = TOOL_KEY[String(m).toLowerCase()];
+    if (!key) return;
+    setTimeout(function () { window.fpMenuOpen(key); }, 120);
+  }
+
+  function init() {
+    buildBar();
+    parkForm();
+    wrapSwitches();
+    wrapReveal();
+    openDeepLink();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.addEventListener("load", function () { wrapSwitches(); wrapReveal(); });
+})();
+
+</script>
+<!-- FP27:FPMENU_JS:END -->
 </body>
 
 </html>
