@@ -5159,9 +5159,9 @@ body.fp-cat-all .fp-catptr { display: none !important; }
     order: 3; margin: 8px 0 6px !important; display: flex; align-items: center;
     justify-content: flex-start; flex-wrap: wrap; gap: 4px;
   }
-  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-orig { font-size: 9px !important; }
-  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-now { font-size: 20px !important; line-height: 1; }
-  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-save { font-size: 7.5px !important; padding: 2px 5px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-orig { font-size: 10.5px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-now { font-size: 24px !important; line-height: 1; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-save { font-size: 8.5px !important; padding: 2px 5px !important; }
   body.fp-cat-all #fp-conv-col-lifetime .btn-stripe-pay,
   body.fp-cat-all #main-cta-btn {
     order: 4; margin-top: auto;
@@ -5201,7 +5201,7 @@ body.fp-cat-all .fp-catptr { display: none !important; }
   body.fp-cat-all #fp27-open-panel:not([style*="none"]) { display: flex !important; flex-direction: column; margin-top: auto; }
   body.fp-cat-all #fp27-locked-panel .fp27-unlock-head { gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
   body.fp-cat-all #fp27-locked-panel .fp27-lock-tag { font-size: 7.5px; padding: 2px 5px; }
-  body.fp-cat-all #fp27-locked-panel .fp27-price { font-size: 10px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-price { font-size: 12px; }
   body.fp-cat-all #fp27-locked-panel .fp27-unlock-price em { font-size: 7.5px; }
   body.fp-cat-all #fp27-locked-panel .fp27-unlock-title { font-size: 8.5px; line-height: 1.45; margin-bottom: 7px; }
   body.fp-cat-all #fp27-locked-panel .fp27-compare { grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
@@ -5445,16 +5445,16 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
   <p class="fp-hm-sub">Tap a reading. It asks for your birth details inside, then writes the answer from your own four pillars.</p>
 
   <div class="fp-hm-grid">
-    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('wealth')">
+    <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('wealth')">
       <span class="fp-hm-emoji">💰</span>
-      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Wealth DNA</span>
       <span class="fp-hm-line">Your money structure and the three leaks</span>
     </button>
 
-    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('love')">
+    <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('love')">
       <span class="fp-hm-emoji">❤️</span>
-      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Love Red Flags</span>
       <span class="fp-hm-line">Red flags, green flags and who you pick</span>
     </button>
@@ -5473,9 +5473,9 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
       <span class="fp-hm-line">The soul lesson your chart repeats</span>
     </button>
 
-    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('compat')">
+    <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('compat')">
       <span class="fp-hm-emoji">💞</span>
-      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Soul Resonance</span>
       <span class="fp-hm-line">You and your person, side by side</span>
     </button>
@@ -5503,14 +5503,14 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
 
     <button type="button" class="fp-hm-card gold" onclick="fpMenuOpen('full')">
       <span class="fp-hm-emoji">📖</span>
-      <span class="fp-hm-tag">$9.99</span>
+      <span class="fp-hm-tag price"><s>$29</s> $9.99</span>
       <span class="fp-hm-name">6-Chapter Full Reading</span>
       <span class="fp-hm-line">10 pages written from your chart</span>
     </button>
 
     <button type="button" class="fp-hm-card green" onclick="fpMenuOpen('y2027')">
       <span class="fp-hm-emoji">📅</span>
-      <span class="fp-hm-tag">$2.99</span>
+      <span class="fp-hm-tag price"><s>$9.99</s> $2.99</span>
       <span class="fp-hm-name">2027 Forecast</span>
       <span class="fp-hm-line">Your theme, best month and month to watch</span>
     </button>
@@ -5895,8 +5895,9 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
     </div>
     <div class="pt-top">
       <span class="pt-tag">FULL 6-CHAPTER READING</span>
-      <span class="pt-price">$9.99 <em>once</em></span>
+      <span class="pt-price"><s class="fp-strike-reg">$29.00</s> $9.99 <em>once</em></span>
     </div>
+    <div class="fp-pt-lt"><span class="fp-lt-pill">LIMITED-TIME LAUNCH OFFER</span></div>
     <div class="pt-title">Your whole chart, in plain English</div>
     <ul class="pt-list">
       <li>All 6 chapters · 10 pages</li>
@@ -5916,8 +5917,9 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
     </div>
     <div class="pt-top">
       <span class="pt-tag">2027 FULL FORECAST</span>
-      <span class="pt-price">$2.99 <em>once</em></span>
+      <span class="pt-price"><s class="fp-strike-reg">$9.99</s> $2.99 <em>once</em></span>
     </div>
+    <div class="fp-pt-lt"><span class="fp-lt-pill green">LIMITED-TIME PRICE</span></div>
     <div class="pt-title">All twelve months of 2027</div>
     <ul class="pt-list">
       <li>Every month scored on your own chart</li>
@@ -6141,7 +6143,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
              $2.99 for 2027 alone. Stacked on a phone, two columns on a desk. -->
         <div class="fp-conv-compare" id="fp-conv-compare">
         <div class="fp-conv-col best" id="fp-conv-col-lifetime" data-fp-cats="full">
-          <div class="fp-conv-colhead"><b>$9.99 · ALL SIX CHAPTERS</b><span>BEST VALUE</span></div>
+          <div class="fp-conv-colhead"><b><s class="fp-col-strike">$29</s> $9.99 · ALL SIX CHAPTERS</b><span>BEST VALUE</span></div>
 
         <!-- The paid bundle: a cat reading under an astrolabe, then the offer -->
     <div class="bundle-box" style="border: 2px solid #ffd700; background: linear-gradient(150deg, rgba(38,18,66,0.95), rgba(18,8,34,0.98)); border-radius: 22px; box-shadow: 0 18px 50px rgba(168,85,247,0.3);">
@@ -6170,9 +6172,9 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
       </div>
 
       <div class="bundle-pricing" style="margin: 14px 0 10px 0;">
-        <span class="price-orig" style="font-size: 14px; text-decoration: line-through; color: #64748b;">Regular $29.00</span>
-        <span class="price-now" style="font-size: 28px; color: var(--gold); font-weight: 900;">$9.99</span>
-        <span class="price-save" style="background: rgba(212,175,55,0.2); border: 1px solid var(--gold); color: var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 11px;">EARLY BIRD SPECIAL</span>
+        <span class="price-orig" style="font-size: 16px; text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8; font-weight: 800;">$29.00</span>
+        <span class="price-now" style="font-size: 40px; color: var(--gold); font-weight: 900; letter-spacing: -1px;">$9.99</span>
+        <span class="price-save" style="background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fca5a5; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 900;">LIMITED-TIME OFFER</span>
       </div>
 
       <button class="btn-stripe-pay" id="main-cta-btn" onclick="startCheckout()" style="box-shadow: 0 4px 20px rgba(212,175,55,0.4);">
@@ -6206,7 +6208,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
         </div><!-- /fp-conv-col-lifetime -->
 
         <div class="fp-conv-col" id="fp-conv-col-2027" data-fp-cats="y2027">
-          <div class="fp-conv-colhead"><b>$2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
+          <div class="fp-conv-colhead"><b><s class="fp-col-strike">$9.99</s> $2.99 · 2027 ONLY</b><span>ONE YEAR</span></div>
 
     <!-- Free Tool 4: 2027 Year Preview Instant PDF -->
     <div class="card" id="free-tool-preview2027" style="background: linear-gradient(145deg, #18221c, #1f3326); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
@@ -6271,7 +6273,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
 <div id="fp27-locked-panel" class="fp27-unlock">
   <div class="fp27-unlock-head">
     <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
-    <span class="fp27-unlock-price"><span class="fp27-price">US$2.99</span> <em>one-time</em></span>
+    <span class="fp27-unlock-price"><s class="fp-strike-reg">$9.99</s> <span class="fp27-price">US$2.99</span> <em>one-time</em></span>
   </div>
   <div class="fp27-unlock-title">Your 2027 theme and the two month names are free. The forecast is the year: all twelve months, four life areas each, every date scored on your own chart.</div>
   <div class="fp27-compare">
@@ -6373,37 +6375,41 @@ else fpShelfSync();
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('exposed')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/img_03.webp" alt="Cat Oracle" loading="lazy" decoding="async"></span>
-              <span class="fp-rail-badge">FREE · TOOL 1</span>
+              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
             </div>
             <div class="fp-rail-t">Your Saju Exposes You</div>
             <div class="fp-rail-s">The habit you hide in public, named by your own chart.</div>
+            <div class="fp-rail-price"><b>FREE</b><em>for a limited time</em></div>
             <div class="fp-rail-go">Open the reading →</div>
           </button>
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('pastlife')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/img_05.webp" alt="Past Life Oracle" loading="lazy" decoding="async"></span>
-              <span class="fp-rail-badge">FREE · TOOL 2</span>
+              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
             </div>
             <div class="fp-rail-t">Who Were You in a Past Life?</div>
             <div class="fp-rail-s">The soul lesson your chart keeps bringing back.</div>
+            <div class="fp-rail-price"><b>FREE</b><em>for a limited time</em></div>
             <div class="fp-rail-go">Open the reading →</div>
           </button>
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('compat')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/img_07.jpg" alt="Soulmate Cats" loading="lazy" decoding="async"></span>
-              <span class="fp-rail-badge">FREE · COUPLE</span>
+              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
             </div>
             <div class="fp-rail-t">Soul Resonance &amp; Chemistry</div>
             <div class="fp-rail-s">You and your person, side by side — all seven parts open.</div>
+            <div class="fp-rail-price"><s>$2.99</s><b>FREE</b><em>for a limited time</em></div>
             <div class="fp-rail-go">Open the reading →</div>
           </button>
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('celeb')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/icon_celeb_match.webp?v=2" alt="Celebrity match cats" loading="lazy" decoding="async"></span>
-              <span class="fp-rail-badge">FREE · FANDOM</span>
+              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
             </div>
             <div class="fp-rail-t">Celebrity BaZi Match</div>
             <div class="fp-rail-s">Your day pillar against sixteen public birth dates.</div>
+            <div class="fp-rail-price"><b>FREE</b><em>for a limited time</em></div>
             <div class="fp-rail-go">Open the reading →</div>
           </button>
         </div>
@@ -6413,11 +6419,13 @@ else fpShelfSync();
             <span class="fp-mini-ico">❤️</span>
             <b>Love Red Flag</b>
             <span>Six reads on who you pick</span>
+            <span class="fp-mini-price"><s>$2.99</s><b>FREE</b></span>
           </button>
           <button type="button" class="fp-mini" onclick="fpFreeOpen('wealth')">
             <span class="fp-mini-ico">💰</span>
             <b>Wealth DNA</b>
             <span>Your money structure &amp; leaks</span>
+            <span class="fp-mini-price"><s>$2.99</s><b>FREE</b></span>
           </button>
           <button type="button" class="fp-mini" onclick="fpCatChart()">
             <span class="fp-mini-ico">🪐</span>
@@ -57687,7 +57695,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   <div class="fp-bb-in">
     <div class="fp-bb-left">
       <div class="fp-bb-price"><s>$29.00</s><b>$9.99</b></div>
-      <div class="fp-bb-timer" id="fp-bb-timer">Ends tonight · <span id="fp-bb-clock">--:--:--</span></div>
+      <div class="fp-bb-timer" id="fp-bb-timer">Limited-time · Ends tonight · <span id="fp-bb-clock">--:--:--</span></div>
     </div>
     <button type="button" class="fp-bb-cta" id="fp-bb-cta" onclick="fpBuyBarClick()">Unlock Full Reading →</button>
   </div>
@@ -58448,6 +58456,111 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPMENU_JS:END -->
+
+<style id="fp-redline-styles">
+/* ===== PRICE REDLINE (owner request, 2026-12-02) =========================
+   Bigger money figures, the original price written down with a red strike
+   through it, and a limited-time-free line. Covered here: the landing menu
+   tags, the two paid cards above the birth form, the paid shelf and its
+   side-by-side view, the fixed purchase bar, the 2027 unlock panel, the free
+   swipe rail and the two-column free index. No price, Gumroad link or
+   calculation is changed - only how the figures are drawn.
+   ========================================================================= */
+
+/* the strike itself: slate figure, bright red rule through it */
+.fp-strike-reg,
+.fp-col-strike {
+  color: #94a3b8;
+  font-weight: 800;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+}
+.fp-col-strike { margin-right: 3px; }
+
+/* the "limited-time" pill */
+.fp-lt-pill {
+  display: inline-block;
+  font-size: 9.5px; font-weight: 900; letter-spacing: 0.7px; line-height: 1.1;
+  color: #fff;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: 1px solid rgba(248, 113, 113, 0.85);
+  padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.32);
+}
+.fp-lt-pill.green {
+  background: linear-gradient(135deg, #10b981, #047857);
+  border-color: rgba(110, 231, 183, 0.85);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+.fp-pt-lt { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+
+/* --- landing menu tags --------------------------------------------------- */
+.fp-hm-card .fp-hm-tag { font-size: 8.5px; }
+.fp-hm-card .fp-hm-tag s {
+  color: #fca5a5;
+  font-weight: 800;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 1.5px;
+  margin-right: 3px;
+}
+.fp-hm-card .fp-hm-tag.price {
+  font-size: 10px; padding: 3px 7px; letter-spacing: 0.1px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.fp-hm-card.waspaid .fp-hm-name { padding-right: 52px; }
+.fp-hm-card.gold .fp-hm-name,
+.fp-hm-card.green .fp-hm-name { padding-right: 64px; }
+
+/* --- the two paid cards above the birth form ---------------------------- */
+.pt-price { font-size: 34px; line-height: 1.05; }
+.pt-price .fp-strike-reg { font-size: 15px; margin-right: 5px; letter-spacing: 0; }
+.pt-price em { font-size: 10px; }
+@media (max-width: 380px) { .pt-price { font-size: 30px; } }
+
+/* --- the paid shelf ------------------------------------------------------ */
+.bundle-pricing { flex-wrap: wrap; row-gap: 6px; }
+
+/* --- the fixed purchase bar --------------------------------------------- */
+#fp-buy-bar .fp-bb-price { gap: 6px; }
+#fp-buy-bar .fp-bb-price s {
+  font-size: 13px; font-weight: 800; color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+}
+#fp-buy-bar .fp-bb-price b {
+  font-size: 27px; font-weight: 900; color: #fbbf24; letter-spacing: -0.6px;
+}
+
+/* --- the 2027 unlock panel ---------------------------------------------- */
+.fp27-unlock-price { font-size: 18px; }
+.fp27-unlock-price .fp-strike-reg { font-size: 12.5px; margin-right: 4px; }
+
+/* --- free swipe rail ----------------------------------------------------- */
+.fp-rail-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 1px; }
+.fp-rail-price s {
+  font-size: 12.5px; font-weight: 800; color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+}
+.fp-rail-price b { font-size: 19px; font-weight: 900; color: #4ade80; letter-spacing: -0.3px; }
+.fp-rail-price em { font-style: normal; font-size: 9.5px; font-weight: 800; color: #fca5a5; letter-spacing: 0.2px; }
+
+/* --- two-column free index ---------------------------------------------- */
+/* the index card styles its own spans (display:block, 10px slate), so this
+   row is written with the card's class in front to win over them */
+.fp-mini .fp-mini-price { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }
+.fp-mini .fp-mini-price s {
+  font-size: 10.5px; font-weight: 800; color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 1.5px;
+}
+.fp-mini .fp-mini-price b { font-size: 13px; font-weight: 900; color: #4ade80; display: inline; }
+</style>
 </body>
 
 </html>
