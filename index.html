@@ -58496,17 +58496,19 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 .fp-pt-lt { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
 
 /* --- landing menu tags --------------------------------------------------- */
-.fp-hm-card .fp-hm-tag { font-size: 8.5px; }
+.fp-hm-card .fp-hm-tag { font-size: 9px; }
+/* the figure keeps a light slate tone and the RED is the rule through it:
+   at 9px, red text under a red line turned into one blur */
 .fp-hm-card .fp-hm-tag s {
-  color: #fca5a5;
+  color: #e2e8f0;
   font-weight: 800;
   text-decoration: line-through;
   text-decoration-color: #ef4444;
-  text-decoration-thickness: 1.5px;
-  margin-right: 3px;
+  text-decoration-thickness: 2px;
+  margin-right: 4px;
 }
 .fp-hm-card .fp-hm-tag.price {
-  font-size: 10px; padding: 3px 7px; letter-spacing: 0.1px;
+  font-size: 10.5px; padding: 3px 8px; letter-spacing: 0.1px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 .fp-hm-card.waspaid .fp-hm-name { padding-right: 52px; }
