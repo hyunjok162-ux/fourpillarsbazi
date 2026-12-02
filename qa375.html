@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA - 375x812</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101014; }
+  #stage { width: 375px; height: 812px; overflow: hidden; border: 2px solid #2a2a33; margin: 8px; }
+  #stage iframe { width: 375px; height: 812px; border: 0; display: block; }
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="fp" src="./index.html"></iframe></div>
+<script>
+  /* the harness forwards its own query string, so a cache-busted check is
+     just qa375.html?v=7 */
+  (function () {
+    var q = window.location.search;
+    if (q) document.getElementById('fp').src = './index.html' + q;
+  })();
+</script>
+</body>
+</html>
