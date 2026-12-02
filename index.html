@@ -5238,6 +5238,11 @@ body.fp-gate-on #input-box {
 .fp-gate-sub { font-size: 11.5px; line-height: 1.55; color: #cbd5e1; }
 .fp-gate-foot { font-size: 9.5px; color: #64748b; margin-top: 9px; line-height: 1.5; text-align: center; }
 body.fp-gate-on #fp-gate-cta { font-size: 14px; }
+/* the card holds the form and nothing else until the visitor presses it: an
+   answer drawn for a previous visit must never stand in for this one */
+.fp-gate-host > *:not(#input-box):not(.fpv-tool-head):not(.fpv-launch-strip):not(.fp-conv-colhead) {
+  display: none !important;
+}
 /* while the form is the step, the fixed purchase bar must not sit on top of
    the last fields (it covered the gender row on a 375×812 phone) */
 body.fp-gate-on #fp-buy-bar { display: none !important; }
@@ -5399,7 +5404,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
     </button>
   </div>
 
-  <p class="fp-hm-note">Your birth details are worked out in this browser only and remembered on this device, so the next reading opens straight away.</p>
+  <p class="fp-hm-note">Your birth details are worked out in this browser only and remembered on this device, so you type them once — every reading still waits for you to tap its button.</p>
 </section>
 
 <!-- FP27:FPMENU_MARKUP:END -->
@@ -53809,8 +53814,12 @@ if (document.readyState === "loading") {
    SAVED CHART  ·  the birth details a visitor typed, kept on their own device
    The form is the front door of the site, and a phone reload (or coming back
    from Gumroad) used to hand the visitor a blank form and no chart. This
-   remembers what they typed in one localStorage entry and replays it: the
-   form is filled and the chart is already up when the page returns.
+   remembers what they typed in one localStorage entry and fills the form with
+   it again.
+   The saved copy fills the fields only. It never draws a reading by itself:
+   every reading has to be asked for with the button, or a visitor who came
+   back would meet a result they did not request this visit (the menu cards on
+   the landing showed the old answers the same way).
 
    Nothing is sent anywhere. Only Reveal My Saju ✨ writes (the sample button
    is excluded), and the visitor can wipe it from the small bar above the form.
@@ -53950,7 +53959,9 @@ function fpuxApplyBirth(rec) {
   return true;
 }
 
-/* ---- bring the chart up without the scanning animation ------------------ */
+/* ---- bring the chart up without the scanning animation ------------------
+   Kept for the flows that ask for it by hand (a restored purchase, a sample);
+   page load no longer calls it, so no reading appears on its own.           */
 function fpuxRevealChart() {
   var y = fpuxFieldValue("byear"), m = fpuxFieldValue("bmonth"), d = fpuxFieldValue("bday");
   if (!y || !m || !d) return false;
@@ -54017,12 +54028,13 @@ function fpuxClearSaved() {
 
 /* ---- start-up ----------------------------------------------------------- */
 function fpuxInitSavedChart() {
-  fpuxSyncSavedBar(false);
   var rec = fpuxReadBirth();
+  fpuxSyncSavedBar(false);
   if (!rec) return;
+  /* the fields come back; the chart does not — the visitor presses the button
+     in whichever reading they opened before anything is drawn */
   if (!fpuxApplyBirth(rec)) return;
-  FPUX_RESTORED = fpuxRevealChart();
-  if (FPUX_RESTORED) fpuxSyncSavedBar(true);
+  fpuxSyncSavedBar(false);
 }
 
 /* ---- hooks: save on Reveal My Saju ✨ (not on the sample) ---------------- */
@@ -57645,6 +57657,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
    2. Opening a reading used to add no history entry, so the phone's back
       button closed the in-app browser instead of returning to the site. Every
       reading now holds exactly one entry, and back pops it to the menu.
+   3. Every reading always asks first. A visitor who has typed their birth
+      details before (the form is filled from the saved copy) still has to
+      press the button before any answer is drawn: opening a reading puts the
+      previous answer away instead of showing it (see .fp-gate-host).
    Only layout and navigation live here: the calculation engine, prices and
    Gumroad links are the site's own and are called, never re-implemented.
    ========================================================================== */
@@ -57682,10 +57698,6 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   function el(id) { return document.getElementById(id); }
   function body() { return document.body; }
-
-  function chartReady() {
-    try { return !!window.ACTIVE_CHART_RESULT; } catch (e) { return false; }
-  }
 
   function fieldValue(id) {
     var f = el(id);
@@ -57727,10 +57739,32 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   /* ---- the birth-details step ------------------------------------------- */
+  /* the card's own heading stays above the form, so the visitor can still see
+     which reading they opened; everything below the form is the answer */
+  function gateAnchor(host) {
+    var anchor = null;
+    for (var i = 0; i < host.children.length; i++) {
+      var c = host.children[i];
+      if (!c || !c.classList) continue;
+      if (c.classList.contains("fpv-tool-head") || c.classList.contains("fpv-launch-strip") || c.classList.contains("fp-conv-colhead")) anchor = c;
+    }
+    return anchor;
+  }
+
   function mountGate(host, menu) {
     var gate = el("input-box");
     if (!gate || !host) return;
-    if (host.firstChild !== gate) host.insertBefore(gate, host.firstChild);
+    /* the card holds nothing but the form until the button is pressed, so a
+       reading this visitor opened earlier can never be mistaken for an answer
+       that came without their birth details */
+    if (gateHost && gateHost !== host) gateHost.classList.remove("fp-gate-host");
+    var anchor = gateAnchor(host);
+    if (anchor) {
+      if (gate.previousSibling !== anchor) host.insertBefore(gate, anchor.nextSibling);
+    } else if (host.firstChild !== gate) {
+      host.insertBefore(gate, host.firstChild);
+    }
+    host.classList.add("fp-gate-host");
     gateHost = host;
     var t = el("fp-gate-title");
     if (t && menu) t.textContent = menu.name;
@@ -57745,6 +57779,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var gate = el("input-box");
     var park = el("fp-gate-park");
     if (gate && park && gate.parentNode !== park) park.appendChild(gate);
+    if (gateHost) gateHost.classList.remove("fp-gate-host");
     gateHost = null;
     body().classList.remove("fp-gate-on");
     var edit = el("fp-vb-edit");
@@ -57830,9 +57865,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var nm = el("fp-vb-name");
     if (nm) nm.textContent = m.name;
 
-    /* the form is asked for only when there is no chart yet */
-    if (m.kind !== "index" && !chartReady()) mountGate(kindHost(m), m);
-    else unmountGate();
+    /* every reading asks for the birth details first; the two info pages
+       (the free-reading index and the method note) have no answer to draw */
+    if (m.kind === "index" || m.kind === "method") unmountGate();
+    else mountGate(kindHost(m), m);
 
     scrollToView(m.kind === "lane" && m.lane === "y2027" ? target : target);
     return true;
@@ -57969,7 +58005,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       head.innerHTML =
         '<div class="fp-gate-kicker">STEP 1 \u00b7 YOUR BIRTH DETAILS</div>' +
         '<div class="fp-gate-title" id="fp-gate-title">Your reading</div>' +
-        '<div class="fp-gate-sub">The reading is written from your own four pillars. Type these once \u2014 every other reading opens straight away after this.</div>';
+        '<div class="fp-gate-sub">The reading is written from your own four pillars. Enter them here, then tap the button \u2014 nothing is drawn until you do. They stay on this device, so the next reading starts from the same details.</div>';
       gate.insertBefore(head, gate.firstChild);
     }
     var cta = gate.querySelector(".btn-reveal");
