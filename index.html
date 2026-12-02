@@ -47437,6 +47437,238 @@ function fillDemoData() {
       } catch (err) {}
     });
 
+    /* ---- a completed sale inside the Gumroad overlay ----------------------
+       The overlay iframe announces a finished purchase to the page that opened
+       it, in this shape:
+
+         window.parent.postMessage(JSON.stringify({
+           post_message_name: "sale",
+           product_id, product_permalink, short_product_id, license_key, ...
+         }), "*");
+
+       The message is never trusted on its own. The origin must be Gumroad's and
+       the license key is checked with the store's /v2/licenses/verify endpoint
+       before one byte of access is stored — the same check a pasted key goes
+       through. A message that carries no key changes nothing: the receipt path
+       (the Content-page button that lands here with ?license_key=…, or the key
+       on the receipt page inside the overlay) still unlocks the reading. */
+    var FP_SALE_ORIGIN = /^https:\/\/([a-z0-9-]+\.)?gumroad\.com$/i;
+    var FP_SALE_SEEN = {};
+
+    function fpSalePayload(data) {
+      var d = data;
+      if (typeof d === 'string') {
+        try { d = JSON.parse(d); } catch (e) { return null; }
+      }
+      if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+      var marker = String(d.post_message_name || d.type || '').toLowerCase();
+      if (marker !== 'sale' && marker !== 'gumroad:sale') return null;
+      return d;
+    }
+
+    function fpSaleStr() {
+      for (var i = 0; i < arguments.length; i++) {
+        var v = arguments[i];
+        if (typeof v === 'string' && v.trim()) return v.trim();
+      }
+      return '';
+    }
+
+    function fpSaleObject(v) {
+      return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+    }
+
+    function fpSaleDetails(d) {
+      var nested = fpSaleObject(d.sale);
+      var purchase = fpSaleObject(d.purchase);
+      if (!Object.keys(purchase).length) purchase = fpSaleObject(nested.purchase);
+      var urlParams = fpSaleObject(d.url_params || d.urlParams || nested.url_params);
+      var license = fpSaleObject(d.license);
+      var key = fpSaleStr(d.license_key, nested.license_key, purchase.license_key, license.key, license.license_key);
+      var rawHints = [
+        d.product_permalink, nested.product_permalink, d.permalink,
+        d.product_id, d.short_product_id, nested.product_id, nested.short_product_id,
+        d.product_name, nested.product_name,
+        urlParams.fp_product
+      ];
+      var hints = [];
+      for (var i = 0; i < rawHints.length; i++) {
+        var h = rawHints[i];
+        if (typeof h === 'string' && h.trim()) hints.push(h.trim().toLowerCase());
+      }
+      return { key: fpNormKey(key), hints: hints };
+    }
+
+    /* Which product the sale belongs to. The 2027 forecast is decided first
+       because its name and permalink both carry "2027"; the lifetime reading's
+       product id and permalink are the fallback. */
+    function fpSaleProduct(details) {
+      var hay = ' ' + details.hints.join(' ') + ' ';
+      if (hay.indexOf('2027') >= 0 || hay.indexOf('forecast') >= 0) return 'y2027';
+      if (hay.indexOf('four-pillars') >= 0 || hay.indexOf('fourpillars') >= 0 ||
+          hay.indexOf('10-page') >= 0 || hay.indexOf('6-chapter') >= 0 ||
+          hay.indexOf('bazi-reading') >= 0) return 'full';
+      return '';
+    }
+
+    function fpSaleVerified(res) {
+      var d = (res && res.data) || {};
+      var p = d.purchase || {};
+      return d.success === true && !(p.refunded === true || p.chargebacked === true || p.disputed === true);
+    }
+
+    function fpSaleVerify(which, key) {
+      var tryFull = function () {
+        return verifyLicenseKey(key).then(function (res) {
+          return fpSaleVerified(res) ? { ok: true, which: 'full' } : null;
+        });
+      };
+      var try2027 = function () {
+        if (typeof fp27VerifyLicense !== 'function') return Promise.resolve(null);
+        return fp27VerifyLicense(key).then(function (res) {
+          return fpSaleVerified(res) ? { ok: true, which: 'y2027' } : null;
+        });
+      };
+      if (which === 'full') return tryFull().then(function (r) { return r || { ok: false }; });
+      if (which === 'y2027') return try2027().then(function (r) { return r || { ok: false }; });
+      /* no product in the message: whichever product accepts the key wins */
+      return tryFull().then(function (r) { return r || try2027(); }).then(function (r) { return r || { ok: false }; });
+    }
+
+    /* gumroad.js mounts its overlay inside a shadow root on a bare div, and a
+       shadow root is invisible to document.querySelectorAll — so the frames are
+       collected by walking every root. Hiding the host is what the X button
+       does, and it also gives the page its scroll back (the widget locks body
+       overflow while it is open). */
+    function fpGumroadFrames() {
+      var out = [];
+      var scan = function (root) {
+        if (!root || !root.querySelectorAll) return;
+        var frames = root.querySelectorAll('iframe');
+        for (var i = 0; i < frames.length; i++) {
+          var src = String(frames[i].getAttribute('src') || frames[i].src || '');
+          if (src.indexOf('gumroad.com') >= 0) out.push(frames[i]);
+        }
+        var all = root.querySelectorAll('*');
+        for (var j = 0; j < all.length; j++) {
+          if (all[j].shadowRoot) scan(all[j].shadowRoot);
+        }
+      };
+      try { scan(document); } catch (e) {}
+      return out;
+    }
+
+    function fpCloseGumroadOverlay() {
+      try {
+        var frames = fpGumroadFrames();
+        for (var i = 0; i < frames.length; i++) {
+          var f = frames[i];
+          var root = null;
+          try { root = f.getRootNode ? f.getRootNode() : null; } catch (e) { root = null; }
+          if (root && root.host) {
+            var panel = null;
+            try { panel = root.querySelector('div.overflow-scroll'); } catch (e) { panel = null; }
+            if (panel) { try { panel.style.display = 'none'; } catch (e) {} }
+            try { root.host.style.display = 'none'; } catch (e) {}
+            continue;
+          }
+          /* the older widget appended the overlay straight into <body> */
+          var box = f.parentNode;
+          while (box && box !== document.body) {
+            var tag = String(box.className || '') + ' ' + String(box.id || '');
+            if (tag.indexOf('gumroad-overlay') >= 0 || tag.indexOf('gumroad_overlay') >= 0) break;
+            box = box.parentNode;
+          }
+          if (box && box !== document.body) { try { box.style.display = 'none'; } catch (e) {} }
+          else { try { f.style.display = 'none'; } catch (e) {} }
+        }
+      } catch (e) {}
+      try { document.body.style.overflow = ''; } catch (e) {}
+    }
+
+    /* Paid, but no chart on this device yet. The reading can only be written
+       from a birth date, and the form lives inside whichever reading is
+       opened (the parked #input-box is hidden until one is picked), so the
+       way in is the reading menu: say the purchase landed and send them there. */
+    function fpGuideToBirthForm() {
+      if (typeof showToast === 'function') {
+        showToast('Purchase verified — add your birth date below.');
+      }
+      var host = document.getElementById('fp-home-menu');
+      if (host && !document.getElementById('fp-sale-banner')) {
+        var bar = document.createElement('div');
+        bar.id = 'fp-sale-banner';
+        bar.setAttribute('role', 'status');
+        bar.style.cssText = 'margin: 10px 0 4px; padding: 11px 13px; border-radius: 10px; border: 1px solid #ffd700; background: rgba(255,215,0,0.10); color: #ffe98a; font-size: 12px; font-weight: 700; line-height: 1.55;';
+        bar.textContent = 'Payment verified — your full reading is unlocked on this device. Pick a reading and enter your birth date; it opens from your own chart.';
+        host.insertBefore(bar, host.firstChild);
+      }
+      var target = host || document.getElementById('bmonth');
+      if (!target) return;
+      try {
+        var y = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 16;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      } catch (e) {
+        try { target.scrollIntoView(); } catch (e2) {}
+      }
+    }
+
+    function fpSaleUnlocked(which, key) {
+      var is2027 = which === 'y2027';
+      try {
+        if (is2027) { if (typeof window.grant2027Access === 'function') window.grant2027Access(key); }
+        else if (typeof window.grantPaidAccess === 'function') window.grantPaidAccess(key);
+      } catch (e) {}
+      fpCloseGumroadOverlay();
+      setTimeout(function () {
+        if (is2027) {
+          try { if (typeof window.open2027Report === 'function') window.open2027Report(); } catch (e) {}
+          if (typeof showToast === 'function') showToast('Purchase verified — your 2027 forecast is open.');
+          return;
+        }
+        if (window.ACTIVE_CHART_RESULT) {
+          try { if (typeof window.openFullDossier === 'function') window.openFullDossier(); } catch (e) {}
+          if (typeof showToast === 'function') showToast('Purchase verified — your full reading is open.');
+        } else {
+          fpGuideToBirthForm();
+        }
+      }, 420);
+    }
+
+    function fpOnGumroadMessage(ev) {
+      try {
+        if (!ev || !FP_SALE_ORIGIN.test(String(ev.origin || ''))) return;
+        var data = fpSalePayload(ev.data);
+        if (!data) return;
+        var details = fpSaleDetails(data);
+        if (!details.key || details.key.length < 8) return;
+        var which = fpSaleProduct(details) || String(window.FP_LAST_CHECKOUT || '');
+        if (which === '2027') which = 'y2027';
+        if (which !== 'full' && which !== 'y2027') which = '';
+        var stamp = (which || 'any') + '|' + details.key;
+        if (FP_SALE_SEEN[stamp]) return;
+        FP_SALE_SEEN[stamp] = true;
+        fpSaleVerify(which, details.key).then(function (r) {
+          if (!r || !r.ok) { delete FP_SALE_SEEN[stamp]; return; }
+          fpSaleUnlocked(r.which, details.key);
+        })['catch'](function () { delete FP_SALE_SEEN[stamp]; });
+      } catch (e) {}
+    }
+    window.addEventListener('message', fpOnGumroadMessage, false);
+
+    /* Remember which product the buyer opened the checkout for: it is the only
+       hint when a sale message arrives without a product field. */
+    (function () {
+      var orig = window.fpGumroadOverlay;
+      if (typeof orig !== 'function' || orig.__fpSaleHint) return;
+      var wrapped = function (which, fallbackUrl) {
+        try { window.FP_LAST_CHECKOUT = String(which || ''); } catch (e) {}
+        return orig.call(this, which, fallbackUrl);
+      };
+      wrapped.__fpSaleHint = true;
+      window.fpGumroadOverlay = wrapped;
+    })();
+
     /* ---- Gumroad license check ---- */
     let FP_LICENSE_BUSY = false;
 
