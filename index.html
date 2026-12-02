@@ -5245,7 +5245,7 @@ body.fp-gate-on #input-box { padding-bottom: 22px; }
 
 /* --- hero: keep the picture, give the menu the first screen -------------- */
 @media (max-width: 560px) {
-  .fp-hero img[src*="img_01"] { height: 150px; object-fit: cover; object-position: center 22%; }
+  .fp-hero img[src*="img_01"] { height: 150px !important; object-fit: cover; object-position: center 22%; }
   .fp-hero h1 { font-size: 25px !important; }
   .fp-hero > div[style*="max-width: 250px"] { margin: 8px auto 8px !important; }
 }
@@ -57985,6 +57985,20 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function init() {
+    /* the category tabs and the two paid offers were built inside the chart
+       dashboard. The dashboard is one of the menus now, so they move out and
+       stay on the page — a hidden dashboard must not take the shop with it. */
+    (function liftOutOfDashboard() {
+      var dash = el("dashboard-box");
+      if (!dash) return;
+      var anchor = dash;
+      ["fp-catbar", "paid-shelf"].forEach(function (id) {
+        var node = el(id);
+        if (!node || node.parentNode !== dash) return;
+        dash.parentNode.insertBefore(node, anchor.nextSibling);
+        anchor = node;
+      });
+    })();
     buildBar();
     parkForm();
     wrapSwitches();
