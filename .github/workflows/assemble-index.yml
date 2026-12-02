@@ -1,0 +1,24 @@
+name: assemble index from parts
+on:
+  push:
+      branches: [main]
+      permissions:
+        contents: write
+        jobs:
+          assemble:
+              runs-on: ubuntu-latest
+                  steps:
+                        - uses: actions/checkout@v4
+                              - name: Join parts
+                                      if: ${{ hashFiles('index.part.00') != '' }}
+                                              run: |
+                                                        cat index.part.00 index.part.01 index.part.02 index.part.03 > index.html
+                                                                  git rm -q index.part.00 index.part.01 index.part.02 index.part.03
+                                                                            git rm -q .github/workflows/assemble-index.yml
+                                                                                      git rm -q qa-probe.txt
+                                                                                                git config user.name "hyunjok162-ux"
+                                                                                                          git config user.email "hyunjok162@users.noreply.github.com"
+                                                                                                                    git add index.html
+                                                                                                                              git commit -m "readings: 0% branches, duplicate English gloss and sentence case fixed"
+                                                                                                                                        git push origin HEAD:main
+                                                                                                                                        
