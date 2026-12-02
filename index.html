@@ -5078,24 +5078,138 @@ body.fp-cat-all .fp-catptr { display: none !important; }
   cursor: pointer;
 }
 
-/* --- 8. the two paid cards become one swipe rail on a phone -------------- */
+/* --- 8. the two paid cards sit side by side, both in one look -------------
+   A phone used to swipe one wide card at a time and the second one was cut
+   off at the right edge. Both offers are now a 1fr 1fr grid at every width:
+   the column stretches so the cards end level, each card is a flex column
+   with its buy button last and pinned to the bottom, and the copy inside is
+   sized for a half-screen column so nothing spills or squashes. */
 @media (max-width: 899px) {
   .fp-conv-compare {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 2px 2px 8px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 10px;
+    overflow: visible;
+    padding: 0;
   }
-  .fp-conv-compare::-webkit-scrollbar { display: none; }
-  .fp-conv-compare > .fp-conv-col { flex: 0 0 88%; scroll-snap-align: start; }
+  .fp-conv-compare > .fp-conv-col {
+    display: flex; flex-direction: column; min-width: 0; width: auto; flex: none;
+  }
+  /* one lane on its own is one card again, across the whole column */
   body.fp-cat-full .fp-conv-compare,
-  body.fp-cat-y2027 .fp-conv-compare { display: block; overflow: visible; }
+  body.fp-cat-y2027 .fp-conv-compare { display: grid; grid-template-columns: 1fr; overflow: visible; }
   body.fp-cat-full .fp-conv-compare > .fp-conv-col,
-  body.fp-cat-y2027 .fp-conv-compare > .fp-conv-col { width: 100%; }
+  body.fp-cat-y2027 .fp-conv-compare > .fp-conv-col { width: auto; }
+
+  /* a visitor in a single lane gets the card at full width with its own
+     full-size type, so everything below applies to the side-by-side shelf */
+  /* the small label over each card */
+  body.fp-cat-all .fp-conv-colhead { margin: 0 1px 8px; gap: 3px; flex-wrap: wrap; align-content: flex-start; min-height: 30px; }
+  body.fp-cat-all .fp-conv-colhead b { font-size: 9px; letter-spacing: 0; line-height: 1.3; }
+  body.fp-cat-all .fp-conv-colhead span { font-size: 7.5px; }
+  body.fp-cat-all .fp-conv-col.best .fp-conv-colhead span { padding: 1px 4px; border-radius: 4px; }
+
+  /* both cards: one flex column, buy button last */
+  body.fp-cat-all #fp-conv-col-lifetime > .bundle-box,
+  body.fp-cat-all #fp-conv-col-2027 > .card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 9px !important;
+    border-radius: 14px !important;
+    margin-bottom: 0 !important;
+  }
+  /* one reading column reads left to right, not centred */
+  body.fp-cat-all #fp-conv-col-lifetime > .bundle-box { text-align: left; }
+  /* the ribbon is absolutely centred over a 440px card; in a half-width card
+     it goes back into the flow so it can never hang off the top edge */
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-tag {
+    position: static !important; transform: none !important; display: block;
+    width: auto !important; max-width: 100% !important;
+    margin: 0 0 6px !important; padding: 3px 4px !important; border-radius: 8px !important;
+    font-size: 6.5px !important; letter-spacing: 0.2px !important; line-height: 1.3;
+    white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; text-align: center;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-box > div > img[src*="img_02"] {
+    height: 84px; object-fit: cover; object-position: center 30%;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-box h3 { font-size: 12.5px !important; line-height: 1.25; margin-top: 4px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-box > p { font-size: 9px !important; line-height: 1.45; margin-top: 3px !important; }
+  body.fp-cat-all .fp-conv-compare .fp-who { font-size: 8.5px; line-height: 1.45; margin-top: 6px; }
+  /* the inline 7-day sample needs the whole width to stay readable; the same
+     preview is one tap away in View Sample Report Preview just below */
+  body.fp-cat-all #fp-sample-box { display: none !important; }
+
+  /* the fine print, sample link and price gather at the bottom, button last */
+  body.fp-cat-all #fp-conv-col-lifetime .fp-life-terms {
+    order: 1; margin: 10px 0 8px !important; margin-top: auto !important;
+    padding: 8px !important; font-size: 8px !important; line-height: 1.5;
+    border-radius: 9px !important;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .fp-life-terms > div:first-child { font-size: 8.5px !important; margin-bottom: 4px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .fp-life-preview { order: 2; }
+  body.fp-cat-all #fp-conv-col-lifetime .btn-preview-sample {
+    font-size: 8.5px; padding: 6px 8px; border-radius: 8px; width: 100%;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing {
+    order: 3; margin: 8px 0 6px !important; display: flex; align-items: center;
+    justify-content: flex-start; flex-wrap: wrap; gap: 4px;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-orig { font-size: 9px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-now { font-size: 20px !important; line-height: 1; }
+  body.fp-cat-all #fp-conv-col-lifetime .bundle-pricing .price-save { font-size: 7.5px !important; padding: 2px 5px !important; }
+  body.fp-cat-all #fp-conv-col-lifetime .btn-stripe-pay,
+  body.fp-cat-all #main-cta-btn {
+    order: 4; margin-top: auto;
+    font-size: 9.5px !important; padding: 9px 6px !important; border-radius: 9px !important;
+    line-height: 1.25;
+  }
+  body.fp-cat-all #fp-conv-col-lifetime .payment-icons-row { display: none !important; }
+
+  /* 2027: the same treatment */
+  body.fp-cat-all #fp-conv-col-2027 .pt-hero-2027 { margin: 0 0 8px !important; }
+  body.fp-cat-all #fp-conv-col-2027 .pt-hero-2027 img { height: 84px; object-fit: cover; }
+  body.fp-cat-all #fp-conv-col-2027 .card h3 { font-size: 12.5px !important; line-height: 1.25; }
+  body.fp-cat-all #fp-conv-col-2027 .card > p { font-size: 9px !important; line-height: 1.45; margin-bottom: 8px !important; }
+  body.fp-cat-all #fp-conv-col-2027 .card > div[style*="display: flex"] { margin-bottom: 8px !important; gap: 6px !important; }
+  body.fp-cat-all #fp-conv-col-2027 .card > div[style*="display: flex"] span { font-size: 7.5px !important; padding: 2px 5px !important; }
+  body.fp-cat-all #ph-tool-4 {
+    padding: 10px 8px !important; margin: auto 0;
+  }
+  body.fp-cat-all #ph-tool-4 > div:first-child { width: 44px !important; height: 44px !important; border-radius: 12px !important; margin-bottom: 6px !important; }
+  body.fp-cat-all #ph-tool-4 > div:nth-child(2) { font-size: 9.5px !important; }
+  body.fp-cat-all #ph-tool-4 > div:nth-child(3) { font-size: 8.5px !important; line-height: 1.45; }
+  body.fp-cat-all #res-tool-4 .fp-conv-teaser { font-size: 8.5px !important; line-height: 1.45; margin-bottom: 8px; }
+  body.fp-cat-all #res-tool-4 div[style*="border-radius: 10px"] { padding: 8px !important; margin-bottom: 8px !important; }
+  body.fp-cat-all #res-tool-4 div[style*="border-radius: 10px"] div { font-size: 8.5px !important; line-height: 1.45; }
+  body.fp-cat-all #tool-2027-theme { font-size: 10px !important; }
+
+  /* the 2027 unlock panel */
+  /* the 2027 panel sits at the bottom of its card so its buy button lines up
+     with the one in the column beside it */
+  body.fp-cat-all #res-tool-4 { flex: 1 1 auto; }
+  body.fp-cat-all #res-tool-4:not([style*="none"]) { display: flex !important; flex-direction: column; }
+  body.fp-cat-all #fp27-locked-panel { margin-top: auto; }
+  /* the same $9.99 offer is the card right beside this one */
+  body.fp-cat-all #res-tool-4 > div[style*="text-align: center"]:last-child { display: none !important; }
+  body.fp-cat-all #fp27-locked-panel:not([style*="none"]) { display: flex !important; flex-direction: column; }
+  body.fp-cat-all #fp27-locked-panel { padding: 9px 9px 0 !important; border-radius: 10px !important; }
+  body.fp-cat-all #fp27-open-panel:not([style*="none"]) { display: flex !important; flex-direction: column; margin-top: auto; }
+  body.fp-cat-all #fp27-locked-panel .fp27-unlock-head { gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-lock-tag { font-size: 7.5px; padding: 2px 5px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-price { font-size: 10px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-unlock-price em { font-size: 7.5px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-unlock-title { font-size: 8.5px; line-height: 1.45; margin-bottom: 7px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-compare { grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-compare-k { font-size: 7.5px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-compare-col ul { font-size: 8px; line-height: 1.4; padding-left: 12px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-compare-col li { margin-bottom: 1px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-unlock-meta { order: 1; font-size: 7.5px; line-height: 1.4; margin-top: 6px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-link { order: 2; font-size: 7.5px; margin-top: 5px; }
+  body.fp-cat-all #fp27-locked-panel .fp27-btn-gold {
+    order: 3; margin-top: auto; font-size: 9px; padding: 9px 6px; border-radius: 9px; line-height: 1.3;
+  }
 }
 
 /* --- 9. the fixed purchase bar ------------------------------------------- */
@@ -6061,7 +6175,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
       </button>
 
       <!-- Purchase terms, refund and privacy -->
-      <div style="margin: 10px 0 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 12px; text-align: left; font-size: 10.5px; line-height: 1.65; color: #cbd5e1;">
+      <div class="fp-life-terms" style="margin: 10px 0 6px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.25); border-radius: 12px; padding: 12px; text-align: left; font-size: 10.5px; line-height: 1.65; color: #cbd5e1;">
         <div style="font-weight: 900; color: var(--gold); font-size: 11.5px; margin-bottom: 6px;">US$9.99 · one-time payment (no subscription)</div>
         <div>✓ <strong>6-Chapter Full Reading</strong> — 10 pages generated for your own chart</div>
         <div>✓ <strong>365-Day Auspicious Calendar</strong> — 12 months starting from today</div>
@@ -6071,7 +6185,7 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
         <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); color: #94a3b8; font-size: 10px;">🔒 <strong style="color: #cbd5e1;">Your birth details stay on your device.</strong> All birth date and chart calculations run locally in your browser. Your birth details are never uploaded to or stored on our servers. Anything this site saves in your browser (including your unlock status) can be cleared at any time in your browser settings.</div>
       </div>
 
-      <div>
+      <div class="fp-life-preview">
         <button class="btn-preview-sample" onclick="openSampleModal()">
           <span>📄</span> View Sample Report Preview
         </button>
@@ -57691,6 +57805,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var ours = false;        // one of our history entries is the current one
   var gateHost = null;     // the card the birth form is sitting in
   var revealTimer = 0;
+  var pendingFocus = null;  // a part of the reading to show once it is drawn
   var internal = false;    // true while this module drives the site's own switch
 
   var rawFreeOpen = window.fpFreeOpen;
@@ -57733,9 +57848,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     scrollToY(top);
   }
 
-  function scrollToMenu() {
+  function scrollToMenu(instant) {
     var m = el("fp-home-menu");
-    if (m) scrollToView(m); else scrollToY(0);
+    if (!m) { scrollToY(0); return; }
+    var top = m.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 54;
+    if (top < 0) top = 0;
+    if (instant) { try { window.scrollTo(0, top); return; } catch (e) {} }
+    scrollToY(top);
   }
 
   /* ---- the birth-details step ------------------------------------------- */
@@ -57790,9 +57909,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function afterReveal() {
     if (!body().classList.contains("fp-gate-on")) return;
     var menu = current ? MENUS[current] : null;
+    var want = pendingFocus ? document.querySelector(pendingFocus) : null;
+    pendingFocus = null;
     unmountGate();
     var target = menu ? el(menu.card) : null;
     if (target) scrollToView(target);
+    if (want) setTimeout(function () { scrollToView(want); }, 120);
   }
 
   function watchReveal() {
@@ -57870,7 +57992,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (m.kind === "index" || m.kind === "method") unmountGate();
     else mountGate(kindHost(m), m);
 
-    scrollToView(m.kind === "lane" && m.lane === "y2027" ? target : target);
+    /* the form is the screen, so the menu lands on it, not on whatever part of
+       the card was asked for; that part opens after the button (pendingFocus) */
+    var gate = el("input-box");
+    if (gate && body().classList.contains("fp-gate-on")) scrollToView(gate);
+    else scrollToView(target);
     return true;
   };
 
@@ -57888,12 +58014,19 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     body().classList.remove("fp-view", "fp-chart");
     current = null;
     ours = false;
+    pendingFocus = null;
     internal = true;
     try {
       if (typeof rawCatGo === "function") rawCatGo("all", false);
       if (typeof window.fpFreeIndex === "function") window.fpFreeIndex();
     } finally { internal = false; }
-    scrollToMenu();
+    /* the phone restores the scroll of the entry it returns to (the card the
+       visitor tapped, halfway down the page). Coming back from a reading must
+       land on the menu, so jump there at once — twice, because the site's own
+       index scroll and the layouts around it settle a beat later. */
+    scrollToMenu(true);
+    setTimeout(function () { if (!current) scrollToMenu(true); }, 60);
+    setTimeout(function () { if (!current) scrollToMenu(true); }, 260);
   }
 
   window.fpHome = function (ev) {
@@ -57930,13 +58063,17 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   /* ---- the site's own switches now open a menu --------------------------- */
   function wrapSwitches() {
+    /* The cards call these by bare name (onclick="fpFreeOpen('love')"), and a
+       bare call inside this strict module leaves `this` undefined — reading a
+       flag off `this` threw away the whole click (no form, no history entry),
+       which is what the Free Discovery Tools cards did. Never touch `this`. */
     if (typeof window.fpFreeOpen === "function" && !window.fpFreeOpen.__fpMenu) {
       var fo = window.fpFreeOpen;
-      var wfo = function (tool) {
-        if (internal || this.__fpMenuBusy) return fo.apply(this, arguments);
+      var wfo = function (tool, scroll, quiet) {
+        if (internal) return fo.call(window, tool, scroll, quiet);
         var key = TOOL_KEY[tool];
         if (key) return window.fpMenuOpen(key);
-        return fo.apply(this, arguments);
+        return fo.call(window, tool, scroll, quiet);
       };
       wfo.__fpMenu = true;
       window.fpFreeOpen = wfo;
@@ -57945,22 +58082,41 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (typeof window.fpCatGo === "function" && !window.fpCatGo.__fpMenu) {
       var cg = window.fpCatGo;
       var wcg = function (cat, scroll) {
-        if (internal) return cg.call(this, cat, scroll);
+        if (internal) return cg.call(window, cat, scroll);
         if (cat === "all" || !cat) return window.fpHome();
         if (cat === "free") return window.fpMenuOpen("freeidx");
         if (cat === "money") return window.fpMenuOpen("wealth");
         if (cat === "love") return window.fpMenuOpen("love");
         if (cat === "full") return window.fpMenuOpen("full");
         if (cat === "y2027") return window.fpMenuOpen("y2027");
-        return cg.call(this, cat, scroll);
+        return cg.call(window, cat, scroll);
       };
       wcg.__fpMenu = true;
       window.fpCatGo = wcg;
     }
 
+    /* the site's own two-tab switch inside a reading (Exposes You / Past Life)
+       is not an entry: the visitor is already past the form there, so it must
+       not put the form back */
+    if (typeof window.openTool === "function" && !window.openTool.__fpMenuTabs) {
+      var ot = window.openTool;
+      window.openTool = function () {
+        var was = internal;
+        internal = true;
+        try { return ot.apply(this, arguments); } finally { internal = was; }
+      };
+      window.openTool.__fpMenuTabs = true;
+    }
+
     window.fpCatChart = function () { window.fpMenuOpen("chart"); };
     window.fpCatElements = function () {
-      if (window.fpMenuOpen("chart")) setTimeout(function () { scrollToView(document.querySelector(".elements-box")); }, 80);
+      /* the elements box sits below the form, so it is opened after the button,
+         never instead of it */
+      pendingFocus = ".elements-box";
+      if (!window.fpMenuOpen("chart")) { pendingFocus = null; return; }
+      var gate = el("input-box");
+      if (gate && body().classList.contains("fp-gate-on")) scrollToView(gate);
+      else setTimeout(function () { scrollToView(document.querySelector(".elements-box")); }, 80);
     };
     window.fpCatMethod = function () { window.fpMenuOpen("method"); };
   }
@@ -58021,6 +58177,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function init() {
+    /* back from a reading is our own jump to the menu, never the phone's
+       restore of the card the visitor tapped */
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
     /* the category tabs and the two paid offers were built inside the chart
        dashboard. The dashboard is one of the menus now, so they move out and
        stay on the page — a hidden dashboard must not take the shop with it. */
