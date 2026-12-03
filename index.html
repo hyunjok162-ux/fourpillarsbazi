@@ -58037,7 +58037,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       opened and appears there as "STEP 1".
    2. Opening a reading used to add no history entry, so the phone's back
       button closed the in-app browser instead of returning to the site. Every
-      reading now holds exactly one entry, and back pops it to the menu.
+      reading now holds exactly one entry of its own — a real URL fragment,
+      #fp-reading-<menu>, not a pushState of the same address — and back pops
+      it to the menu. A same-URL pushState is invisible to the history of an
+      Android in-app WebView (Instagram, Facebook, KakaoTalk): it is dropped
+      outright when no tap produced it (a ?tool= link that opens itself), so
+      back closed the whole window. A fragment is a genuine navigation that
+      every WebView counts.
    3. Every reading always asks first. A visitor who has typed their birth
       details before (the form is filled from the saved copy) still has to
       press the button before any answer is drawn: opening a reading puts the
@@ -58070,6 +58076,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   var current = null;      // the menu on screen, null on the home screen
   var ours = false;        // one of our history entries is the current one
+  var pushed = false;      // we put a menu entry behind this one (so back is safe)
   var gateHost = null;     // the card the birth form is sitting in
   var revealTimer = 0;
   var pendingFocus = null;  // a part of the reading to show once it is drawn
@@ -58190,22 +58197,61 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   /* ---- the view itself --------------------------------------------------- */
+  var HASH_PREFIX = "#fp-reading-";
+
+  function hashFor(key) { return HASH_PREFIX + key; }
+
+  /* which reading the address bar says we are on (null = the menu) */
+  function keyFromHash() {
+    var h = String(window.location.hash || "");
+    if (h.indexOf(HASH_PREFIX) !== 0) return null;
+    var k = h.slice(HASH_PREFIX.length);
+    return MENUS[k] ? k : null;
+  }
+
+  function stateFor(key) {
+    var s = {};
+    var old = history.state || {};
+    for (var k in old) { if (Object.prototype.hasOwnProperty.call(old, k)) s[k] = old[k]; }
+    if (key) s.fpView = key; else delete s.fpView;
+    return s;
+  }
+
+  function stripHash() {
+    try {
+      if (!keyFromHash()) return;
+      history.replaceState(stateFor(null), "", window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
   function pushView(key) {
+    var hash = hashFor(key);
     try {
       if (ours) {
-        var s = {};
-        var old = history.state || {};
-        for (var k in old) { if (Object.prototype.hasOwnProperty.call(old, k)) s[k] = old[k]; }
-        s.fpView = key;
-        history.replaceState(s, "");
+        /* already inside a reading: move the same entry to the new reading,
+           so back still means one step back to the menu */
+        try { history.replaceState(stateFor(key), "", hash); }
+        catch (e) {}
       } else {
-        history.pushState({ fpView: key }, "");
-        ours = true;
+        /* a real navigation, not pushState: an in-app WebView records it in
+           its own history whether a tap or a deep link opened the reading */
+        window.location.hash = hash.slice(1);
+        try { history.replaceState(stateFor(key), "", hash); } catch (e) {}
+        pushed = true;
       }
+      ours = true;
     } catch (e) { ours = false; }
   }
 
-  window.fpMenuOpen = function (key) {
+  /* an entry that is already ours (back/forward onto a reading, or a reading
+     link opened directly) is shown without adding another one */
+  function openFromHistory(key) {
+    ours = true;
+    if (key === current) return;   // our own fragment change: the screen is already right
+    window.fpMenuOpen(key, true);
+  }
+
+  window.fpMenuOpen = function (key, fromHistory) {
     var m = MENUS[key];
     if (!m) return false;
     var target = el(m.card);
@@ -58250,6 +58296,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     }
 
     current = key;
+    if (fromHistory) ours = true;
     pushView(key);
     var nm = el("fp-vb-name");
     if (nm) nm.textContent = m.name;
@@ -58281,6 +58328,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     body().classList.remove("fp-view", "fp-chart");
     current = null;
     ours = false;
+    pushed = false;
+    /* closing with the ← Home button and not by a back step leaves the
+       reading's fragment in the address bar; take it out so a reload here
+       lands on the menu */
+    stripHash();
     pendingFocus = null;
     internal = true;
     try {
@@ -58300,6 +58352,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (ev && ev.preventDefault) ev.preventDefault();
     if (!current) { scrollToMenu(); return; }
     if (ours) {
+      /* a reading opened straight from its own link sits alone in history;
+         leaving would close the window, so take the fragment out instead */
+      if (!pushed) { closeView(); return; }
       try { history.back(); } catch (e) { closeView(); return; }
       setTimeout(function () { if (current) closeView(); }, 320);
     } else {
@@ -58316,17 +58371,23 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (gate) scrollToView(gate);
   };
 
-  /* back button / gesture */
-  window.addEventListener("popstate", function (ev) {
-    var s = ev && ev.state ? ev.state : (history.state || null);
-    if (s && s.fpView) {
-      ours = true;
-      if (s.fpView !== current && MENUS[s.fpView]) window.fpMenuOpen(s.fpView);
-      return;
-    }
+  /* back button / gesture: the fragment in the address bar is the truth, so
+     this fires the same way for a back step, a forward step, and a reading
+     link typed into the bar of the page that is already open */
+  function syncToHash(ev) {
+    /* the entry's own state is the first witness: some of the site's code
+       rewrites the address with replaceState (?tool=…) while a reading is
+       open, which takes the fragment out but leaves the entry in place */
+    var st = ev && ev.state ? ev.state : null;
+    if (st && st.fpView && MENUS[st.fpView]) { openFromHistory(st.fpView); return; }
+    var key = keyFromHash();
+    if (key) { openFromHistory(key); return; }
     ours = false;
     if (current) closeView();
-  });
+  }
+
+  window.addEventListener("popstate", syncToHash);
+  window.addEventListener("hashchange", syncToHash);
 
   /* ---- the site's own switches now open a menu --------------------------- */
   function wrapSwitches() {
@@ -58436,6 +58497,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function openDeepLink() {
+    /* a reading link of ours (#fp-reading-<menu>) is already an entry, so it
+       opens without pushing another one */
+    var h = keyFromHash();
+    if (h) {
+      setTimeout(function () { if (h !== current) window.fpMenuOpen(h, true); }, 120);
+      return;
+    }
     var m = (window.location.search.match(/[?&]tool=([a-z0-9-]+)/i) || [])[1];
     if (!m) return;
     var key = TOOL_KEY[String(m).toLowerCase()];
