@@ -1279,20 +1279,126 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
 .fprv-lede { font-size: 12px; line-height: 1.65; color: #cbd5e1; margin: 0 0 12px; }
 .fprv-lede strong { color: #fff; font-weight: 800; }
 
-/* --- published quotes --- */
-.fprv-approved { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.fprv-quote {
+/* --- the live board ------------------------------------------------------- */
+.fprv-stats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 11px;
+  padding: 8px 11px;
+  margin-bottom: 12px;
+}
+.fprv-stats-avg { font-size: 16px; font-weight: 900; color: var(--gold-light); line-height: 1; }
+.fprv-stats-stars { font-size: 11px; color: var(--gold); letter-spacing: 1px; line-height: 1; }
+.fprv-stats-count { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-left: auto; }
+
+.fprv-board { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+
+.fprv-review {
   background: var(--card-inner);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: 10px;
+  border-left: 3px solid var(--border-gold);
+  border-radius: 11px;
   padding: 10px 12px;
+  animation: fprvIn 0.28s ease both;
 }
-.fprv-quote-stars { font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px; }
-.fprv-quote-text { font-size: 12px; line-height: 1.6; color: #e2e8f0; margin: 0; font-style: italic; }
-.fprv-quote-who { font-size: 10.5px; color: var(--muted); margin-top: 5px; font-weight: 700; }
+.fprv-review.is-new {
+  border-left-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 8px 22px rgba(245, 158, 11, 0.14);
+}
+@keyframes fprvIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
 
-/* --- honest empty state (no "0 reviews") --- */
+.fprv-rv-top { display: flex; align-items: flex-start; gap: 8px; }
+.fprv-rv-ava {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #111827;
+  background: linear-gradient(135deg, #ffd700, #f59e0b);
+}
+.fprv-rv-who { min-width: 0; flex: 1 1 auto; }
+.fprv-rv-name {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fprv-rv-place { font-weight: 700; color: var(--muted); }
+.fprv-rv-stars { font-size: 10.5px; color: var(--gold); letter-spacing: 1px; line-height: 1.4; }
+.fprv-rv-when {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  color: #64748b;
+  font-weight: 700;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+.fprv-rv-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 7px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fprv-loading { font-size: 11px; color: var(--muted); padding: 2px 0 10px; }
+.fprv-board-os {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  background: rgba(248, 113, 113, 0.07);
+  border: 1px solid rgba(248, 113, 113, 0.26);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+}
+.fprv-retry {
+  background: none;
+  border: none;
+  padding: 0 0 0 6px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 900;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fprv-more {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fprv-more:hover { border-color: var(--border-gold); color: var(--gold-light); }
+.fprv-again {
+  margin-top: 10px;
+  display: inline-flex;
+  width: auto;
+  padding: 9px 16px;
+  font-size: 11.5px;
+}
+
+/* --- honest empty state (no "0 reviews" when the count is unknown) --- */
 .fprv-empty {
   background: rgba(245, 158, 11, 0.06);
   border: 1px dashed rgba(245, 158, 11, 0.32);
@@ -1555,7 +1661,8 @@ body.fp-conv-visitor .fp-conv-uni { display: block; }
   .fprv-chev,
   .fprv-a,
   .fprv-item,
-  .fprv-send { transition: none !important; }
+  .fprv-review,
+  .fprv-send { transition: none !important; animation: none !important; }
 }
 
 </style>
@@ -7723,18 +7830,30 @@ else fpShelfSync();
     <div class="fprv-sec" id="fprv-review">
       <div class="fprv-head">
         <h2>💬 Reader Takeaways</h2>
-        <span>real words, published with permission</span>
+        <span id="fprv-sub">posted by readers, live</span>
       </div>
       <div class="fprv-card">
-        <p class="fprv-lede">Every quote in this section is a reader's own words, shown with their first name and city only, and only if they said we could. <strong>We don't write reviews, buy them, or pad them with five stars.</strong> If something here had missed, you would see it too.</p>
+        <p class="fprv-lede">These are readers' own words, posted straight to this page by the people who wrote them — no account, no waiting for approval. <strong>We don't write reviews, buy them, or pad them with five stars.</strong> If something here had missed, you would see it too.</p>
 
-        <!-- approved reader quotes are drawn here from APPROVED_REVIEWS in the script -->
-        <div class="fprv-approved" id="fprv-approved" style="display:none;"></div>
+        <!-- live count + average, drawn from whatever the board actually holds -->
+        <div class="fprv-stats" id="fprv-stats" style="display:none;">
+          <span class="fprv-stats-avg" id="fprv-stats-avg">5.0</span>
+          <span class="fprv-stats-stars" id="fprv-stats-stars" aria-hidden="true">★★★★★</span>
+          <span class="fprv-stats-count" id="fprv-stats-count">1 takeaway</span>
+        </div>
 
-        <!-- honest empty state: no count, no fake stars -->
-        <div class="fprv-empty" id="fprv-empty">
-          <div class="fprv-empty-t">No published quotes yet — and we'd rather leave it blank than invent one.</div>
-          <p>This reading is new, so the honest number of published reader reviews is zero. If you have had a reading, you are the first kind of proof there is: a line or two on whether it landed — and where it didn't — is worth more than any badge.</p>
+        <!-- the live board: newest first, drawn from the review store -->
+        <div class="fprv-board" id="fprv-board" aria-live="polite"></div>
+        <div class="fprv-loading" id="fprv-loading">Loading reader takeaways…</div>
+        <div class="fprv-board-os" id="fprv-board-os" style="display:none;">
+          <span id="fprv-board-os-p">The board didn't load just now.</span>
+          <button type="button" class="fprv-retry" onclick="fprvLoad()">Reload</button>
+        </div>
+
+        <!-- shown only when the board loaded and nobody has posted yet -->
+        <div class="fprv-empty" id="fprv-empty" style="display:none;">
+          <div class="fprv-empty-t">No takeaways yet — yours would be the first.</div>
+          <p>A line or two on whether your reading landed — and where it didn't — helps the next reader more than any badge ever could. It goes up the moment you post it.</p>
         </div>
 
         <form id="fprv-form" class="fprv-form" onsubmit="return fprvSubmit(event)" novalidate>
@@ -7752,8 +7871,8 @@ else fpShelfSync();
 
           <div class="fprv-field">
             <label for="fprv-msg">Your takeaway</label>
-            <textarea id="fprv-msg" name="message" rows="4" maxlength="1200" oninput="fprvCount()" placeholder="One or two lines: what felt true, what didn't, what you did differently."></textarea>
-            <div class="fprv-count" id="fprv-count">0 / 1200</div>
+            <textarea id="fprv-msg" name="message" rows="4" maxlength="600" oninput="fprvCount()" placeholder="One or two lines: what felt true, what didn't, what you did differently."></textarea>
+            <div class="fprv-count" id="fprv-count">0 / 600</div>
           </div>
 
           <div class="fprv-row">
@@ -7761,22 +7880,17 @@ else fpShelfSync();
             <input id="fprv-place" name="place" type="text" maxlength="60" autocomplete="address-level2" placeholder="City, country (optional)">
           </div>
 
-          <label class="fprv-check" for="fprv-publish">
-            <input type="checkbox" id="fprv-publish">
-            <span>You may show this on the page with my first name and city only.</span>
-          </label>
-
           <input type="text" id="fprv-honey" name="_honey" class="fprv-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <button type="submit" id="fprv-send" class="fprv-send">Send my takeaway</button>
+          <button type="submit" id="fprv-send" class="fprv-send">Post my takeaway</button>
           <div class="fprv-msg" id="fprv-msg-line" role="status" aria-live="polite"></div>
-          <p class="fprv-fine">Goes to the owner's own inbox (<a href="mailto:hyunjok162@gmail.com">hyunjok162@gmail.com</a>), not to a mailing list. No account needed.</p>
+          <p class="fprv-fine">It appears on this page the moment you post it, for anyone to read. The name and city are optional — whatever you type is what shows; leave them blank to stay anonymous. No account needed.</p>
         </form>
 
         <!-- shown if the direct post is blocked or the reader is offline -->
         <div class="fprv-fallback" id="fprv-fallback" style="display:none;">
-          <div class="fprv-fb-t">Couldn't reach the inbox from this browser</div>
-          <p id="fprv-fb-p">Nothing is lost — your words are ready below. Send them with one tap:</p>
+          <div class="fprv-fb-t">Couldn't reach the board from this browser</div>
+          <p id="fprv-fb-p">Nothing is lost — your takeaway is ready below. Send it to us by email and it goes up within a day:</p>
           <div class="fprv-fb-row">
             <a id="fprv-mailto" class="fprv-btn-gold" href="mailto:hyunjok162@gmail.com">Send by email</a>
             <button type="button" class="fprv-btn-ghost" onclick="fprvCopy()">Copy my message</button>
@@ -7786,8 +7900,9 @@ else fpShelfSync();
         </div>
 
         <div class="fprv-done" id="fprv-done" style="display:none;">
-          <div class="fprv-done-t">Thank you — it arrived.</div>
-          <p id="fprv-done-p">It goes to a person, not a dashboard. If you ticked the publish box and it helps the next reader, it may appear above with your first name and city only.</p>
+          <div class="fprv-done-t">Thank you — it's on the board.</div>
+          <p id="fprv-done-p">Your takeaway is live at the top of this section, and every reader who comes after will see it.</p>
+          <button type="button" class="fprv-btn-ghost fprv-again" onclick="fprvAgain()">Write another</button>
         </div>      </div>
     </div>
 
@@ -7891,25 +8006,24 @@ else fpShelfSync();
 <script id="fprv-script">
 /* ===== READER TAKEAWAYS + FAQ — generated from saju_work/src ===== */
 
-/* Approved reader quotes live here. One entry per quote the owner has
-   permission to publish, and nothing else:
-     { stars: 5, quote: "…", name: "Maya", place: "Austin, TX", product: "Full reading" }
-   While this list is empty the section shows an honest prompt instead of a
-   count, so the page never says "0 reviews" and never invents a five-star. */
-var APPROVED_REVIEWS = [];
+/* The board is a Google Apps Script web app (source: saju_work/backend/reviews.gs)
+   that appends each post to a private Google Sheet and returns the published
+   list as JSON. Nobody needs an account to read or write. */
+var FPRV_API = "https://script.google.com/macros/s/AKfycbw0018KW8R4K2AAcs7a4AlC1hMx-T4yCbR-EK-GpKGBh1yrb66xqet1OQQjtbCzCv86/exec";
 
+/* A quiet copy of every post also goes to the owner's inbox through Web3Forms
+   (free plan, form "The Four Pillars — Reader Takeaways"). The board does not
+   wait for it; if it fails nobody is told, because nothing was lost. */
 var FPRV_EMAIL = "hyunjok162@gmail.com";
-var FPRV_ENDPOINT = "https://formsubmit.co/ajax/" + FPRV_EMAIL;
 var FPRV_W3_URL = "https://api.web3forms.com/submit";
-
-/* Web3Forms access key — free plan, form "The Four Pillars — Reader Takeaways",
-   created 2026-12-02 for hyunjok162@gmail.com (250 submissions a month).
-   It is a public client-side key by design. Manage it at
-   https://app.web3forms.com. If it is ever emptied, the form falls back to
-   FormSubmit below and then to the mailto block. */
 var FPRV_WEB3FORMS_KEY = "b4e9d57e-e655-45eb-a88b-d69dbf30eda0";
+
 var FPRV_RATING = 0;
 var FPRV_BUSY = false;
+var FPRV_LIST = [];            /* last good list from the board */
+var FPRV_LOADED = false;       /* the board has answered at least once */
+var FPRV_SHOW_ALL = false;
+var FPRV_CAP = 5;              /* cards shown before "Show all" */
 var FPRV_WORDS = {
   1: "Far off",
   2: "A little of it",
@@ -7924,51 +8038,215 @@ function fprvTrack(name, params) {
   try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
 }
 
-/* ---- approved quotes (none shown until the owner adds one) --------------- */
-function fprvRenderApproved() {
-  var host = fprvEl("fprv-approved");
+/* ---- reading the board (JSONP: Apps Script answers with a callback) ------ */
+function fprvJsonp(ms) {
+  return new Promise(function (resolve) {
+    var name = "fprvCb" + Math.random().toString(36).slice(2, 10);
+    var script = document.createElement("script");
+    var settled = false;
+    var finish = function (value) {
+      if (settled) return;
+      settled = true;
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      resolve(value || null);
+    };
+    window[name] = function (data) {
+      finish(data && data.ok && data.reviews ? data : null);
+    };
+    script.onerror = function () { finish(null); };
+    script.async = true;
+    script.src = FPRV_API + "?callback=" + name + "&t=" + Date.now();
+    setTimeout(function () { finish(null); }, ms || 9000);
+    document.body.appendChild(script);
+  });
+}
+
+function fprvNormalize(r) {
+  r = r || {};
+  return {
+    id: String(r.id || ""),
+    ts: String(r.ts || ""),
+    stars: Math.max(0, Math.min(5, parseInt(r.stars, 10) || 0)),
+    quote: String(r.quote || ""),
+    name: String(r.name || ""),
+    place: String(r.place || "")
+  };
+}
+
+function fprvLoad() {
+  var loading = fprvEl("fprv-loading");
+  var offline = fprvEl("fprv-board-os");
+  if (loading) { loading.style.display = "block"; loading.textContent = "Loading reader takeaways…"; }
+  if (offline) offline.style.display = "none";
+  if (!FPRV_API) { fprvBoardUnavailable(); return; }
+  fprvJsonp(9000).then(function (data) {
+    if (loading) loading.style.display = "none";
+    if (!data) { fprvBoardUnavailable(); return; }
+    FPRV_LIST = (data.reviews || []).map(fprvNormalize);
+    FPRV_LOADED = true;
+    window.__fprvLastLoad = Date.now();
+    fprvRender();
+  });
+}
+
+function fprvBoardUnavailable() {
+  var loading = fprvEl("fprv-loading");
+  var offline = fprvEl("fprv-board-os");
+  if (loading) loading.style.display = "none";
+  if (offline) offline.style.display = "block";
+  if (FPRV_LOADED) {
+    /* the board answered before, so keep showing what it said */
+    fprvRender();
+  } else {
+    var empty = fprvEl("fprv-empty");
+    if (empty) empty.style.display = "none";
+  }
+}
+
+/* ---- drawing it ---------------------------------------------------------- */
+function fprvStarsText(n) {
+  var s = "";
+  for (var i = 1; i <= 5; i++) s += (i <= n ? "★" : "☆");
+  return s;
+}
+
+function fprvWhen(ts) {
+  var t = new Date(ts);
+  if (!ts || isNaN(t.getTime())) return "";
+  var diff = (Date.now() - t.getTime()) / 1000;
+  if (diff < 90) return "just now";
+  if (diff < 3600) return Math.round(diff / 60) + " min ago";
+  if (diff < 86400) {
+    var h = Math.round(diff / 3600);
+    return h + (h === 1 ? " hour ago" : " hours ago");
+  }
+  if (diff < 86400 * 7) {
+    var d = Math.round(diff / 86400);
+    return d + (d === 1 ? " day ago" : " days ago");
+  }
+  try {
+    return t.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  } catch (e) {
+    return t.toISOString().slice(0, 10);
+  }
+}
+
+function fprvInitial(name) {
+  var s = String(name || "").trim();
+  if (!s) return "✧";
+  var first = s.charAt(0);
+  return first.toUpperCase();
+}
+
+function fprvCard(r, isNew) {
+  var card = document.createElement("article");
+  card.className = "fprv-review" + (isNew ? " is-new" : "");
+
+  var top = document.createElement("div");
+  top.className = "fprv-rv-top";
+
+  var ava = document.createElement("span");
+  ava.className = "fprv-rv-ava";
+  ava.setAttribute("aria-hidden", "true");
+  ava.textContent = fprvInitial(r.name);
+  top.appendChild(ava);
+
+  var who = document.createElement("div");
+  who.className = "fprv-rv-who";
+
+  var nameLine = document.createElement("div");
+  nameLine.className = "fprv-rv-name";
+  nameLine.textContent = r.name || "Anonymous reader";
+  if (r.place) {
+    var place = document.createElement("span");
+    place.className = "fprv-rv-place";
+    place.textContent = " · " + r.place;
+    nameLine.appendChild(place);
+  }
+  who.appendChild(nameLine);
+
+  if (r.stars) {
+    var stars = document.createElement("div");
+    stars.className = "fprv-rv-stars";
+    stars.setAttribute("aria-label", r.stars + " out of 5 stars");
+    stars.textContent = fprvStarsText(r.stars);
+    who.appendChild(stars);
+  }
+  top.appendChild(who);
+
+  var when = document.createElement("time");
+  when.className = "fprv-rv-when";
+  when.textContent = isNew ? "just posted" : fprvWhen(r.ts);
+  top.appendChild(when);
+
+  card.appendChild(top);
+
+  if (r.quote) {
+    var p = document.createElement("p");
+    p.className = "fprv-rv-text";
+    p.textContent = r.quote;
+    card.appendChild(p);
+  }
+  return card;
+}
+
+function fprvRender(newId) {
+  var board = fprvEl("fprv-board");
+  if (!board) return;
+  board.textContent = "";
+
+  var list = FPRV_LIST || [];
+  var shown = FPRV_SHOW_ALL ? list : list.slice(0, FPRV_CAP);
+  for (var i = 0; i < shown.length; i++) {
+    board.appendChild(fprvCard(shown[i], shown[i].id === newId));
+  }
+
+  /* "show all" control */
+  var more = fprvEl("fprv-more");
+  if (more && more.parentNode) more.parentNode.removeChild(more);
+  if (list.length > FPRV_CAP) {
+    more = document.createElement("button");
+    more.type = "button";
+    more.id = "fprv-more";
+    more.className = "fprv-more";
+    more.textContent = FPRV_SHOW_ALL
+      ? "Show fewer"
+      : "Show all " + list.length + " takeaways";
+    more.onclick = function () { FPRV_SHOW_ALL = !FPRV_SHOW_ALL; fprvRender(); };
+    board.appendChild(more);
+  }
+
+  /* count + average, only from what is actually there */
+  var stats = fprvEl("fprv-stats");
   var empty = fprvEl("fprv-empty");
-  if (!host) return;
-  host.textContent = "";
-  var list = (typeof APPROVED_REVIEWS !== "undefined" && APPROVED_REVIEWS) || [];
-  if (!list.length) {
-    host.style.display = "none";
-    if (empty) empty.style.display = "block";
-    return;
-  }
-  for (var i = 0; i < list.length; i++) {
-    var r = list[i] || {};
-    var card = document.createElement("div");
-    card.className = "fprv-quote";
-
-    var stars = Math.max(0, Math.min(5, parseInt(r.stars, 10) || 0));
-    if (stars) {
-      var s = document.createElement("div");
-      s.className = "fprv-quote-stars";
-      s.setAttribute("aria-label", stars + " out of 5 stars");
-      s.textContent = new Array(stars + 1).join("★") + new Array(6 - stars).join("☆");
-      card.appendChild(s);
+  var sub = fprvEl("fprv-sub");
+  if (list.length) {
+    var sum = 0, rated = 0;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].stars) { sum += list[j].stars; rated++; }
     }
-
-    var q = document.createElement("p");
-    q.className = "fprv-quote-text";
-    q.textContent = "“" + String(r.quote || "") + "”";
-    card.appendChild(q);
-
-    var who = document.createElement("div");
-    who.className = "fprv-quote-who";
-    var bits = [];
-    if (r.name) bits.push(String(r.name));
-    if (r.place) bits.push(String(r.place));
-    var line = bits.join(" · ");
-    if (r.product) line += (line ? " · " : "") + String(r.product);
-    who.textContent = line;
-    if (line) card.appendChild(who);
-
-    host.appendChild(card);
+    if (stats) {
+      var avg = fprvEl("fprv-stats-avg");
+      var avgStars = fprvEl("fprv-stats-stars");
+      var countEl = fprvEl("fprv-stats-count");
+      var rounded = rated ? Math.round((sum / rated) * 10) / 10 : 0;
+      if (avg) avg.textContent = rated ? rounded.toFixed(1) : "";
+      if (avgStars) avgStars.textContent = rated ? fprvStarsText(Math.round(rounded)) : "";
+      if (avgStars) avgStars.style.display = rated ? "" : "none";
+      if (countEl) {
+        countEl.textContent = list.length + (list.length === 1 ? " takeaway" : " takeaways") +
+          (rated && list.length !== rated ? " · " + rated + " rated" : "");
+      }
+      stats.style.display = "flex";
+    }
+    if (empty) empty.style.display = "none";
+    if (sub) sub.textContent = "posted by readers, live";
+  } else {
+    if (stats) stats.style.display = "none";
+    if (empty) empty.style.display = FPRV_LOADED ? "block" : "none";
+    if (sub) sub.textContent = "posted by readers, live";
   }
-  host.style.display = "flex";
-  if (empty) empty.style.display = "none";
 }
 
 /* ---- star selector ------------------------------------------------------- */
@@ -7992,7 +8270,7 @@ function fprvStar(v) {
 function fprvCount() {
   var t = fprvEl("fprv-msg");
   var c = fprvEl("fprv-count");
-  if (t && c) c.textContent = String((t.value || "").length) + " / 1200";
+  if (t && c) c.textContent = String((t.value || "").length) + " / 600";
 }
 
 function fprvSay(text, ok) {
@@ -8048,17 +8326,15 @@ function fprvToggleFaq(btn) {
   window.addEventListener("orientationchange", function () { setTimeout(refit, 250); });
 })();
 
-/* ---- the message, ready to leave the page -------------------------------- */
+/* ---- the message, ready to leave the page (email fallback) --------------- */
 function fprvMessageText() {
   var msg = (fprvEl("fprv-msg") && fprvEl("fprv-msg").value || "").trim();
   var name = (fprvEl("fprv-name") && fprvEl("fprv-name").value || "").trim();
   var place = (fprvEl("fprv-place") && fprvEl("fprv-place").value || "").trim();
-  var publish = !!(fprvEl("fprv-publish") && fprvEl("fprv-publish").checked);
   var lines = [];
   if (FPRV_RATING) lines.push("Rating: " + FPRV_RATING + "/5");
   lines.push(msg || "(no comment)");
   if (name || place) lines.push("From: " + [name, place].filter(Boolean).join(", "));
-  if (publish) lines.push("You may publish this with my first name and city only.");
   lines.push("");
   lines.push("Sent from " + (location.href.split("#")[0] || "fourpillarsbazi.com"));
   return lines.join("\n");
@@ -8121,7 +8397,7 @@ function fprvFallback(reason) {
   if (p) {
     p.textContent = reason === "offline"
       ? "You look offline. Your words are kept below — one tap sends them by email when you have a signal."
-      : "The form couldn't reach the inbox from this browser. Nothing is lost: your words are below, ready to send in one tap.";
+      : "The board didn't answer from this browser. Nothing is lost: your words are below, ready to send in one tap.";
   }
   var a = fprvEl("fprv-mailto");
   if (a) a.setAttribute("href", fprvMailto());
@@ -8131,17 +8407,43 @@ function fprvFallback(reason) {
   fprvTrack("review_submit_fallback", { reason: reason || "blocked" });
 }
 
-function fprvThanks() {
+function fprvThanks(newId) {
   var form = fprvEl("fprv-form");
   var fb = fprvEl("fprv-fallback");
   var done = fprvEl("fprv-done");
-  var empty = fprvEl("fprv-empty");
   if (form) form.style.display = "none";
   if (fb) fb.style.display = "none";
-  if (empty) empty.style.display = "none";
   if (done) done.style.display = "block";
   FPRV_BUSY = false;
+  fprvRender(newId);
+  var board = fprvEl("fprv-board");
+  if (board && board.scrollIntoView) {
+    try { board.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  }
   fprvTrack("review_submit", { rating: FPRV_RATING });
+}
+
+function fprvAgain() {
+  var form = fprvEl("fprv-form");
+  var done = fprvEl("fprv-done");
+  if (form) form.style.display = "flex";
+  if (done) done.style.display = "none";
+  var msg = fprvEl("fprv-msg");
+  var name = fprvEl("fprv-name");
+  var place = fprvEl("fprv-place");
+  if (msg) msg.value = "";
+  if (name) name.value = "";
+  if (place) place.value = "";
+  fprvCount();
+  FPRV_RATING = 0;
+  var btns = document.querySelectorAll("#fprv-stars .fprv-star");
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("on"); btns[i].setAttribute("aria-pressed", "false"); }
+  var word = fprvEl("fprv-stars-word");
+  if (word) { word.textContent = ""; word.classList.remove("has"); }
+  var send = fprvEl("fprv-send");
+  if (send) { send.disabled = false; send.textContent = "Post my takeaway"; }
+  fprvSay("", false);
+  if (msg && msg.focus) msg.focus();
 }
 
 /* ---- submit -------------------------------------------------------------- */
@@ -8149,111 +8451,127 @@ function fprvSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
   if (FPRV_BUSY) return false;
 
-  var msg = (fprvEl("fprv-msg") && fprvEl("fprv-msg").value || "").trim();
+  var msgEl = fprvEl("fprv-msg");
+  var msg = (msgEl && msgEl.value || "").replace(/\s+/g, " ").trim();
   var name = (fprvEl("fprv-name") && fprvEl("fprv-name").value || "").trim();
   var place = (fprvEl("fprv-place") && fprvEl("fprv-place").value || "").trim();
-  var publish = !!(fprvEl("fprv-publish") && fprvEl("fprv-publish").checked);
   var honey = (fprvEl("fprv-honey") && fprvEl("fprv-honey").value) || "";
 
-  if (!FPRV_RATING && !msg) {
+  if (!FPRV_RATING && msg.length < 3) {
     fprvSay("Pick a star rating or write a line — either one is enough.", false);
-    var t = fprvEl("fprv-msg");
-    if (t) t.focus();
+    if (msgEl) msgEl.focus();
     return false;
   }
-  if (msg.length > 1200) msg = msg.slice(0, 1200);
+  if (msg.length > 600) msg = msg.slice(0, 600);
   /* a filled honeypot is a bot: show the thank-you, send nothing */
-  if (honey) { fprvThanks(); return false; }
-
-  var payload = {
-    _subject: "Four Pillars — new reader takeaway" + (FPRV_RATING ? " (" + FPRV_RATING + "/5)" : ""),
-    _template: "table",
-    _captcha: "false",
-    name: name || "(not given)",
-    place: place || "(not given)",
-    rating: FPRV_RATING ? FPRV_RATING + " / 5" : "(no rating)",
-    message: msg || "(no comment)",
-    may_publish: publish ? "YES — first name and city only" : "no",
-    page: (location.href || "").split("#")[0],
-    sent_at: new Date().toISOString()
-  };
+  if (honey) { FPRV_LIST = FPRV_LIST.slice(); fprvThanks(""); return false; }
+  if (!FPRV_API) { fprvFallback(navigator.onLine ? "blocked" : "offline"); return false; }
+  if (!navigator.onLine) { fprvFallback("offline"); return false; }
 
   FPRV_BUSY = true;
   var send = fprvEl("fprv-send");
-  if (send) { send.disabled = true; send.textContent = "Sending…"; }
+  if (send) { send.disabled = true; send.textContent = "Posting…"; }
   var fb0 = fprvEl("fprv-fallback");
   if (fb0) fb0.style.display = "none";
   fprvSay("", false);
 
-  if (!navigator.onLine) { fprvFallback("offline"); return false; }
+  var cid = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  var body = new URLSearchParams();
+  body.set("cid", cid);
+  body.set("stars", String(FPRV_RATING || ""));
+  body.set("quote", msg || "");
+  body.set("name", name || "");
+  body.set("place", place || "");
+  body.set("page", (location.href || "").split("#")[0]);
+  body.set("ua", (navigator.userAgent || "").slice(0, 160));
 
-  /* Web3Forms keeps every field we send, so the owner's email arrives in the
-     same order whichever relay answers. */
-  var w3 = {
-    access_key: FPRV_WEB3FORMS_KEY,
-    subject: payload._subject,
-    from_name: "The Four Pillars · reader takeaway",
-    botcheck: "",
-    name: payload.name,
-    place: payload.place,
-    rating: payload.rating,
-    message: payload.message,
-    may_publish: payload.may_publish,
-    page: payload.page,
-    sent_at: payload.sent_at
-  };
-
-  var attempt = FPRV_WEB3FORMS_KEY
-    ? fprvPostJson(FPRV_W3_URL, w3, 10000)
-    : fprvPostJson(FPRV_ENDPOINT, payload, 9000);
-
-  attempt.then(function (ok) {
-    if (ok) { fprvThanks(); return; }
+  /* a form-encoded POST is a "simple request", so the browser sends it without
+     a preflight and Apps Script accepts it; the answer itself is unreadable
+     across origins, which is why the board is then asked whether it arrived */
+  try {
+    fetch(FPRV_API, { method: "POST", mode: "no-cors", body: body, cache: "no-store" })
+      .catch(function () {});
+  } catch (err) {
     fprvFallback(navigator.onLine ? "blocked" : "offline");
-  });
+    return false;
+  }
+
+  var wantKey = msg.toLowerCase().replace(/\s+/g, " ");
+  var tries = 0;
+  var poll = function () {
+    tries++;
+    fprvJsonp(7000).then(function (data) {
+      if (data) {
+        var list = (data.reviews || []).map(fprvNormalize);
+        var found = null, i;
+        for (i = 0; i < list.length; i++) {
+          if (list[i].id === cid) { found = list[i]; break; }
+        }
+        if (!found && wantKey.length >= 8) {
+          for (i = 0; i < Math.min(3, list.length); i++) {
+            var key = list[i].quote.toLowerCase().replace(/\s+/g, " ");
+            if (key === wantKey && list[i].stars === FPRV_RATING) { found = list[i]; break; }
+          }
+        }
+        if (found) {
+          FPRV_LIST = list;
+          FPRV_LOADED = true;
+          fprvSendQuietEmail(msg, name, place);
+          fprvThanks(found.id);
+          return;
+        }
+      }
+      if (tries >= 3) {
+        fprvFallback(navigator.onLine ? "blocked" : "offline");
+        return;
+      }
+      setTimeout(poll, 1400);
+    });
+  };
+  setTimeout(poll, 700);
   return false;
 }
 
-/* POST JSON to a form relay and resolve true only when it says it accepted it. */
-function fprvPostJson(url, body, ms) {
-  return new Promise(function (resolve) {
-    var opts = {
+/* the owner still gets a mail per post, but only after the board has it */
+function fprvSendQuietEmail(msg, name, place) {
+  if (!FPRV_WEB3FORMS_KEY) return;
+  var body = {
+    access_key: FPRV_WEB3FORMS_KEY,
+    subject: "Four Pillars — new takeaway on the board" + (FPRV_RATING ? " (" + FPRV_RATING + "/5)" : ""),
+    from_name: "The Four Pillars · reader takeaway",
+    botcheck: "",
+    name: name || "(not given)",
+    place: place || "(not given)",
+    rating: FPRV_RATING ? FPRV_RATING + " / 5" : "(no rating)",
+    message: msg || "(no comment)",
+    page: (location.href || "").split("#")[0],
+    sent_at: new Date().toISOString()
+  };
+  try {
+    fetch(FPRV_W3_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(body)
-    };
-    var timer = null;
-    var done = function (ok) { if (timer) clearTimeout(timer); resolve(!!ok); };
-    try {
-      if (window.AbortController) {
-        var ctrl = new AbortController();
-        opts.signal = ctrl.signal;
-        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
-      }
-    } catch (e) {}
-    fetch(url, opts).then(function (r) {
-      return r.text().then(function (text) {
-        var ok = false;
-        try {
-          var d = JSON.parse(text);
-          ok = !!(d && (d.success === true || d.success === "true"));
-        } catch (e) {}
-        done(r.ok && ok);
-      });
-    }).catch(function () { done(false); });
-  });
+    }).catch(function () {});
+  } catch (e) {}
 }
 
 /* ---- boot ---------------------------------------------------------------- */
 (function fprvBoot() {
   var run = function () {
-    try { fprvRenderApproved(); } catch (e) {}
     try { fprvCount(); } catch (e) {}
     /* every panel starts collapsed and therefore out of the reading order */
     try {
       var closed = document.querySelectorAll("#fprv-faq .fprv-item:not(.open) .fprv-a");
       for (var i = 0; i < closed.length; i++) closed[i].setAttribute("aria-hidden", "true");
     } catch (e) {}
+    try { fprvLoad(); } catch (e) {}
+    /* coming back to the tab is a good moment to pick up what others posted */
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible") return;
+      var now = Date.now();
+      if (!window.__fprvLastLoad || now - window.__fprvLastLoad > 60000) fprvLoad();
+    });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
   else run();
