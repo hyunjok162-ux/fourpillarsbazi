@@ -5852,7 +5852,7 @@ body.fp-view .fp-dock { display: none !important; }
 
 .fp-dock-log {
   display: flex; flex-direction: column; gap: 6px;
-  max-height: 190px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: 232px; overflow-y: auto; overscroll-behavior: contain;
   margin: 0 0 7px; padding: 1px 2px 1px 0; scrollbar-width: thin;
 }
 .fp-dock-log[hidden] { display: none; }
@@ -6018,6 +6018,213 @@ body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-ou
 
 </style>
 <!-- FP27:FPMENU_CSS:END -->
+<!-- FP27:FPPANELS_CSS:START -->
+<style id="fp-panels-css">
+/* ==========================================================================
+   THE TWO AUTHORED PANELS  ·  Health & Body Balance, Dream Meaning — plus the
+   door buttons that live inside the oracle's chat bubbles.  Same dark/gold
+   card language as the rest of the landing; nothing here touches the site's
+   own cards or the paid shelf.
+   ========================================================================== */
+
+/* --- the door inside a chat bubble --------------------------------------- */
+.fp-dlinks { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.fp-dlink {
+  display: block; width: 100%; box-sizing: border-box; text-align: left;
+  font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: 0.1px;
+  color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 0; border-radius: 9px; padding: 8px 10px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+}
+.fp-dlink:active { transform: scale(0.985); }
+.fp-dlink.is-ghost {
+  color: #fde68a; background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.45); box-shadow: none;
+}
+
+/* --- the panel shell ------------------------------------------------------ */
+.fp-panel-card {
+  display: none;
+  width: 100%; max-width: 760px; box-sizing: border-box;
+  margin: 4px auto 18px; padding: 16px 14px 14px;
+  text-align: left; border-radius: 18px;
+  background: linear-gradient(155deg, rgba(30, 20, 56, 0.97), rgba(10, 8, 20, 0.99));
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+body.fp-panel-health #fp-health-card,
+body.fp-panel-dream #fp-dream-card { display: block !important; }
+.fp-panel-card .fpv-tool-badge {
+  display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px;
+  color: #0b1020; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 999px; padding: 3px 8px; margin-bottom: 5px;
+}
+.fp-panel-card .fp-chat { margin: 10px 0 4px; }
+
+/* --- health --------------------------------------------------------------- */
+.fh-empty {
+  margin: 12px 0 2px; padding: 12px 13px; font-size: 12px; line-height: 1.6;
+  color: #cbd5e1; background: rgba(0, 0, 0, 0.32);
+  border: 1px dashed rgba(192, 132, 252, 0.4); border-radius: 12px;
+}
+.fh-empty b { color: #fde68a; }
+.fh-out[hidden] { display: none; }
+.fh-summary {
+  margin: 12px 0 10px; padding: 12px 13px; border-radius: 13px;
+  background: linear-gradient(150deg, rgba(245, 158, 11, 0.12), rgba(15, 20, 36, 0.9));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.fh-sum-k, .fh-block-k {
+  font-size: 9.5px; font-weight: 900; letter-spacing: 1.1px; color: #fde68a;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.fh-summary p { margin: 0 0 6px; font-size: 12px; line-height: 1.62; color: #e2e8f0; }
+.fh-summary p:last-child { margin-bottom: 0; }
+.fh-summary b { color: #ffd700; }
+
+.fh-bars {
+  margin: 0 0 12px; padding: 12px 12px 6px; border-radius: 13px;
+  background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.fh-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fh-k { flex: 0 0 118px; display: flex; flex-direction: column; line-height: 1.2; }
+.fh-k b { font-size: 11px; font-weight: 900; color: #e9d5ff; }
+.fh-k em { font-style: normal; font-size: 8px; color: #94a3b8; margin-top: 1px; }
+.fh-track { flex: 1 1 auto; height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.fh-track i { display: block; height: 100%; border-radius: 999px; }
+.fh-p { flex: 0 0 34px; text-align: right; font-size: 11px; color: #e2e8f0; }
+
+.fh-blocks, .fh-rest, .fh-tips { margin-bottom: 10px; }
+.fh-block {
+  margin-bottom: 8px; padding: 11px 12px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(192, 132, 252, 0.3);
+}
+.fh-block.is-thin { border-color: rgba(96, 165, 250, 0.35); }
+.fh-block p { margin: 0; font-size: 11.5px; line-height: 1.62; color: #d7d0e8; }
+.fh-rest .fh-block-k { color: #a5b4fc; }
+.fh-rest p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.62; color: #d7d0e8; }
+.fh-rest { padding: 11px 12px; border-radius: 12px; background: rgba(30, 27, 75, 0.55); border: 1px solid rgba(99, 102, 241, 0.35); }
+.fh-rest p:last-child { margin-bottom: 0; }
+.fh-tips {
+  padding: 11px 12px; border-radius: 12px;
+  background: rgba(20, 83, 45, 0.35); border: 1px solid rgba(74, 222, 128, 0.3);
+}
+.fh-tips .fh-block-k { color: #86efac; }
+.fh-tips ul { margin: 0; padding-left: 16px; }
+.fh-tips li { font-size: 11.5px; line-height: 1.6; color: #dcfce7; margin-bottom: 4px; }
+.fh-tips-note { font-size: 10px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
+
+.fh-lock {
+  margin: 12px 0 10px; padding: 13px 13px 12px; border-radius: 14px; text-align: center;
+  background: linear-gradient(150deg, rgba(245, 158, 11, 0.16), rgba(15, 20, 36, 0.96));
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+}
+.fh-lock-k { font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #ffd700; margin-bottom: 6px; }
+.fh-lock p { margin: 0 0 10px; font-size: 11.5px; line-height: 1.6; color: #e2e8f0; }
+.fh-cta {
+  display: block; width: 100%; font-family: inherit; font-size: 12.5px; font-weight: 900;
+  color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 0; border-radius: 11px; padding: 12px 10px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); -webkit-tap-highlight-color: transparent;
+}
+.fh-cta:active { transform: scale(0.985); }
+.fh-lock-alt { margin-top: 8px; font-size: 10.5px; color: #94a3b8; }
+.fh-lock-alt a { color: #fde68a; text-decoration: underline; }
+.fh-disclaim {
+  margin: 4px 0 2px; font-size: 9.5px; line-height: 1.55; color: #64748b;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1); padding-top: 8px;
+}
+
+/* --- dreams --------------------------------------------------------------- */
+.fd-form { margin: 10px 0 6px; }
+.fd-label { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: #a5b4fc; margin-bottom: 5px; }
+#fp-dream-text {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; line-height: 1.5;
+  color: #fff; background: rgba(6, 5, 16, 0.9);
+  border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 12px;
+  padding: 11px 12px; outline: none; resize: vertical; min-height: 62px;
+}
+#fp-dream-text::placeholder { color: #8d81a8; font-size: 11.5px; }
+#fp-dream-text:focus { border-color: rgba(251, 191, 36, 0.7); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.14); }
+.fd-chips {
+  display: flex; gap: 5px; overflow-x: auto; padding: 8px 1px 8px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+}
+.fd-chips::-webkit-scrollbar { display: none; }
+.fd-chips button {
+  flex: 0 0 auto; font-family: inherit; font-size: 10.5px; font-weight: 800;
+  color: #e9d5ff; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(192, 132, 252, 0.36); border-radius: 999px;
+  padding: 6px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.fd-chips button:active { background: rgba(251, 191, 36, 0.2); border-color: rgba(251, 191, 36, 0.5); }
+.fd-go {
+  display: block; width: 100%; font-family: inherit; font-size: 13px; font-weight: 900;
+  color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 0; border-radius: 12px; padding: 12px 10px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); -webkit-tap-highlight-color: transparent;
+}
+.fd-go:active { transform: scale(0.985); }
+
+.fd-out[hidden] { display: none; }
+.fd-out { margin-top: 12px; }
+.fd-head {
+  padding: 11px 12px; border-radius: 13px; margin-bottom: 9px;
+  background: linear-gradient(150deg, rgba(99, 102, 241, 0.2), rgba(15, 20, 36, 0.95));
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+.fd-kicker { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: #c7d2fe; margin-bottom: 4px; }
+.fd-head b { font-size: 15px; color: #fff; letter-spacing: -0.2px; }
+.fd-note {
+  margin-bottom: 9px; padding: 10px 12px; border-radius: 12px; font-size: 11.5px; line-height: 1.6;
+  color: #fde68a; background: rgba(120, 53, 15, 0.28); border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.fd-cards { display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; }
+.fd-card {
+  padding: 11px 12px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(192, 132, 252, 0.32);
+}
+.fd-card-k {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+  font-size: 12.5px; font-weight: 900; color: #fff;
+}
+.fd-card-k em {
+  font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: 0.8px;
+  color: #0b1020; background: linear-gradient(135deg, #c084fc, #a855f7);
+  border-radius: 999px; padding: 2px 7px; text-transform: uppercase;
+}
+.fd-card p { margin: 0; font-size: 11.5px; line-height: 1.62; color: #d7d0e8; }
+.fd-block {
+  margin-bottom: 8px; padding: 11px 12px; border-radius: 12px;
+  background: rgba(30, 27, 75, 0.5); border: 1px solid rgba(99, 102, 241, 0.32);
+}
+.fd-block.is-do { background: rgba(20, 83, 45, 0.32); border-color: rgba(74, 222, 128, 0.3); }
+.fd-block-k { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: #a5b4fc; margin-bottom: 4px; margin-bottom: 5px; }
+.fd-block.is-do .fd-block-k { color: #86efac; }
+.fd-block p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.62; color: #e2e8f0; }
+.fd-block p:last-child { margin-bottom: 0; }
+.fd-doors { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.fd-door {
+  display: block; width: 100%; font-family: inherit; font-size: 11.5px; font-weight: 900;
+  color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 0; border-radius: 10px; padding: 10px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+.fd-door.is-ghost { color: #fde68a; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.45); box-shadow: none; }
+.fd-foot { margin-top: 8px; font-size: 9.5px; line-height: 1.5; color: #64748b; }
+
+@media (max-width: 400px) {
+  .fp-panel-card { padding: 13px 11px 11px; border-radius: 15px; }
+  .fh-k { flex-basis: 96px; }
+  .fh-k em { font-size: 7.5px; }
+  .fd-head b { font-size: 13.5px; }
+}
+
+</style>
+<!-- FP27:FPPANELS_CSS:END -->
 </head>
 
 <body>
@@ -6072,17 +6279,19 @@ body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-ou
   <div class="fp-dock-chips" id="fp-dock-chips" aria-label="Quick questions">
     <button type="button" data-ask="wealth">💰 Read my wealth</button>
     <button type="button" data-ask="love">❤️ Who's my red flag?</button>
+    <button type="button" data-ask="health">🩺 My health?</button>
     <button type="button" data-ask="y2027">📅 2027?</button>
     <button type="button" data-ask="exposed">🐈 What do I hide?</button>
     <button type="button" data-ask="full">📖 Tell me everything</button>
     <button type="button" data-ask="pastlife">🏛️ Who was I before?</button>
+    <button type="button" data-ask="dream">🌙 My dream?</button>
     <button type="button" data-ask="compat">💞 Do we match?</button>
     <button type="button" data-ask="celeb">🌟 Which star burns like me?</button>
     <button type="button" data-ask="chart">🪐 Show me my chart</button>
   </div>
 
   <form class="fp-dock-form" id="fp-dock-form" autocomplete="off">
-    <input id="fp-dock-input" type="text" inputmode="text" maxlength="120" aria-label="Ask the Cat Oracle" placeholder="Ask the cat — or type your birth date (1983-06-24)">
+    <input id="fp-dock-input" type="text" inputmode="text" maxlength="120" aria-label="Ask the Cat Oracle" placeholder="Ask — money, love, health, a dream — or type 1983-06-24">
     <button type="submit" id="fp-dock-send" aria-label="Send question">➤</button>
   </form>
 </section>
@@ -6107,6 +6316,13 @@ body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-ou
       <span class="fp-hm-line">“Why do I pick the same person?” I'll show you the pattern.</span>
     </button>
 
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('health')">
+      <span class="fp-hm-emoji">🩺</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Health &amp; Body Balance</span>
+      <span class="fp-hm-line">“What's draining my energy?” Which element runs hot in your body.</span>
+    </button>
+
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('exposed')">
       <span class="fp-hm-emoji">🐈</span>
       <span class="fp-hm-tag">FREE</span>
@@ -6119,6 +6335,13 @@ body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-ou
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Past Life Oracle</span>
       <span class="fp-hm-line">“Who was I before this body?” I was there.</span>
+    </button>
+
+    <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('dream')">
+      <span class="fp-hm-emoji">🌙</span>
+      <span class="fp-hm-tag">FREE</span>
+      <span class="fp-hm-name">Dream Meaning</span>
+      <span class="fp-hm-line">“What did my dream mean?” A snake, a fall, a flood — I read the picture.</span>
     </button>
 
     <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('compat')">
@@ -6175,6 +6398,102 @@ body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-ou
 </section>
 
 <!-- FP27:FPMENU_MARKUP:END -->
+<!-- FP27:FPPANELS_MARKUP:START -->
+<!-- ==========================================================================
+     HEALTH &amp; BODY BALANCE  ·  a wellness reading drawn from the same four
+     pillars as everything else: which element runs hot, which one is thin, and
+     what this chart does with rest.  The numbers come from the site's own
+     calculation (window.ACTIVE_CHART_RESULT) — nothing here is re-computed.
+     Reflection and entertainment, never medical advice.
+     ========================================================================== -->
+<section id="fp-health-card" class="fp-panel-card fp-health-card" aria-label="Health and Body Balance">
+  <div class="fpv-tool-head">
+    <div class="fpv-tool-art"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-title">
+      <div class="fpv-tool-badge">FREE TOOL · WELLNESS INSIGHT</div>
+      <h3>🩺 Health &amp; Body Balance</h3>
+      <p>The five elements that read your money also read your body: which one runs hot, which one is thin, and how your chart spends its rest.</p>
+      <div class="fp-who"><b>What's draining my energy?</b> The answer is an element — not a diagnosis.</div>
+    </div>
+  </div>
+
+  <div class="fp-chat">
+    <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></div>
+    <div class="fp-chat-main">
+      <div class="fp-chat-who"><b>The Cat Oracle</b><i>· before I read the body</i></div>
+      <div class="fp-chat-bub">Wood is the liver and the nerves. Fire is the heart and the circulation. Earth is the stomach and digestion. Metal is the lungs and the skin. Water is the kidneys, the bones and sleep. Give me your birth moment and I will tell you which one is expensive for you.</div>
+    </div>
+  </div>
+
+  <div id="fp-health-empty" class="fh-empty">Your chart is not on my table yet — press <b>Show my reading</b> above and I will read the body from it.</div>
+
+  <div id="fp-health-out" class="fh-out" hidden>
+    <div class="fh-summary" id="fh-summary"></div>
+    <div class="fh-bars" id="fh-bars" aria-label="Five element balance"></div>
+    <div class="fh-blocks" id="fh-blocks"></div>
+    <div class="fh-rest" id="fh-rest"></div>
+    <div class="fh-tips" id="fh-tips"></div>
+
+    <div class="fh-lock">
+      <div class="fh-lock-k">🔒 THE REST OF YOUR HEALTH CHAPTER</div>
+      <p>Your sleep signature, the months your energy actually dips, what your body does under pressure, and the 365-day calendar of good days — all read from this same chart.</p>
+      <button type="button" class="fh-cta" onclick="startCheckout()">Unlock the 6-Chapter Full Reading — $9.99</button>
+      <div class="fh-lock-alt">or <a href="javascript:void(0)" onclick="fpMenuOpen('y2027')">2027 health, month by month — $2.99</a></div>
+    </div>
+
+    <div class="fh-disclaim">For entertainment and self-reflection — a wellness insight from classical saju, not medical advice. For anything physical or urgent, see a doctor.</div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     DREAM MEANING  ·  the night speaks in pictures; the cat reads the picture,
+     the element under it, and what a chart does with it.  No birth details are
+     needed to read one dream — the chart door is offered at the end instead.
+     ========================================================================== -->
+<section id="fp-dream-card" class="fp-panel-card fp-dream-card" aria-label="Dream Meaning">
+  <div class="fpv-tool-head">
+    <div class="fpv-tool-art free-occult"><img src="./assets/icon_spirit_cat.webp" alt="A violet-eyed black cat holding a crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
+    <div class="fpv-tool-title">
+      <div class="fpv-tool-badge">FREE TOOL · NIGHT SYMBOLS</div>
+      <h3>🌙 Dream Meaning</h3>
+      <p>A snake, a flood, teeth coming loose, the ex you buried — the same picture means a different thing to a Wood chart than to a Water one. I read the symbol, then the element under it.</p>
+      <div class="fp-who"><b>What did my dream mean?</b> One word is enough — a snake, falling, water, teeth.</div>
+    </div>
+  </div>
+
+  <div class="fp-chat">
+    <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></div>
+    <div class="fp-chat-main">
+      <div class="fp-chat-who"><b>The Cat Oracle</b><i>· at the edge of the bed</i></div>
+      <div class="fp-chat-bub">Tell me what you saw, human. Not what you think it means — what you saw. I have been reading nights for a thousand years and I still do not trust a dream summary.</div>
+    </div>
+  </div>
+
+  <form id="fp-dream-form" class="fd-form" autocomplete="off">
+    <label class="fd-label" for="fp-dream-text">WHAT DID YOU SEE IN THE NIGHT?</label>
+    <textarea id="fp-dream-text" rows="2" maxlength="400" placeholder="A snake in my kitchen… falling… my teeth came loose… water everywhere…"></textarea>
+    <div class="fd-chips" id="fp-dream-chips" aria-label="Common dream symbols">
+      <button type="button" data-dream="snake">🐍 snake</button>
+      <button type="button" data-dream="falling">🕳️ falling</button>
+      <button type="button" data-dream="teeth">🦷 teeth</button>
+      <button type="button" data-dream="water">💧 water</button>
+      <button type="button" data-dream="fire">🔥 fire</button>
+      <button type="button" data-dream="chased">🏃 chased</button>
+      <button type="button" data-dream="flying">🕊️ flying</button>
+      <button type="button" data-dream="money">💰 money</button>
+      <button type="button" data-dream="cat">🐈 cat</button>
+      <button type="button" data-dream="death">💀 death</button>
+    </div>
+    <button type="submit" class="fd-go" id="fp-dream-go">Read my dream 🌙</button>
+  </form>
+
+  <div id="fp-dream-out" class="fd-out" hidden></div>
+
+  <div class="fh-disclaim">Dreams are for reflection, not prediction — nothing here is medical, legal or financial advice.</div>
+</section>
+
+<!-- FP27:FPPANELS_MARKUP:END -->
 
     <!-- Free vs Full comparison -->
     <div class="fp-hero-compare" style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0 2px;">
@@ -58933,6 +59252,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
                 say: "Sixteen famous charts live on my shelf. Give me the day you were born and I'll find the star that burns like you." },
     chart:    { kind: "chart",                   card: "dashboard-box",         name: "Your Four Pillars",
                 say: "No story first \u2014 just the bones: four pillars, five elements, your day master. Birth date, human." },
+    health:   { kind: "panel",                   card: "fp-health-card",        name: "Health & Body Balance",
+                say: "Health. The body is a chart too \u2014 five elements and the one that runs hot in you. Give me the day you were born, and the hour if you have it." },
+    dream:    { kind: "panel", noGate: true,      card: "fp-dream-card",         name: "Dream Meaning",
+                say: "Tell me what you saw in the night \u2014 one word is enough. I will read the symbol, then the element under it." },
     freeidx:  { kind: "index",                   card: "unified-tools-section", name: "All Free Readings" },
     method:   { kind: "method",                  card: "fp-method-card",        name: "How We Calculate" },
     full:     { kind: "lane",  lane: "full",     card: "fp-conv-col-lifetime",  name: "The 6-Chapter Full Reading",
@@ -58946,7 +59269,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   /* the site's own ?tool= names → a menu */
   var TOOL_KEY = {
     wealth: "wealth", love: "love", exposed: "exposed", pastlife: "pastlife",
-    compat: "compat", celeb: "celeb", chart: "chart"
+    compat: "compat", celeb: "celeb", chart: "chart",
+    health: "health", dream: "dream"
   };
 
   var current = null;      // the menu on screen, null on the home screen
@@ -59174,6 +59498,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     unmountGate();
     body().classList.add("fp-view");
     body().classList.remove("fp-chart");
+    /* the two panels authored in this build (health, dreams) are not part of
+       the site's category grid: one body class shows exactly the open one */
+    body().classList.remove("fp-panel-health", "fp-panel-dream");
 
     if (m.kind === "lane") {
       internal = true;
@@ -59197,6 +59524,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       body().classList.add("fp-chart");
       target.style.display = "block";
       hideOthers(target);
+    } else if (m.kind === "panel") {
+      internal = true;
+      try { if (typeof rawCatGo === "function") rawCatGo("all", false); } finally { internal = false; }
+      body().classList.remove("fp-freeone", "fp-freeclosed");
+      body().classList.add("fp-panel-" + key);
+      hideOthers(target);
     } else if (m.kind === "method") {
       internal = true;
       try { if (typeof rawCatGo === "function") rawCatGo("all", false); } finally { internal = false; }
@@ -59211,8 +59544,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (nm) nm.textContent = m.name;
 
     /* every reading asks for the birth details first; the two info pages
-       (the free-reading index and the method note) have no answer to draw */
-    if (m.kind === "index" || m.kind === "method") unmountGate();
+       (the free-reading index and the method note) and a panel that carries its
+       own input (the dream reader) have nothing to gate */
+    if (m.kind === "index" || m.kind === "method" || m.noGate) unmountGate();
     else mountGate(kindHost(m), m);
 
     /* the form is the screen, so the menu lands on it, not on whatever part of
@@ -59230,11 +59564,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (m.kind === "chart") return t;
     return t;
   }
-
   function closeView() {
     clearHide();
     unmountGate();
-    body().classList.remove("fp-view", "fp-chart");
+    body().classList.remove("fp-view", "fp-chart", "fp-panel-health", "fp-panel-dream");
     current = null;
     ours = false;
     pushed = false;
@@ -59469,65 +59802,249 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   var AV = "./assets/img_04.webp";
 
-  /* each chip: the words the visitor sends, what the cat says back, the voice
-     clip, and the menu the answer opens (none = stay and chat) */
-  var ASKS = {
+  /* Every topic: the words the chip sends, what the cat says back (one bubble
+     per beat), the voice clip, and the doors that belong to it.  A door is a
+     button inside the last bubble: pressing it opens that reading and lands on
+     its birth-details step, so the conversation never dead-ends in a sentence. */
+  var TOPICS = {
+    health: {
+      user: "What's draining my energy?",
+      reply: [
+        "Health. The body is a chart too, human \u2014 the five elements pushed out of balance. Wood is the liver, the nerves and everything that grows. Fire is the heart and the circulation. Earth is the stomach and digestion. Metal is the lungs and the skin. Water is the kidneys, the bones and sleep.",
+        "When one of them runs hot it charges you in the same place every time: sleep that will not close, energy that spikes and then drops, tension that picks one shoulder. That signature is readable \u2014 and the hour you were born writes half of it.",
+        "Give me your birth date, and the hour if you have it. I will tell you which element is expensive for you, and what your chart does with rest."
+      ],
+      links: [
+        { key: "health", label: "\u2192 Open Health & Body Balance \u00b7 free" },
+        { key: "full", label: "\u2192 The full health chapter \u00b7 $9.99", ghost: true }
+      ],
+      audio: null, open: "health"
+    },
+    dream: {
+      user: "What did my dream mean?",
+      reply: [
+        "Dreams. The night does not send you messages in English \u2014 it sends pictures, and the same picture means a different thing to a Wood chart than to a Water one.",
+        "A snake, a fall, a flood, teeth coming loose: hand me what you saw and I will read the symbol, the element under it, and what your own chart does with it."
+      ],
+      links: [
+        { key: "dream", label: "\u2192 Decode my dream \u00b7 free" },
+        { key: "chart", label: "\u2192 Read it against my chart \u00b7 free", ghost: true }
+      ],
+      audio: null, open: "dream"
+    },
     wealth: {
       user: "Read my wealth",
-      reply: ["Money leaves a trail in your chart, human. Yours has three leaks, and I can name all of them."],
+      reply: [
+        "Money, then. Your chart does not care how much you earn; it cares where the money escapes \u2014 and it names the leak in your own letters, not in a horoscope.",
+        "Three leaks, human. One will feel like loyalty, one like taste, one like timing. Give me the day you were born and I will point at them."
+      ],
+      links: [
+        { key: "wealth", label: "\u2192 Read my Wealth DNA \u00b7 free" },
+        { key: "y2027", label: "\u2192 2027 money windows \u00b7 $2.99", ghost: true }
+      ],
       audio: "wealth", open: "wealth"
+    },
+    career: {
+      user: "What about my career?",
+      reply: [
+        "Career is not a separate chart, human. It is your Output star \u2014 what you make \u2014 meeting your Officer star, who you answer to.",
+        "When Output runs strong you are wasted inside a hierarchy. When Officer runs strong you are wasted without one. I can tell you which side of that table you were built for.",
+        "Give me the day you were born, and I will tell you which year pays for the move."
+      ],
+      links: [
+        { key: "full", label: "\u2192 Career & money chapters \u00b7 $9.99" },
+        { key: "wealth", label: "\u2192 How my chart earns \u00b7 free", ghost: true }
+      ],
+      audio: null
     },
     love: {
       user: "Who's my red flag?",
-      reply: ["Ah. The person you keep choosing. I can show you the pattern behind that choice — you will not like all of it."],
+      reply: [
+        "Love. I never flatter anyone here, so do not ask me to. Your chart keeps a spouse palace \u2014 the day you were born carries it \u2014 and a pattern it keeps choosing.",
+        "The people you call red flags are usually the ones your chart finds familiar. That is not fate. It is repetition, and repetition can be read.",
+        "Your birth date, and the hour if you know it."
+      ],
+      links: [
+        { key: "love", label: "\u2192 Read my love flags \u00b7 free" },
+        { key: "compat", label: "\u2192 Test us as two charts \u00b7 free", ghost: true }
+      ],
       audio: "love", open: "love"
+    },
+    compat: {
+      user: "Do we match?",
+      reply: [
+        "Two charts, one table. Compatibility is not a score out of ten; it is what each chart does to the other's cheap days.",
+        "Bring your birth moment first, then your person's. I will show you the combination, the clash, and the thing you will keep doing to each other."
+      ],
+      links: [{ key: "compat", label: "\u2192 Open Soul Resonance \u00b7 free" }],
+      audio: "compat", open: "compat"
     },
     y2027: {
       user: "2027?",
-      reply: ["2027 is already written on your chart. I will give you the theme and two month names for free."],
+      reply: [
+        "2027 is already written, human. Yin Fire over summer Earth \u2014 a year that makes people visible whether or not they are ready for it.",
+        "Your theme and your two key months are free. The other ten months, and the dates, are in the dossier."
+      ],
+      links: [
+        { key: "y2027", label: "\u2192 Open my 2027 forecast \u00b7 $2.99" },
+        { key: "full", label: "\u2192 The 6-chapter reading \u00b7 $9.99", ghost: true }
+      ],
       audio: "2027", open: "y2027"
     },
     exposed: {
       user: "What do I hide?",
-      reply: ["Everyone hides something. Yours is the part I will say first, so it stings a little less."],
+      reply: [
+        "Everyone hides something. In your chart it is not a secret \u2014 it is a star you refuse to use where people can see.",
+        "Give me the day you were born and I will say it first, so it stings a little less."
+      ],
+      links: [{ key: "exposed", label: "\u2192 What my chart exposes \u00b7 free" }],
       audio: "exposed", open: "exposed"
-    },
-    full: {
-      user: "Tell me everything",
-      reply: ["Everything, then. Ten pages about you, written from your chart — not from flattery."],
-      audio: "full", open: "full"
     },
     pastlife: {
       user: "Who was I before?",
-      reply: ["Before this body, you were someone else entirely. I was there. I will tell you who."],
+      reply: [
+        "Before this body you were someone else. I was there \u2014 I am old, and I have a good memory for debt.",
+        "Give me the day you arrived this time and I will name the one you left."
+      ],
+      links: [{ key: "pastlife", label: "\u2192 Open the Past Life Oracle \u00b7 free" }],
       audio: "pastlife", open: "pastlife"
-    },
-    compat: {
-      user: "Do we match?",
-      reply: ["Two charts, one table. Bring your person's birth moment, and I will tell you what you do to each other."],
-      audio: "compat", open: "compat"
     },
     celeb: {
       user: "Which star burns like me?",
-      reply: ["I keep sixteen famous charts on my shelf. Let us find the star that burns like you."],
+      reply: [
+        "I keep sixteen famous charts on my shelf, human. Not their gossip \u2014 their pillars.",
+        "Give me your day and I will pull the one that burns like you, and the one you should probably stop copying."
+      ],
+      links: [{ key: "celeb", label: "\u2192 Find my celebrity match \u00b7 free" }],
       audio: "celeb", open: "celeb"
     },
     chart: {
       user: "Show me my chart",
-      reply: ["No story first. Four pillars, five elements, your day master. The bones of you."],
+      reply: [
+        "No story first. Four pillars, five elements, your day master \u2014 the bones of you, and it is free.",
+        "It is the page every other reading stands on. Birth date, and the hour if you have it."
+      ],
+      links: [{ key: "chart", label: "\u2192 Open my four pillars \u00b7 free" }],
       audio: "chart", open: "chart"
+    },
+    full: {
+      user: "Tell me everything",
+      reply: [
+        "Everything, then. Ten pages written from your chart and not from flattery: who you are, your cycles, career, money, love, health, and the 365 days worth keeping."
+      ],
+      links: [
+        { key: "full", label: "\u2192 The 6-Chapter Full Reading \u00b7 $9.99" },
+        { key: "y2027", label: "\u2192 2027 on its own \u00b7 $2.99", ghost: true }
+      ],
+      audio: "full", open: "full"
     },
     greet: {
       user: "Hi",
-      reply: ["Hello, human. I read charts, not small talk. Ask me about money, love, or the year ahead."],
+      reply: [
+        "Hello, human. I read charts, not small talk \u2014 but I will make an exception for you. Money, love, health, a dream, or the year ahead: pick one."
+      ],
       audio: "greet"
     },
-    fallback: {
-      user: "",
-      reply: ["I don't read small talk — I read charts. Ask me about money, love, 2027, or the part of you that stays hidden."],
-      audio: "greet"
+    who: {
+      user: "What can you do?",
+      reply: [
+        "I am the Cat Oracle. A thousand years of charts and one bad attitude. I read the four pillars \u2014 the year, month, day and hour you were born \u2014 and the five elements inside them.",
+        "Ask me about money, love, health, a dream, compatibility, a past life or 2027. Or hand me a birth date and I will tell you which one is loudest in you."
+      ],
+      links: [
+        { key: "chart", label: "\u2192 Start with my four pillars \u00b7 free" },
+        { key: "full", label: "\u2192 The whole chart, six chapters \u00b7 $9.99", ghost: true }
+      ],
+      audio: null
+    },
+    thanks: {
+      user: "Thank you",
+      reply: ["Do not thank me yet, human. Thank the pillars \u2014 they were carrying this before I read it."],
+      audio: null
     }
   };
+
+  /* the lines that never answer the same way twice: a greeting, a thank-you and
+     a question the cat has no chart for yet.  Each entry is one full answer. */
+  var VARIANTS = {
+    greet: [
+      ["Hello, human. I read charts, not small talk \u2014 but I will make an exception for you. Money, love, health, a dream, or the year ahead: pick one."],
+      ["You came back. Good. The chart does not change; the questions do. What is it tonight \u2014 money, love, the body, a dream, or 2027?"],
+      ["Ah. Another human with a question and no birth time. Start with the day you were born and I will do the rest."]
+    ],
+    thanks: [
+      ["Do not thank me yet, human. Thank the pillars \u2014 they were carrying this before I read it."],
+      ["Gratitude noted. Now give me a birth date and I will give you something worth thanking me for."],
+      ["Hm. A polite one. Rare. The chart will still say what it says."]
+    ]
+  };
+
+  /* a question with no chart word in it: quote the visitor, offer the doors,
+     and never repeat the same sentence twice in a row */
+  var FALLBACKS = [
+    [
+      "\u201c{word}\u201d is not a chart word, human \u2014 but it is a trail. Everything a person worries about sits in the four pillars somewhere: money in the Wealth star, love in the spouse palace, the body in whichever element runs hot.",
+      "Say it in my language, or give me the day you were born and I will find where \u201c{word}\u201d actually lives."
+    ],
+    [
+      "You keep handing me words I can read, human. \u201c{word}\u201d is wearing one of the pillars' coats: money, love, health, work, a dream, or the year ahead. Choose one and I will answer properly."
+    ],
+    [
+      "I hear you. I am a cat, not a search engine \u2014 I cannot answer \u201c{word}\u201d without the chart it belongs to. Give me the day you were born, and ask me again."
+    ],
+    [
+      "\u201c{word}\u201d. Fine. I will not pretend that is a question I can read from the air. The pillars answer it \u2014 four of them, and one hour you probably do not remember."
+    ]
+  ];
+
+  var STOP_WORDS = ("i me my mine we our you your he she it they them the a an and or but if then than that this these those " +
+    "to of in on at for with from about as is are was were be been being am do does did done have has had can could would " +
+    "should will shall may might must not no yes ok okay so very just really want wanted wanna need needs know tell say said ask " +
+    "please thanks thank hi hello hey what how when where who why which there here some any all more most much many").split(" ");
+
+  var variantTurn = { greet: 0, thanks: 0, fallback: 0, last: null };
+
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function linksHtml(links) {
+    if (!links || !links.length) return "";
+    var h = '<div class="fp-dlinks">';
+    for (var i = 0; i < links.length; i++) {
+      h += '<button type="button" class="fp-dlink' + (links[i].ghost ? " is-ghost" : "") +
+        '" data-open="' + escHtml(links[i].key) + '">' + escHtml(links[i].label) + "</button>";
+    }
+    return h + "</div>";
+  }
+
+  function salientWord(text) {
+    var toks = String(text || "").toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3'\s]/g, " ").split(/\s+/);
+    var best = "", seen = {};
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (!t || t.length < 3 || STOP_WORDS.indexOf(t) >= 0 || seen[t]) continue;
+      seen[t] = 1;
+      if (t.length > best.length) best = t;
+    }
+    return best.slice(0, 26) || "that";
+  }
+
+  /* a variant that is never the one just said */
+  function nextVariant(name, list) {
+    if (list.length === 1) return list[0];
+    var i = variantTurn[name] || 0;
+    var pick = list[i % list.length];
+    if (variantTurn.last === name + ":" + (i % list.length)) {
+      i++;
+      pick = list[i % list.length];
+    }
+    variantTurn[name] = i + 1;
+    variantTurn.last = name + ":" + (i % list.length);
+    return pick;
+  }
 
   var MONTHS = {
     jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
@@ -59787,6 +60304,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     play("intro", INTRO_LINE);
   };
 
+  /* a door is opening: the cat stops talking so the reading can introduce
+     itself in its own voice, and nothing plays over the new screen */
+  window.fpDockQuiet = function () {
+    stopAllAudio();
+  };
+
   /* ---- reading the visitor's line --------------------------------------- */
   function parseBirth(raw) {
     var s = String(raw || "").toLowerCase().replace(/,/g, " ");
@@ -59813,20 +60336,53 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return { y: y, m: mo, d: d };
   }
 
+  /* What the visitor typed, read for meaning \u2014 misspellings, plurals and the
+     obvious synonyms included.  Order matters: a dream about an ex is a dream
+     first, and a "health" question is never small talk. */
   function pickAsk(text) {
-    var s = " " + String(text || "").toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ") + " ";
-    if (/\b2027\b|next year|forecast|coming year/.test(s)) return "y2027";
-    if (/past life|pastlife|before this body|who was i|reincarn|former life|previous life/.test(s)) return "pastlife";
-    if (/red flag|love|relationship|boyfriend|girlfriend|husband|wife|marriage|ex\b|crush|heart|romance|soulmate|dating|cheat/.test(s)) return "love";
-    if (/compat|match|we\b.*(match|work)|chemistry|my person|partner|two charts/.test(s)) return "compat";
-    if (/celebr|famous|star|idol|which celebrity/.test(s)) return "celeb";
-    if (/wealth|money|rich|income|salary|save|saving|spend|debt|broke|finance|pay/.test(s)) return "wealth";
-    if (/everything|full reading|full report|ten pages|whole chart/.test(s)) return "full";
-    if (/chart|pillars|bazi|eight characters|day master|elements/.test(s)) return "chart";
-    if (/hide|hidden|secret|personality|true self|who am i|what am i|expose/.test(s)) return "exposed";
-    if (/^(hi|hello|hey|yo|good morning|good evening|hola)\b/.test(s)) return "greet";
+    var s = " " + String(text || "").toLowerCase()
+      .replace(/[^0-9a-z\uac00-\ud7a3'\s]/g, " ").replace(/\s+/g, " ") + " ";
+
+    if (/\bdream|dreams|dreamt|dreaming|nightmare|night mare|\uafc8|\uc545\ubabd/.test(s)) return "dream";
+    if (/\b2027\b|next year|next yr|coming year|year ahead|forecast|what.*coming|future|\ub0b4\ub144|\uc0c8\ud574|\uc6b4\uc138/.test(s)) return "y2027";
+    if (/\bhealth|heath|helth|healt|halth|body|sick|illness|\bill\b|symptom|pain|ache|sleep|insomnia|tired|fatigue|exhaust|stress|burn ?out|mental|anxiety|anxious|depress|energy|wellbeing|well being|fitness|diet|weight|immun|hospital|doctor|stomach|digest|headache|migraine|nervous|\uac74\uac15|\ubab8|\ud53c\uace4|\uc7a0|\uc2a4\ud2b8\ub808\uc2a4/.test(s)) return "health";
+    if (/past life|pastlife|past-life|before this body|who was i|reincarn|former life|previous life|\uc804\uc0dd/.test(s)) return "pastlife";
+    if (/compat|compatibility|match|chemistry|couple|synastry|two charts|soul resonance|we work|do we fit|\uad81\ud569/.test(s)) return "compat";
+    if (/red flag|\blove|romance|relationship|dating|\bdate\b|crush|\bex\b|break ?up|divorce|marriage|married|husband|wife|partner|soulmate|valentine|affair|cheat|heartbreak|boyfriend|girlfriend|single|\uc0ac\ub791|\uc5f0\uc560|\uacb0\ud63c/.test(s)) return "love";
+    if (/celebr|famous|idol|actor|actress|singer|which star|\uc5f0\uc608\uc778/.test(s)) return "celeb";
+    if (/\bmoney|wealth|welth|rich|income|salary|\bpay|wage|invest|crypto|bitcoin|stock|shares|debt|loan|broke|business|finance|saving|savings|spend|spending|property|lottery|\ub3c8|\uc7ac\ubb3c|\uc7ac\ud14c\ud06c|\uc8fc\uc2dd/.test(s)) return "wealth";
+    if (/career|\bjob|jobs|work|working|promotion|\bboss|colleague|company|resign|quit|interview|hire|hired|unemployed|office|profession|\uc9c1\uc7a5|\uc774\uc9c1|\uc2b9\uc9c4|\ucde8\uc5c5/.test(s)) return "career";
+    if (/everything|full reading|full report|ten pages|whole chart|all about me|\uc804\ubd80/.test(s)) return "full";
+    if (/\bchart|pillars|bazi|saju|eight characters|day master|five elements|\belement|\uc0ac\uc8fc|\uc0ac\uc8fc\ud314\uc790/.test(s)) return "chart";
+    if (/hide|hidden|secret|personality|true self|who am i|what am i|expose|talent|purpose|destiny|\bfate\b|overview|\uc131\uaca9/.test(s)) return "exposed";
+    if (/\b(hi|hello|hey|yo|hiya|howdy|good morning|good evening|good afternoon|hola)\b/.test(s)) return "greet";
+    if (/who are you|what can you do|what do you do|how does this work|how do you read|\bhelp\b|what is this|\ub108\ub294 \ub204\uad6c/.test(s)) return "who";
+    if (/^\s*(thank|thanks|thx|ty)\b|\uace0\ub9c8\uc6cc/.test(s)) return "thanks";
     return "fallback";
   }
+
+  /* the spec for one turn of the conversation (TOPICS entries are static; the
+     three that vary are built here) */
+  function specFor(key, text) {
+    if (key === "greet" || key === "thanks") {
+      return { user: key === "greet" ? "Hi" : "Thank you", reply: nextVariant(key, VARIANTS[key]), audio: null };
+    }
+    if (key === "fallback") {
+      var word = salientWord(text);
+      var lines = nextVariant("fallback", FALLBACKS).map(function (l) {
+        return l.replace(/\{word\}/g, escHtml(word));
+      });
+      return {
+        user: text, reply: lines, audio: null,
+        links: [
+          { key: "chart", label: "\u2192 Start with my four pillars \u00b7 free" },
+          { key: "health", label: "\u2192 Or read my body \u00b7 free", ghost: true }
+        ]
+      };
+    }
+    return TOPICS[key] || TOPICS.chart;
+  }
+
 
   function setSelect(id, val) {
     var s = el(id);
@@ -59855,8 +60411,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return ok;
   }
 
-  /* ---- say it, then open the door --------------------------------------- */
-  function run(spec, userText) {
+  /* ---- say it, then hand over the door ----------------------------------- */
+  /* autoOpen is true for a chip (the visitor already chose that reading) and
+     false for a typed line (the cat answers, then waits for the tap) */
+  function run(spec, userText, autoOpen) {
     if (busy) return;
     busy = true;
     var chips = el("fp-dock-chips");
@@ -59867,7 +60425,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (i >= spec.reply.length) {
         busy = false;
         if (chips) chips.classList.remove("is-busy");
-        if (spec.open) {
+        if (autoOpen && spec.open) {
           setTimeout(function () {
             if (typeof window.fpMenuOpen === "function") window.fpMenuOpen(spec.open);
           }, 420);
@@ -59879,13 +60437,22 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (log) { log.appendChild(t); scrollLog(); }
       setTimeout(function () {
         if (t.parentNode) t.parentNode.removeChild(t);
-        addCat(spec.reply[i]);
+        var last = (i === spec.reply.length - 1) ? linksHtml(spec.links) : "";
+        addCat(spec.reply[i] + last);
         if (i === 0 && spec.audio) play(spec.audio, spec.reply[0]);
         i++;
         setTimeout(next, 360);
       }, i === 0 ? 760 : 620);
     }
     next();
+  }
+
+  /* the door inside a bubble: the same navigation a menu card performs, so the
+     reading opens on its birth-details step and the back button still works */
+  function openDoor(key) {
+    if (!key) return;
+    if (typeof window.fpDockQuiet === "function") { try { window.fpDockQuiet(); } catch (e) {} }
+    if (typeof window.fpMenuOpen === "function" && window.fpMenuOpen(key)) return;
   }
 
   function submit(raw) {
@@ -59898,13 +60465,14 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         run({
           user: text,
           reply: ["Good. " + prettyDate(birth) + ". Your chart is already on my table — now ask me the question you actually want answered."],
+          links: [{ key: "chart", label: "\u2192 Show me my chart · free" }],
           audio: null
-        }, text);
+        }, text, false);
         return;
       }
     }
     var key = pickAsk(text);
-    run(ASKS[key] || ASKS.fallback, text);
+    run(specFor(key, text), text, false);
   }
 
   /* ---- wiring ----------------------------------------------------------- */
@@ -59919,6 +60487,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       } catch (e) {}
       form.addEventListener("submit", function (ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
+        if (busy) return;            // the cat is still talking: keep the words in the box
         var v = input.value;
         input.value = "";
         submit(v);
@@ -59930,8 +60499,16 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         if (!b) return;
         var key = b.getAttribute("data-ask");
         if (busy) return;
-        if (ASKS[key]) { run(ASKS[key], ASKS[key].user); return; }
+        if (TOPICS[key]) { run(specFor(key, TOPICS[key].user), TOPICS[key].user, true); return; }
         submit(b.textContent.replace(/^\S+\s+/, ""));
+      });
+    }
+    var log = el("fp-dock-log");
+    if (log) {
+      log.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-open]") : null;
+        if (!b) return;
+        openDoor(b.getAttribute("data-open"));
       });
     }
     paintVoice();
@@ -60234,6 +60811,522 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPUX_UNLOCK_JS:END -->
+<!-- FP27:FPPANELS_JS:START -->
+<script id="fp-panels-js">
+/* ==========================================================================
+   HEALTH & BODY BALANCE  ·  the same chart, read for the body.
+   --------------------------------------------------------------------------
+   The numbers are the site's own: window.ACTIVE_CHART_RESULT is written by the
+   existing calculation (runSajuFreeCalculations) after the visitor presses the
+   reading's button.  This file only turns those five element percentages into
+   a wellness reading — which element runs hot, which one is thin, what the
+   chart does with rest — and hands the rest of it to the paid 6-chapter read.
+   Nothing medical, nothing predicted: a wellness insight for reflection.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var STEM_EL = {
+    "甲": "Wood", "乙": "Wood", "丙": "Fire", "丁": "Fire", "戊": "Earth",
+    "己": "Earth", "庚": "Metal", "辛": "Metal", "壬": "Water", "癸": "Water"
+  };
+  /* the element that produces each one (印 + 比劫 = support) */
+  var GEN = { Wood: "Water", Fire: "Wood", Earth: "Fire", Metal: "Earth", Water: "Metal" };
+
+  var EL = {
+    Wood: {
+      glyph: "🌿", color: "#4ade80", organs: "liver, gallbladder, eyes, tendons",
+      hot: "Wood running hot is the chart of plans and pressure: a headache that starts at the jaw, shoulders that sit up by the ears, a temper that arrives before you notice it. The liver is the organ that files everything you did not say.",
+      thin: "Thin Wood recovers slowly — nails that break, dry eyes, a body that is stiff before you have done anything. It asks for green food, daylight, and one decision instead of nine.",
+      habits: [
+        "twenty minutes under real trees, not a corridor",
+        "one sour thing in the morning — lemon, vinegar, anything that moves the liver",
+        "decide before ten in the morning, never at midnight"
+      ]
+    },
+    Fire: {
+      glyph: "🔥", color: "#f87171", organs: "heart, circulation, sleep onset",
+      hot: "Fire running hot is the chart that cannot come down: a heart that speeds up in a quiet room, sleep that arrives late and leaves early, heat in the chest and hands. You do not need more energy — you need somewhere to put the energy you already have.",
+      thin: "Thin Fire is the low-flame chart: cold hands, low joy, a motivation that needs a reason before it moves. Warmth is the medicine here — food, people, sunlight, and one thing a week that is purely for pleasure.",
+      habits: [
+        "one long exhale for every short one — four counts in, eight out",
+        "walk in the sun before you answer a single message",
+        "a warm meal at a table, sitting down"
+      ]
+    },
+    Earth: {
+      glyph: "⛰️", color: "#fbbf24", organs: "stomach, spleen, digestion",
+      hot: "Earth running hot is the chart that carries everyone: worry that sits in the stomach, heaviness after eating, a stubbornness that arrives when you are tired. You digest other people's problems before your own food.",
+      thin: "Thin Earth is the chart without a floor: appetite that leaves when the day gets loud, a gut that reacts to stress before you feel it, a body that needs routine more than it needs a remedy.",
+      habits: [
+        "eat at the same hours for two weeks and watch what changes",
+        "one warm, cooked meal a day — not a cold one standing up",
+        "both feet on the floor for five minutes before the phone"
+      ]
+    },
+    Metal: {
+      glyph: "🪶", color: "#e2e8f0", organs: "lungs, large intestine, skin",
+      hot: "Metal running hot is the chart of standards and held breath: the jaw at night, dry skin, a mind that will not switch off at the door. You do not need less discipline — you need one place where nothing has to be done properly.",
+      thin: "Thin Metal is the chart with a thin boundary: allergies, a breath that stays shallow, immunity that drops when the season turns. The body is asking for a boundary before it asks for a supplement.",
+      habits: [
+        "breathing that reaches the belly, two minutes, twice a day",
+        "one window open — air is the cheapest medicine in this element",
+        "finish one thing completely; unfinished things live in the shoulders"
+      ]
+    },
+    Water: {
+      glyph: "💧", color: "#60a5fa", organs: "kidneys, lower back, bones, sleep",
+      hot: "Water running hot is the chart that floods: dreams that arrive in detail, a lower back that complains, water that stays in the body, a fear with no object. Rest is not a reward for this chart — it is the engine.",
+      thin: "Thin Water is the chart that runs dry: waking at three, a tiredness that sleep does not fix, a lower back that aches by the end of the week. You are borrowing energy from next month.",
+      habits: [
+        "a hard stop at the same hour every night — the hour matters more than the amount",
+        "warm water and warm food after eight in the evening",
+        "one morning a week with nothing scheduled before noon"
+      ]
+    }
+  };
+
+  var ORDER = ["Wood", "Fire", "Earth", "Metal", "Water"];
+
+  function el(id) { return document.getElementById(id); }
+  function pctRow(k, v) {
+    var e = EL[k];
+    return '<div class="fh-row">' +
+      '<span class="fh-k"><b>' + e.glyph + " " + k + "</b><em>" + e.organs + "</em></span>" +
+      '<span class="fh-track"><i style="width:' + Math.max(2, v) + "%;background:" + e.color + '"></i></span>' +
+      '<b class="fh-p">' + v + "%</b></div>";
+  }
+
+  function constitution(support) {
+    if (support >= 55) return "a strong engine that refills fast — and spends faster than it refills (身強)";
+    if (support <= 40) return "a light engine that does not refill on its own — stimulation is cheap, recovery is not (身弱)";
+    return "an engine close to balance — small habits hold their value in a chart like this (中和)";
+  }
+
+  function restLines(p) {
+    var out = [];
+    if (p.Fire >= 28) out.push("Fire at " + p.Fire + "% means bedtime is a negotiation in your body: the system is still on when the room is dark. Closing the day earlier is worth more than sleeping later.");
+    if (p.Water <= 12) out.push("Water at " + p.Water + "% is a thin reservoir. You can spend energy you do not have for a week, and the bill arrives in the second week — usually as a throat or a back.");
+    if (p.Metal >= 26) out.push("Metal at " + p.Metal + "% keeps the mind running after the body has stopped. The tiredness you feel at night is real; the sleepiness is what arrives late.");
+    if (p.Earth >= 30) out.push("Earth at " + p.Earth + "% puts the day in your stomach. Eating at the same hours and walking after meals does more for this chart than any supplement.");
+    if (!out.length) out.push("Nothing in your chart is at an extreme, which is the good news and the boring news: your body answers to rhythm more than to remedies. Same sleep window, same meals, same short walk.");
+    return out.slice(0, 2);
+  }
+
+  function draw() {
+    var r = window.ACTIVE_CHART_RESULT;
+    if (!r || !r.elemPcts) return false;
+    var p = r.elemPcts;
+    var out = el("fp-health-out");
+    if (!out) return false;
+
+    var dom = ORDER[0], weak = ORDER[0];
+    ORDER.forEach(function (k) {
+      if ((p[k] || 0) > (p[dom] || 0)) dom = k;
+      if ((p[k] || 0) < (p[weak] || 0)) weak = k;
+    });
+
+    var dmEl = STEM_EL[r.dm] || "Water";
+    var support = (p[dmEl] || 0) + (p[GEN[dmEl]] || 0);
+    var dmName = (r.dmProfile && r.dmProfile.name) ? r.dmProfile.name : (dmEl + " day master");
+
+    var sum = el("fh-summary");
+    if (sum) {
+      sum.innerHTML =
+        '<div class="fh-sum-k">THE BODY ON YOUR CHART</div>' +
+        '<p><b>' + dmName + "</b> — " + constitution(support) + ".</p>" +
+        "<p>Loudest element: <b>" + EL[dom].glyph + " " + dom + " " + p[dom] + "%</b> (" + EL[dom].organs + "). " +
+        "Thinnest: <b>" + EL[weak].glyph + " " + weak + " " + p[weak] + "%</b>. " +
+        "Every body runs on the same five things; yours just pays more for one of them.</p>";
+    }
+
+    var bars = el("fh-bars");
+    if (bars) bars.innerHTML = ORDER.map(function (k) { return pctRow(k, p[k] || 0); }).join("");
+
+    var blocks = el("fh-blocks");
+    if (blocks) {
+      blocks.innerHTML =
+        '<div class="fh-block">' +
+          '<div class="fh-block-k">' + EL[dom].glyph + " WHAT RUNS HOT — " + dom.toUpperCase() + " " + p[dom] + "%</div>" +
+          "<p>" + EL[dom].hot + "</p>" +
+        "</div>" +
+        '<div class="fh-block is-thin">' +
+          '<div class="fh-block-k">' + EL[weak].glyph + " WHAT IS THIN — " + weak.toUpperCase() + " " + p[weak] + "%</div>" +
+          "<p>" + EL[weak].thin + "</p>" +
+        "</div>";
+    }
+
+    var rest = el("fh-rest");
+    if (rest) {
+      rest.innerHTML = '<div class="fh-block-k">🌙 WHAT THIS CHART DOES WITH REST</div>' +
+        restLines(p).map(function (l) { return "<p>" + l + "</p>"; }).join("");
+    }
+
+    var tips = el("fh-tips");
+    if (tips) {
+      var picks = [EL[dom].habits[0], EL[weak].habits[0], EL.Water.habits[0]];
+      var seen = {};
+      picks = picks.filter(function (t) { if (seen[t]) return false; seen[t] = 1; return true; });
+      tips.innerHTML = '<div class="fh-block-k">✅ THREE THINGS I WOULD PUT IN YOUR WEEK</div>' +
+        "<ul>" + picks.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+        '<div class="fh-tips-note">Small, boring, repeatable. The pillars reward what you do twice, not what you decide once.</div>';
+    }
+
+    var empty = el("fp-health-empty");
+    if (empty) empty.hidden = true;
+    out.hidden = false;
+    return true;
+  }
+
+  function healthOpen() {
+    return document.body.classList.contains("fp-panel-health");
+  }
+
+  /* after the reading's own button, the site computes for ~1.5s (twice, with
+     the true solar time settling between the two runs).  Take the last result
+     that belongs to the date in the form and draw once, a beat later, so the
+     reading never shows a half-computed chart. */
+  var timer = 0;
+  var settle = 0;
+  var lastSeen = null;
+  function watch() {
+    var y = parseInt((el("byear") || {}).value, 10);
+    var m = parseInt((el("bmonth") || {}).value, 10);
+    var d = parseInt((el("bday") || {}).value, 10);
+    var tries = 0;
+    clearInterval(timer);
+    clearTimeout(settle);
+    lastSeen = null;
+    timer = setInterval(function () {
+      var r = window.ACTIVE_CHART_RESULT;
+      if (r && r.y === y && r.m === m && r.d === d && r !== lastSeen) {
+        lastSeen = r;
+        clearTimeout(settle);
+        settle = setTimeout(function () { if (lastSeen) draw(); }, 650);
+      }
+      if (++tries > 34) {
+        clearInterval(timer);
+        if (lastSeen) { clearTimeout(settle); draw(); }
+      }
+    }, 150);
+  }
+
+  function hook() {
+    if (typeof window.triggerScan !== "function" || window.triggerScan.__fhHook) return;
+    var run = window.triggerScan;
+    var wrapped = function () {
+      var out = run.apply(this, arguments);
+      if (healthOpen()) watch();
+      return out;
+    };
+    wrapped.__fpGate = true;   // the menu's own wrapper leaves this alone
+    wrapped.__fhHook = true;
+    window.triggerScan = wrapped;
+  }
+
+  hook();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook);
+  window.addEventListener("load", hook);
+
+  /* the tests and the owner's checks read the last drawn reading here */
+  window.fpHealthState = function () {
+    var r = window.ACTIVE_CHART_RESULT;
+    return {
+      drawn: !!(el("fp-health-out") && !el("fp-health-out").hidden),
+      bars: document.querySelectorAll("#fh-bars .fh-row").length,
+      blocks: document.querySelectorAll("#fh-blocks .fh-block").length,
+      element: r ? r.elemPcts : null
+    };
+  };
+})();
+
+
+/* ==========================================================================
+   DREAM MEANING  ·  a night picture read through the five elements.
+   --------------------------------------------------------------------------
+   The visitor types what they saw (or taps a symbol).  We find the symbols in
+   the line, give each one its classical element, and read it the way this site
+   reads everything: what the picture is doing to the person who dreamed it.
+   No birth details are needed for one dream — the chart doors are offered at
+   the end instead.  Symbols are a dictionary, not a prophecy.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* keys are matched on word boundaries, so "ex" never fires inside "next" */
+  var SYMBOLS = [
+    { keys: ["snake", "snakes", "serpent", "cobra", "viper"], title: "Snake", el: "Fire",
+      text: "The oldest signal of transformation: skin shed, poison or medicine depending on who moved first. A snake in a dream points at something you have been circling rather than touching — and it usually bites the hand that pretends it is not there." },
+    { keys: ["falling", "fall", "trip", "tripped", "fell down", "fell off"], title: "Falling", el: "Water",
+      text: "Falling is the body rehearsing loss of control, and it arrives when a plan has a hole you already know about. The dream is not asking whether you will land — it is asking what you would do if you simply stopped catching yourself." },
+    { keys: ["teeth", "tooth", "molar", "gums"], title: "Teeth", el: "Metal",
+      text: "Teeth coming loose is the classic dream of speech and standing: words you swallowed, or a status you feel wobbling. Metal rules the mouth, so the dream is really about what you are not allowed to say out loud." },
+    { keys: ["water", "flood", "ocean", "sea", "river", "lake", "waves", "tap running"], title: "Water", el: "Water",
+      text: "Water is the state of your feeling, not your future. Clear water, muddy water, a flood: the level shows how much you are carrying, and the colour shows whether you have been honest about it." },
+    { keys: ["fire", "burning", "flame", "flames", "smoke", "burnt"], title: "Fire", el: "Fire",
+      text: "Fire is visibility and anger in the same picture. A house burning is rarely a warning of disaster — it is a part of your life asking to be remade, and someone in the dream always decides whether to run or add wood." },
+    { keys: ["chased", "chase", "chasing", "being followed", "someone after me", "pursued"], title: "Being Chased", el: "Wood",
+      text: "Being chased is a deadline with a face. Something in your life is moving faster than your decision about it, and your body has started running in your sleep so you do not have to run in the day." },
+    { keys: ["flying", "fly", "flew", "floating", "levitating", "soaring"], title: "Flying", el: "Metal",
+      text: "Flying is freedom with no landing plan: the ground rules left behind, the body delighted and slightly afraid. Metal dreams like this arrive just before a decision that will change your routine." },
+    { keys: ["money", "cash", "coins", "notes", "wallet", "rich", "paycheck", "salary"], title: "Money", el: "Metal",
+      text: "Money in a dream is value, not forecast. Count what you were given and what you handed away — that arithmetic is the actual subject, and it is about self-worth more often than about income." },
+    { keys: ["cat", "cats", "kitten", "kitty"], title: "Cat", el: "Wood",
+      text: "A cat is the oracle's own calling card: independence, appetite, and a creature that decides when it will be touched. In saju the cat is kin to the Tiger — Wood energy with claws and no obligation to explain itself." },
+    { keys: ["death", "dead", "died", "dying", "funeral", "corpse", "grave"], title: "Death", el: "Water",
+      text: "Death in a dream is an ending, almost never a warning about the body. Something in your chart has finished its cycle and is waiting to be buried properly — a role, a habit, a version of you that no longer fits." },
+    { keys: ["baby", "infant", "newborn", "twins"], title: "Baby", el: "Wood",
+      text: "A baby is a beginning that needs feeding: a project, a plan, a version of you that arrived before you had a name for it. Notice who was holding it — that is who is carrying the future in your chart right now." },
+    { keys: ["pregnant", "pregnancy", "giving birth", "labour", "labor"], title: "Pregnancy", el: "Earth",
+      text: "Pregnancy dreams are the body holding something not ready to be shown. Earth is gestation: the dream is asking for patience, not for an announcement." },
+    { keys: ["wedding", "married", "marry", "bride", "groom", "engagement"], title: "Wedding", el: "Earth",
+      text: "A wedding is a promise being tested — not necessarily a marriage. The dream is asking whether you can keep the commitment you are already in the middle of making." },
+    { keys: ["ex", "ex-boyfriend", "ex-girlfriend", "former partner", "my ex"], title: "Your Ex", el: "Water",
+      text: "The ex in a dream is rarely the person; it is the version of you that existed with them. Water carries memory, and the dream is asking which of your old habits still fits the life you are building." },
+    { keys: ["house", "home", "apartment", "room", "rooms", "building"], title: "House", el: "Earth",
+      text: "A house is your own structure. A room you have never entered is a part of yourself you have shelved; notice which floor you were standing on, because that is where the work is." },
+    { keys: ["door", "doors", "gate", "locked out", "keyhole"], title: "Door", el: "Wood",
+      text: "A door is a decision with a handle: locked, open, or missing entirely. That is how your chart feels about the next step — not how the next step feels about you." },
+    { keys: ["stairs", "staircase", "steps", "ladder", "climbing"], title: "Stairs", el: "Wood",
+      text: "Stairs are progress you have to earn one step at a time. Climbing is ambition; standing still on them is the fear of being seen arriving." },
+    { keys: ["bridge", "crossing", "cross a river"], title: "Bridge", el: "Earth",
+      text: "A bridge is a transition with a witness. What you carry across it is what you get to keep from the last chapter — and the dream usually shows you exactly what that is." },
+    { keys: ["car", "driving", "truck", "bus", "van", "brakes"], title: "Car", el: "Metal",
+      text: "A car is control at speed: who is driving, whose foot is on the brake, whether the road is yours. If nobody is steering, your life is being decided by momentum rather than by you." },
+    { keys: ["train", "subway", "railway", "station", "platform"], title: "Train", el: "Metal",
+      text: "A train is a path that runs on rails: you chose it, and now it has a schedule. Missing one is a fear about timing, not about worth — there is another train, and you know it." },
+    { keys: ["plane", "airplane", "flight", "airport", "takeoff"], title: "Plane", el: "Metal",
+      text: "A plane is a plan above the weather. If it will not land, your chart has ambition without a destination; if it will not take off, the ambition is waiting for permission you already have." },
+    { keys: ["school", "classroom", "teacher", "university", "college", "lesson"], title: "School", el: "Wood",
+      text: "School dreams are the oldest exam anxiety: being tested on a subject you were never taught. They usually arrive when someone at work has started grading you." },
+    { keys: ["exam", "test", "examination", "quiz", "results"], title: "Exam", el: "Wood",
+      text: "An exam you did not study for is the dream of being measured. The chart question behind it: whose grade is this, really — yours, or the one you inherited?" },
+    { keys: ["late", "too late", "missed", "no time", "running out of time"], title: "Being Late", el: "Water",
+      text: "Being late is time pressure made physical. Water dreams like this arrive when you are carrying too many people's schedules inside one body." },
+    { keys: ["naked", "nude", "no clothes", "undressed", "exposed"], title: "Naked", el: "Metal",
+      text: "Being naked in public is exposure without armour — a boundary dream. Metal rules the skin, so the picture is literally about what covers you and who is allowed to see it." },
+    { keys: ["spider", "spiders", "web", "cobweb"], title: "Spider", el: "Wood",
+      text: "A spider is a web you did not notice you were in — small, patient, and everywhere once you look. In saju it is Wood: something that grows quietly and then owns the room." },
+    { keys: ["bird", "birds", "eagle", "crow", "dove", "owl"], title: "Bird", el: "Metal",
+      text: "A bird is a message with wings: news, freedom, or a thought that will not stay in your hands. A caged bird is a talent you have been keeping for the right moment." },
+    { keys: ["fish", "fishes", "whale", "shark", "dolphin"], title: "Fish", el: "Water",
+      text: "Fish are abundance that lives below the surface. Clear water with fish is resource; a dead fish is an opportunity you have not been feeding." },
+    { keys: ["mountain", "cliff", "hill", "peak", "summit"], title: "Mountain", el: "Earth",
+      text: "A mountain is a problem with dignity: it will not move, so the dream is about whether you climb, walk around, or camp at the bottom and call it patience." },
+    { keys: ["tree", "trees", "forest", "roots", "branch"], title: "Tree", el: "Wood",
+      text: "A tree is your own growth, and its roots are the family you came from. A tree falling is a foundation being questioned — usually not by you." },
+    { keys: ["flower", "flowers", "bloom", "garden", "petals"], title: "Flower", el: "Wood",
+      text: "A flower is beauty with a deadline. Blooming and fading in one dream is the chart reminding you that timing is part of the gift, not a threat to it." },
+    { keys: ["rain", "raining", "storm", "thunder", "lightning", "wet"], title: "Rain", el: "Water",
+      text: "Rain is release — grief or relief, and the dream does not always say which. Wet clothes mean you did not get to choose the timing of someone else's weather." },
+    { keys: ["sun", "sunlight", "sunrise", "sunshine", "daylight"], title: "Sun", el: "Fire",
+      text: "The sun is recognition: being seen and warmed at the same time. A sun that burns is a role that has become too hot to hold without changing who holds it." },
+    { keys: ["moon", "moonlight", "full moon", "night sky", "stars"], title: "Moon", el: "Water",
+      text: "The moon is the hidden half of the chart: intuition, the mother, the thing that only comes out at night. A full moon is something ready to be admitted." },
+    { keys: ["blood", "bleeding", "bled", "wound", "injury"], title: "Blood", el: "Fire",
+      text: "Blood is vitality and kinship. Bleeding without pain is energy leaving quietly — the chart version of giving until the giving becomes invisible." },
+    { keys: ["hair", "haircut", "cutting my hair", "bald", "shaved"], title: "Hair", el: "Wood",
+      text: "Hair is strength and vanity in one material; cutting it is a deliberate simplification of the self. Losing it is the fear of being diminished by somebody else's decision." },
+    { keys: ["shoes", "shoe", "barefoot", "boots", "sandals"], title: "Shoes", el: "Earth",
+      text: "Shoes are how you meet the ground: direction, belonging, and the step you are about to take. Lost shoes mean you do not know where the next step belongs yet." },
+    { keys: ["key", "keys", "locked", "lock", "padlock"], title: "Key", el: "Metal",
+      text: "A key is access you already earned. Finding one is a permission you forgot you had — usually one you gave away and never asked back." },
+    { keys: ["mirror", "reflection", "seeing myself", "my reflection"], title: "Mirror", el: "Metal",
+      text: "A mirror is self-judgement, and in a dream it is honest in a way real mirrors rarely are. A stranger in the mirror is a version of you not yet inhabited." },
+    { keys: ["hospital", "doctor", "nurse", "surgery", "medicine", "clinic"], title: "Hospital", el: "Earth",
+      text: "A hospital is repair, not illness: the dream where the body asks to be looked after. Earth rules the clinic and the kitchen equally — the answer is often food and rest, not a diagnosis." },
+    { keys: ["police", "cop", "officer", "arrested", "jail", "prison"], title: "Police", el: "Metal",
+      text: "Police are rules and consequences — sometimes guilt, sometimes protection. In saju, Metal is the officer element: the structure that keeps everyone safe, including from you." },
+    { keys: ["ghost", "spirit", "haunted", "ancestor", "dead relative"], title: "Ghost", el: "Water",
+      text: "A ghost is an unfinished feeling that keeps visiting. Water holds what has not been grieved, and a ghost that will not speak is a conversation you have not started." },
+    { keys: ["monster", "demon", "beast", "creature", "horror"], title: "Monster", el: "Fire",
+      text: "A monster is a fear with a body, and it is usually smaller when you turn to face it. Fire dreams reward the person who looks — the one who runs keeps the size." },
+    { keys: ["war", "battle", "soldier", "army", "fighting", "weapon"], title: "War", el: "Fire",
+      text: "War is conflict that has stopped being personal. Notice which side you woke up on — that is your real position, and the dream is asking whether you chose it." },
+    { keys: ["earthquake", "quake", "ground shaking", "collapse", "crumbling"], title: "Earthquake", el: "Earth",
+      text: "An earthquake is a foundation moving under you: home, job, family. Earth dreams arrive when security is being renegotiated, and they ask what you would rebuild first." },
+    { keys: ["swimming", "swim", "swam", "drowning", "sinking", "underwater"], title: "Swimming", el: "Water",
+      text: "Swimming is emotion you are choosing to be inside. Floating is trust; sinking is the fear of being held by something you cannot see the bottom of." },
+    { keys: ["boat", "ship", "sailing", "canoe", "deck"], title: "Boat", el: "Water",
+      text: "A boat is a feeling you are travelling on rather than drowning in. The storm is not the subject — who is steering is." },
+    { keys: ["horse", "horses", "riding", "stallion"], title: "Horse", el: "Fire",
+      text: "A horse is momentum with a will of its own: your ambition, and whether you are riding it or being carried by it." },
+    { keys: ["dog", "dogs", "puppy", "guard dog"], title: "Dog", el: "Earth",
+      text: "A dog is loyalty with instincts — protection, friendship, and the part of you that guards the door. A barking dog is a boundary doing its job." },
+    { keys: ["tiger", "lion", "leopard", "wild animal", "wolf"], title: "Wild Animal", el: "Wood",
+      text: "A wild animal is raw power you have not domesticated: appetite, courage, and the part of you that refuses the cage. Wood at its purest is a thing that grows and will not be corrected." },
+    { keys: ["ring", "rings", "jewelry", "necklace", "bracelet"], title: "Ring", el: "Metal",
+      text: "A ring is a promise made round so it cannot end. Losing one is the fear of a promise you did not fully mean; finding one is a commitment arriving before you announced it." },
+    { keys: ["clock", "clocks", "watch", "alarm", "hourglass"], title: "Clock", el: "Metal",
+      text: "A clock is time made visible, and in a dream it is always about the thing you are postponing. Metal dreams keep the schedule even when you refuse to." },
+    { keys: ["phone", "message", "text", "call", "voicemail"], title: "Phone", el: "Metal",
+      text: "A phone is a message you are waiting for, or one you owe. A phone that will not connect is the fear that the silence is an answer." }
+  ];
+
+  var EL_NOTE = {
+    Wood: "Wood in a dream is growth, pressure and the decision you keep postponing.",
+    Fire: "Fire in a dream is being seen — and the anger that has nowhere to go.",
+    Earth: "Earth in a dream is home, the body, and whatever is holding you up.",
+    Metal: "Metal in a dream is boundaries, words, and what you think you are worth.",
+    Water: "Water in a dream is feeling, memory, and what you have not said out loud."
+  };
+  var EL_ADVICE = {
+    Wood: "Write down the one decision the dream kept circling, then make it before Friday.",
+    Fire: "Say the thing you swallowed, once, to one person. Fire only burns when it is held.",
+    Earth: "Eat something warm, walk ten minutes, and put one obligation down this week.",
+    Metal: "Close one open loop today — a message, a bill, a promise. The jaw loosens first.",
+    Water: "Sleep earlier than you want to, and write the dream down before you speak to anyone."
+  };
+
+  var GENERAL = [
+    "Dreams are the day being digested, human — and yours is digesting something you have not named. The feeling is the message: fear, warmth, loss, or that strange calm that comes with a place you have never been.",
+    "What you remember is rarely the whole dream; it is the part that needed to be remembered. Keep a note by the bed for three nights and the pattern will show itself without my help.",
+    "No symbol on my shelf answered to that, which usually means the dream was about weather rather than furniture. Tell me the feeling and the colour, and I will read those instead."
+  ];
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function matchSymbols(text) {
+    var s = " " + String(text || "").toLowerCase().replace(/[^0-9a-z'\s-]/g, " ").replace(/\s+/g, " ") + " ";
+    var hits = [];
+    for (var i = 0; i < SYMBOLS.length; i++) {
+      var sym = SYMBOLS[i], at = -1;
+      for (var k = 0; k < sym.keys.length; k++) {
+        var m = s.indexOf(" " + sym.keys[k]);
+        if (m >= 0) {
+          /* the key must end at a word boundary too */
+          var after = s.charAt(m + 1 + sym.keys[k].length);
+          if (after === "" || after === " " || after === "-" || after === "'") { at = m; break; }
+        }
+      }
+      if (at >= 0) hits.push({ sym: sym, at: at });
+    }
+    hits.sort(function (a, b) { return a.at - b.at; });
+    return hits.slice(0, 3).map(function (h) { return h.sym; });
+  }
+
+  function render(text) {
+    var out = el("fp-dream-out");
+    if (!out) return false;
+    var raw = String(text || "").trim();
+    var syms = matchSymbols(raw);
+    var nightmare = /nightmare|terrified|scared|woke up|panic|bad dream/.test(raw.toLowerCase());
+    var html = "";
+
+    html += '<div class="fd-head"><span class="fd-kicker">🌙 WHAT THE NIGHT SAID</span>';
+    html += '<b>' + (syms.length ? syms.map(function (x) { return x.title; }).join(" · ") : "A dream with no dictionary picture") + "</b></div>";
+
+    if (nightmare) {
+      html += '<div class="fd-note">A nightmare is not a prophecy, human. It is the body discharging a pressure it could not put into words during the day — and it tends to repeat only while the pressure stays unspoken.</div>';
+    }
+
+    if (syms.length) {
+      html += '<div class="fd-cards">';
+      for (var i = 0; i < syms.length; i++) {
+        var s = syms[i];
+        html += '<div class="fd-card"><div class="fd-card-k">' + esc(s.title) + '<em>' + s.el + "</em></div><p>" + s.text + "</p></div>";
+      }
+      html += "</div>";
+
+      var count = {};
+      syms.forEach(function (s) { count[s.el] = (count[s.el] || 0) + 1; });
+      var lead = syms[0].el;
+      Object.keys(count).forEach(function (k) { if (count[k] > count[lead]) lead = k; });
+
+      html += '<div class="fd-block"><div class="fd-block-k">THE ELEMENT UNDER IT — ' + lead.toUpperCase() + "</div>" +
+        "<p>" + EL_NOTE[lead] + "</p></div>" +
+        '<div class="fd-block is-do"><div class="fd-block-k">WHAT TO DO WITH IT TONIGHT</div>' +
+        "<p>" + EL_ADVICE[lead] + "</p></div>";
+    } else {
+      html += '<div class="fd-block"><div class="fd-block-k">A GENERAL READING</div>' +
+        GENERAL.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>";
+      html += '<div class="fd-block is-do"><div class="fd-block-k">WHAT TO DO WITH IT TONIGHT</div>' +
+        "<p>Keep one sentence by the bed: the picture, the feeling, and who was in it. Three nights of that beats any dictionary — including mine.</p></div>";
+    }
+
+    html += '<div class="fd-doors">' +
+      '<button type="button" class="fd-door" data-door="chart">→ Read it against my chart · free</button>' +
+      '<button type="button" class="fd-door is-ghost" data-door="full">→ The whole chart, six chapters · $9.99</button>' +
+      "</div>" +
+      '<div class="fd-foot">A dream is a night picture, not a forecast — the chart doors above are where the morning work happens.</div>';
+
+    out.innerHTML = html;
+    out.hidden = false;
+    window.__fpLastDream = { text: raw, symbols: syms.map(function (s) { return s.title; }), elements: syms.map(function (s) { return s.el; }) };
+    return true;
+  }
+
+  function read(fromChip) {
+    var box = el("fp-dream-text");
+    if (!box) return;
+    var text = String(box.value || "").trim();
+    if (!text && !fromChip) {
+      box.focus();
+      return;
+    }
+    render(text);
+    if (document.body.classList.contains("fp-panel-dream")) {
+      var out = el("fp-dream-out");
+      if (out) {
+        var top = out.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 60;
+        try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { window.scrollTo(0, top); }
+      }
+    }
+  }
+
+  function init() {
+    var form = el("fp-dream-form");
+    var chips = el("fp-dream-chips");
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        read(false);
+      });
+    }
+    if (chips) {
+      chips.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-dream]") : null;
+        if (!b) return;
+        var box = el("fp-dream-text");
+        if (!box) return;
+        var word = b.getAttribute("data-dream");
+        var label = String(b.textContent || word).replace(/^\S+\s*/, "").trim() || word;
+        box.value = label;
+        read(true);
+      });
+    }
+    var out = el("fp-dream-out");
+    if (out) {
+      out.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-door]") : null;
+        if (!b) return;
+        if (typeof window.fpMenuOpen === "function") window.fpMenuOpen(b.getAttribute("data-door"));
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.fpDreamRead = render;
+  window.fpDreamState = function () {
+    var out = el("fp-dream-out");
+    return {
+      drawn: !!(out && !out.hidden),
+      symbols: (window.__fpLastDream || {}).symbols || [],
+      elements: (window.__fpLastDream || {}).elements || [],
+      cards: document.querySelectorAll("#fp-dream-out .fd-card").length
+    };
+  };
+})();
+
+</script>
+<!-- FP27:FPPANELS_JS:END -->
 </body>
 
 </html>
