@@ -60273,6 +60273,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (p.catch) p.catch(function () { if (!introDone && voiceOn) armIntro(); });
   }
 
+  /* which door a line would open — read-only, for the tests */
+  window.fpDockPick = function (text) { return pickAsk(text); };
+
   /* read-only snapshot for the tests and for the owner's checks */
   window.fpDockVoiceState = function () {
     return {
