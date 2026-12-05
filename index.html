@@ -5665,6 +5665,9 @@ body.fp-view .fp-dock { display: none !important; }
 .fp-dock-chips {
   display: flex; gap: 5px; overflow-x: auto; padding: 1px 1px 6px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  /* the row keeps going past the edge: fade it instead of cutting a chip */
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 86%, transparent 100%);
 }
 .fp-dock-chips::-webkit-scrollbar { display: none; }
 .fp-dock-chips button {
