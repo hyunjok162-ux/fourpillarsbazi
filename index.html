@@ -8011,12 +8011,6 @@ else fpShelfSync();
    list as JSON. Nobody needs an account to read or write. */
 var FPRV_API = "https://script.google.com/macros/s/AKfycbw0018KW8R4K2AAcs7a4AlC1hMx-T4yCbR-EK-GpKGBh1yrb66xqet1OQQjtbCzCv86/exec";
 
-/* A quiet copy of every post also goes to the owner's inbox through Web3Forms
-   (free plan, form "The Four Pillars — Reader Takeaways"). The board does not
-   wait for it; if it fails nobody is told, because nothing was lost. */
-var FPRV_EMAIL = "hyunjok162@gmail.com";
-var FPRV_W3_URL = "https://api.web3forms.com/submit";
-var FPRV_WEB3FORMS_KEY = "b4e9d57e-e655-45eb-a88b-d69dbf30eda0";
 
 var FPRV_RATING = 0;
 var FPRV_BUSY = false;
@@ -8516,7 +8510,6 @@ function fprvSubmit(e) {
         if (found) {
           FPRV_LIST = list;
           FPRV_LOADED = true;
-          fprvSendQuietEmail(msg, name, place);
           fprvThanks(found.id);
           return;
         }
@@ -8530,30 +8523,6 @@ function fprvSubmit(e) {
   };
   setTimeout(poll, 700);
   return false;
-}
-
-/* the owner still gets a mail per post, but only after the board has it */
-function fprvSendQuietEmail(msg, name, place) {
-  if (!FPRV_WEB3FORMS_KEY) return;
-  var body = {
-    access_key: FPRV_WEB3FORMS_KEY,
-    subject: "Four Pillars — new takeaway on the board" + (FPRV_RATING ? " (" + FPRV_RATING + "/5)" : ""),
-    from_name: "The Four Pillars · reader takeaway",
-    botcheck: "",
-    name: name || "(not given)",
-    place: place || "(not given)",
-    rating: FPRV_RATING ? FPRV_RATING + " / 5" : "(no rating)",
-    message: msg || "(no comment)",
-    page: (location.href || "").split("#")[0],
-    sent_at: new Date().toISOString()
-  };
-  try {
-    fetch(FPRV_W3_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
-    }).catch(function () {});
-  } catch (e) {}
 }
 
 /* ---- boot ---------------------------------------------------------------- */
