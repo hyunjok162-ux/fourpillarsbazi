@@ -28,6 +28,124 @@
 </script>
 
 <!-- FP27:GA4:END -->
+<!-- FP27:FPUX_UNLOCK_BOOT:START -->
+<script id="fp-unlock-boot">
+/* ==========================================================================
+   LICENSE IN THE LINK  ·  read it first, take it out of the address bar first
+   --------------------------------------------------------------------------
+   Gumroad's purchase confirmation page carries one button. Its link is the
+   product's Content URL with the buyer's key filled in:
+
+     https://fourpillarsbazi.com/?key=__license_key__&product=full
+
+   Older buttons already in the wild send the same thing as
+
+     https://fourpillarsbazi.com/?license_key=…&fp_product=full
+
+   Both are accepted here. This small script runs in <head>, before the GA4
+   tag's page view and before any other module reads the address, so the key
+   never reaches analytics, a screenshot or a shared tab: the query and hash
+   are cleaned at once and the key is held in memory for the module at the end
+   of <body>, which does the actual check with the store.
+
+   Nothing is unlocked here. A key is worth nothing until Gumroad's
+   /v2/licenses/verify says it was sold, for that product, and was not
+   refunded.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__FP_LICENSE_LINK_READ) return;
+  window.__FP_LICENSE_LINK_READ = true;
+
+  var KEY_PARAMS = ["key", "license_key", "license"];
+  var PRODUCT_PARAMS = ["product", "fp_product"];
+  var ALIAS = {
+    "full": "full", "reading": "full", "the-four-pillars": "full",
+    "2027": "2027", "y2027": "2027", "forecast": "2027", "2027-forecast": "2027",
+    "love": "love", "wealth": "wealth",
+    "couple": "couple", "compat": "couple", "compatibility": "couple"
+  };
+
+  var link = { key: "", product: "" };
+
+  function norm(k) { return String(k || "").replace(/\s+/g, "").trim(); }
+  function placeholder(k) { return /^_+.*_+$/.test(k); }
+
+  function keyIn(sp) {
+    for (var i = 0; i < KEY_PARAMS.length; i++) {
+      var v = norm(sp.get(KEY_PARAMS[i]));
+      if (v && !placeholder(v)) return v;
+    }
+    return "";
+  }
+
+  function productIn(sp) {
+    for (var i = 0; i < PRODUCT_PARAMS.length; i++) {
+      var raw = String(sp.get(PRODUCT_PARAMS[i]) || "").trim().toLowerCase();
+      if (raw && ALIAS[raw]) return ALIAS[raw];
+    }
+    return "";
+  }
+
+  try {
+    var loc = window.location;
+    var search = new URLSearchParams(loc.search || "");
+
+    link.key = keyIn(search);
+    link.product = productIn(search);
+
+    /* a key can also ride in the fragment: #license_key=… or a bare key */
+    var rawHash = String(loc.hash || "").replace(/^#/, "");
+    var hash = null;
+    var hashSecret = false;
+    if (rawHash) {
+      if (/^[A-Za-z0-9]{8}-[A-Za-z0-9]{8}-/.test(rawHash)) {
+        if (!link.key && !placeholder(rawHash)) link.key = norm(rawHash);
+        hash = "";
+        hashSecret = true;
+      } else {
+        var hp = new URLSearchParams(rawHash);
+        for (var i = 0; i < KEY_PARAMS.length; i++) {
+          if (hp.has(KEY_PARAMS[i])) hashSecret = true;
+        }
+        for (var j = 0; j < PRODUCT_PARAMS.length; j++) {
+          if (hp.has(PRODUCT_PARAMS[j])) hashSecret = true;
+        }
+        if (!hashSecret) {
+          hash = loc.hash;                      /* a menu fragment, untouched */
+        } else {
+          var hk = keyIn(hp);
+          if (!link.key && hk) link.key = hk;
+          if (!link.product) link.product = productIn(hp);
+          KEY_PARAMS.forEach(function (n) { hp.delete(n); });
+          PRODUCT_PARAMS.forEach(function (n) { hp.delete(n); });
+          var rest = hp.toString();
+          hash = rest ? "#" + rest : "";
+        }
+      }
+    }
+
+    var touched = false;
+    KEY_PARAMS.forEach(function (n) { if (search.has(n)) { search.delete(n); touched = true; } });
+    PRODUCT_PARAMS.forEach(function (n) { if (search.has(n)) { search.delete(n); touched = true; } });
+
+    var qs = search.toString();
+    var next = loc.pathname + (qs ? "?" + qs : "") + (hash === null ? loc.hash : hash);
+    var now = loc.pathname + loc.search + loc.hash;
+    if (touched || (hashSecret && next !== now)) {
+      var state = null;
+      try { state = history.state || null; } catch (e) { state = null; }
+      try { history.replaceState(state, "", next); } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* the module at the end of <body> reads this. A placeholder
+     (__license_key__ unfilled) unlocks nothing, and is already gone. */
+  window.__FP_LICENSE_LINK = link;
+})();
+
+</script>
+<!-- FP27:FPUX_UNLOCK_BOOT:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <!-- the cat, as the tab icon: the browser was asking for /favicon.ico and
@@ -58616,6 +58734,22 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return anchor;
   }
 
+  /* a reading this device already owns says so instead of asking for money
+     again — the buyer who has just come back from Gumroad must not be shown a
+     padlock on the very reading the link unlocked */
+  function menuOwned(key) {
+    try {
+      if (key === "full") {
+        if (typeof window.isPaidCustomer === "function") return window.isPaidCustomer();
+        if (typeof window.hasPaidAccess === "function") return window.hasPaidAccess();
+      }
+      if (key === "y2027" && typeof window.has2027Access === "function") return window.has2027Access();
+      if ((key === "love" || key === "wealth") && typeof window.fpvHasAccess === "function") return window.fpvHasAccess(key);
+      if (key === "compat" && typeof window.fpcHasAccess === "function") return window.fpcHasAccess();
+    } catch (e) {}
+    return false;
+  }
+
   function mountGate(host, menu) {
     var gate = el("input-box");
     if (!gate || !host) return;
@@ -58639,7 +58773,14 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (say && menu) say.textContent = menu.say || "Give me the day you were born \u2014 and the hour, if you have it.";
     var pay = el("fp-gate-pay");
     if (pay) {
-      if (menu && menu.pay) { pay.textContent = menu.pay; pay.hidden = false; }
+      if (menu && menu.pay) {
+        if (menuOwned(current)) {
+          pay.textContent = "\u2713 Unlocked on this device \u2014 yours to keep.";
+        } else {
+          pay.textContent = menu.pay;
+        }
+        pay.hidden = false;
+      }
       else { pay.textContent = ""; pay.hidden = true; }
     }
     var cta = el("fp-gate-cta");
@@ -59630,6 +59771,182 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 }
 .fp-mini .fp-mini-price b { font-size: 13px; font-weight: 900; color: #4ade80; display: inline; }
 </style>
+<!-- FP27:FPUX_UNLOCK_JS:START -->
+<script id="fp-unlock-js">
+/* ==========================================================================
+   LICENSE IN THE LINK  ·  verify it with the store, then open the reading
+   --------------------------------------------------------------------------
+   The key read in <head> (window.__FP_LICENSE_LINK) is checked against
+   Gumroad's /v2/licenses/verify for the product named in the link, and — when
+   the link names no product — against each of the five paid products in turn,
+   because a Gumroad key is only valid for the product that sold it.
+
+   Only an answer of success:true with a purchase that was not refunded,
+   chargebacked or disputed unlocks anything, and it unlocks exactly one
+   product: the same localStorage flag, in the same format, that the manual
+   "Restore access" key check writes. The reading is then opened for the buyer
+   and a one-line confirmation is shown.
+
+   Everything the page already owns is called, never re-implemented: its own
+   grant functions store the flag and repaint the locks, its own menu opens
+   the reading, its own toast says it. If any of them is missing the flag is
+   still written here, in the format the rest of the page reads.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__FP_UNLOCK_WIRED) return;
+  window.__FP_UNLOCK_WIRED = true;
+
+  var VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
+
+  /* product_id and storage key are the store's, not this file's invention:
+     the same constants the five checkout and restore paths already use. */
+  var PRODUCTS = {
+    "full": { id: "NBoHTXTzkhWf8gGa-Q-CnQ==", store: "the_four_pillars_paid",
+              menu: "full", label: "full 6-chapter reading" },
+    "2027": { id: "0yxE5FgpJenB6fS7jYJkog==", store: "the_four_pillars_2027_paid",
+              menu: "y2027", label: "2027 forecast" },
+    "love": { id: "oRLRJeT9MR-x3YpRbLKckA==", store: "the_four_pillars_love_paid",
+              menu: "love", label: "love reading" },
+    "wealth": { id: "ZiUmIIyxOMVL-jJg3x9OjQ==", store: "the_four_pillars_wealth_paid",
+                menu: "wealth", label: "wealth reading" },
+    "couple": { id: "smdg6hXdxcRycUnQMXJ-Aw==", store: "the_four_pillars_compat_paid",
+                menu: "compat", label: "couple dossier" }
+  };
+  var ORDER = ["full", "2027", "love", "wealth", "couple"];
+
+  function link() {
+    var l = window.__FP_LICENSE_LINK;
+    if (!l || typeof l !== "object") return { key: "", product: "" };
+    return { key: String(l.key || ""), product: String(l.product || "") };
+  }
+
+  function flag(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function owned(kind) {
+    var v = flag(PRODUCTS[kind].store);
+    return v === "1" || v === "true";
+  }
+
+  function writeFlag(kind, key) {
+    var s = PRODUCTS[kind].store;
+    try {
+      localStorage.setItem(s, "1");
+      localStorage.setItem(s + "_at", new Date().toISOString());
+      if (key) localStorage.setItem(s + "_key", key);
+    } catch (e) {}
+  }
+
+  /* ---- the store's answer ------------------------------------------------ */
+  function verify(kind, key) {
+    var body = new URLSearchParams();
+    body.set("product_id", PRODUCTS[kind].id);
+    body.set("license_key", key);
+    body.set("increment_uses_count", "false");
+    return fetch(VERIFY_URL, { method: "POST", body: body }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = JSON.parse(t); } catch (e) { d = null; }
+        var p = (d && d.purchase) || {};
+        var dead = (p.refunded === true || p.chargebacked === true || p.disputed === true);
+        return (d && d.success === true && !dead) ? kind : "";
+      });
+    })["catch"](function () { return ""; });
+  }
+
+  function firstAccepted(list, key, answer) {
+    if (!list.length) { answer(""); return; }
+    var kind = list.shift();
+    verify(kind, key).then(function (hit) {
+      if (hit) { answer(hit); return; }
+      firstAccepted(list, key, answer);
+    });
+  }
+
+  /* ---- everything the page already knows how to do ----------------------- */
+  function call(name) {
+    try {
+      if (typeof window[name] === "function") { window[name].apply(window, [].slice.call(arguments, 1)); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  /* a call whose answer matters: fpAfterUnlock() says whether it handed the
+     unlocked address to the outer page */
+  function callValue(name) {
+    try {
+      if (typeof window[name] === "function") return window[name].apply(window, [].slice.call(arguments, 1));
+    } catch (e) {}
+    return undefined;
+  }
+
+  function grant(kind, key) {
+    if (kind === "full") call("grantPaidAccess", key);
+    else if (kind === "2027") call("grant2027Access", key);
+    else call("fpvGrantAccess", kind === "couple" ? "compat" : kind, key);
+
+    /* a grant function that is missing or threw must not lose the sale */
+    if (!owned(kind)) writeFlag(kind, key);
+
+    call("checkPaidStatus");
+    call("fp27RefreshUnlockUI");
+    call("fpvApplyGate", "love");
+    call("fpvApplyGate", "wealth");
+    call("fpvApplyGate", "compat");
+    call("fpvRenderLove");
+    call("fpvRenderWealth");
+    call("fpcApplyGate");
+    call("fpcRender");
+  }
+
+  function reveal(kind) {
+    var p = PRODUCTS[kind];
+
+    /* inside the Gumroad overlay this page is a frame: hand the outer page the
+       unlocked address instead of opening a menu nobody can see */
+    if (kind === "full" && callValue("fpAfterUnlock", "full") === true) return;
+    if (kind === "2027" && callValue("fpAfterUnlock", "2027") === true) return;
+
+    call("showToast", "Unlocked! Your " + p.label + " is on this device.");
+    setTimeout(function () {
+      call("fpMenuOpen", p.menu);
+    }, 300);
+  }
+
+  function refused() {
+    call("showToast", "That license key did not match a purchase. Open “Restore access” and paste the key from your receipt.");
+  }
+
+  function run() {
+    var l = link();
+    window.__FP_LICENSE_LINK = { key: "", product: "" };   /* used once */
+    if (!l.key || l.key.length < 8) return;
+
+    /* a buyer who already owns it is not quizzed again, and the reading the
+       link names is not reopened behind their back */
+    if (l.product && owned(l.product)) return;
+
+    var queue = [];
+    if (l.product) queue.push(l.product);
+    for (var i = 0; i < ORDER.length; i++) {
+      if (ORDER[i] !== l.product && !owned(ORDER[i])) queue.push(ORDER[i]);
+    }
+
+    firstAccepted(queue, l.key, function (kind) {
+      if (!kind) { refused(); return; }
+      grant(kind, l.key);
+      reveal(kind);
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
+
+</script>
+<!-- FP27:FPUX_UNLOCK_JS:END -->
 </body>
 
 </html>
