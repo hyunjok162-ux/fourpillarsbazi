@@ -6095,7 +6095,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 .fh-track i { display: block; height: 100%; border-radius: 999px; }
 .fh-p { flex: 0 0 34px; text-align: right; font-size: 11px; color: #e2e8f0; }
 
-.fh-blocks, .fh-rest, .fh-tips { margin-bottom: 10px; }
+.fh-blocks, .fh-watch, .fh-rest, .fh-tips { margin-bottom: 10px; }
 .fh-block {
   margin-bottom: 8px; padding: 11px 12px; border-radius: 12px;
   background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(192, 132, 252, 0.3);
@@ -6110,6 +6110,16 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
   padding: 11px 12px; border-radius: 12px;
   background: rgba(20, 83, 45, 0.35); border: 1px solid rgba(74, 222, 128, 0.3);
 }
+
+/* what to watch: the everyday things this chart makes expensive */
+.fh-watch {
+  padding: 11px 12px; border-radius: 12px;
+  background: rgba(120, 53, 15, 0.28); border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.fh-watch .fh-block-k { color: #fcd34d; }
+.fh-watch ul { margin: 0; padding-left: 16px; }
+.fh-watch li { font-size: 11.5px; line-height: 1.6; color: #fde68a; margin-bottom: 4px; }
+.fh-watch li:last-child { margin-bottom: 0; }
 .fh-tips .fh-block-k { color: #86efac; }
 .fh-tips ul { margin: 0; padding-left: 16px; }
 .fh-tips li { font-size: 11.5px; line-height: 1.6; color: #dcfce7; margin-bottom: 4px; }
@@ -6320,7 +6330,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
       <span class="fp-hm-emoji">🩺</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Health &amp; Body Balance</span>
-      <span class="fp-hm-line">“What's draining my energy?” Which element runs hot in your body.</span>
+      <span class="fp-hm-line">“What's draining my energy?” Where you get tight, and what to watch.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('exposed')">
@@ -6412,8 +6422,8 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge">FREE TOOL · WELLNESS INSIGHT</div>
       <h3>🩺 Health &amp; Body Balance</h3>
-      <p>The five elements that read your money also read your body: which one runs hot, which one is thin, and how your chart spends its rest.</p>
-      <div class="fp-who"><b>What's draining my energy?</b> The answer is an element — not a diagnosis.</div>
+      <p>No chart words needed. This is where you get tight, where you run out of energy, and what makes it worse — read from your birth moment.</p>
+      <div class="fp-who"><b>What's draining my energy?</b> The answer is a body pattern, not a diagnosis.</div>
     </div>
   </div>
 
@@ -6421,7 +6431,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
     <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></div>
     <div class="fp-chat-main">
       <div class="fp-chat-who"><b>The Cat Oracle</b><i>· before I read the body</i></div>
-      <div class="fp-chat-bub">Wood is the liver and the nerves. Fire is the heart and the circulation. Earth is the stomach and digestion. Metal is the lungs and the skin. Water is the kidneys, the bones and sleep. Give me your birth moment and I will tell you which one is expensive for you.</div>
+      <div class="fp-chat-bub">Forget the chart words, human. What you will recognise is the body: the shoulders that climb up by the ears, the stomach that knots when you are worried, sleep that arrives late and leaves at three, a back that aches by Friday. Give me your birth moment and I will tell you which of those is yours, and what makes it worse.</div>
     </div>
   </div>
 
@@ -6429,14 +6439,15 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 
   <div id="fp-health-out" class="fh-out" hidden>
     <div class="fh-summary" id="fh-summary"></div>
-    <div class="fh-bars" id="fh-bars" aria-label="Five element balance"></div>
+    <div class="fh-bars" id="fh-bars" aria-label="Five element balance at a glance"></div>
     <div class="fh-blocks" id="fh-blocks"></div>
+    <div class="fh-watch" id="fh-watch"></div>
     <div class="fh-rest" id="fh-rest"></div>
     <div class="fh-tips" id="fh-tips"></div>
 
     <div class="fh-lock">
       <div class="fh-lock-k">🔒 THE REST OF YOUR HEALTH CHAPTER</div>
-      <p>Your sleep signature, the months your energy actually dips, what your body does under pressure, and the 365-day calendar of good days — all read from this same chart.</p>
+      <p>Your sleep pattern, the months your energy actually dips, what your body does under pressure, and the 365-day calendar of good days — all read from this same chart.</p>
       <button type="button" class="fh-cta" onclick="startCheckout()">Unlock the 6-Chapter Full Reading — $9.99</button>
       <div class="fh-lock-alt">or <a href="javascript:void(0)" onclick="fpMenuOpen('y2027')">2027 health, month by month — $2.99</a></div>
     </div>
@@ -59809,16 +59820,18 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var AV = "./assets/img_04.webp";
 
   /* Every topic: the words the chip sends, what the cat says back (one bubble
-     per beat), the voice clip, and the doors that belong to it.  A door is a
-     button inside the last bubble: pressing it opens that reading and lands on
-     its birth-details step, so the conversation never dead-ends in a sentence. */
+     per beat), the voice clip it used to play, and the doors that belong to
+     it.  The `audio` field is metadata only now \u2014 nothing plays on a chip, a
+     typed question or an answer; the only sound on the page is the one
+     introduction at the door.  A door is a button inside the last bubble:
+     pressing it opens that reading on its birth-details step. */
   var TOPICS = {
     health: {
       user: "What's draining my energy?",
       reply: [
-        "Health. The body is a chart too, human \u2014 the five elements pushed out of balance. Wood is the liver, the nerves and everything that grows. Fire is the heart and the circulation. Earth is the stomach and digestion. Metal is the lungs and the skin. Water is the kidneys, the bones and sleep.",
-        "When one of them runs hot it charges you in the same place every time: sleep that will not close, energy that spikes and then drops, tension that picks one shoulder. That signature is readable \u2014 and the hour you were born writes half of it.",
-        "Give me your birth date, and the hour if you have it. I will tell you which element is expensive for you, and what your chart does with rest."
+        "Body first, human \u2014 and no chart words. What you will recognise is where you get tight and where you run out: shoulders that climb up by the ears, a headache behind the eyes, a stomach that knots when you are worried, sleep that arrives late and leaves at three, a back that aches by Friday.",
+        "Everyone has one spot that pays for the stress and one that empties first. Yours is written in the hour you were born \u2014 I only read it out in plain words: what flares up, what finds you when the season turns, and what makes it worse.",
+        "Give me your birth date, and the hour if you have it. I will tell you where your body pays the bill, the three everyday things worth watching, and what your rest actually needs."
       ],
       links: [
         { key: "health", label: "\u2192 Open Health & Body Balance \u00b7 free" },
@@ -60273,10 +60286,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var k = ev.key;
       if (k && k.length === 1 && k !== " ") return;      // typing a question is not a request to listen
     }
-    disarmIntro();                  // one touch, one try: pointerdown + touch + click is still one touch
-    var p = play("intro", INTRO_LINE);
-    if (!p) { armIntro(); return; }
-    if (p.catch) p.catch(function () { if (!introDone && voiceOn) armIntro(); });
+    /* one touch, one try \u2014 and only one: whatever the browser answers, the
+       introduction is spent after this gesture, so no later press brings the
+       cat's voice back over the menu, a chip or an answer */
+    introDone = true;
+    disarmIntro();
+    play("intro", INTRO_LINE);
   }
 
   /* which door a line would open — read-only, for the tests */
@@ -60448,7 +60463,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
         if (t.parentNode) t.parentNode.removeChild(t);
         var last = (i === spec.reply.length - 1) ? linksHtml(spec.links) : "";
         addCat(spec.reply[i] + last);
-        if (i === 0 && spec.audio) play(spec.audio, spec.reply[0]);
+        /* the brief: the oracle speaks once, at the door, and then keeps quiet.
+           A chip, a typed question and the answers themselves draw no sound;
+           the speaker button is the only way to hear the introduction again. */
         i++;
         setTimeout(next, 360);
       }, i === 0 ? 760 : 620);
@@ -60827,9 +60844,11 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
    --------------------------------------------------------------------------
    The numbers are the site's own: window.ACTIVE_CHART_RESULT is written by the
    existing calculation (runSajuFreeCalculations) after the visitor presses the
-   reading's button.  This file only turns those five element percentages into
-   a wellness reading — which element runs hot, which one is thin, what the
-   chart does with rest — and hands the rest of it to the paid 6-chapter read.
+   reading's button.  This file turns those five percentages into a wellness
+   reading in plain English — where the body gets tight, where it runs out,
+   what makes it worse, and what to watch for this week — and hands the rest of
+   it to the paid 6-chapter read.  The five element names stay on the bars as a
+   light at-a-glance strip; the sentences talk about the body, not the terms.
    Nothing medical, nothing predicted: a wellness insight for reflection.
    ========================================================================== */
 (function () {
@@ -60842,53 +60861,81 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   /* the element that produces each one (印 + 比劫 = support) */
   var GEN = { Wood: "Water", Fire: "Wood", Earth: "Fire", Metal: "Earth", Water: "Metal" };
 
+  /* Each entry is written for a reader who knows no saju: what they actually
+     feel, where it shows, and what to watch.  `area` is the one-line label
+     shown beside the bar and in the summary. */
   var EL = {
     Wood: {
-      glyph: "🌿", color: "#4ade80", organs: "liver, gallbladder, eyes, tendons",
-      hot: "Wood running hot is the chart of plans and pressure: a headache that starts at the jaw, shoulders that sit up by the ears, a temper that arrives before you notice it. The liver is the organ that files everything you did not say.",
-      thin: "Thin Wood recovers slowly — nails that break, dry eyes, a body that is stiff before you have done anything. It asks for green food, daylight, and one decision instead of nine.",
+      glyph: "🌿", color: "#4ade80", area: "stress, headaches, tight shoulders",
+      hot: "This is where the day gets stored: a headache that starts behind the eyes or at the jaw, shoulders that creep up toward your ears, a temper that arrives before you notice it. Nothing is broken — this is just the drawer where you put everything you did not say out loud.",
+      thin: "This is the part that runs out first for you. You wake up stiff, your eyes go dry by evening, and after a stressful week your body needs a day or two longer than everyone else's to come back.",
+      watch: [
+        "grinding through a bad conversation you never finished",
+        "skipping lunch and calling it focus",
+        "three versions of the same worry running all night"
+      ],
       habits: [
-        "twenty minutes under real trees, not a corridor",
-        "one sour thing in the morning — lemon, vinegar, anything that moves the liver",
-        "decide before ten in the morning, never at midnight"
+        "ten minutes outside under trees, phone in your pocket",
+        "something sour in the morning — lemon in warm water is enough",
+        "decide the small thing in the morning, never at midnight"
       ]
     },
     Fire: {
-      glyph: "🔥", color: "#f87171", organs: "heart, circulation, sleep onset",
-      hot: "Fire running hot is the chart that cannot come down: a heart that speeds up in a quiet room, sleep that arrives late and leaves early, heat in the chest and hands. You do not need more energy — you need somewhere to put the energy you already have.",
-      thin: "Thin Fire is the low-flame chart: cold hands, low joy, a motivation that needs a reason before it moves. Warmth is the medicine here — food, people, sunlight, and one thing a week that is purely for pleasure.",
+      glyph: "🔥", color: "#f87171", area: "sleep, racing heart, feeling wired",
+      hot: "This is where the day gets stored: your heart speeds up in a quiet room, your chest and hands feel warm, and you are still switched on at one in the morning with nothing left to do. You do not need more energy — you need somewhere to put the energy you already have.",
+      thin: "This is the part that runs out first. Cold hands, a flat mood, and motivation that needs a very good reason before it moves. You warm up slowly, and then people read it as not caring.",
+      watch: [
+        "the phone in bed — it is the light, not the content",
+        "coffee after two in the afternoon",
+        "saying yes when you are already full"
+      ],
       habits: [
-        "one long exhale for every short one — four counts in, eight out",
-        "walk in the sun before you answer a single message",
-        "a warm meal at a table, sitting down"
+        "for every short breath, one long one: in for four, out for eight",
+        "sunlight on your face before the first message of the day",
+        "one warm meal a day, sitting down, no screen"
       ]
     },
     Earth: {
-      glyph: "⛰️", color: "#fbbf24", organs: "stomach, spleen, digestion",
-      hot: "Earth running hot is the chart that carries everyone: worry that sits in the stomach, heaviness after eating, a stubbornness that arrives when you are tired. You digest other people's problems before your own food.",
-      thin: "Thin Earth is the chart without a floor: appetite that leaves when the day gets loud, a gut that reacts to stress before you feel it, a body that needs routine more than it needs a remedy.",
+      glyph: "⛰️", color: "#fbbf24", area: "digestion, bloating, appetite",
+      hot: "This is where the day gets stored: your stomach knots when you are worried, you feel heavy after eating, and you want sugar late at night. You digest other people's problems before your own dinner.",
+      thin: "This is the part that runs out first. Your appetite disappears when the day gets loud, your gut reacts to stress before you feel it, and meals get skipped without you ever deciding to skip them.",
+      watch: [
+        "no breakfast, then a huge dinner",
+        "eating at your desk, standing up",
+        "coffee instead of food in the morning"
+      ],
       habits: [
-        "eat at the same hours for two weeks and watch what changes",
-        "one warm, cooked meal a day — not a cold one standing up",
-        "both feet on the floor for five minutes before the phone"
+        "eat at the same hours for two weeks — the clock matters more than the menu",
+        "one warm, cooked meal a day",
+        "both feet on the floor for five minutes before you pick up the phone"
       ]
     },
     Metal: {
-      glyph: "🪶", color: "#e2e8f0", organs: "lungs, large intestine, skin",
-      hot: "Metal running hot is the chart of standards and held breath: the jaw at night, dry skin, a mind that will not switch off at the door. You do not need less discipline — you need one place where nothing has to be done properly.",
-      thin: "Thin Metal is the chart with a thin boundary: allergies, a breath that stays shallow, immunity that drops when the season turns. The body is asking for a boundary before it asks for a supplement.",
+      glyph: "🪶", color: "#e2e8f0", area: "breathing, skin, catching colds",
+      hot: "This is where the day gets stored: your jaw is tight at night, your breathing stays high in your chest, your skin dries out, and your mind keeps working the problem long after the day is done. You do not need less discipline — you need one place where nothing has to be done properly.",
+      thin: "This is the part that runs out first. Every cold that goes around finds you, your skin flares when the season turns, and your breath stays shallow without you noticing.",
+      watch: [
+        "staying in all day with the window shut",
+        "waiting until you are sick to rest",
+        "holding your breath while you concentrate"
+      ],
       habits: [
-        "breathing that reaches the belly, two minutes, twice a day",
-        "one window open — air is the cheapest medicine in this element",
-        "finish one thing completely; unfinished things live in the shoulders"
+        "two minutes of slow belly breathing, morning and night",
+        "one window open — fresh air is the cheapest fix you have",
+        "finish one thing all the way; half-finished things live in your shoulders"
       ]
     },
     Water: {
-      glyph: "💧", color: "#60a5fa", organs: "kidneys, lower back, bones, sleep",
-      hot: "Water running hot is the chart that floods: dreams that arrive in detail, a lower back that complains, water that stays in the body, a fear with no object. Rest is not a reward for this chart — it is the engine.",
-      thin: "Thin Water is the chart that runs dry: waking at three, a tiredness that sleep does not fix, a lower back that aches by the end of the week. You are borrowing energy from next month.",
+      glyph: "💧", color: "#60a5fa", area: "lower back, sleep, tiredness",
+      hot: "This is where the day gets stored: vivid dreams, a lower back that complains, puffiness that stays in the body, and worry that has no clear object. For you rest is not a reward — it is the engine.",
+      thin: "This is the part that runs out first. You wake at three in the morning, sleep does not fix the tiredness, and your lower back aches by the end of the week. You are borrowing energy from next month.",
+      watch: [
+        "borrowing tomorrow's energy tonight",
+        "no fixed bedtime — the hour matters more than the total hours",
+        "iced drinks late at night"
+      ],
       habits: [
-        "a hard stop at the same hour every night — the hour matters more than the amount",
+        "a hard stop at the same hour every night",
         "warm water and warm food after eight in the evening",
         "one morning a week with nothing scheduled before noon"
       ]
@@ -60901,25 +60948,37 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function pctRow(k, v) {
     var e = EL[k];
     return '<div class="fh-row">' +
-      '<span class="fh-k"><b>' + e.glyph + " " + k + "</b><em>" + e.organs + "</em></span>" +
+      '<span class="fh-k"><b>' + e.glyph + " " + k + "</b><em>" + e.area + "</em></span>" +
       '<span class="fh-track"><i style="width:' + Math.max(2, v) + "%;background:" + e.color + '"></i></span>' +
       '<b class="fh-p">' + v + "%</b></div>";
   }
 
   function constitution(support) {
-    if (support >= 55) return "a strong engine that refills fast — and spends faster than it refills (身強)";
-    if (support <= 40) return "a light engine that does not refill on its own — stimulation is cheap, recovery is not (身弱)";
-    return "an engine close to balance — small habits hold their value in a chart like this (中和)";
+    if (support >= 55) return "a strong engine that refills fast — and spends faster than it refills";
+    if (support <= 40) return "a light engine that does not refill on its own — effort is cheap, recovery is not";
+    return "a fairly even engine — small habits keep their value with you";
   }
 
   function restLines(p) {
     var out = [];
-    if (p.Fire >= 28) out.push("Fire at " + p.Fire + "% means bedtime is a negotiation in your body: the system is still on when the room is dark. Closing the day earlier is worth more than sleeping later.");
-    if (p.Water <= 12) out.push("Water at " + p.Water + "% is a thin reservoir. You can spend energy you do not have for a week, and the bill arrives in the second week — usually as a throat or a back.");
-    if (p.Metal >= 26) out.push("Metal at " + p.Metal + "% keeps the mind running after the body has stopped. The tiredness you feel at night is real; the sleepiness is what arrives late.");
-    if (p.Earth >= 30) out.push("Earth at " + p.Earth + "% puts the day in your stomach. Eating at the same hours and walking after meals does more for this chart than any supplement.");
-    if (!out.length) out.push("Nothing in your chart is at an extreme, which is the good news and the boring news: your body answers to rhythm more than to remedies. Same sleep window, same meals, same short walk.");
+    if (p.Fire >= 28) out.push("Your bedtime is a negotiation: the body is still switched on when the room is dark. Going to bed earlier does more for you than sleeping in later.");
+    if (p.Water <= 12) out.push("Your energy tank is small. You can run a week on borrowed power — and the bill usually arrives in week two as a sore throat or a bad back.");
+    if (p.Metal >= 26) out.push("Your mind keeps running after your body has stopped. The tiredness at night is real; the sleepiness just arrives late.");
+    if (p.Earth >= 30) out.push("The day goes to your stomach. Eating at the same hours and walking after meals will do more for you than any supplement.");
+    if (!out.length) out.push("Nothing here is extreme — good news and boring news: your body answers to rhythm more than to remedies. Same bedtime, same meals, same short walk.");
     return out.slice(0, 2);
+  }
+
+  /* two or three everyday things worth watching, from the busy spot and the
+     thin one, in the reader's own language */
+  function watchLines(dom, weak) {
+    var picks = [EL[dom].watch[0], EL[weak].watch[0], EL.Water.watch[0], EL.Earth.watch[0]];
+    var seen = {};
+    return picks.filter(function (t) {
+      if (!t || seen[t]) return false;
+      seen[t] = 1;
+      return true;
+    }).slice(0, 3);
   }
 
   function draw() {
@@ -60937,15 +60996,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
     var dmEl = STEM_EL[r.dm] || "Water";
     var support = (p[dmEl] || 0) + (p[GEN[dmEl]] || 0);
-    var dmName = (r.dmProfile && r.dmProfile.name) ? r.dmProfile.name : (dmEl + " day master");
+    var dmName = (r.dmProfile && r.dmProfile.name) ? r.dmProfile.name : "Your day master";
 
     var sum = el("fh-summary");
     if (sum) {
       sum.innerHTML =
-        '<div class="fh-sum-k">THE BODY ON YOUR CHART</div>' +
-        '<p><b>' + dmName + "</b> — " + constitution(support) + ".</p>" +
-        "<p>Loudest element: <b>" + EL[dom].glyph + " " + dom + " " + p[dom] + "%</b> (" + EL[dom].organs + "). " +
-        "Thinnest: <b>" + EL[weak].glyph + " " + weak + " " + p[weak] + "%</b>. " +
+        '<div class="fh-sum-k">YOUR BODY, IN PLAIN WORDS</div>' +
+        "<p><b>" + dmName + "</b> — " + constitution(support) + ".</p>" +
+        "<p>Where you pay the bill: <b>" + EL[dom].area + "</b> (" + (p[dom] || 0) + "% — your loudest note). " +
+        "Where you run out first: <b>" + EL[weak].area + "</b> (" + (p[weak] || 0) + "%). " +
         "Every body runs on the same five things; yours just pays more for one of them.</p>";
     }
 
@@ -60956,18 +61015,25 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (blocks) {
       blocks.innerHTML =
         '<div class="fh-block">' +
-          '<div class="fh-block-k">' + EL[dom].glyph + " WHAT RUNS HOT — " + dom.toUpperCase() + " " + p[dom] + "%</div>" +
+          '<div class="fh-block-k">' + EL[dom].glyph + " WHERE YOUR BODY PAYS THE BILL · " + (p[dom] || 0) + "%</div>" +
           "<p>" + EL[dom].hot + "</p>" +
         "</div>" +
         '<div class="fh-block is-thin">' +
-          '<div class="fh-block-k">' + EL[weak].glyph + " WHAT IS THIN — " + weak.toUpperCase() + " " + p[weak] + "%</div>" +
+          '<div class="fh-block-k">🪫 WHERE YOU RUN OUT FIRST · ' + (p[weak] || 0) + "%</div>" +
           "<p>" + EL[weak].thin + "</p>" +
         "</div>";
     }
 
+    var watch = el("fh-watch");
+    if (watch) {
+      watch.innerHTML = '<div class="fh-block-k">⚠️ WHAT TO WATCH OUT FOR</div>' +
+        "<ul>" + watchLines(dom, weak).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+        '<div class="fh-tips-note">None of these is a rule. They are the three your chart makes expensive — the rest is yours to choose.</div>';
+    }
+
     var rest = el("fh-rest");
     if (rest) {
-      rest.innerHTML = '<div class="fh-block-k">🌙 WHAT THIS CHART DOES WITH REST</div>' +
+      rest.innerHTML = '<div class="fh-block-k">🌙 HOW YOUR BODY HANDLES REST</div>' +
         restLines(p).map(function (l) { return "<p>" + l + "</p>"; }).join("");
     }
 
@@ -60976,9 +61042,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       var picks = [EL[dom].habits[0], EL[weak].habits[0], EL.Water.habits[0]];
       var seen = {};
       picks = picks.filter(function (t) { if (seen[t]) return false; seen[t] = 1; return true; });
-      tips.innerHTML = '<div class="fh-block-k">✅ THREE THINGS I WOULD PUT IN YOUR WEEK</div>' +
+      tips.innerHTML = '<div class="fh-block-k">✅ THREE SMALL THINGS THAT HELP</div>' +
         "<ul>" + picks.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
-        '<div class="fh-tips-note">Small, boring, repeatable. The pillars reward what you do twice, not what you decide once.</div>';
+        '<div class="fh-tips-note">Small, boring, repeatable. Your body rewards what you do twice, not what you decide once.</div>';
     }
 
     var empty = el("fp-health-empty");
