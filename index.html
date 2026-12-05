@@ -30,6 +30,10 @@
 <!-- FP27:GA4:END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- the cat, as the tab icon: the browser was asking for /favicon.ico and
+       getting a 404 on every visit -->
+  <link rel="icon" type="image/webp" href="./assets/icon_spirit_cat.webp">
+  <link rel="apple-touch-icon" href="./assets/icon_spirit_cat.webp">
   <title>The Four Pillars | Free Saju Chart &amp; Summary · Full 6-Chapter Reading ($9.99)</title>
   <link rel="canonical" href="https://fourpillarsbazi.com/">
   <meta name="google-site-verification" content="U7e3hDJLpYqrRgRsU19Pb-uypR-arahLMYFTwzIrtGc" />
@@ -1569,14 +1573,26 @@ window.FP_CAT = (function () {
     "resource": "Don't: Keep researching as a way of not deciding."
   };
 
+  /* The reading answers as a conversation: the oracle's line, in a bubble,
+     with the small avatar beside it.  Every word comes from this chart's own
+     day master and strongest ten god — nothing new is calculated here. */
+  var AVATAR = "./assets/img_04.webp";
+  function says(tag, body, extra, first) {
+    return '<div class="fp-chat fp-cat-beat">' +
+      '<div class="fp-chat-av"><img src="' + AVATAR + '" alt="" aria-hidden="true"></div>' +
+      '<div class="fp-chat-main">' +
+        '<div class="fp-chat-who">' + (first ? "<b>The Cat Oracle</b><i>\u00b7 " + tag + "</i>" : "<i>" + tag + "</i>") + "</div>" +
+        '<div class="fp-chat-bub' + (extra ? " " + extra : "") + '">' + body + "</div>" +
+      "</div></div>";
+  }
+
   function beats(dm, strongest) {
     var g = GROUP[zhOf(strongest)] || "power";
     return "" +
-      '<div class="cat-beat"><div class="cat-beat-k">Your Vibe</div><div class="cat-beat-v">' + (VIBE[dm] || "") + "</div></div>" +
-      '<div class="cat-beat"><div class="cat-beat-k">Your Hidden Plot Twist</div><div class="cat-beat-v">' + (TWIST[dm] || "") + "</div></div>" +
-      '<div class="cat-beat"><div class="cat-beat-k">Why You Do That</div><div class="cat-beat-v">' + WHY[g] + "</div></div>" +
-      '<div class="cat-beat"><div class="cat-beat-k">Do This, Not That</div><ul class="cat-beat-list">' +
-      "<li>" + DO[g] + "</li><li>" + DONT[g] + "</li></ul></div>";
+      says("your vibe", VIBE[dm] || "", "", true) +
+      says("the part you don't say out loud", TWIST[dm] || "") +
+      says("why you do that", WHY[g] || "") +
+      says("do this, not that", '<ul class="fp-chat-list"><li>' + DO[g] + "</li><li>" + DONT[g] + "</li></ul>", "is-gold");
   }
 
   /* ---- 2. five elements: five roommates --------------------------------- */
@@ -5357,6 +5373,7 @@ body.fp-gate-on #input-box {
 .fp-gate-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 1.5px; color: #fbbf24; }
 .fp-gate-title { font-size: 17px; font-weight: 900; color: #fff; margin: 3px 0 5px; line-height: 1.25; }
 .fp-gate-sub { font-size: 11.5px; line-height: 1.55; color: #cbd5e1; }
+#fp-gate-head .fp-gate-sub { font-size: 10.5px; color: #94a3b8; margin-top: 8px; }
 .fp-gate-foot { font-size: 9.5px; color: #64748b; margin-top: 9px; line-height: 1.5; text-align: center; }
 body.fp-gate-on #fp-gate-cta { font-size: 14px; }
 /* the card holds the form and nothing else until the visitor presses it: an
@@ -5369,12 +5386,7 @@ body.fp-gate-on #fp-gate-cta { font-size: 14px; }
 body.fp-gate-on #fp-buy-bar { display: none !important; }
 body.fp-gate-on #input-box { padding-bottom: 22px; }
 
-/* --- hero: keep the picture, give the menu the first screen -------------- */
-@media (max-width: 560px) {
-  .fp-hero img[src*="img_01"] { height: 150px !important; object-fit: cover; object-position: center 22%; }
-  .fp-hero h1 { font-size: 25px !important; }
-  .fp-hero > div[style*="max-width: 250px"] { margin: 8px auto 8px !important; }
-}
+/* --- hero: the cat's own stage (sizing lives in 5b) --------------------- */
 
 /* the scan animation becomes a small overlay so the reading does not jump */
 body.fp-view #scan-overlay {
@@ -5396,132 +5408,292 @@ body.fp-view #fp-catbar { display: none !important; }
 /* the chart dashboard is one of the menus now, not a wall under the hero */
 body:not(.fp-chart) #dashboard-box { display: none !important; }
 
+/* ==========================================================================
+   THE ORACLE SPEAKS  ·  the site is a conversation with the cat now, so the
+   same speech bubble is used everywhere it talks: the hero, the birth step,
+   the reading result and the locked pages.  Only looks live here.
+   ========================================================================== */
+
+/* --- 5a. one bubble, everywhere ----------------------------------------- */
+.fp-chat { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; text-align: left; }
+.fp-chat + .fp-chat { margin-top: 6px; }
+.fp-chat-av {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; padding: 2px;
+  background: linear-gradient(135deg, #c084fc, #ffd700);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
+}
+.fp-chat-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.fp-chat-main { flex: 1 1 auto; min-width: 0; }
+.fp-chat-who {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  font-size: 8.5px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase;
+  color: #d8b4fe; margin: 1px 0 4px;
+}
+.fp-chat-who b { color: #ffd700; letter-spacing: 1.2px; }
+.fp-chat-who i { font-style: normal; letter-spacing: 0.6px; color: #94a3b8; font-weight: 700; }
+.fp-cat-beat + .fp-cat-beat .fp-chat-who { margin-top: 2px; }
+.fp-cat-beat + .fp-cat-beat .fp-chat-who i { color: #a5b4fc; letter-spacing: 1.2px; text-transform: uppercase; font-size: 8px; }
+.fp-chat-bub {
+  position: relative; border-radius: 14px 14px 14px 4px;
+  background: linear-gradient(160deg, rgba(76, 29, 149, 0.55), rgba(15, 20, 36, 0.96));
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  padding: 10px 12px; font-size: 12.5px; line-height: 1.62; color: #f3e8ff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+.fp-chat-bub + .fp-chat-bub { margin-top: 6px; }
+.fp-chat-bub b, .fp-chat-bub strong { color: #ffd700; font-weight: 900; }
+.fp-chat-bub em { color: #e9d5ff; font-style: normal; font-weight: 800; }
+.fp-chat-bub.is-gold {
+  background: linear-gradient(160deg, rgba(120, 53, 15, 0.6), rgba(15, 20, 36, 0.96));
+  border-color: rgba(255, 215, 0, 0.52);
+  color: #fef3c7;
+}
+.fp-chat-bub.is-lock { border-style: dashed; }
+.fp-chat-bub .fp-chat-list { margin: 6px 0 0; padding-left: 15px; }
+.fp-chat-bub .fp-chat-list li { font-size: 12px; line-height: 1.5; color: #e9d5ff; margin-bottom: 3px; }
+.fp-chat-cue { margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: #c4b5fd; }
+.fp-chat-lock { margin: 12px 0 8px; }
+.fp-chat-lock .fp-chat-bub { font-size: 12px; }
+
+/* --- 5b. the hero: the cat speaks first --------------------------------- */
+.fp-hero { position: relative; }
+.fp-hero-head { text-align: center; }
+.fp-hero-kicker {
+  display: inline-block; font-size: 9.5px; font-weight: 900; letter-spacing: 2.4px;
+  color: #ffd700; padding: 5px 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(255, 215, 0, 0.2));
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.28);
+}
+.fp-hero h1.fp-hero-h1 {
+  margin: 8px 0 0; font-size: 15px; font-weight: 900; letter-spacing: 3.4px;
+  color: #cbd5e1; text-transform: uppercase;
+}
+.fp-hero-portrait {
+  position: relative; width: 176px; margin: 12px auto 0; padding: 3px; border-radius: 24px;
+  background: linear-gradient(135deg, #c084fc, #ffd700 55%, #a855f7);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 26px rgba(168, 85, 247, 0.42);
+}
+.fp-hero-portrait img {
+  width: 100%; height: 176px; object-fit: cover; object-position: center 18%;
+  border-radius: 21px; display: block;
+}
+.fp-hero-portrait .fp-hero-tag {
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 8.5px; font-weight: 900; letter-spacing: 1.6px;
+  color: #ffd700; background: #0b0718; border: 1px solid rgba(255, 215, 0, 0.6);
+  border-radius: 999px; padding: 3px 10px;
+}
+.fp-hero-bubble {
+  position: relative; margin: 22px auto 4px; max-width: 420px; text-align: left;
+  border-radius: 16px; padding: 13px 14px 12px;
+  background: linear-gradient(160deg, rgba(76, 29, 149, 0.5), rgba(12, 8, 26, 0.98) 70%);
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.fp-hero-bubble::before {
+  content: ""; position: absolute; top: -10px; left: 50%; margin-left: -8px;
+  width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-bottom: 10px solid rgba(85, 35, 160, 0.92);
+}
+.fp-hero-name {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  font-size: 8.5px; font-weight: 900; letter-spacing: 1.7px; color: #ffd700;
+  margin-bottom: 6px;
+}
+.fp-hero-name i { font-style: normal; letter-spacing: 0.5px; color: #a5b4fc; font-weight: 700; }
+.fp-hero-say { font-size: 14px; line-height: 1.55; font-weight: 700; color: #f5f3ff; margin: 0; }
+.fp-hero-say + .fp-hero-say { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #d8b4fe; }
+.fp-hero-cue {
+  display: inline-block; margin-top: 9px; font-size: 10px; font-weight: 900;
+  letter-spacing: 1.1px; color: #fbbf24;
+}
+.fp-hero-cue::after { content: "▍"; margin-left: 2px; animation: fpCaret 1.2s steps(2, start) infinite; }
+@keyframes fpCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fp-hero-cue::after { animation: none; } }
+.fp-hero-byline {
+  margin: 12px auto 0; font-size: 9.5px; line-height: 1.5; color: #64748b;
+  letter-spacing: 0.3px; max-width: 330px;
+}
+
+/* the menu is a question from the cat, so the hooks are quoted speech */
+.fp-hm-line { font-style: italic; }
+.fp-hm-card .fp-hm-line { color: #b6a9d6; }
+
+@media (max-width: 560px) {
+  .fp-hero-portrait { width: 164px; }
+  .fp-hero-portrait img { height: 164px; }
+  .fp-hero-bubble { padding: 12px 13px 11px; }
+  .fp-hero-say { font-size: 13.5px; }
+  .fp-hero-say + .fp-hero-say { font-size: 12px; }
+}
+/* the smallest phones: keep the question above the fold */
+@media (max-width: 360px) {
+  .fp-hero-portrait { width: 132px; }
+  .fp-hero-portrait img { height: 132px; }
+  .fp-hero-portrait .fp-hero-tag { font-size: 7.5px; padding: 2px 8px; bottom: -9px; }
+  .fp-hero-bubble { margin-top: 18px; padding: 11px 12px 10px; }
+  .fp-hero-name { font-size: 7.5px; letter-spacing: 1.2px; }
+  .fp-hero-say { font-size: 13px; }
+  .fp-hero-say + .fp-hero-say { font-size: 11.5px; }
+  .fp-hero-byline { font-size: 9px; }
+}
+
+/* --- 5c. the reading result answers in bubbles -------------------------- */
+#exposed-beats { background: none !important; border: 0 !important; padding: 0 !important; }
+.fp-cat-beat .fp-chat-av { width: 26px; height: 26px; border-radius: 9px; }
+.fp-cat-beat .fp-chat-av img { border-radius: 7px; }
+.fp-cat-beat .fp-chat-bub { font-size: 12.5px; }
+
+/* the "has seen you" card becomes the first line of the conversation */
+.fp-saw-card {
+  background: rgba(15, 23, 42, 0.9); border: 1.5px solid var(--gold);
+  border-radius: 16px; padding: 16px 14px; margin-bottom: 14px; text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.fp-saw-who { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.fp-saw-av {
+  flex: 0 0 auto; width: 54px; height: 54px; border-radius: 15px; padding: 2px;
+  background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+}
+.fp-saw-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
+.fp-saw-k { font-size: 10px; letter-spacing: 1.8px; font-weight: 900; color: var(--gold); text-transform: uppercase; }
+.fp-saw-s { font-size: 11.5px; font-style: italic; color: #94a3b8; margin-top: 3px; line-height: 1.4; }
+.fp-saw-bub {
+  position: relative; border-radius: 15px 15px 15px 4px; padding: 13px 14px;
+  background: linear-gradient(160deg, rgba(76, 29, 149, 0.5), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  font-size: 16px; font-weight: 700; line-height: 1.5; color: #fff;
+  font-family: 'Playfair Display', serif;
+}
+.fp-saw-basis {
+  display: table; margin: 10px auto 0; padding: 5px 14px;
+  background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 999px; font-size: 11px; color: var(--gold); font-weight: 700;
+}
+@media (max-width: 400px) { .fp-saw-bub { font-size: 15px; } }
+
 </style>
 <!-- FP27:FPMENU_CSS:END -->
 </head>
 
 <body>
   <div class="container">
-        <!-- Mystical Sorcery Cat Oracle Hero Header -->
-    <header class="fp-hero" style="text-align: center; padding: 12px 4px 6px;">
-      <div class="master-badge" style="background: linear-gradient(90deg, rgba(168,85,247,0.25), rgba(255,215,0,0.25)); border: 1.5px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 800; padding: 6px 18px; border-radius: 30px; letter-spacing: 2px; box-shadow: 0 0 25px rgba(168,85,247,0.35);">
-        🔮 THE CAT ORACLE · YOUR CHART, IN PLAIN ENGLISH
-      </div>
-      
-      <h1 style="font-size: 29px; font-weight: 900; letter-spacing: -0.5px; margin-top: 10px; background: linear-gradient(135deg, #ffffff 15%, #ffd700 55%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(192,132,252,0.3);">
-        THE FOUR PILLARS
-      </h1>
-
-      <div style="font-size: 13.5px; font-weight: 700; color: #e9d5ff; margin-top: 4px; letter-spacing: 0.5px;">
-        Five elements. One chart. The parts of you nobody else sees.
+        <!-- ==========================================================================
+         THE HERO  ·  the cat oracle speaks first.  The portrait the owner picked
+         (the purple hooded robe, the five orbs) stays; the report-style headline
+         and the stock caption become the first line of a conversation, and the
+         menu below answers it.  Text only, no calculation here.
+         ========================================================================== -->
+    <header class="fp-hero" style="padding: 12px 4px 6px;">
+      <div class="fp-hero-head">
+        <span class="fp-hero-kicker">🔮 THE CAT ORACLE</span>
+        <h1 class="fp-hero-h1">THE FOUR PILLARS</h1>
       </div>
 
-      <!-- Mystical Cat Sorceress Visual Artwork -->
-      <div style="max-width: 250px; margin: 10px auto 14px; border-radius: 18px; overflow: hidden; position: relative; border: 2px solid rgba(255, 215, 0, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 20px rgba(168,85,247,0.35);">
-        <div style="max-height: 220px; overflow: hidden;">
-          <img src="./assets/img_01.webp" alt="The Cat Oracle" style="width: 100%; height: auto; display: block; object-fit: cover; object-position: center 20%;">
-        </div>
-        <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(0deg, rgba(7,3,18,0.96) 20%, rgba(7,3,18,0.6) 70%, transparent 100%); padding: 10px 12px 6px; text-align: center;">
-          <div style="font-size: 9.5px; font-weight: 800; color: #ffd700; text-transform: uppercase; letter-spacing: 1.5px;">PLAIN-ENGLISH BAZI</div>
-          <div style="font-size: 11.5px; font-weight: 800; color: #ffffff; margin-top: 2px; line-height: 1.3;">
-            "Who you are, in five elements."
-          </div>
-        </div>
+      <div class="fp-hero-portrait">
+        <img src="./assets/img_01.webp" alt="The Cat Oracle — a silver tabby in a purple hooded robe, holding the five element orbs" width="176" height="176" fetchpriority="high" decoding="async">
+        <span class="fp-hero-tag">1,000 YEARS OF CHARTS</span>
       </div>
 
-      <div class="master-byline" style="margin-top: 8px;">
-        <div class="master-avatar" id="avatar-tap" title="The Cat Oracle" style="background: linear-gradient(135deg, #c084fc, #ffd700); box-shadow: 0 0 15px rgba(255,215,0,0.5);">⚡</div>
-        <span style="color: #cbd5e1; font-size: 12px; font-weight: 600;">Rooted in Classical Ziping Texts · True Solar Engine</span>
+      <div class="fp-hero-bubble">
+        <div class="fp-hero-name">THE CAT ORACLE <i>· speaks plainly, in English</i></div>
+        <p class="fp-hero-say">Tell me when you were born, human. I'll read the parts of you nobody else sees.</p>
+        <p class="fp-hero-say">Your money. The person you keep choosing. The year you're walking into. I don't do lucky numbers — I do you.</p>
+        <span class="fp-hero-cue">Now pick a question ↓</span>
       </div>
+
+      <div class="fp-hero-byline">Rooted in Classical Ziping Texts · True Solar Time engine</div>
     </header>
 <!-- FP27:FPMENU_MARKUP:START -->
 <!-- ==========================================================================
-     MENU FIRST  ·  the landing is a list of readings; the birth details are
-     asked for inside the reading the visitor picked, and the answer opens in
-     that same screen.  Generated from saju_work/src — edit there and re-run
+     MENU FIRST  ·  the landing is a list of questions the cat oracle asks.
+     Every card keeps its own reading, price and onclick; only the words are
+     the oracle's.  Generated from saju_work/src — edit there and re-run
      build_menu.py.
      ========================================================================== -->
 <section id="fp-home-menu" aria-label="Choose a reading">
-  <div class="fp-hm-kicker">START HERE · PICK A READING</div>
-  <h2 class="fp-hm-title">What do you want to know?</h2>
-  <p class="fp-hm-sub">Tap a reading. It asks for your birth details inside, then writes the answer from your own four pillars.</p>
+  <div class="fp-hm-kicker">THE ORACLE ASKS</div>
+  <h2 class="fp-hm-title">So, human. What do you want to know?</h2>
+  <p class="fp-hm-sub">Pick a question. I'll ask for your birth moment inside, then answer from your own four pillars — no horoscope filler.</p>
 
   <div class="fp-hm-grid">
     <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('wealth')">
       <span class="fp-hm-emoji">💰</span>
       <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Wealth DNA</span>
-      <span class="fp-hm-line">Your money structure and the three leaks</span>
+      <span class="fp-hm-line">“Where does my money keep going?” Three leaks, named.</span>
     </button>
 
     <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('love')">
       <span class="fp-hm-emoji">❤️</span>
       <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Love Red Flags</span>
-      <span class="fp-hm-line">Red flags, green flags and who you pick</span>
+      <span class="fp-hm-line">“Why do I pick the same person?” I'll show you the pattern.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('exposed')">
       <span class="fp-hm-emoji">🐈</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Your Saju Exposes You</span>
-      <span class="fp-hm-line">The habit you hide in public</span>
+      <span class="fp-hm-line">“What do I hide from everyone?” I'll say it first.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('pastlife')">
       <span class="fp-hm-emoji">🏛️</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Past Life Oracle</span>
-      <span class="fp-hm-line">The soul lesson your chart repeats</span>
+      <span class="fp-hm-line">“Who was I before this body?” I was there.</span>
     </button>
 
     <button type="button" class="fp-hm-card free waspaid" onclick="fpMenuOpen('compat')">
       <span class="fp-hm-emoji">💞</span>
       <span class="fp-hm-tag"><s>$2.99</s> FREE</span>
       <span class="fp-hm-name">Soul Resonance</span>
-      <span class="fp-hm-line">You and your person, side by side</span>
+      <span class="fp-hm-line">“What do we do to each other?” Two charts, one table.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('celeb')">
       <span class="fp-hm-emoji">🌟</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Celebrity BaZi Match</span>
-      <span class="fp-hm-line">Your day pillar against sixteen stars</span>
+      <span class="fp-hm-line">“Which star burns like me?” Sixteen charts on my shelf.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('chart')">
       <span class="fp-hm-emoji">🪐</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">Your Four Pillars</span>
-      <span class="fp-hm-line">Chart, element weights and day master</span>
+      <span class="fp-hm-line">“Show me the raw chart.” Here — no story first.</span>
     </button>
 
     <button type="button" class="fp-hm-card free" onclick="fpMenuOpen('freeidx')">
       <span class="fp-hm-emoji">🗂️</span>
       <span class="fp-hm-tag">FREE</span>
       <span class="fp-hm-name">All Free Readings</span>
-      <span class="fp-hm-line">Everything free on one list</span>
+      <span class="fp-hm-line">“What do you give away?” Everything, on one list.</span>
     </button>
 
     <button type="button" class="fp-hm-card gold" onclick="fpMenuOpen('full')">
       <span class="fp-hm-emoji">📖</span>
       <span class="fp-hm-tag price"><s>$29</s> $9.99</span>
       <span class="fp-hm-name">6-Chapter Full Reading</span>
-      <span class="fp-hm-line">10 pages written from your chart</span>
+      <span class="fp-hm-line">“Tell me everything.” Ten pages, written from your chart.</span>
     </button>
 
     <button type="button" class="fp-hm-card green" onclick="fpMenuOpen('y2027')">
       <span class="fp-hm-emoji">📅</span>
       <span class="fp-hm-tag price"><s>$9.99</s> $2.99</span>
       <span class="fp-hm-name">2027 Forecast</span>
-      <span class="fp-hm-line">Your theme, best month and month to watch</span>
+      <span class="fp-hm-line">“What's coming in 2027?” Month by month, with dates.</span>
     </button>
 
     <button type="button" class="fp-hm-card wide" onclick="fpMenuOpen('method')">
       <span class="fp-hm-emoji">📜</span>
       <span class="fp-hm-name">How We Calculate</span>
       <span class="fp-hm-tag">INFO</span>
-      <span class="fp-hm-line">Classical method · true solar time · nothing leaves your device</span>
+      <span class="fp-hm-line">How a cat reads a human — classical method, true solar time, nothing leaves your device</span>
     </button>
   </div>
 
@@ -6157,6 +6329,13 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
       </div>
 
       <h3 style="font-size: 21px; color: #fff; font-weight: 900; margin-top: 6px; letter-spacing: -0.3px;">The Cat Oracle: Your 6-Chapter Full Reading</h3>
+      <div class="fp-chat fp-chat-lock">
+        <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="30" height="30" loading="lazy" decoding="async"></div>
+        <div class="fp-chat-main">
+          <div class="fp-chat-who"><b>The Cat Oracle</b><i>· everything I saw</i></div>
+          <div class="fp-chat-bub is-gold is-lock">🔒 Ten pages, human — your whole chart, including the parts you skip in conversation. Bring me US$9.99 once and I'll tell you all of it, plus the 365 good days.</div>
+        </div>
+      </div>
       <p style="font-size: 12.5px; color: #e2e8f0; margin-top: 4px; line-height: 1.55;">Your whole chart in one 10-page read: who you are and what you are made of, your ten-year cycles, career and money, love and the spouse palace, health, and a 365-day calendar of good days.</p>
       <div class="fp-who"><b>Best for:</b> a first full read — one purchase, the whole chart, ten pages.</div>
       
@@ -6273,6 +6452,13 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
 
 <!-- ===== 2027 FULL FORECAST: unlock panel (inside Tool 4) ===== -->
 <div id="fp27-locked-panel" class="fp27-unlock">
+  <div class="fp-chat fp-chat-lock">
+    <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="30" height="30" loading="lazy" decoding="async"></div>
+    <div class="fp-chat-main">
+      <div class="fp-chat-who"><b>The Cat Oracle</b><i>· the rest of your 2027</i></div>
+      <div class="fp-chat-bub is-gold is-lock">🔒 I gave you the theme and the two month names — that's the free taste. The twelve months behind them are where the money moves and where it gets charged. US$2.99, once, and the year is yours to keep.</div>
+    </div>
+  </div>
   <div class="fp27-unlock-head">
     <span class="fp27-lock-tag">🔒 2027 FULL FORECAST</span>
     <span class="fp27-unlock-price"><s class="fp-strike-reg">$9.99</s> <span class="fp27-price">US$2.99</span> <em>one-time</em></span>
@@ -6502,21 +6688,24 @@ else fpShelfSync();
 
         <!-- Calculated Result Area -->
         <div id="res-tool-1" style="display: none;">
-          <div style="background: rgba(15, 23, 42, 0.9); border: 1.5px solid var(--gold); border-radius: 16px; padding: 22px 18px; text-align: center; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
-            
-            <!-- 3D Cat Oracle Visual -->
-            <div style="margin: 0 auto 14px; width: 130px; height: 130px; border-radius: 20px; padding: 3px; background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);">
-              <img id="exposed-cat-avatar" src="./assets/img_04.webp" alt="The Cat Oracle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px; display: block;">
+          <!-- the oracle's first line: the avatar and the sentence now answer as
+               one message, not a report header -->
+          <div class="fp-saw-card">
+            <div class="fp-saw-who">
+              <div class="fp-saw-av">
+                <img id="exposed-cat-avatar" src="./assets/img_04.webp" alt="The Cat Oracle" width="54" height="54" decoding="async">
+              </div>
+              <div>
+                <div class="fp-saw-k">🔮 Ta-da. I read you.</div>
+                <div class="fp-saw-s">Your Saju says you are someone who…</div>
+              </div>
             </div>
 
-            <div style="font-size: 11px; letter-spacing: 2px; font-weight: 800; color: var(--gold); text-transform: uppercase;">🔮 THE CAT ORACLE HAS SEEN YOU</div>
-            <div style="font-size: 13px; font-style: italic; color: #94a3b8; margin-top: 4px;">Your Saju says you are someone who…</div>
-            
-            <div id="exposed-sentence-box" style="font-size: 19px; font-weight: 700; color: #ffffff; font-family: 'Playfair Display', serif; line-height: 1.45; margin: 16px 0; padding: 0 8px;">
+            <div id="exposed-sentence-box" class="fp-saw-bub">
               "Tells everyone 'I'm fine,' then replays every word of the day alone at night."
             </div>
-            
-            <div style="display: inline-block; padding: 6px 14px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 20px; font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.5px;">
+
+            <div class="fp-saw-basis">
               <span id="exposed-basis-text">Yang Water 壬 · bold drive (七殺)</span>
             </div>
           </div>
@@ -6577,6 +6766,13 @@ else fpShelfSync();
           </div>
 
           <!-- conversion hook: the free card ends with one line that leads on -->
+          <div class="fp-chat fp-chat-lock">
+            <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="30" height="30" loading="lazy" decoding="async"></div>
+            <div class="fp-chat-main">
+              <div class="fp-chat-who"><b>The Cat Oracle</b><i>· one more thing</i></div>
+              <div class="fp-chat-bub is-lock">🔒 Before you go: 2027 charges your blind spot in one month and pays you in another. I know both names — US$2.99.</div>
+            </div>
+          </div>
           <div class="fp-conv-hook" id="exposed-hook">
             <div class="fp-conv-hook-q" id="exposed-hook-q">Your chart's blind spot has a price in 2027 — which month charges it, and which one pays you?</div>
             <button type="button" class="fp-conv-hook-btn" onclick="fpConvJump('2027')">Check My 2027 Risk Months ($2.99)</button>
@@ -6890,6 +7086,13 @@ else fpShelfSync();
   </div>
 
   <div id="love-live" style="display: none;">
+    <div class="fp-chat fp-chat-open">
+      <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" loading="lazy" decoding="async"></div>
+      <div class="fp-chat-main">
+        <div class="fp-chat-who"><b>The Cat Oracle</b><i>· on your love life</i></div>
+        <div class="fp-chat-bub">Love, then. I tell you what your chart actually pulls toward — not the version that makes you feel good about last year.</div>
+      </div>
+    </div>
     <div class="fpv-free">
       <div class="fpv-free-k">YOUR LOVE ARCHETYPE</div>
       <div class="fpv-free-title" id="love-arch">—</div>
@@ -6929,6 +7132,13 @@ else fpShelfSync();
   </div>
 
   <div id="wealth-live" style="display: none;">
+    <div class="fp-chat fp-chat-open">
+      <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" loading="lazy" decoding="async"></div>
+      <div class="fp-chat-main">
+        <div class="fp-chat-who"><b>The Cat Oracle</b><i>· on your money</i></div>
+        <div class="fp-chat-bub">Money. I read the chart before you finished typing — yours has a shape, and three places it leaks. Here's the honest version.</div>
+      </div>
+    </div>
     <div class="fpv-free green">
       <div class="fpv-free-k">YOUR WEALTH DNA</div>
       <div class="fpv-free-title" id="wealth-type">—</div>
@@ -58055,17 +58265,28 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   "use strict";
 
   var MENUS = {
-    wealth:   { kind: "tool",  tool: "wealth",   card: "free-tool-wealth199",   name: "Wealth DNA Archetype" },
-    love:     { kind: "tool",  tool: "love",     card: "free-tool-love199",     name: "Love Red Flag & Green Flag" },
-    exposed:  { kind: "tool",  tool: "exposed",  card: "free-tool-exposed",     name: "Your Saju Exposes You" },
-    pastlife: { kind: "tool",  tool: "pastlife", card: "free-tool-pastlife",    name: "Past Life Oracle" },
-    compat:   { kind: "tool",  tool: "compat",   card: "free-tool-compat",      name: "Soul Resonance & Chemistry" },
-    celeb:    { kind: "tool",  tool: "celeb",    card: "free-tool-celeb",       name: "Celebrity BaZi Match" },
-    chart:    { kind: "chart",                   card: "dashboard-box",         name: "Your Four Pillars" },
+    wealth:   { kind: "tool",  tool: "wealth",   card: "free-tool-wealth199",   name: "Wealth DNA Archetype",
+                say: "Money. Finally, an interesting question. Give me the day you were born \u2014 and the hour, if you have it. The hour changes how money behaves around you." },
+    love:     { kind: "tool",  tool: "love",     card: "free-tool-love199",     name: "Love Red Flag & Green Flag",
+                say: "Love. I never flatter anyone here, so don't ask me to. Your birth date, and the hour if you know it." },
+    exposed:  { kind: "tool",  tool: "exposed",  card: "free-tool-exposed",     name: "Your Saju Exposes You",
+                say: "You want the part you hide. Fine \u2014 I've read humans for a thousand years and I know where to look. Birth date first." },
+    pastlife: { kind: "tool",  tool: "pastlife", card: "free-tool-pastlife",    name: "Past Life Oracle",
+                say: "Before this body you were someone else. Give me the day you arrived this time and I'll tell you who." },
+    compat:   { kind: "tool",  tool: "compat",   card: "free-tool-compat",      name: "Soul Resonance & Chemistry",
+                say: "Two charts, one table. Your birth details first \u2014 your person's next. Then I'll tell you what you two do to each other." },
+    celeb:    { kind: "tool",  tool: "celeb",    card: "free-tool-celeb",       name: "Celebrity BaZi Match",
+                say: "Sixteen famous charts live on my shelf. Give me the day you were born and I'll find the star that burns like you." },
+    chart:    { kind: "chart",                   card: "dashboard-box",         name: "Your Four Pillars",
+                say: "No story first \u2014 just the bones: four pillars, five elements, your day master. Birth date, human." },
     freeidx:  { kind: "index",                   card: "unified-tools-section", name: "All Free Readings" },
     method:   { kind: "method",                  card: "fp-method-card",        name: "How We Calculate" },
-    full:     { kind: "lane",  lane: "full",     card: "fp-conv-col-lifetime",  name: "The 6-Chapter Full Reading" },
-    y2027:    { kind: "lane",  lane: "y2027",    card: "fp-conv-col-2027",      name: "2027 Forecast" }
+    full:     { kind: "lane",  lane: "full",     card: "fp-conv-col-lifetime",  name: "The 6-Chapter Full Reading",
+                say: "Ten pages about you \u2014 who you are, your cycles, money, love, health and your good days. I don't write flattery; I write what the pillars say. Start with the day you were born.",
+                pay: "🔒 US$9.99, once. No subscription, and you keep it in this browser." },
+    y2027:    { kind: "lane",  lane: "y2027",    card: "fp-conv-col-2027",      name: "2027 Forecast",
+                say: "2027 is already written on your chart. I'll give you the theme and the two month names for free \u2014 you'll see them in a moment. Birth date first.",
+                pay: "🔒 The twelve months are US$2.99, once. The 13-page dossier is yours to keep." }
   };
 
   /* the site's own ?tool= names → a menu */
@@ -58161,6 +58382,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     gateHost = host;
     var t = el("fp-gate-title");
     if (t && menu) t.textContent = menu.name;
+    /* the oracle opens the reading in its own voice: one line for the reading
+       the visitor picked, and, on a paid one, what the treat costs */
+    var say = el("fp-gate-say-text");
+    if (say && menu) say.textContent = menu.say || "Give me the day you were born \u2014 and the hour, if you have it.";
+    var pay = el("fp-gate-pay");
+    if (pay) {
+      if (menu && menu.pay) { pay.textContent = menu.pay; pay.hidden = false; }
+      else { pay.textContent = ""; pay.hidden = true; }
+    }
     var cta = el("fp-gate-cta");
     if (cta) cta.textContent = "Show my reading \u2728";
     var edit = el("fp-vb-edit");
@@ -58489,7 +58719,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       head.innerHTML =
         '<div class="fp-gate-kicker">STEP 1 \u00b7 YOUR BIRTH DETAILS</div>' +
         '<div class="fp-gate-title" id="fp-gate-title">Your reading</div>' +
-        '<div class="fp-gate-sub">The reading is written from your own four pillars. Enter them here, then tap the button \u2014 nothing is drawn until you do. They stay on this device, so the next reading starts from the same details.</div>';
+        '<div class="fp-chat" id="fp-gate-say">' +
+          '<div class="fp-chat-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="30" height="30" loading="lazy" decoding="async"></div>' +
+          '<div class="fp-chat-main">' +
+            '<div class="fp-chat-who"><b>The Cat Oracle</b><i>\u00b7 before I read you</i></div>' +
+            '<div class="fp-chat-bub" id="fp-gate-say-text">Give me the day you were born.</div>' +
+            '<div class="fp-chat-bub is-gold is-lock" id="fp-gate-pay" hidden></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fp-gate-sub">Nothing is drawn until you press the button. Your details stay on this device \u2014 type them once and every reading starts from the same chart.</div>';
       gate.insertBefore(head, gate.firstChild);
     }
     var cta = gate.querySelector(".btn-reveal");
