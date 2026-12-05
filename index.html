@@ -59110,8 +59110,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var busy = false;
   var voiceOn = true;       // chips speak once the visitor touches the dock
   var played = false;       // the intro has been heard at least once
-  var audios = {};
   var speaking = false;
+  /* the introduction: tried on arrival, and if the browser holds the sound
+     back, spent on the visitor's very first touch of the page (once) */
+  var introDone = false;    // the one introduction is over or refused for good
+  var introArmed = false;   // waiting for that first touch
+  var introListeners = [];  // what to unhook once it lands
 
   function el(id) { return document.getElementById(id); }
   function dock() { return el("fp-dock"); }
@@ -59189,10 +59193,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function stopAllAudio() {
-    for (var k in audios) {
-      if (!Object.prototype.hasOwnProperty.call(audios, k)) continue;
-      var a = audios[k];
-      if (!a.paused) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+    if (player && !player.paused) {
+      try { player.pause(); player.currentTime = 0; } catch (e) {}
     }
     if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     setSpeaking(false);
@@ -59217,45 +59219,144 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     } catch (e) { setSpeaking(false); }
   }
 
-  /* play a clip; if the browser refuses (autoplay policy, offline), read the
-     same line with the device's own English voice instead of going silent */
-  function ensureAudio(key, fallbackText) {
-    if (audios[key]) return audios[key];
+  /* ---- the introduction, without pressing a button ---------------------- */
+  var INTRO_LINE = "Ah. You came back, human. I am the Cat Oracle. Tell me when you were born, and I will read the parts of you nobody else sees.";
+
+  /* one element serves every clip.  iOS Safari (and the in-app browsers built
+     on it) unlock a media element for the rest of the visit the moment it is
+     played inside a touch, so the introduction and the chips share the one
+     element that first touch starts — after that the chips sound too. */
+  var player = null;
+  var currentKey = null;
+
+  function clipSrc(key) { return "./assets/oracle_" + key + ".mp3"; }
+
+  function voiceEl() {
+    if (player) return player;
     var a;
     try { a = new Audio(); } catch (e) { return null; }
     a.preload = "auto";
-    a.src = "./assets/oracle_" + key + ".mp3";
-    a.addEventListener("play", function () { played = true; setSpeaking(true); });
+    a.setAttribute("playsinline", "");
+    a.addEventListener("play", function () {
+      played = true;
+      if (currentKey === "intro") { introDone = true; disarmIntro(); }
+      setSpeaking(true);
+    });
     a.addEventListener("ended", function () { setSpeaking(false); });
-    a.addEventListener("pause", function () { if (!a.ended) setSpeaking(false); });
-    a.addEventListener("error", function () { setSpeaking(false); if (a.__fallback) speakText(a.__fallback); });
-    a.__fallback = fallbackText || null;
-    audios[key] = a;
+    /* a clip that is cut off for the next one must not stop the next one's mouth */
+    a.addEventListener("pause", function () { if (a.paused && !a.ended) setSpeaking(false); });
+    a.addEventListener("error", function () {
+      setSpeaking(false);
+      if (a.__fallback) speakText(a.__fallback);
+    });
+    a.__fallback = null;
+    player = a;
     return a;
   }
 
-  function play(key, fallbackText) {
-    if (!voiceOn) return;
+  /* start a clip and hand back the browser's promise (null = no element) */
+  function startClip(key, fallbackText) {
     stopAllAudio();
-    var a = ensureAudio(key, fallbackText);
-    if (!a) { speakText(fallbackText); return; }
-    a.__fallback = fallbackText || a.__fallback;
-    try {
-      var p = a.play();
-      if (p && p.catch) p.catch(function () { speakText(fallbackText); });
-    } catch (e) { speakText(fallbackText); }
+    var a = voiceEl();
+    if (!a) return null;
+    a.__fallback = fallbackText || null;
+    currentKey = key;
+    var src = clipSrc(key);
+    if (a.getAttribute("src") !== src) a.src = src;
+    try { a.currentTime = 0; } catch (e) {}
+    try { return a.play(); } catch (e) { return null; }
   }
+
+  /* play a clip; if the browser refuses (autoplay policy, offline), read the
+     same line with the device's own English voice instead of going silent */
+  function play(key, fallbackText) {
+    if (!voiceOn) return null;
+    var p = startClip(key, fallbackText);
+    if (!p) { speakText(fallbackText); return null; }
+    if (p.catch) p.catch(function (err) {
+      if (err && err.name === "AbortError") return;   // a newer clip took over
+      speakText(fallbackText);
+    });
+    return p;
+  }
+
+  /* the intro on arrival: allowed where the browser trusts the page (a
+     returning visitor, a desktop tab); refused, it waits for a touch */
+  function tryIntro() {
+    if (introDone || !voiceOn) return;
+    var p = startClip("intro", INTRO_LINE);
+    if (!p) { armIntro(); return; }
+    if (p.catch) p.catch(function () { armIntro(); });   // held back: the first touch will do it
+  }
+
+  var INTRO_OWN_CONTROLS = "#fp-dock-chips, #fp-dock-form, #fp-voice-btn";
+
+  function disarmIntro() {
+    introArmed = false;
+    while (introListeners.length) {
+      var l = introListeners.pop();
+      try { l[0].removeEventListener(l[1], onFirstGesture, l[2]); } catch (e) {}
+    }
+  }
+
+  function armIntro() {
+    if (introArmed || introDone || !voiceOn) return;
+    introArmed = true;
+    var opts = { capture: true, passive: true };
+    ["pointerdown", "touchstart", "touchend", "mousedown", "click", "keydown"].forEach(function (type) {
+      try {
+        document.addEventListener(type, onFirstGesture, opts);
+        introListeners.push([document, type, opts]);
+      } catch (e) {}
+    });
+  }
+
+  function onFirstGesture(ev) {
+    if (!introArmed) return;
+    var t = ev.target, inControl = false;
+    try { inControl = !!(t && t.closest && t.closest(INTRO_OWN_CONTROLS)); } catch (e) {}
+    /* a chip, the send button or the speaker answers for itself: never stack
+       the intro on top of it, and never bring it back after that */
+    if (inControl || !voiceOn) { disarmIntro(); return; }
+    if (ev.type === "keydown") {
+      var k = ev.key;
+      if (k && k.length === 1 && k !== " ") return;      // typing a question is not a request to listen
+    }
+    disarmIntro();                  // one touch, one try: pointerdown + touch + click is still one touch
+    var p = play("intro", INTRO_LINE);
+    if (!p) { armIntro(); return; }
+    if (p.catch) p.catch(function () { if (!introDone && voiceOn) armIntro(); });
+  }
+
+  /* read-only snapshot for the tests and for the owner's checks */
+  window.fpDockVoiceState = function () {
+    return {
+      key: currentKey,
+      playing: !!(player && !player.paused && !player.ended),
+      time: player ? Math.round((player.currentTime || 0) * 100) / 100 : 0,
+      src: player ? String(player.currentSrc || "") : "",
+      voiceOn: voiceOn,
+      played: played,
+      speaking: speaking,
+      introDone: introDone,
+      introArmed: introArmed
+    };
+  };
 
   window.fpDockVoice = function () {
     if (speaking) {               // a second tap is a mute, never a stack
       stopAllAudio();
       voiceOn = false;
+      introDone = true;           // muted stays muted
+      disarmIntro();
       paintVoice();
       return;
     }
     voiceOn = true;
+    introDone = true;             // the visitor asked for the voice themselves
+    disarmIntro();
     paintVoice();
-    play("intro", "Ah. You came back, human. I am the Cat Oracle. Tell me when you were born, and I will read the parts of you nobody else sees.");
+    play("intro", INTRO_LINE);
   };
 
   /* ---- reading the visitor's line --------------------------------------- */
@@ -59406,11 +59507,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       });
     }
     paintVoice();
-    /* the intro is the one clip every visitor may ask for first: warm it in
-       the background so the first tap speaks at once */
-    var warm = function () { ensureAudio("intro", null); };
-    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 3500 });
-    else setTimeout(warm, 1600);
+    /* the introduction sounds on arrival where the browser allows it, and on
+       the visitor's first touch of the page where it does not.  The intro is
+       warmed at once so that touch speaks without a wait. */
+    var a = voiceEl();
+    if (a && a.getAttribute("src") !== clipSrc("intro")) { try { a.src = clipSrc("intro"); } catch (e) {} }
+    armIntro();
+    var boot = function () { if (!introDone) tryIntro(); };
+    if (window.requestIdleCallback) window.requestIdleCallback(boot, { timeout: 3500 });
+    else setTimeout(boot, 600);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDock);
