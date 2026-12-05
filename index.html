@@ -5698,7 +5698,7 @@ body.fp-view .fp-dock { display: none !important; }
    clear of it on the last screen so the input is never hidden behind it */
 body.fp-barb #fp-dock { margin-bottom: 16px; }
 
-@media (max-width: 380px) {
+@media (max-width: 340px) {
   .fp-voice span { display: none; }
   .fp-voice { padding: 6px 9px; font-size: 11px; }
 }
@@ -5769,6 +5769,27 @@ body.fp-barb #fp-dock { margin-bottom: 16px; }
 /* the voice keeps going after a reading opens: the gate's avatar breathes */
 body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-out infinite; }
 .fp-hero-portrait { isolation: isolate; }
+
+/* ==========================================================================
+   9. SHORT SCREENS  ·  the fixed $9.99 bar owns the bottom 65px, so on a short
+   phone the cat gives up height (never the chat): the portrait shrinks, the
+   byline goes, and under 610px the second line of the speech goes too.  The
+   dock input must never sit behind the purchase bar.
+   =========================================================================== */
+@media (max-width: 560px) and (max-height: 700px) {
+  .fp-hero { padding-top: 6px !important; }
+  .fp-hero-portrait { width: 128px; }
+  .fp-hero-portrait img { height: 128px; }
+  .fp-hero-bubble { margin-top: 14px; }
+  .fp-hero-byline { display: none; }
+  .fp-hero h1.fp-hero-h1 { margin-top: 4px; font-size: 13px; }
+}
+@media (max-width: 560px) and (max-height: 610px) {
+  .fp-hero-portrait { width: 106px; }
+  .fp-hero-portrait img { height: 106px; }
+  .fp-hero-say + .fp-hero-say { display: none; }
+  .fp-hero-cue { margin-top: 6px; }
+}
 
 </style>
 <!-- FP27:FPMENU_CSS:END -->
