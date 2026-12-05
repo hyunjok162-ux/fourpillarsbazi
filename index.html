@@ -5521,9 +5521,9 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
 .fp-hm-card .fp-hm-line { color: #b6a9d6; }
 
 @media (max-width: 560px) {
-  .fp-hero-portrait { width: 164px; }
-  .fp-hero-portrait img { height: 164px; }
-  .fp-hero-bubble { padding: 12px 13px 11px; }
+  .fp-hero-portrait { width: 156px; }
+  .fp-hero-portrait img { height: 156px; }
+  .fp-hero-bubble { padding: 12px 13px 11px; margin-top: 18px; }
   .fp-hero-say { font-size: 13.5px; }
   .fp-hero-say + .fp-hero-say { font-size: 12px; }
 }
@@ -5574,6 +5574,199 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
 }
 @media (max-width: 400px) { .fp-saw-bub { font-size: 15px; } }
 
+/* ==========================================================================
+   6. THE LIVE CHAT DOCK  ·  the cat is on air above the menu: a speaker, the
+   quick questions, the input, and the typing dots.  It sits between the hero
+   and the menu, so a reading opened from it hides the whole landing as usual.
+   =========================================================================== */
+body.fp-view .fp-dock { display: none !important; }
+
+.fp-dock {
+  position: relative; width: 100%; max-width: 430px; box-sizing: border-box;
+  margin: 2px auto 6px; padding: 8px 8px 7px;
+  text-align: left; border-radius: 17px;
+  background: linear-gradient(165deg, rgba(38, 24, 70, 0.94), rgba(9, 7, 20, 0.98));
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.fp-dock::before {
+  content: ""; position: absolute; left: 24px; right: 24px; top: -6px; height: 6px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(192, 132, 252, 0.5), transparent 70%);
+  opacity: 0.7; pointer-events: none;
+}
+.fp-dock-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.fp-dock-av {
+  flex: 0 0 auto; width: 26px; height: 26px; padding: 2px; border-radius: 9px;
+  background: linear-gradient(135deg, #c084fc, #ffd700);
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+}
+.fp-dock-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
+.fp-dock-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; overflow: hidden; }
+.fp-dock-id b, .fp-dock-id i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-dock-id b { font-size: 9.5px; font-weight: 900; letter-spacing: 1.5px; color: #ffd700; }
+.fp-dock-id i {
+  display: flex; align-items: center; gap: 4px; margin-top: 2px;
+  font-style: normal; font-size: 8.5px; font-weight: 700; letter-spacing: 0.4px; color: #a5b4fc;
+}
+.fp-dock-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 7px rgba(74, 222, 128, 0.9); animation: fpLive 1.8s ease-in-out infinite;
+}
+@keyframes fpLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.fp-voice {
+  margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+  font-family: inherit; font-size: 9.5px; font-weight: 900; letter-spacing: 0.3px;
+  color: #fde68a; background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 999px;
+  padding: 5px 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.fp-voice:active { transform: scale(0.97); }
+.fp-voice.is-off { color: #94a3b8; background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.35); }
+.fp-voice.is-busy { color: #0b1020; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-color: rgba(245, 158, 11, 0.6); }
+
+.fp-dock-log {
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 190px; overflow-y: auto; overscroll-behavior: contain;
+  margin: 0 0 7px; padding: 1px 2px 1px 0; scrollbar-width: thin;
+}
+.fp-dock-log[hidden] { display: none; }
+.fp-dmsg { display: flex; align-items: flex-end; gap: 5px; animation: fpMsgIn 0.26s ease both; }
+.fp-dmsg.is-me { justify-content: flex-end; }
+.fp-dmsg-av {
+  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 7px; padding: 1.5px;
+  background: linear-gradient(135deg, #c084fc, #ffd700); margin-bottom: 1px;
+}
+.fp-dmsg-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
+.fp-mb {
+  max-width: 84%; padding: 7px 10px; font-size: 12px; line-height: 1.52; color: #f3e8ff;
+  background: linear-gradient(160deg, rgba(76, 29, 149, 0.6), rgba(15, 20, 36, 0.96));
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 13px 13px 13px 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  overflow-wrap: break-word;
+}
+.fp-dmsg.is-me .fp-mb {
+  color: #1c1206; background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  border-color: rgba(245, 158, 11, 0.6); border-radius: 13px 13px 4px 13px;
+}
+.fp-mb b { color: #ffd700; }
+.fp-dmsg.is-me .fp-mb b { color: #4a2b00; }
+@keyframes fpMsgIn { from { opacity: 0; transform: translateY(7px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+.fp-typing { display: inline-flex; align-items: center; gap: 3px; padding: 10px 12px; }
+.fp-typing i {
+  width: 5px; height: 5px; border-radius: 50%; background: #c4b5fd;
+  animation: fpType 1.1s ease-in-out infinite;
+}
+.fp-typing i:nth-child(2) { animation-delay: 0.16s; }
+.fp-typing i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes fpType { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2.5px); } }
+
+.fp-dock-chips {
+  display: flex; gap: 5px; overflow-x: auto; padding: 1px 1px 6px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.fp-dock-chips::-webkit-scrollbar { display: none; }
+.fp-dock-chips button {
+  flex: 0 0 auto; font-family: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1px;
+  color: #e9d5ff; background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(192, 132, 252, 0.34); border-radius: 999px;
+  padding: 6px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.fp-dock-chips button:active { background: rgba(251, 191, 36, 0.2); border-color: rgba(251, 191, 36, 0.5); }
+.fp-dock-chips button.is-done { color: #0b1020; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-color: transparent; }
+
+.fp-dock-form { display: flex; align-items: center; gap: 6px; }
+#fp-dock-input {
+  flex: 1 1 auto; min-width: 0; font-family: inherit; font-size: 12px; color: #fff;
+  background: rgba(6, 5, 16, 0.85); border: 1px solid rgba(192, 132, 252, 0.42);
+  border-radius: 999px; padding: 10px 13px; outline: none;
+}
+#fp-dock-input::placeholder { color: #8d81a8; font-size: 10.5px; }
+#fp-dock-input:focus { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.14); }
+#fp-dock-send {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 900; color: #1c1206;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 5px 14px rgba(245, 158, 11, 0.35); -webkit-tap-highlight-color: transparent;
+}
+#fp-dock-send:active { transform: scale(0.94); }
+/* the fixed $9.99 bar already reserves 172px under the page; keep the dock
+   clear of it on the last screen so the input is never hidden behind it */
+body.fp-barb #fp-dock { margin-bottom: 16px; }
+
+@media (max-width: 380px) {
+  .fp-voice span { display: none; }
+  .fp-voice { padding: 6px 9px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .fp-dock { padding: 8px 8px 7px; }
+  .fp-dock-chips button { font-size: 10px; padding: 6px 9px; }
+  #fp-dock-input { font-size: 11.5px; padding: 9px 11px; }
+}
+
+/* ==========================================================================
+   7. THE CAT IS ALIVE  ·  breathing, a slow float, an aura that keeps time,
+   and a mouth that glows while the voice is playing.  No extra image: the
+   portrait the owner picked stays exactly as it is.
+   =========================================================================== */
+.fp-hero-portrait { animation: fpCatFloat 7s ease-in-out infinite; will-change: transform; }
+.fp-hero-portrait img { animation: fpCatBreath 4.8s ease-in-out infinite; transform-origin: 50% 82%; }
+.fp-hero-portrait::before {
+  content: ""; position: absolute; inset: -12px; border-radius: 34px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, rgba(168, 85, 247, 0.42), rgba(255, 215, 0, 0.12) 55%, transparent 72%);
+  filter: blur(9px); opacity: 0.75; animation: fpCatAura 5.4s ease-in-out infinite;
+}
+/* the mouth: a warm ember on the muzzle, lit only while the oracle talks */
+.fp-hero-portrait::after {
+  content: ""; position: absolute; left: 51%; top: 34.2%; width: 20px; height: 11px;
+  transform: translate(-50%, -50%) scale(0.55); border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 226, 130, 0.9), rgba(255, 120, 60, 0.28) 55%, transparent 74%);
+  mix-blend-mode: screen;
+}
+.fp-hero.is-speaking .fp-hero-portrait { animation: fpCatTalk 0.9s ease-in-out infinite; }
+.fp-hero.is-speaking .fp-hero-portrait::after { opacity: 1; animation: fpCatMouth 0.32s ease-in-out infinite; }
+.fp-hero.is-speaking .fp-hero-kicker { animation: fpKickerGlow 1.4s ease-in-out infinite; }
+.fp-hero.is-speaking .fp-dock-av { animation: fpAvPulse 0.8s ease-in-out infinite; }
+
+@keyframes fpCatFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes fpCatBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.016, 1.028); } }
+@keyframes fpCatTalk { 0%, 100% { transform: translateY(-1px) rotate(-0.35deg); } 50% { transform: translateY(-2px) rotate(0.35deg); } }
+@keyframes fpCatAura { 0%, 100% { opacity: 0.6; transform: scale(0.985); } 50% { opacity: 0.95; transform: scale(1.025); } }
+@keyframes fpCatMouth { 0%, 100% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.35; } 50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.95; } }
+@keyframes fpKickerGlow { 0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.28); } 50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.45); } }
+@keyframes fpAvPulse { 0%, 100% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); } 50% { box-shadow: 0 0 18px rgba(255, 215, 0, 0.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-hero-portrait, .fp-hero-portrait img, .fp-hero-portrait::before,
+  .fp-hero.is-speaking .fp-hero-portrait, .fp-hero.is-speaking .fp-hero-portrait::after,
+  .fp-hero.is-speaking .fp-hero-kicker, .fp-hero.is-speaking .fp-dock-av,
+  .fp-dock-dot, .fp-dmsg, .fp-typing i { animation: none !important; }
+}
+
+/* ==========================================================================
+   8. THE ANSWER ARRIVES LIKE A MESSAGE  ·  the reading's bubbles no longer
+   land as one block: each beat slides up a beat after the one before it.
+   =========================================================================== */
+#exposed-beats .fp-cat-beat { opacity: 0; animation: fpBeatIn 0.36s ease forwards; }
+#exposed-beats .fp-cat-beat:nth-child(1) { animation-delay: 0.05s; }
+#exposed-beats .fp-cat-beat:nth-child(2) { animation-delay: 0.3s; }
+#exposed-beats .fp-cat-beat:nth-child(3) { animation-delay: 0.55s; }
+#exposed-beats .fp-cat-beat:nth-child(4) { animation-delay: 0.8s; }
+#res-tool-1 .fp-saw-card { animation: fpBeatIn 0.4s ease both; }
+#wealth-live .fp-chat-open, #love-live .fp-chat-open { animation: fpBeatIn 0.4s ease both; }
+@keyframes fpBeatIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #exposed-beats .fp-cat-beat, #res-tool-1 .fp-saw-card,
+  #wealth-live .fp-chat-open, #love-live .fp-chat-open { animation: none !important; opacity: 1 !important; }
+}
+
+/* the dock is busy answering: chips wait their turn instead of stacking */
+.fp-dock-chips.is-busy { opacity: 0.55; pointer-events: none; }
+/* the voice keeps going after a reading opens: the gate's avatar breathes */
+body.fp-speaking #fp-gate-say .fp-chat-av { animation: fpAvPulse 0.8s ease-in-out infinite; }
+.fp-hero-portrait { isolation: isolate; }
+
 </style>
 <!-- FP27:FPMENU_CSS:END -->
 </head>
@@ -5613,6 +5806,38 @@ body:not(.fp-chart) #dashboard-box { display: none !important; }
      the oracle's.  Generated from saju_work/src — edit there and re-run
      build_menu.py.
      ========================================================================== -->
+<!-- ==========================================================================
+     THE LIVE CHAT DOCK  ·  the cat is on air: quick questions, a real input,
+     typing dots, and a voice.  Every chip opens the same reading its menu card
+     does — nothing here calculates or sells anything on its own.
+     ========================================================================== -->
+<section id="fp-dock" class="fp-dock" aria-label="Ask the Cat Oracle">
+  <div class="fp-dock-head">
+    <span class="fp-dock-av" id="fp-dock-av"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="26" height="26" loading="lazy" decoding="async"></span>
+    <span class="fp-dock-id"><b>THE CAT ORACLE</b><i><span class="fp-dock-dot"></span> live · answers in English</i></span>
+    <button type="button" id="fp-voice-btn" class="fp-voice" aria-pressed="true" onclick="fpDockVoice()">🔊 <span>Hear my voice</span></button>
+  </div>
+
+  <div class="fp-dock-log" id="fp-dock-log" role="log" aria-live="polite" hidden></div>
+
+  <div class="fp-dock-chips" id="fp-dock-chips" aria-label="Quick questions">
+    <button type="button" data-ask="wealth">💰 Read my wealth</button>
+    <button type="button" data-ask="love">❤️ Who's my red flag?</button>
+    <button type="button" data-ask="y2027">📅 2027?</button>
+    <button type="button" data-ask="exposed">🐈 What do I hide?</button>
+    <button type="button" data-ask="full">📖 Tell me everything</button>
+    <button type="button" data-ask="pastlife">🏛️ Who was I before?</button>
+    <button type="button" data-ask="compat">💞 Do we match?</button>
+    <button type="button" data-ask="celeb">🌟 Which star burns like me?</button>
+    <button type="button" data-ask="chart">🪐 Show me my chart</button>
+  </div>
+
+  <form class="fp-dock-form" id="fp-dock-form" autocomplete="off">
+    <input id="fp-dock-input" type="text" inputmode="text" maxlength="120" aria-label="Ask the Cat Oracle" placeholder="Ask the cat — or type your birth date (1983-06-24)">
+    <button type="submit" id="fp-dock-send" aria-label="Send question">➤</button>
+  </form>
+</section>
+
 <section id="fp-home-menu" aria-label="Choose a reading">
   <div class="fp-hm-kicker">THE ORACLE ASKS</div>
   <h2 class="fp-hm-title">So, human. What do you want to know?</h2>
@@ -58344,7 +58569,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   }
 
   function scrollToMenu(instant) {
-    var m = el("fp-home-menu");
+    /* the chat dock sits above the menu now, so "home" lands where the
+       conversation is: the cat's bar and the first menu row share the screen */
+    var m = el("fp-dock") || el("fp-home-menu");
     if (!m) { scrollToY(0); return; }
     var top = m.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 54;
     if (top < 0) top = 0;
@@ -58777,6 +59004,389 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
   window.addEventListener("load", function () { wrapSwitches(); wrapReveal(); });
+})();
+
+/* ==========================================================================
+   THE LIVE CHAT DOCK  ·  the cat answers a question in its own voice, then
+   opens the reading that question belongs to.  The chat writes nothing about
+   the chart itself: the answer always comes from the site's own reading, and
+   this file only decides which door to open.  Audio files live in assets/.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var AV = "./assets/img_04.webp";
+
+  /* each chip: the words the visitor sends, what the cat says back, the voice
+     clip, and the menu the answer opens (none = stay and chat) */
+  var ASKS = {
+    wealth: {
+      user: "Read my wealth",
+      reply: ["Money leaves a trail in your chart, human. Yours has three leaks, and I can name all of them."],
+      audio: "wealth", open: "wealth"
+    },
+    love: {
+      user: "Who's my red flag?",
+      reply: ["Ah. The person you keep choosing. I can show you the pattern behind that choice — you will not like all of it."],
+      audio: "love", open: "love"
+    },
+    y2027: {
+      user: "2027?",
+      reply: ["2027 is already written on your chart. I will give you the theme and two month names for free."],
+      audio: "2027", open: "y2027"
+    },
+    exposed: {
+      user: "What do I hide?",
+      reply: ["Everyone hides something. Yours is the part I will say first, so it stings a little less."],
+      audio: "exposed", open: "exposed"
+    },
+    full: {
+      user: "Tell me everything",
+      reply: ["Everything, then. Ten pages about you, written from your chart — not from flattery."],
+      audio: "full", open: "full"
+    },
+    pastlife: {
+      user: "Who was I before?",
+      reply: ["Before this body, you were someone else entirely. I was there. I will tell you who."],
+      audio: "pastlife", open: "pastlife"
+    },
+    compat: {
+      user: "Do we match?",
+      reply: ["Two charts, one table. Bring your person's birth moment, and I will tell you what you do to each other."],
+      audio: "compat", open: "compat"
+    },
+    celeb: {
+      user: "Which star burns like me?",
+      reply: ["I keep sixteen famous charts on my shelf. Let us find the star that burns like you."],
+      audio: "celeb", open: "celeb"
+    },
+    chart: {
+      user: "Show me my chart",
+      reply: ["No story first. Four pillars, five elements, your day master. The bones of you."],
+      audio: "chart", open: "chart"
+    },
+    greet: {
+      user: "Hi",
+      reply: ["Hello, human. I read charts, not small talk. Ask me about money, love, or the year ahead."],
+      audio: "greet"
+    },
+    fallback: {
+      user: "",
+      reply: ["I don't read small talk — I read charts. Ask me about money, love, 2027, or the part of you that stays hidden."],
+      audio: "greet"
+    }
+  };
+
+  var MONTHS = {
+    jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+    may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+    sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+  };
+
+  var busy = false;
+  var voiceOn = true;       // chips speak once the visitor touches the dock
+  var played = false;       // the intro has been heard at least once
+  var audios = {};
+  var speaking = false;
+
+  function el(id) { return document.getElementById(id); }
+  function dock() { return el("fp-dock"); }
+
+  /* ---- the log ---------------------------------------------------------- */
+  function openLog() {
+    var log = el("fp-dock-log");
+    if (log) log.hidden = false;
+    return log;
+  }
+
+  function scrollLog() {
+    var log = el("fp-dock-log");
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  function meBubble(text) {
+    var d = document.createElement("div");
+    d.className = "fp-dmsg is-me";
+    d.innerHTML = '<div class="fp-mb"></div>';
+    d.firstChild.textContent = text;
+    return d;
+  }
+
+  function catBubble(html) {
+    var d = document.createElement("div");
+    d.className = "fp-dmsg is-cat";
+    d.innerHTML = '<span class="fp-dmsg-av"><img src="' + AV + '" alt="" aria-hidden="true"></span><div class="fp-mb">' + html + "</div>";
+    return d;
+  }
+
+  function typingBubble() {
+    var d = document.createElement("div");
+    d.className = "fp-dmsg is-cat";
+    d.innerHTML = '<span class="fp-dmsg-av"><img src="' + AV + '" alt="" aria-hidden="true"></span>' +
+      '<div class="fp-mb fp-typing" aria-label="The Cat Oracle is typing"><i></i><i></i><i></i></div>';
+    return d;
+  }
+
+  function addMe(text) {
+    var log = openLog();
+    if (!log) return;
+    log.appendChild(meBubble(text));
+    scrollLog();
+  }
+
+  function addCat(html) {
+    var log = openLog();
+    if (!log) return null;
+    var node = catBubble(html);
+    log.appendChild(node);
+    scrollLog();
+    return node;
+  }
+
+  /* ---- the voice -------------------------------------------------------- */
+  function paintVoice() {
+    var b = el("fp-voice-btn");
+    if (!b) return;
+    b.classList.toggle("is-busy", speaking);
+    b.classList.toggle("is-off", !speaking && !voiceOn);
+    b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+    var label = b.querySelector("span");
+    if (!label) return;
+    label.textContent = speaking ? "Speaking…" : (voiceOn ? (played ? "Voice on" : "Hear my voice") : "Muted");
+    b.firstChild.nodeValue = speaking ? "🔊 " : (voiceOn ? "🔊 " : "🔇 ");
+  }
+
+  function setSpeaking(on) {
+    speaking = !!on;
+    var hero = document.querySelector(".fp-hero");
+    if (hero) hero.classList.toggle("is-speaking", speaking);
+    if (document.body) document.body.classList.toggle("fp-speaking", speaking);
+    paintVoice();
+  }
+
+  function stopAllAudio() {
+    for (var k in audios) {
+      if (!Object.prototype.hasOwnProperty.call(audios, k)) continue;
+      var a = audios[k];
+      if (!a.paused) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+    }
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    setSpeaking(false);
+  }
+
+  function speakText(text) {
+    if (!window.speechSynthesis || !text) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = 0.9;
+      u.pitch = 0.7;
+      var vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < vs.length; i++) {
+        if (/^en(-|_)(GB|US)/i.test(vs[i].lang)) { u.voice = vs[i]; break; }
+      }
+      u.onstart = function () { setSpeaking(true); };
+      u.onend = function () { setSpeaking(false); };
+      u.onerror = function () { setSpeaking(false); };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { setSpeaking(false); }
+  }
+
+  /* play a clip; if the browser refuses (autoplay policy, offline), read the
+     same line with the device's own English voice instead of going silent */
+  function ensureAudio(key, fallbackText) {
+    if (audios[key]) return audios[key];
+    var a;
+    try { a = new Audio(); } catch (e) { return null; }
+    a.preload = "auto";
+    a.src = "./assets/oracle_" + key + ".mp3";
+    a.addEventListener("play", function () { played = true; setSpeaking(true); });
+    a.addEventListener("ended", function () { setSpeaking(false); });
+    a.addEventListener("pause", function () { if (!a.ended) setSpeaking(false); });
+    a.addEventListener("error", function () { setSpeaking(false); if (a.__fallback) speakText(a.__fallback); });
+    a.__fallback = fallbackText || null;
+    audios[key] = a;
+    return a;
+  }
+
+  function play(key, fallbackText) {
+    if (!voiceOn) return;
+    stopAllAudio();
+    var a = ensureAudio(key, fallbackText);
+    if (!a) { speakText(fallbackText); return; }
+    a.__fallback = fallbackText || a.__fallback;
+    try {
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { speakText(fallbackText); });
+    } catch (e) { speakText(fallbackText); }
+  }
+
+  window.fpDockVoice = function () {
+    if (speaking) {               // a second tap is a mute, never a stack
+      stopAllAudio();
+      voiceOn = false;
+      paintVoice();
+      return;
+    }
+    voiceOn = true;
+    paintVoice();
+    play("intro", "Ah. You came back, human. I am the Cat Oracle. Tell me when you were born, and I will read the parts of you nobody else sees.");
+  };
+
+  /* ---- reading the visitor's line --------------------------------------- */
+  function parseBirth(raw) {
+    var s = String(raw || "").toLowerCase().replace(/,/g, " ");
+    var out = null, m;
+    /* 1983-06-24 · 1983.6.24 · 1983/06/24 · 1983년 6월 24일 */
+    if (!out && (m = s.match(/(\d{4})\s*[\-./년]\s*(\d{1,2})\s*[\-./월]\s*(\d{1,2})/))) {
+      out = [+m[1], +m[2], +m[3]];
+    }
+    /* june 24 1983 · june 24th, 1983 */
+    if (!out && (m = s.match(/([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s+(\d{4})/))) {
+      if (MONTHS[m[1]]) out = [+m[3], MONTHS[m[1]], +m[2]];
+    }
+    /* 24 june 1983 */
+    if (!out && (m = s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?\s+(\d{4})/))) {
+      if (MONTHS[m[2]]) out = [+m[3], MONTHS[m[2]], +m[1]];
+    }
+    /* 19830624 */
+    if (!out && (m = s.match(/\b(\d{4})(\d{2})(\d{2})\b/))) {
+      out = [+m[1], +m[2], +m[3]];
+    }
+    if (!out) return null;
+    var y = out[0], mo = out[1], d = out[2];
+    if (y < 1900 || y > 2026 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  function pickAsk(text) {
+    var s = " " + String(text || "").toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ") + " ";
+    if (/\b2027\b|next year|forecast|coming year/.test(s)) return "y2027";
+    if (/past life|pastlife|before this body|who was i|reincarn|former life|previous life/.test(s)) return "pastlife";
+    if (/red flag|love|relationship|boyfriend|girlfriend|husband|wife|marriage|ex\b|crush|heart|romance|soulmate|dating|cheat/.test(s)) return "love";
+    if (/compat|match|we\b.*(match|work)|chemistry|my person|partner|two charts/.test(s)) return "compat";
+    if (/celebr|famous|star|idol|which celebrity/.test(s)) return "celeb";
+    if (/wealth|money|rich|income|salary|save|saving|spend|debt|broke|finance|pay/.test(s)) return "wealth";
+    if (/everything|full reading|full report|ten pages|whole chart/.test(s)) return "full";
+    if (/chart|pillars|bazi|eight characters|day master|elements/.test(s)) return "chart";
+    if (/hide|hidden|secret|personality|true self|who am i|what am i|expose/.test(s)) return "exposed";
+    if (/^(hi|hello|hey|yo|good morning|good evening|hola)\b/.test(s)) return "greet";
+    return "fallback";
+  }
+
+  function setSelect(id, val) {
+    var s = el(id);
+    if (!s) return false;
+    var want = String(val);
+    for (var i = 0; i < s.options.length; i++) {
+      if (s.options[i].value === want) { s.value = want; return true; }
+    }
+    return false;
+  }
+
+  function prettyDate(b) {
+    var names = ["", "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+    return names[b.m] + " " + b.d + ", " + b.y;
+  }
+
+  /* the date is the only thing this dock writes into the site: the form's own
+     fields, so the visitor never types it twice and the reading still waits
+     for its own button */
+  function fillBirth(b) {
+    var ok = setSelect("bmonth", b.m) && setSelect("bday", b.d) && setSelect("byear", b.y);
+    if (ok && typeof window.fpuxSaveBirth === "function") {
+      try { window.fpuxSaveBirth(); } catch (e) {}
+    }
+    return ok;
+  }
+
+  /* ---- say it, then open the door --------------------------------------- */
+  function run(spec, userText) {
+    if (busy) return;
+    busy = true;
+    var chips = el("fp-dock-chips");
+    if (chips) chips.classList.add("is-busy");
+    addMe(userText || spec.user || "Tell me about my chart");
+    var i = 0;
+    function next() {
+      if (i >= spec.reply.length) {
+        busy = false;
+        if (chips) chips.classList.remove("is-busy");
+        if (spec.open) {
+          setTimeout(function () {
+            if (typeof window.fpMenuOpen === "function") window.fpMenuOpen(spec.open);
+          }, 420);
+        }
+        return;
+      }
+      var t = typingBubble();
+      var log = openLog();
+      if (log) { log.appendChild(t); scrollLog(); }
+      setTimeout(function () {
+        if (t.parentNode) t.parentNode.removeChild(t);
+        addCat(spec.reply[i]);
+        if (i === 0 && spec.audio) play(spec.audio, spec.reply[0]);
+        i++;
+        setTimeout(next, 360);
+      }, i === 0 ? 760 : 620);
+    }
+    next();
+  }
+
+  function submit(raw) {
+    var text = String(raw || "").trim();
+    if (!text || busy) return;
+    var birth = parseBirth(text);
+    if (birth) {
+      var ok = fillBirth(birth);
+      if (ok) {
+        run({
+          user: text,
+          reply: ["Good. " + prettyDate(birth) + ". Your chart is already on my table — now ask me the question you actually want answered."],
+          audio: null
+        }, text);
+        return;
+      }
+    }
+    var key = pickAsk(text);
+    run(ASKS[key] || ASKS.fallback, text);
+  }
+
+  /* ---- wiring ----------------------------------------------------------- */
+  function initDock() {
+    var form = el("fp-dock-form");
+    var input = el("fp-dock-input");
+    var chips = el("fp-dock-chips");
+    if (form && input) {
+      form.addEventListener("submit", function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var v = input.value;
+        input.value = "";
+        submit(v);
+      });
+    }
+    if (chips) {
+      chips.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-ask]") : null;
+        if (!b) return;
+        var key = b.getAttribute("data-ask");
+        if (busy) return;
+        if (ASKS[key]) { run(ASKS[key], ASKS[key].user); return; }
+        submit(b.textContent.replace(/^\S+\s+/, ""));
+      });
+    }
+    paintVoice();
+    /* the intro is the one clip every visitor may ask for first: warm it in
+       the background so the first tap speaks at once */
+    var warm = function () { ensureAudio("intro", null); };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 3500 });
+    else setTimeout(warm, 1600);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDock);
+  else initDock();
 })();
 
 </script>
