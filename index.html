@@ -6146,29 +6146,53 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 
 /* --- dreams --------------------------------------------------------------- */
 .fd-form { margin: 10px 0 6px; }
-.fd-label { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: #a5b4fc; margin-bottom: 5px; }
-#fp-dream-text {
-  width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; line-height: 1.5;
-  color: #fff; background: rgba(6, 5, 16, 0.9);
-  border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 12px;
-  padding: 11px 12px; outline: none; resize: vertical; min-height: 62px;
+#fp-dream-steps { display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
+.fd-step { display: block; }
+.fd-step-k {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+  font-size: 9.5px; font-weight: 900; letter-spacing: 0.7px; color: #a5b4fc; text-transform: uppercase;
 }
-#fp-dream-text::placeholder { color: #8d81a8; font-size: 11.5px; }
-#fp-dream-text:focus { border-color: rgba(251, 191, 36, 0.7); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.14); }
-.fd-chips {
-  display: flex; gap: 5px; overflow-x: auto; padding: 8px 1px 8px;
+.fd-step-k b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 8.5px; color: #0b1020;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+}
+.fd-row {
+  display: flex; gap: 5px; overflow-x: auto; padding: 1px 1px 4px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
 }
-.fd-chips::-webkit-scrollbar { display: none; }
-.fd-chips button {
+.fd-row::-webkit-scrollbar { display: none; }
+.fd-chip {
   flex: 0 0 auto; font-family: inherit; font-size: 10.5px; font-weight: 800;
   color: #e9d5ff; background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(192, 132, 252, 0.36); border-radius: 999px;
   padding: 6px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
 }
-.fd-chips button:active { background: rgba(251, 191, 36, 0.2); border-color: rgba(251, 191, 36, 0.5); }
+.fd-chip[aria-pressed="true"] {
+  color: #1c1206; background: linear-gradient(135deg, #fde68a, #fbbf24);
+  border-color: rgba(251, 191, 36, 0.85); box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+}
+.fd-chip:active { transform: scale(0.97); }
+.fd-extra-k {
+  display: block; font-size: 9.5px; font-weight: 900; letter-spacing: 0.7px;
+  color: #a5b4fc; margin: 4px 0 5px; text-transform: uppercase;
+}
+.fd-extra-k em { font-style: normal; font-weight: 700; letter-spacing: 0; color: #7c7a99; text-transform: none; }
+#fp-dream-text {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: 12.5px; line-height: 1.5;
+  color: #fff; background: rgba(6, 5, 16, 0.9);
+  border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 12px;
+  padding: 10px 12px; outline: none; resize: vertical; min-height: 52px;
+}
+#fp-dream-text::placeholder { color: #8d81a8; font-size: 11px; }
+#fp-dream-text:focus { border-color: rgba(251, 191, 36, 0.7); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.14); }
+.fd-recur {
+  display: flex; align-items: center; gap: 7px; margin: 9px 0 10px;
+  font-size: 11px; font-weight: 700; color: #cbd5e1; cursor: pointer;
+}
+.fd-recur input { width: 15px; height: 15px; accent-color: #fbbf24; margin: 0; }
 .fd-go {
   display: block; width: 100%; font-family: inherit; font-size: 13px; font-weight: 900;
   color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
@@ -6178,43 +6202,36 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 .fd-go:active { transform: scale(0.985); }
 
 .fd-out[hidden] { display: none; }
-.fd-out { margin-top: 12px; }
-.fd-head {
-  padding: 11px 12px; border-radius: 13px; margin-bottom: 9px;
-  background: linear-gradient(150deg, rgba(99, 102, 241, 0.2), rgba(15, 20, 36, 0.95));
-  border: 1px solid rgba(129, 140, 248, 0.4);
+.fd-out { margin-top: 14px; }
+.fd-oneline {
+  padding: 12px 13px; border-radius: 13px; margin-bottom: 9px;
+  background: linear-gradient(150deg, rgba(99, 102, 241, 0.22), rgba(15, 20, 36, 0.95));
+  border: 1px solid rgba(129, 140, 248, 0.45);
 }
-.fd-kicker { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: #c7d2fe; margin-bottom: 4px; }
-.fd-head b { font-size: 15px; color: #fff; letter-spacing: -0.2px; }
+.fd-kicker { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: #c7d2fe; margin-bottom: 5px; }
+.fd-oneline b { font-size: 14px; line-height: 1.45; color: #fff; letter-spacing: -0.2px; display: block; }
 .fd-note {
   margin-bottom: 9px; padding: 10px 12px; border-radius: 12px; font-size: 11.5px; line-height: 1.6;
   color: #fde68a; background: rgba(120, 53, 15, 0.28); border: 1px solid rgba(245, 158, 11, 0.35);
 }
-.fd-cards { display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; }
-.fd-card {
-  padding: 11px 12px; border-radius: 12px;
-  background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(192, 132, 252, 0.32);
-}
-.fd-card-k {
-  display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
-  font-size: 12.5px; font-weight: 900; color: #fff;
-}
-.fd-card-k em {
-  font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: 0.8px;
-  color: #0b1020; background: linear-gradient(135deg, #c084fc, #a855f7);
-  border-radius: 999px; padding: 2px 7px; text-transform: uppercase;
-}
-.fd-card p { margin: 0; font-size: 11.5px; line-height: 1.62; color: #d7d0e8; }
 .fd-block {
   margin-bottom: 8px; padding: 11px 12px; border-radius: 12px;
   background: rgba(30, 27, 75, 0.5); border: 1px solid rgba(99, 102, 241, 0.32);
 }
+.fd-block.is-el { background: rgba(8, 47, 73, 0.4); border-color: rgba(56, 189, 248, 0.3); }
+.fd-block.is-chart { background: rgba(76, 29, 149, 0.34); border-color: rgba(167, 139, 250, 0.42); }
 .fd-block.is-do { background: rgba(20, 83, 45, 0.32); border-color: rgba(74, 222, 128, 0.3); }
-.fd-block-k { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: #a5b4fc; margin-bottom: 4px; margin-bottom: 5px; }
+.fd-block.is-sit { background: rgba(69, 26, 3, 0.3); border-color: rgba(251, 146, 60, 0.32); }
+.fd-block-k { font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #a5b4fc; margin-bottom: 5px; }
+.fd-block.is-el .fd-block-k { color: #7dd3fc; }
+.fd-block.is-chart .fd-block-k { color: #c4b5fd; }
 .fd-block.is-do .fd-block-k { color: #86efac; }
+.fd-block.is-sit .fd-block-k { color: #fdba74; }
 .fd-block p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.62; color: #e2e8f0; }
 .fd-block p:last-child { margin-bottom: 0; }
-.fd-doors { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.fd-block strong { color: #fff; }
+.fd-doors { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.fd-door-k { font-size: 10px; font-weight: 800; color: #c7d2fe; text-align: center; margin-bottom: 2px; }
 .fd-door {
   display: block; width: 100%; font-family: inherit; font-size: 11.5px; font-weight: 900;
   color: #1c1206; background: linear-gradient(135deg, #fbbf24, #f59e0b);
@@ -6228,9 +6245,9 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
   .fp-panel-card { padding: 13px 11px 11px; border-radius: 15px; }
   .fh-k { flex-basis: 96px; }
   .fh-k em { font-size: 7.5px; }
-  .fd-head b { font-size: 13.5px; }
+  .fd-oneline b { font-size: 13px; }
+  .fd-chip { font-size: 10px; padding: 6px 9px; }
 }
-
 </style>
 <!-- FP27:FPPANELS_CSS:END -->
 </head>
@@ -6456,9 +6473,11 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 
 
 <!-- ==========================================================================
-     DREAM MEANING  ·  the night speaks in pictures; the cat reads the picture,
-     the element under it, and what a chart does with it.  No birth details are
-     needed to read one dream — the chart door is offered at the end instead.
+     DREAM MEANING  ·  Symbol & Five-Element Reading Engine
+     Five taps build the skeleton of the dream (setting, actor, action,
+     ending, waking feeling); the optional box catches any word the visitor
+     wants kept.  No birth details are needed for one dream — the chart door
+     is offered at the end instead.
      ========================================================================== -->
 <section id="fp-dream-card" class="fp-panel-card fp-dream-card" aria-label="Dream Meaning">
   <div class="fpv-tool-head">
@@ -6466,8 +6485,8 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
     <div class="fpv-tool-title">
       <div class="fpv-tool-badge">FREE TOOL · NIGHT SYMBOLS</div>
       <h3>🌙 Dream Meaning</h3>
-      <p>A snake, a flood, teeth coming loose, the ex you buried — the same picture means a different thing to a Wood chart than to a Water one. I read the symbol, then the element under it.</p>
-      <div class="fp-who"><b>What did my dream mean?</b> One word is enough — a snake, falling, water, teeth.</div>
+      <p>Five quick taps: where you were, who was there, what happened, how it ended, how you woke. The engine reads the picture, the element under it, and what your chart does with it.</p>
+      <div class="fp-who"><b>Symbol &amp; Five-Element Reading Engine.</b> Same answers, same reading — no birth details needed for one dream.</div>
     </div>
   </div>
 
@@ -6475,25 +6494,83 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
     <div class="fp-chat-av"><img src="./assets/img_04.webp" alt="" width="30" height="30" loading="lazy" decoding="async"></div>
     <div class="fp-chat-main">
       <div class="fp-chat-who"><b>The Cat Oracle</b><i>· at the edge of the bed</i></div>
-      <div class="fp-chat-bub">Tell me what you saw, human. Not what you think it means — what you saw. I have been reading nights for a thousand years and I still do not trust a dream summary.</div>
+      <div class="fp-chat-bub">Tap what you remember, human. Not what you think it means — what you saw. A dream summary is the one thing I do not trust.</div>
     </div>
   </div>
 
   <form id="fp-dream-form" class="fd-form" autocomplete="off">
-    <label class="fd-label" for="fp-dream-text">WHAT DID YOU SEE IN THE NIGHT?</label>
-    <textarea id="fp-dream-text" rows="2" maxlength="400" placeholder="A snake in my kitchen… falling… my teeth came loose… water everywhere…"></textarea>
-    <div class="fd-chips" id="fp-dream-chips" aria-label="Common dream symbols">
-      <button type="button" data-dream="snake">🐍 snake</button>
-      <button type="button" data-dream="falling">🕳️ falling</button>
-      <button type="button" data-dream="teeth">🦷 teeth</button>
-      <button type="button" data-dream="water">💧 water</button>
-      <button type="button" data-dream="fire">🔥 fire</button>
-      <button type="button" data-dream="chased">🏃 chased</button>
-      <button type="button" data-dream="flying">🕊️ flying</button>
-      <button type="button" data-dream="money">💰 money</button>
-      <button type="button" data-dream="cat">🐈 cat</button>
-      <button type="button" data-dream="death">💀 death</button>
+    <div id="fp-dream-steps">
+      <div class="fd-step" data-group="setting">
+        <span class="fd-step-k"><b>1</b> Where were you?</span>
+        <div class="fd-row">
+          <button type="button" class="fd-chip" data-id="water_edge" aria-pressed="false">🌊 Shore, river or sea</button>
+          <button type="button" class="fd-chip" data-id="home" aria-pressed="false">🏠 A house or indoors</button>
+          <button type="button" class="fd-chip" data-id="road" aria-pressed="false">🛣️ A road or street</button>
+          <button type="button" class="fd-chip" data-id="sky" aria-pressed="false">🌌 Sky or high place</button>
+          <button type="button" class="fd-chip" data-id="dark" aria-pressed="false">🌑 Darkness or underground</button>
+          <button type="button" class="fd-chip" data-id="forest" aria-pressed="false">⛰️ Mountain or forest</button>
+          <button type="button" class="fd-chip" data-id="workplace" aria-pressed="false">🏢 School or workplace</button>
+          <button type="button" class="fd-chip" data-id="maze" aria-pressed="false">🚪 A strange building</button>
+        </div>
+      </div>
+
+      <div class="fd-step" data-group="actor">
+        <span class="fd-step-k"><b>2</b> Who appeared?</span>
+        <div class="fd-row">
+          <button type="button" class="fd-chip" data-id="departed" aria-pressed="false">🕯️ Someone who has passed</button>
+          <button type="button" class="fd-chip" data-id="family" aria-pressed="false">👪 Family</button>
+          <button type="button" class="fd-chip" data-id="partner" aria-pressed="false">💞 Partner or lover</button>
+          <button type="button" class="fd-chip" data-id="stranger" aria-pressed="false">👤 A stranger</button>
+          <button type="button" class="fd-chip" data-id="animal" aria-pressed="false">🐾 An animal</button>
+          <button type="button" class="fd-chip" data-id="self" aria-pressed="false">🪞 Myself, from outside</button>
+          <button type="button" class="fd-chip" data-id="child" aria-pressed="false">🧸 A baby or child</button>
+          <button type="button" class="fd-chip" data-id="crowd" aria-pressed="false">👥 A crowd</button>
+        </div>
+      </div>
+
+      <div class="fd-step" data-group="verb">
+        <span class="fd-step-k"><b>3</b> What happened?</span>
+        <div class="fd-row">
+          <button type="button" class="fd-chip" data-id="chased" aria-pressed="false">🏃 Something chased me</button>
+          <button type="button" class="fd-chip" data-id="falling" aria-pressed="false">🕳️ I was falling</button>
+          <button type="button" class="fd-chip" data-id="flying" aria-pressed="false">🕊️ I was flying</button>
+          <button type="button" class="fd-chip" data-id="crossing" aria-pressed="false">🌉 I was crossing</button>
+          <button type="button" class="fd-chip" data-id="losing" aria-pressed="false">🫥 I lost something</button>
+          <button type="button" class="fd-chip" data-id="receiving" aria-pressed="false">🎁 I was given something</button>
+          <button type="button" class="fd-chip" data-id="fighting" aria-pressed="false">🤺 I was fighting</button>
+          <button type="button" class="fd-chip" data-id="hiding" aria-pressed="false">🙈 I was hiding</button>
+          <button type="button" class="fd-chip" data-id="searching" aria-pressed="false">🔍 I was searching</button>
+          <button type="button" class="fd-chip" data-id="drowning" aria-pressed="false">🌊 I was drowning</button>
+          <button type="button" class="fd-chip" data-id="speaking" aria-pressed="false">💬 I was speaking</button>
+          <button type="button" class="fd-chip" data-id="lost_way" aria-pressed="false">🧭 I lost my way</button>
+        </div>
+      </div>
+
+      <div class="fd-step" data-group="outcome">
+        <span class="fd-step-k"><b>4</b> How did it end?</span>
+        <div class="fd-row">
+          <button type="button" class="fd-chip" data-id="escaped" aria-pressed="false">🚪 I got through it</button>
+          <button type="button" class="fd-chip" data-id="trapped" aria-pressed="false">🔒 I couldn't</button>
+          <button type="button" class="fd-chip" data-id="woke" aria-pressed="false">⏰ I woke up mid-way</button>
+        </div>
+      </div>
+
+      <div class="fd-step" data-group="emotion">
+        <span class="fd-step-k"><b>5</b> How did you feel on waking?</span>
+        <div class="fd-row">
+          <button type="button" class="fd-chip" data-id="fear" aria-pressed="false">😨 Fear</button>
+          <button type="button" class="fd-chip" data-id="calm" aria-pressed="false">😌 Calm</button>
+          <button type="button" class="fd-chip" data-id="grief" aria-pressed="false">🥲 Grief</button>
+          <button type="button" class="fd-chip" data-id="joy" aria-pressed="false">😊 Joy</button>
+          <button type="button" class="fd-chip" data-id="anger" aria-pressed="false">😠 Anger</button>
+          <button type="button" class="fd-chip" data-id="confuse" aria-pressed="false">😕 Confusion</button>
+        </div>
+      </div>
     </div>
+
+    <label class="fd-extra-k" for="fp-dream-text">Anything else to add? <em>optional — one word is enough</em></label>
+    <textarea id="fp-dream-text" rows="2" maxlength="400" placeholder="otter… my grandmother… the sea at night…"></textarea>
+    <label class="fd-recur"><input type="checkbox" id="fp-dream-recurring"> <span>This dream keeps coming back</span></label>
     <button type="submit" class="fd-go" id="fp-dream-go">Read my dream 🌙</button>
   </form>
 
@@ -6501,7 +6578,6 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 
   <div class="fh-disclaim">Dreams are for reflection, not prediction — nothing here is medical, legal or financial advice.</div>
 </section>
-
 <!-- FP27:FPPANELS_MARKUP:END -->
 
     <!-- Free vs Full comparison -->
@@ -61115,234 +61191,1155 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 
 /* ==========================================================================
-   DREAM MEANING  ·  a night picture read through the five elements.
+   DREAM MEANING  ·  Symbol & Five-Element Reading Engine
    --------------------------------------------------------------------------
-   The visitor types what they saw (or taps a symbol).  We find the symbols in
-   the line, give each one its classical element, and read it the way this site
-   reads everything: what the picture is doing to the person who dreamed it.
-   No birth details are needed for one dream — the chart doors are offered at
-   the end instead.  Symbols are a dictionary, not a prophecy.
+   Five questions, one reading.  The visitor taps a setting, an actor, an
+   action, an ending and a waking feeling.  Each answer carries a fixed
+   five-element vector; the engine adds them, names the dominant and the
+   absent elements, and then reads the dream in this order:
+
+     1  the picture        — where, who, what happened, how it ended
+     2  five elements      — summed vectors, dominant and absent
+     3  dream type         — ancestral, yield, body, shadow, anxiety, wish,
+                             searching, or honest day residue
+     4  reversal rule      — the old East Asian reading, named as such
+     5  chart              — only when a chart has already been calculated
+     6  fallback           — a typed word fills any chip left empty
+
+   Everything is deterministic: same answers, same reading.  No generator,
+   no API, no cost.  Nothing here predicts a death, an illness, a divorce or
+   an accident, and nothing diagnoses a body.
    ========================================================================== */
 (function () {
   "use strict";
 
-  /* keys are matched on word boundaries, so "ex" never fires inside "next" */
-  var SYMBOLS = [
-    { keys: ["snake", "snakes", "serpent", "cobra", "viper"], title: "Snake", el: "Fire",
-      text: "The oldest signal of transformation: skin shed, poison or medicine depending on who moved first. A snake in a dream points at something you have been circling rather than touching — and it usually bites the hand that pretends it is not there." },
-    { keys: ["falling", "fall", "trip", "tripped", "fell down", "fell off"], title: "Falling", el: "Water",
-      text: "Falling is the body rehearsing loss of control, and it arrives when a plan has a hole you already know about. The dream is not asking whether you will land — it is asking what you would do if you simply stopped catching yourself." },
-    { keys: ["teeth", "tooth", "molar", "gums"], title: "Teeth", el: "Metal",
-      text: "Teeth coming loose is the classic dream of speech and standing: words you swallowed, or a status you feel wobbling. Metal rules the mouth, so the dream is really about what you are not allowed to say out loud." },
-    { keys: ["water", "flood", "ocean", "sea", "river", "lake", "waves", "tap running"], title: "Water", el: "Water",
-      text: "Water is the state of your feeling, not your future. Clear water, muddy water, a flood: the level shows how much you are carrying, and the colour shows whether you have been honest about it." },
-    { keys: ["fire", "burning", "flame", "flames", "smoke", "burnt"], title: "Fire", el: "Fire",
-      text: "Fire is visibility and anger in the same picture. A house burning is rarely a warning of disaster — it is a part of your life asking to be remade, and someone in the dream always decides whether to run or add wood." },
-    { keys: ["chased", "chase", "chasing", "being followed", "someone after me", "pursued"], title: "Being Chased", el: "Wood",
-      text: "Being chased is a deadline with a face. Something in your life is moving faster than your decision about it, and your body has started running in your sleep so you do not have to run in the day." },
-    { keys: ["flying", "fly", "flew", "floating", "levitating", "soaring"], title: "Flying", el: "Metal",
-      text: "Flying is freedom with no landing plan: the ground rules left behind, the body delighted and slightly afraid. Metal dreams like this arrive just before a decision that will change your routine." },
-    { keys: ["money", "cash", "coins", "notes", "wallet", "rich", "paycheck", "salary"], title: "Money", el: "Metal",
-      text: "Money in a dream is value, not forecast. Count what you were given and what you handed away — that arithmetic is the actual subject, and it is about self-worth more often than about income." },
-    { keys: ["cat", "cats", "kitten", "kitty"], title: "Cat", el: "Wood",
-      text: "A cat is the oracle's own calling card: independence, appetite, and a creature that decides when it will be touched. In saju the cat is kin to the Tiger — Wood energy with claws and no obligation to explain itself." },
-    { keys: ["death", "dead", "died", "dying", "funeral", "corpse", "grave"], title: "Death", el: "Water",
-      text: "Death in a dream is an ending, almost never a warning about the body. Something in your chart has finished its cycle and is waiting to be buried properly — a role, a habit, a version of you that no longer fits." },
-    { keys: ["baby", "infant", "newborn", "twins"], title: "Baby", el: "Wood",
-      text: "A baby is a beginning that needs feeding: a project, a plan, a version of you that arrived before you had a name for it. Notice who was holding it — that is who is carrying the future in your chart right now." },
-    { keys: ["pregnant", "pregnancy", "giving birth", "labour", "labor"], title: "Pregnancy", el: "Earth",
-      text: "Pregnancy dreams are the body holding something not ready to be shown. Earth is gestation: the dream is asking for patience, not for an announcement." },
-    { keys: ["wedding", "married", "marry", "bride", "groom", "engagement"], title: "Wedding", el: "Earth",
-      text: "A wedding is a promise being tested — not necessarily a marriage. The dream is asking whether you can keep the commitment you are already in the middle of making." },
-    { keys: ["ex", "ex-boyfriend", "ex-girlfriend", "former partner", "my ex"], title: "Your Ex", el: "Water",
-      text: "The ex in a dream is rarely the person; it is the version of you that existed with them. Water carries memory, and the dream is asking which of your old habits still fits the life you are building." },
-    { keys: ["house", "home", "apartment", "room", "rooms", "building"], title: "House", el: "Earth",
-      text: "A house is your own structure. A room you have never entered is a part of yourself you have shelved; notice which floor you were standing on, because that is where the work is." },
-    { keys: ["door", "doors", "gate", "locked out", "keyhole"], title: "Door", el: "Wood",
-      text: "A door is a decision with a handle: locked, open, or missing entirely. That is how your chart feels about the next step — not how the next step feels about you." },
-    { keys: ["stairs", "staircase", "steps", "ladder", "climbing"], title: "Stairs", el: "Wood",
-      text: "Stairs are progress you have to earn one step at a time. Climbing is ambition; standing still on them is the fear of being seen arriving." },
-    { keys: ["bridge", "crossing", "cross a river"], title: "Bridge", el: "Earth",
-      text: "A bridge is a transition with a witness. What you carry across it is what you get to keep from the last chapter — and the dream usually shows you exactly what that is." },
-    { keys: ["car", "driving", "truck", "bus", "van", "brakes"], title: "Car", el: "Metal",
-      text: "A car is control at speed: who is driving, whose foot is on the brake, whether the road is yours. If nobody is steering, your life is being decided by momentum rather than by you." },
-    { keys: ["train", "subway", "railway", "station", "platform"], title: "Train", el: "Metal",
-      text: "A train is a path that runs on rails: you chose it, and now it has a schedule. Missing one is a fear about timing, not about worth — there is another train, and you know it." },
-    { keys: ["plane", "airplane", "flight", "airport", "takeoff"], title: "Plane", el: "Metal",
-      text: "A plane is a plan above the weather. If it will not land, your chart has ambition without a destination; if it will not take off, the ambition is waiting for permission you already have." },
-    { keys: ["school", "classroom", "teacher", "university", "college", "lesson"], title: "School", el: "Wood",
-      text: "School dreams are the oldest exam anxiety: being tested on a subject you were never taught. They usually arrive when someone at work has started grading you." },
-    { keys: ["exam", "test", "examination", "quiz", "results"], title: "Exam", el: "Wood",
-      text: "An exam you did not study for is the dream of being measured. The chart question behind it: whose grade is this, really — yours, or the one you inherited?" },
-    { keys: ["late", "too late", "missed", "no time", "running out of time"], title: "Being Late", el: "Water",
-      text: "Being late is time pressure made physical. Water dreams like this arrive when you are carrying too many people's schedules inside one body." },
-    { keys: ["naked", "nude", "no clothes", "undressed", "exposed"], title: "Naked", el: "Metal",
-      text: "Being naked in public is exposure without armour — a boundary dream. Metal rules the skin, so the picture is literally about what covers you and who is allowed to see it." },
-    { keys: ["spider", "spiders", "web", "cobweb"], title: "Spider", el: "Wood",
-      text: "A spider is a web you did not notice you were in — small, patient, and everywhere once you look. In saju it is Wood: something that grows quietly and then owns the room." },
-    { keys: ["bird", "birds", "eagle", "crow", "dove", "owl"], title: "Bird", el: "Metal",
-      text: "A bird is a message with wings: news, freedom, or a thought that will not stay in your hands. A caged bird is a talent you have been keeping for the right moment." },
-    { keys: ["fish", "fishes", "whale", "shark", "dolphin"], title: "Fish", el: "Water",
-      text: "Fish are abundance that lives below the surface. Clear water with fish is resource; a dead fish is an opportunity you have not been feeding." },
-    { keys: ["mountain", "cliff", "hill", "peak", "summit"], title: "Mountain", el: "Earth",
-      text: "A mountain is a problem with dignity: it will not move, so the dream is about whether you climb, walk around, or camp at the bottom and call it patience." },
-    { keys: ["tree", "trees", "forest", "roots", "branch"], title: "Tree", el: "Wood",
-      text: "A tree is your own growth, and its roots are the family you came from. A tree falling is a foundation being questioned — usually not by you." },
-    { keys: ["flower", "flowers", "bloom", "garden", "petals"], title: "Flower", el: "Wood",
-      text: "A flower is beauty with a deadline. Blooming and fading in one dream is the chart reminding you that timing is part of the gift, not a threat to it." },
-    { keys: ["rain", "raining", "storm", "thunder", "lightning", "wet"], title: "Rain", el: "Water",
-      text: "Rain is release — grief or relief, and the dream does not always say which. Wet clothes mean you did not get to choose the timing of someone else's weather." },
-    { keys: ["sun", "sunlight", "sunrise", "sunshine", "daylight"], title: "Sun", el: "Fire",
-      text: "The sun is recognition: being seen and warmed at the same time. A sun that burns is a role that has become too hot to hold without changing who holds it." },
-    { keys: ["moon", "moonlight", "full moon", "night sky", "stars"], title: "Moon", el: "Water",
-      text: "The moon is the hidden half of the chart: intuition, the mother, the thing that only comes out at night. A full moon is something ready to be admitted." },
-    { keys: ["blood", "bleeding", "bled", "wound", "injury"], title: "Blood", el: "Fire",
-      text: "Blood is vitality and kinship. Bleeding without pain is energy leaving quietly — the chart version of giving until the giving becomes invisible." },
-    { keys: ["hair", "haircut", "cutting my hair", "bald", "shaved"], title: "Hair", el: "Wood",
-      text: "Hair is strength and vanity in one material; cutting it is a deliberate simplification of the self. Losing it is the fear of being diminished by somebody else's decision." },
-    { keys: ["shoes", "shoe", "barefoot", "boots", "sandals"], title: "Shoes", el: "Earth",
-      text: "Shoes are how you meet the ground: direction, belonging, and the step you are about to take. Lost shoes mean you do not know where the next step belongs yet." },
-    { keys: ["key", "keys", "locked", "lock", "padlock"], title: "Key", el: "Metal",
-      text: "A key is access you already earned. Finding one is a permission you forgot you had — usually one you gave away and never asked back." },
-    { keys: ["mirror", "reflection", "seeing myself", "my reflection"], title: "Mirror", el: "Metal",
-      text: "A mirror is self-judgement, and in a dream it is honest in a way real mirrors rarely are. A stranger in the mirror is a version of you not yet inhabited." },
-    { keys: ["hospital", "doctor", "nurse", "surgery", "medicine", "clinic"], title: "Hospital", el: "Earth",
-      text: "A hospital is repair, not illness: the dream where the body asks to be looked after. Earth rules the clinic and the kitchen equally — the answer is often food and rest, not a diagnosis." },
-    { keys: ["police", "cop", "officer", "arrested", "jail", "prison"], title: "Police", el: "Metal",
-      text: "Police are rules and consequences — sometimes guilt, sometimes protection. In saju, Metal is the officer element: the structure that keeps everyone safe, including from you." },
-    { keys: ["ghost", "spirit", "haunted", "ancestor", "dead relative"], title: "Ghost", el: "Water",
-      text: "A ghost is an unfinished feeling that keeps visiting. Water holds what has not been grieved, and a ghost that will not speak is a conversation you have not started." },
-    { keys: ["monster", "demon", "beast", "creature", "horror"], title: "Monster", el: "Fire",
-      text: "A monster is a fear with a body, and it is usually smaller when you turn to face it. Fire dreams reward the person who looks — the one who runs keeps the size." },
-    { keys: ["war", "battle", "soldier", "army", "fighting", "weapon"], title: "War", el: "Fire",
-      text: "War is conflict that has stopped being personal. Notice which side you woke up on — that is your real position, and the dream is asking whether you chose it." },
-    { keys: ["earthquake", "quake", "ground shaking", "collapse", "crumbling"], title: "Earthquake", el: "Earth",
-      text: "An earthquake is a foundation moving under you: home, job, family. Earth dreams arrive when security is being renegotiated, and they ask what you would rebuild first." },
-    { keys: ["swimming", "swim", "swam", "drowning", "sinking", "underwater"], title: "Swimming", el: "Water",
-      text: "Swimming is emotion you are choosing to be inside. Floating is trust; sinking is the fear of being held by something you cannot see the bottom of." },
-    { keys: ["boat", "ship", "sailing", "canoe", "deck"], title: "Boat", el: "Water",
-      text: "A boat is a feeling you are travelling on rather than drowning in. The storm is not the subject — who is steering is." },
-    { keys: ["horse", "horses", "riding", "stallion"], title: "Horse", el: "Fire",
-      text: "A horse is momentum with a will of its own: your ambition, and whether you are riding it or being carried by it." },
-    { keys: ["dog", "dogs", "puppy", "guard dog"], title: "Dog", el: "Earth",
-      text: "A dog is loyalty with instincts — protection, friendship, and the part of you that guards the door. A barking dog is a boundary doing its job." },
-    { keys: ["tiger", "lion", "leopard", "wild animal", "wolf"], title: "Wild Animal", el: "Wood",
-      text: "A wild animal is raw power you have not domesticated: appetite, courage, and the part of you that refuses the cage. Wood at its purest is a thing that grows and will not be corrected." },
-    { keys: ["ring", "rings", "jewelry", "necklace", "bracelet"], title: "Ring", el: "Metal",
-      text: "A ring is a promise made round so it cannot end. Losing one is the fear of a promise you did not fully mean; finding one is a commitment arriving before you announced it." },
-    { keys: ["clock", "clocks", "watch", "alarm", "hourglass"], title: "Clock", el: "Metal",
-      text: "A clock is time made visible, and in a dream it is always about the thing you are postponing. Metal dreams keep the schedule even when you refuse to." },
-    { keys: ["phone", "message", "text", "call", "voicemail"], title: "Phone", el: "Metal",
-      text: "A phone is a message you are waiting for, or one you owe. A phone that will not connect is the fear that the silence is an answer." }
-  ];
-
-  var EL_NOTE = {
-    Wood: "Wood in a dream is growth, pressure and the decision you keep postponing.",
-    Fire: "Fire in a dream is being seen — and the anger that has nowhere to go.",
-    Earth: "Earth in a dream is home, the body, and whatever is holding you up.",
-    Metal: "Metal in a dream is boundaries, words, and what you think you are worth.",
-    Water: "Water in a dream is feeling, memory, and what you have not said out loud."
-  };
-  var EL_ADVICE = {
-    Wood: "Write down the one decision the dream kept circling, then make it before Friday.",
-    Fire: "Say the thing you swallowed, once, to one person. Fire only burns when it is held.",
-    Earth: "Eat something warm, walk ten minutes, and put one obligation down this week.",
-    Metal: "Close one open loop today — a message, a bill, a promise. The jaw loosens first.",
-    Water: "Sleep earlier than you want to, and write the dream down before you speak to anyone."
-  };
-
-  var GENERAL = [
-    "Dreams are the day being digested, human — and yours is digesting something you have not named. The feeling is the message: fear, warmth, loss, or that strange calm that comes with a place you have never been.",
-    "What you remember is rarely the whole dream; it is the part that needed to be remembered. Keep a note by the bed for three nights and the pattern will show itself without my help.",
-    "No symbol on my shelf answered to that, which usually means the dream was about weather rather than furniture. Tell me the feeling and the colour, and I will read those instead."
-  ];
-
+  /* ------------------------------------------------------------------------
+     0. helpers
+     ---------------------------------------------------------------------- */
   function el(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-
-  function matchSymbols(text) {
-    var s = " " + String(text || "").toLowerCase().replace(/[^0-9a-z'\s-]/g, " ").replace(/\s+/g, " ") + " ";
-    var hits = [];
-    for (var i = 0; i < SYMBOLS.length; i++) {
-      var sym = SYMBOLS[i], at = -1;
-      for (var k = 0; k < sym.keys.length; k++) {
-        var m = s.indexOf(" " + sym.keys[k]);
-        if (m >= 0) {
-          /* the key must end at a word boundary too */
-          var after = s.charAt(m + 1 + sym.keys[k].length);
-          if (after === "" || after === " " || after === "-" || after === "'") { at = m; break; }
-        }
-      }
-      if (at >= 0) hits.push({ sym: sym, at: at });
-    }
-    hits.sort(function (a, b) { return a.at - b.at; });
-    return hits.slice(0, 3).map(function (h) { return h.sym; });
+  function norm(text) {
+    return " " + String(text || "").toLowerCase().replace(/[^0-9a-z'\s-]/g, " ").replace(/\s+/g, " ").trim() + " ";
+  }
+  function words(text) { return String(text || "").trim().split(/\s+/).filter(Boolean).length; }
+  function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function s(keys, title, element, text, extra) {
+    var o = { keys: keys.split("|"), title: title, el: element, text: text };
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
+    return o;
   }
 
-  function render(text) {
+  /* five-element vectors, always in this order */
+  var ELS = ["Water", "Wood", "Fire", "Earth", "Metal"];
+  function V(a, b, c, d, e) { return { Water: a, Wood: b, Fire: c, Earth: d, Metal: e }; }
+
+  /* ------------------------------------------------------------------------
+     0b. the symbol shelf — 150+ pictures, used for imagery and for any word
+         the visitor types into the optional box.  A dictionary entry, never
+         a prophecy.
+     ---------------------------------------------------------------------- */
+  var S = [
+    /* --- animals: water ---------------------------------------------------- */
+    s("snake|snakes|serpent|cobra|viper|python", "Snake", "Fire",
+      "The oldest picture of change: skin shed, poison or medicine depending on who moved first. It points at something you have been circling instead of touching.", { trad: "wealth" }),
+    s("otter|otters", "Otter", "Water",
+      "An otter is play inside deep water: something that scares you is also allowed to be fun. It is the element that knows how to float without fighting the current."),
+    s("seal|seals", "Seal", "Water",
+      "A seal is rest that keeps one eye open. It arrives when you are tired of performing and want to be fed, warmed and left alone for a while."),
+    s("dolphin|dolphins", "Dolphin", "Water",
+      "A dolphin is intelligence that travels in company. Help is closer than it looks, and it is already moving toward you."),
+    s("whale|whales", "Whale", "Water",
+      "A whale is something enormous living quietly under an ordinary day. It surfaces when a feeling has grown too large to stay hidden."),
+    s("fish|fishes", "Fish", "Water",
+      "Fish are abundance that lives under the surface. Clear water with fish is resource; a dead fish is an opportunity you stopped feeding.", { trad: "wealth" }),
+    s("shark|sharks", "Shark", "Water",
+      "A shark is a threat that moves in silence. The dream asks which situation you keep swimming in because it looks calm on the surface."),
+    s("turtle|turtles|tortoise", "Turtle", "Water",
+      "A turtle is protection that also slows you down. It arrives when the right move is patience, not a sprint."),
+    s("frog|frogs|toad", "Frog", "Water",
+      "A frog is a leap between two kinds of life. Its presence asks what small jump you keep postponing."),
+    s("crocodile|alligator", "Crocodile", "Water",
+      "A crocodile is an old grudge with patience. Something you thought was finished has been waiting under the surface for a long time."),
+    s("duck|ducks", "Duck", "Water",
+      "A duck is calm on top and working hard underneath. That is probably how you have looked to everyone else lately."),
+    s("swan|swans", "Swan", "Water",
+      "A swan is grace that was earned through a long, unglamorous stage. The change you are in the middle of is not finished yet."),
+    s("crab|crabs", "Crab", "Water",
+      "A crab is a sideways move with a hard shell. You are protecting something soft by going a strange way around a problem."),
+    s("octopus|squid", "Octopus", "Water",
+      "An octopus is many hands and clever hiding. You are managing more than you show, and the ink is running low."),
+    s("jellyfish", "Jellyfish", "Water",
+      "A jellyfish is beauty without a bone. What you let float past you cannot hurt you, and it cannot be held either."),
+    s("starfish", "Starfish", "Water",
+      "A starfish is regeneration in shallow water. The thing that broke is growing back slowly, in a very ordinary place."),
+    s("penguin|penguins", "Penguin", "Water",
+      "A penguin is a warm animal in a cold life. You are surviving a hard climate with the wrong body and doing better than you think."),
+    s("crane|cranes", "Crane", "Water",
+      "A crane is long life and steady dignity. The dream asks you to move more slowly and stand taller."),
+    s("flamingo|flamingos", "Flamingo", "Water",
+      "A flamingo is balance in strange conditions. You have adapted to something odd and made it look easy."),
+    s("hippo|hippopotamus", "Hippo", "Water",
+      "A hippo is huge gentleness with a sudden temper. Something calm in your life is carrying a large pressure."),
+    s("swimming|swim|swam", "Swimming", "Water",
+      "Swimming is effort in a medium that will not hold you up. You are making progress the hard way, and that counts."),
+    s("drowning|drowned|sinking|underwater", "Drowning", "Water",
+      "Drowning is feeling with no surface. The dream is not about death; it is about needing a breath in a situation that keeps rising."),
+    s("water|waters", "Water", "Water",
+      "Water is the state of your feeling, not your future. The level shows how much you are carrying, and the colour shows whether you have been honest about it."),
+    s("ocean|sea|seas", "Ocean", "Water",
+      "The ocean is feeling at full size. What you carry is not new — the dream just stopped pretending it is small."),
+    s("lake|lakes|pond", "Lake", "Water",
+      "A lake is still water and old feeling. Something is reflecting back at you, and it is waiting for you to look."),
+    s("river|rivers|stream", "River", "Water",
+      "A river is a direction you did not choose but must travel. Notice whether you crossed it or were carried by it."),
+    s("flood|flooded|flooding", "Flood", "Water",
+      "A flood is feeling that outgrew its container. Nothing here is evil; the dream is describing a level, not a punishment.", { trad: "wealth" }),
+    s("rain|raining|rainy", "Rain", "Water",
+      "Rain is release — grief or relief, and the dream does not always say which. Wet clothes mean you did not choose the timing of someone else's weather."),
+    s("storm|storms|thunder|lightning", "Storm", "Water",
+      "A storm is pressure gathering a voice. Something unsaid is about to arrive as weather."),
+    s("snow|snowing|snowy|blizzard", "Snow", "Water",
+      "Snow is silence laid over everything. The dream is asking you to stop adding noise to a cold situation."),
+    s("ice|icy|frozen|freezing", "Ice", "Water",
+      "Ice is feeling that froze in order to be safe. The question is what would have to thaw before anything moves again."),
+    s("moon|moonlight|full moon|night sky", "Moon", "Water",
+      "The moon is a feeling that changes shape without changing size. What you saw tonight is one phase of it."),
+    s("star|stars|starlight", "Star", "Water",
+      "A star is a small fixed point in a large dark. You are looking for something that will not move."),
+    s("fog|foggy|mist", "Fog", "Water",
+      "Fog is not seeing the next step. The dream says wait, not guess."),
+    s("shadow|shadows|dark figure", "Shadow", "Water",
+      "A shadow is the part of you the light does not reach. Its shape is accurate, and its intentions are your own."),
+    s("dark|darkness|pitch black", "Darkness", "Water",
+      "Darkness is a room before the light is switched on. Nothing in it is necessarily hostile."),
+    s("blood|bleeding|bled|wound|injury", "Blood", "Fire",
+      "Blood is life force with no manners. In a dream it is energy and kinship, not a medical sign."),
+    s("tears|crying|cried|sobbing|weeping", "Crying", "Water",
+      "Crying is grief with permission. This kind of dream arrives when you have been holding a lid down for too long."),
+    s("lost|loss|losing my way|couldn't find|got lost", "Being Lost", "Water",
+      "Being lost is a map that is missing. The dream is about direction, not geography."),
+
+    /* --- animals: wood ----------------------------------------------------- */
+    s("wolf|wolves", "Wolf", "Wood",
+      "A wolf is loyalty with teeth. It shows up around groups, belonging, and the question of who you run with."),
+    s("deer|stag|fawn", "Deer", "Wood",
+      "A deer is gentleness that startles. Something tender in you is ready to be seen and still flinches."),
+    s("rabbit|rabbits|bunny|hare", "Rabbit", "Wood",
+      "A rabbit is speed and new beginnings together — a quick decision, and a habit of running before you are sure."),
+    s("cat|cats|kitten|kitty", "Cat", "Wood",
+      "A cat is independence that decides when it will be touched. In saju it is kin to the Tiger: Wood energy with claws and no obligation to explain itself."),
+    s("tiger|tigers", "Tiger", "Wood",
+      "A tiger is power that does not need an audience. It arrives when you are being asked to take up more space.", { trad: "fortune" }),
+    s("leopard|cheetah|panther", "Leopard", "Wood",
+      "A leopard is grace built for hunting. It points at a skill you have that has not been used openly yet."),
+    s("monkey|monkeys|ape", "Monkey", "Metal",
+      "A monkey is clever hands and restless plans. Lots of motion, little direction — so pick one branch and stay on it."),
+    s("gorilla|chimpanzee|orangutan", "Ape", "Earth",
+      "A great ape is quiet family power. It shows up when you are being the steady one for everyone again."),
+    s("butterfly|butterflies", "Butterfly", "Wood",
+      "A butterfly is change that already happened quietly. The cocoon stage is over and you are still calling yourself a caterpillar."),
+    s("moth|moths", "Moth", "Wood",
+      "A moth is attraction to a light that may burn. Something lovely is pulling you toward a cost you have not counted."),
+    s("bee|bees|honey|hive", "Bee", "Fire",
+      "A bee is sweet work with a sting attached: community, productivity, and one small boundary that has to be respected."),
+    s("spider|spiders|web|cobweb", "Spider", "Wood",
+      "A spider is a web you built and then forgot. Look at what you are caught in and ask who made it."),
+    s("grasshopper|cricket|locust", "Grasshopper", "Wood",
+      "A grasshopper is energy without storage. Plenty today, nothing saved — the old warning about planning."),
+    s("squirrel|squirrels", "Squirrel", "Wood",
+      "A squirrel is gathering ahead of a winter you are not sure will come. Some of the stocking up is anxiety, not arithmetic."),
+    s("sloth", "Sloth", "Wood",
+      "A sloth is refusal dressed as rest. The dream asks whether you are tired, or simply finished with a thing."),
+    s("beaver|beavers", "Beaver", "Wood",
+      "A beaver is work that changes the landscape. What you are building will alter more than your own life."),
+    s("panda|koala", "Panda", "Wood",
+      "A panda is a gentle, endangered thing. Something soft in you needs protecting before it is worn away."),
+    s("giraffe|giraffes", "Giraffe", "Wood",
+      "A giraffe is a high view on an awkward body. You see clearly from a place where you do not quite belong."),
+    s("zebra", "Zebra", "Wood",
+      "A zebra is protection by confusion. Nobody can read your stripes clearly, and that has been useful."),
+    s("hedgehog|porcupine", "Hedgehog", "Metal",
+      "A hedgehog is defence in a small body. Boundary up, softness down — and for now that is allowed."),
+    s("raccoon", "Raccoon", "Metal",
+      "A raccoon is cleverness around other people's things. An honest question: what are you taking that you never asked for?"),
+    s("turtle shell|shell", "Shell", "Metal",
+      "A shell is a home you carry and cannot leave. The dream asks what you are protecting that has started to protect you from living."),
+    s("worm|worms", "Worm", "Earth",
+      "A worm is quiet work under the surface. Important things are happening where nobody is watching."),
+    s("snail|slugs", "Snail", "Earth",
+      "A snail is slow progress with your home on your back. You are moving, and you are carrying a lot of house."),
+    s("ant|ants", "Ant", "Earth",
+      "An ant is a small effort repeated until it moves a mountain. Your progress is real and it is not dramatic."),
+    s("cockroach", "Cockroach", "Earth",
+      "A cockroach is survival nobody admires. Something in your life refuses to die, and you have decided to live with it."),
+    s("fly|flies|mosquito|mosquitoes", "Fly", "Earth",
+      "A fly is a small irritation that keeps landing. Something minor is being allowed to take more attention than it deserves."),
+    s("dragonfly|dragonflies", "Dragonfly", "Water",
+      "A dragonfly is quick change with clear eyes. It arrives at a decision point and does not stay long."),
+    s("ladybug|ladybird", "Ladybug", "Fire",
+      "A ladybug is small luck. The old reading takes it as a harmless blessing, so let one good thing count today."),
+    s("leaf|leaves|branch|branches", "Leaf", "Wood",
+      "A leaf is a season ending politely. The dream is showing you what is ready to fall and does not need to be argued with."),
+    s("tree|trees", "Tree", "Wood",
+      "A tree is your own growth, and its roots are the family you came from. A tree falling is a foundation being questioned, usually not by you."),
+    s("forest|woods|jungle", "Forest", "Wood",
+      "A forest is a life bigger than you. You are inside a system and cannot see its edge from where you stand."),
+    s("root|roots", "Root", "Wood",
+      "A root is the part of the story nobody sees. It usually points at family and the habits inherited there."),
+    s("flower|flowers|bloom|blossom|petals", "Flower", "Wood",
+      "A flower is beauty with a deadline. Blooming and fading in one dream is the mirror saying that timing is part of the gift, not a threat to it."),
+    s("garden|gardens|plants|plant", "Garden", "Wood",
+      "A garden is a life someone keeps tending. Notice whether it was yours, inherited, or abandoned."),
+    s("grass|lawn|meadow", "Grass", "Wood",
+      "Grass is ordinary resilience. What was stepped on came back without asking for credit."),
+    s("wind|windy|breeze", "Wind", "Wood",
+      "Wind is change without a body. Something is moving that you cannot argue with, only adjust to."),
+    s("tunnel", "Tunnel", "Wood",
+      "A tunnel is a passage with no view. The dream is asking you to keep going without reassurance."),
+    s("hiding|hide|hid|hiding place|hiding from", "Hiding", "Wood",
+      "Hiding is safety with a cost. The dream asks what you are protecting, and what the protection is costing you."),
+
+    /* --- animals: fire ----------------------------------------------------- */
+    s("lion|lions", "Lion", "Fire",
+      "A lion is authority and heat. Calm means your confidence is ready; roaring means someone else's power is pressing on you."),
+    s("horse|horses|stallion|riding a horse", "Horse", "Fire",
+      "A horse is freedom with a direction. Ridden or loose, it asks whether that energy belongs to you or to whoever holds the reins."),
+    s("fox|foxes", "Fox", "Fire",
+      "A fox is cleverness used to survive. The dream asks where you are being too smart for your own good."),
+    s("hawk|falcon|eagle", "Hawk", "Fire",
+      "A hawk is focused hunger. It shows up when you have finally chosen a target and are a little afraid of your own aim."),
+    s("vulture|vultures", "Vulture", "Fire",
+      "A vulture is patience around something that has died. You are circling a situation that is already over."),
+    s("owl|owls", "Owl", "Metal",
+      "An owl is knowing in the dark. You already know at night what you refuse to know in the morning."),
+    s("dragon|dragons", "Dragon", "Earth",
+      "A dragon is fortune on a scale that frightens people. In the old reading it is a blessing, not a threat.", { trad: "fortune" }),
+    s("phoenix|firebird", "Phoenix", "Fire",
+      "A phoenix is a remake after a burn. What ended is not the end of the story."),
+    s("peacock|peacocks", "Peacock", "Fire",
+      "A peacock is display after a long hiding. Being seen is allowed now."),
+    s("hummingbird", "Hummingbird", "Fire",
+      "A hummingbird is an impossible small engine. The thing you think you cannot keep up is already running."),
+    s("unicorn", "Unicorn", "Fire",
+      "A unicorn is a hope you are embarrassed by. The dream asks you to give it a real place anyway."),
+    s("bat|bats", "Bat", "Fire",
+      "A bat is fortune in the old reading — upside down, in the dark, and still flying. It travels by sound, not by sight.", { trad: "fortune" }),
+    s("scorpion|scorpions", "Scorpion", "Fire",
+      "A scorpion is a sting kept for the right moment. Something in you is armed and waiting, and the waiting is the problem."),
+    s("centipede|millipede", "Centipede", "Fire",
+      "A centipede is too many steps for one body. You are overcomplicating a walk you already know how to take."),
+    s("fire|fires|burning|flame|flames|on fire", "Fire", "Fire",
+      "Fire is visibility and anger in one picture. A house burning is usually a life asking to be remade, not a warning of disaster.", { trad: "prosperity" }),
+    s("smoke|smoky", "Smoke", "Fire",
+      "Smoke is what remains after the heat. Something ended and the air has not cleared yet."),
+    s("sun|sunlight|sunshine|sunrise|dawn", "Sun", "Fire",
+      "The sun is recognition: being seen and warmed at the same time. A sun that burns is a role that got too hot to hold."),
+    s("laughing|laughed|laughter|giggle", "Laughter", "Fire",
+      "Laughter is pressure finding a door. Something is being let out, and it does not need to be dignified to be a relief."),
+    s("screaming|scream|shouting|shouted|yelling", "Screaming", "Fire",
+      "A scream is a voice with no listener. The dream asks who in your life is not hearing you."),
+    s("war|battle|soldier|army|fighting|fists", "War", "Fire",
+      "War is conflict with a system. The dream asks which side of your own argument you have been standing on."),
+    s("kiss|kissing|kissed", "Kissing", "Water",
+      "A kiss is closeness with a question attached. Notice who it was, and whether it felt like a beginning or a return."),
+    s("wedding|married|marry|bride|groom|engagement", "Wedding", "Earth",
+      "A wedding is a promise being tested — not necessarily a marriage. The dream asks whether you can keep a commitment you are already inside of."),
+    s("funeral|burial|coffin|grave|graveyard", "Funeral", "Earth",
+      "A funeral is an ending getting its ceremony. The dream says something needs to be properly buried rather than kept warm."),
+
+    /* --- animals / people: earth ------------------------------------------ */
+    s("bear|bears", "Bear", "Earth",
+      "A bear is strength that sleeps and then wakes hungry. Notice whether it was sleeping, guarding, or chasing you."),
+    s("elephant|elephants", "Elephant", "Earth",
+      "An elephant is memory and mass. Something you have not forgotten is taking up more room than you admit."),
+    s("mouse|mice", "Mouse", "Earth",
+      "A mouse is smallness in a house that is not yours. It arrives when you feel like a guest in your own life."),
+    s("rat|rats", "Rat", "Earth",
+      "A rat is resourcefulness in hunger. Something small and repeated is quietly eating your stores.", { trad: "wealth" }),
+    s("pig|pigs|swine|boar", "Pig", "Water",
+      "A pig is good fortune in the old reading — plenty, appetite, and a life that does not need to look pretty to be rich.", { trad: "wealth" }),
+    s("cow|cows|cattle|bull", "Cow", "Earth",
+      "A cow is patient work that feeds people. The dream arrives when your effort is real and nobody is naming it."),
+    s("ox|oxen", "Ox", "Earth",
+      "An ox is strength used steadily rather than dramatically. It asks you to keep going a little longer, not faster."),
+    s("sheep|lambs|lamb|goat", "Sheep", "Earth",
+      "A sheep is softness and following. The dream asks whether this flock is yours or just the loudest one nearby."),
+    s("chicken|chickens|hen|rooster|chick", "Chicken", "Metal",
+      "A chicken is a small, daily kind of good news. Simple things are working; do not dismiss them because they are quiet."),
+    s("goose|geese", "Goose", "Metal",
+      "A goose is warning and protection. It honks at exactly the thing you have been too polite to mention."),
+    s("dog|dogs|puppy|puppies", "Dog", "Earth",
+      "A dog is loyalty made visible. A friendly dog is support; a barking one is a boundary you have not set."),
+    s("camel|camels", "Camel", "Earth",
+      "A camel is endurance with reserves. You can carry this, but the journey is longer than the plan said."),
+    s("rhino|rhinoceros", "Rhino", "Earth",
+      "A rhino is single-track strength. The dream asks what you keep charging through instead of walking around."),
+    s("kangaroo|kangaroos", "Kangaroo", "Earth",
+      "A kangaroo is motion with a pocket of care. Something young is travelling with you, whether or not you agreed to it."),
+    s("hyena|jackal", "Hyena", "Earth",
+      "A hyena is laughter that smells like a warning. Watch who is laughing with you when something goes wrong."),
+    s("ostrich|emu", "Ostrich", "Earth",
+      "An ostrich is speed that hides its head. The problem you are avoiding is not smaller for being unseen."),
+    s("penguin colony|seal colony", "Colony", "Earth",
+      "A colony is a crowd that keeps each other warm. You are one of many, and the many have a shape that presses on you."),
+    s("baby|babies|infant|newborn|twins", "Baby", "Wood",
+      "A baby is a beginning that needs feeding: a project, a plan, a version of you that arrived before it had a name."),
+    s("pregnant|pregnancy|giving birth|labour|labor|childbirth", "Pregnancy", "Earth",
+      "Pregnancy dreams are a body holding something not ready to be shown. The dream asks for patience, not an announcement."),
+    s("child|children|kid|little girl|little boy", "Child", "Wood",
+      "A child in a dream is the part of you that has not learned to be careful. It usually wants something very simple."),
+    s("mother|mom|mum|mama", "Mother", "Earth",
+      "Your mother is the oldest idea of care and of being watched. The dream is about what you still want from her, or still owe her."),
+    s("father|dad|papa", "Father", "Metal",
+      "Your father is authority in its first form. The dream asks whose standard you are still measuring yourself against."),
+    s("grandma|grandmother|grandmom|halmoni|granny", "Grandmother", "Earth",
+      "A grandmother is blessing and old care. In dreams she usually arrives to give something, not to warn you."),
+    s("grandpa|grandfather|granddad|harabeoji|grandad", "Grandfather", "Earth",
+      "A grandfather is lineage and permission. The dream asks whether an old rule still belongs to you."),
+    s("deceased|dead relative|dead mother|dead father|someone who died|passed away|my grandmother died", "The Deceased", "Water",
+      "The dead in a dream are rarely a message from beyond. They are a relationship still running inside you."),
+    s("ex|ex-boyfriend|ex-girlfriend|former partner|my ex|ex husband|ex wife", "Your Ex", "Water",
+      "The ex in a dream is rarely the person; it is the version of you that existed with them. The dream asks which of your old habits still fits."),
+    s("stranger|strangers|unknown man|unknown woman", "Stranger", "Water",
+      "A stranger is a part of you with no history here. It can go anywhere, and that freedom is the point."),
+    s("crowd|crowds|audience|people watching|everyone looking", "Crowd", "Earth",
+      "A crowd is other people's attention. The dream asks how much of your life is being lived for the room."),
+    s("boss|manager|supervisor|my boss", "Boss", "Metal",
+      "A boss is authority with a salary attached. This dream is about permission and pressure, not about your job description."),
+    s("coworker|colleague|co-worker|team mate|teammate", "Coworker", "Metal",
+      "A coworker is a mirror with a deadline. You are comparing yourself to someone you did not choose."),
+    s("teacher|professor|instructor|sensei", "Teacher", "Wood",
+      "A teacher is a standard that talks. The dream asks whose lesson you are still reciting."),
+    s("police|police officer|cop|arrested|jail|prison|handcuffs", "Police", "Metal",
+      "Police are rules that arrive with force. The dream is about guilt, order, or a boundary being enforced on you."),
+    s("doctor|surgeon|nurse|hospital|surgery|medicine|clinic", "Hospital", "Earth",
+      "A hospital is care and fear in one building. Nothing here diagnoses you; it shows what has been asking for attention."),
+    s("judge|court|trial|lawsuit", "Court", "Metal",
+      "A court is a decision being made about you by someone else. The dream asks where you feel judged without a defence."),
+    s("king|queen|prince|princess|throne", "Royalty", "Fire",
+      "Royalty is authority at full size. The dream asks whether you are the one wearing it, or the one serving it."),
+    s("friend|friends|best friend|buddy", "Friend", "Earth",
+      "A friend is a version of you that has permission to see you. The dream is about that permission, and whether it is still open."),
+    s("enemy|enemies|rival|nemesis", "Enemy", "Fire",
+      "An enemy is a conflict you have already agreed to. Notice whether you fought in the dream or walked away."),
+    s("thief|thieves|robber|stealing|stolen|burglar", "Thief", "Water",
+      "A thief is a loss with a person attached. Something is being taken while your attention is somewhere else."),
+    s("twin|twins|double|clone", "Twins", "Wood",
+      "Twins are two halves of one thing. The dream is about a choice that cannot be made alone."),
+
+    /* --- places ------------------------------------------------------------ */
+    s("house|home|apartment|flat|building|my room|bedroom|living room", "House", "Earth",
+      "A house is your own structure. A room you have never entered is a part of yourself you shelved; notice which floor you were standing on."),
+    s("kitchen|cooking|frying|baking", "Kitchen", "Fire",
+      "A kitchen is where a life is made edible. Preparing food in a dream is care moving through your hands."),
+    s("bathroom|shower|bathtub|bath|toilet|poop|feces|shit|dung", "Waste", "Water",
+      "Waste and toilets carry the strongest reversal in the old readings: what is discarded is read as money and release. The dream is about what you are getting rid of, and what that frees.", { trad: "wealth" }),
+    s("basement|cellar|attic|under the house", "Basement", "Earth",
+      "A basement is what the house keeps underneath. Something stored down there is still alive, even if it is quiet."),
+    s("roof|ceiling|leaking roof", "Roof", "Metal",
+      "A roof is the part of you that holds the weather. A leaking roof is a boundary with a gap in it."),
+    s("door|doors|gate|gates|keyhole|locked out", "Door", "Wood",
+      "A door is a decision with a handle: locked, open, or missing entirely. That is how you feel about the next step, not how the next step feels about you."),
+    s("window|windows|glass|looking out", "Window", "Metal",
+      "A window is seeing without touching. Some part of you wants the view and not the change that comes with it."),
+    s("stairs|staircase|steps|ladder|climbing|climbed", "Stairs", "Wood",
+      "Stairs are progress you have to earn one step at a time. Climbing is ambition; standing still on them is the fear of being seen arriving."),
+    s("elevator|lift|escalator", "Elevator", "Fire",
+      "An elevator is change at the push of a button. Notice whether it went up, down, or stopped between floors."),
+    s("bridge|bridges|crossing|crossed a river", "Bridge", "Earth",
+      "A bridge is a transition with a witness. What you carry across is what you get to keep from the last chapter."),
+    s("road|street|highway|path|trail|corridor|hallway", "Road", "Earth",
+      "A road is a direction you did not choose but must travel. Notice whether you walked it, drove it, or were carried."),
+    s("tunnel underground|underground|subway station|platform", "Underground", "Earth",
+      "Underground is the part of the system you never see. The dream says the route exists and it is not pretty."),
+    s("mountain|mountains|cliff|hill|peak|summit", "Mountain", "Earth",
+      "A mountain is a problem with dignity. It will not move, so the dream is about whether you climb, walk around, or camp at the bottom and call it patience."),
+    s("cave|caves|cavern", "Cave", "Earth",
+      "A cave is shelter that also holds something old. You went in for the quiet and met yourself."),
+    s("earthquake|quake|ground shaking|collapse|crumbling|sinking ground", "Earthquake", "Earth",
+      "An earthquake is the ground of a life shifting. Nothing in the dream says collapse; it says the foundations are being tested."),
+    s("desert|sand|dunes|drought", "Desert", "Earth",
+      "A desert is a season with very little in it. The dream asks what you can carry across the dry part."),
+    s("island|islands|stranded|marooned", "Island", "Earth",
+      "An island is a life that is complete and cut off. The dream asks whether the quiet is rest or exile."),
+    s("city|cities|downtown|street corner|traffic", "City", "Earth",
+      "A city is a life with too many people in it. The dream asks which street is actually yours."),
+    s("village|town|hometown|neighbourhood|neighborhood", "Village", "Earth",
+      "A village is a smaller life where you are known. Something in you is homesick for that scale."),
+    s("farm|field|harvest|barn|garden plot", "Farm", "Earth",
+      "A farm is work that answers back. Effort and harvest are visible, and so is neglect."),
+    s("school|classroom|university|college|campus|lesson", "School", "Wood",
+      "School dreams are the oldest exam anxiety: being tested on a subject you were never taught. They arrive when someone at work has started grading you."),
+    s("exam|exams|test|tests|examination|quiz|results|report card", "Exam", "Wood",
+      "An exam you did not study for is the dream of being measured. The real question: whose grade is this — yours, or one you inherited?"),
+    s("office|workplace|meeting|desk|deadline|email|inbox", "Office", "Earth",
+      "An office is a life graded by other people. The dream asks whose approval is actually on the paper."),
+    s("church|chapel|cathedral|praying", "Church", "Earth",
+      "A church is a room for the question you cannot ask out loud. It arrives when you want permission more than information."),
+    s("temple|shrine|monastery|altar", "Temple", "Earth",
+      "A temple is an older kind of quiet. Something in you is asking for ritual, not for more information."),
+    s("market|shop|store|mall|checkout|price tag", "Market", "Metal",
+      "A market is exchange and choice. The dream is about what you are willing to trade, not about what things cost."),
+    s("library|books|book|bookstore|pages", "Library", "Metal",
+      "A library is all the answers you have not opened. The dream says the information already exists."),
+    s("castle|palace|fortress|walled", "Castle", "Earth",
+      "A castle is protection that has become a personality. The walls work, and the rooms are empty."),
+    s("tower|skyscraper|high building", "Tower", "Metal",
+      "A tower is a view with no neighbours. Being above everything has a cost, and the dream is showing you the bill."),
+    s("airport|airplane|plane|flight|takeoff|landing|terminal", "Airport", "Metal",
+      "An airport is a threshold with a schedule. You are between lives, and the dream knows it."),
+    s("train|subway|railway|station|railway track|tracks", "Train", "Metal",
+      "A train is a path that runs on rails: you chose it, and now it has a schedule. Missing one is a fear about timing, not about worth."),
+    s("car|cars|driving|truck|bus|van|brakes|steering wheel", "Car", "Metal",
+      "A car is control at speed: who is driving, whose foot is on the brake, and whether the road is actually yours."),
+    s("boat|ship|sailing|canoe|deck|ferry", "Boat", "Water",
+      "A boat is a small structure on a large feeling. You are being carried and steering at the same time."),
+
+    /* --- objects ----------------------------------------------------------- */
+    s("teeth|tooth|molar|gums|teeth falling", "Teeth", "Metal",
+      "Teeth coming loose is the classic dream of speech and standing: words you swallowed, or a status you feel wobbling. Metal rules the mouth, so the dream is about what you are not allowed to say out loud."),
+    s("hair|haircut|cutting my hair|bald|shaved|brushing hair", "Hair", "Wood",
+      "Hair is how you present the top of yourself. Cutting it is a change in how much of you is visible."),
+    s("nails|fingernails|nail polish", "Nails", "Metal",
+      "Nails grip what would otherwise come apart. Small repeated effort is holding something together, and the dream is asking whether you are holding it alone."),
+    s("skin|tattoo|scars", "Skin", "Metal",
+      "Skin is the boundary you live in. A dream about skin is usually about touch, and about who is allowed in."),
+    s("mirror|mirrors|reflection|my reflection|seeing myself", "Mirror", "Metal",
+      "A mirror is how you look at yourself when nobody is grading you. What you saw in it is the honest part of the reading."),
+    s("eyes|eye|staring|being watched|watching", "Eyes", "Metal",
+      "Eyes are seeing and being seen at once. Something is watching, or you finally are."),
+    s("face|my face|different face|mask", "Face", "Metal",
+      "A face is identity. A changed or unfamiliar face is a self you have not tried on yet."),
+    s("hand|hands|holding hands|reaching", "Hands", "Earth",
+      "Hands are agency. What you held, dropped, or reached for is the message."),
+    s("feet|foot|barefoot|walking|walked|running|ran|run", "Feet", "Earth",
+      "Feet are direction and the ground under them. Barefoot means there is no protection between you and the road."),
+    s("voice|hearing a voice|calling my name|my name", "Voice", "Metal",
+      "A voice is a self coming out of a body. A voice you could not hear, or a name you could not answer, is something you are not saying."),
+    s("key|keys|keychain", "Key", "Metal",
+      "A key is access you may already have. A lost key is a permission you believe is somewhere else."),
+    s("lock|locked|padlock|combination|safe", "Lock", "Metal",
+      "A lock is a boundary with a question attached. Who closed it is usually the real subject."),
+    s("chain|chains|rope|tied up|bondage", "Chain", "Metal",
+      "A chain is a bond that holds and restricts. Not every attachment is a cage, and not every cage looks like one."),
+    s("ring|rings|jewelry|jewellery|necklace|bracelet", "Ring", "Metal",
+      "A ring is a promise with a shape. Whether it fit, broke, or was lost is the whole reading."),
+    s("gold|golden|gold coin|treasure|treasure chest", "Gold", "Metal",
+      "Gold is worth that has been through fire. In dreams it usually means value you already own and have not counted.", { trad: "wealth" }),
+    s("silver|silver coin|moonlight silver", "Silver", "Metal",
+      "Silver is the moon's metal: reflection, intuition, and a quieter kind of worth than gold."),
+    s("diamond|diamonds|jewel|jewels|gem|gems", "Diamond", "Metal",
+      "A diamond is pressure turned into clarity. The hard thing you already survived has become an asset.", { trad: "wealth" }),
+    s("money|cash|coins|notes|wallet|rich|paycheck|salary|bank|paper money", "Money", "Metal",
+      "Money in a dream is value, not forecast. Count what you were given and what you handed away — that arithmetic is the actual subject.", { trad: "wealth" }),
+    s("knife|knives|blade|cutting|scissors|sword", "Knife", "Metal",
+      "A blade is the ability to separate one thing from another. The dream asks what needs cutting, and whether you are willing to hold the handle."),
+    s("gun|pistol|shooting|shot", "Gun", "Metal",
+      "A gun is force at a distance. The dream asks what you would do with power that does not require you to be close."),
+    s("clock|clocks|watch|alarm|hourglass|timer", "Clock", "Metal",
+      "A clock is a deadline with a face. The dream shows what you are counting, and who set the count."),
+    s("calendar|date|schedule|appointment", "Calendar", "Metal",
+      "A calendar is time made countable. The dream is about a date you are holding in your body."),
+    s("passport|visa|boarding pass|ticket", "Passport", "Metal",
+      "A passport is permission to be somewhere else. The dream asks whether you are allowed to leave, and by whom."),
+    s("luggage|suitcase|bag|backpack|bags", "Luggage", "Metal",
+      "Luggage is what you insist on carrying. Notice its weight, and whether any of it was ever yours."),
+    s("phone|mobile|call|text|message|voicemail|missed call", "Phone", "Metal",
+      "A phone is a message you are waiting for, or one you owe. A phone that will not connect is the fear that the silence is an answer."),
+    s("letter|envelope|mail|note|postcard", "Letter", "Metal",
+      "A letter is a message with a delay. Something has been waiting for the right moment to arrive."),
+    s("map|compass|directions|gps", "Map", "Metal",
+      "A map is a plan made by someone who went ahead of you. The territory may still disagree."),
+    s("camera|photo|photograph|selfie|picture", "Camera", "Metal",
+      "A camera is a witness. Somebody is recording the moment, and part of you is deciding how to look."),
+    s("box|chest|package|parcel|gift|present", "Box", "Wood",
+      "A box is a closed subject. The dream is asking whether to open it now or leave it sealed for a season."),
+    s("bomb|explosion|exploded|blast", "Explosion", "Fire",
+      "An explosion is pressure that found a door all at once. The dream is about something that has been contained too long."),
+    s("bridge of rope|rope bridge", "Rope Bridge", "Wood",
+      "A rope bridge is trust with visible repair marks. You can cross it, and you will feel every step."),
+
+    /* --- states, weather, abstracts --------------------------------------- */
+    s("falling|fall|fell|tripped|trip|falling down|fell down|fell off", "Falling", "Water",
+      "Falling is the body rehearsing loss of control. It arrives when a plan has a hole you already know about, and it asks what you would do if you stopped catching yourself."),
+    s("flying|fly|flew|floating|levitating|soaring|hovering", "Flying", "Metal",
+      "Flying is freedom with no landing plan: the ground rules left behind, the body delighted and slightly afraid. It arrives just before a decision that will change your routine."),
+    s("chased|chase|chasing|being followed|someone after me|pursued|running from", "Being Chased", "Wood",
+      "Being chased is a deadline with a face. Something in your life is moving faster than your decision about it, and your body has started running at night so you do not have to run in the day.", { trad: "duty" }),
+    s("late|too late|missed|missing a flight|missed the train|no time|running out of time", "Being Late", "Water",
+      "Being late is time pressure made physical. This kind of dream arrives when you are carrying too many people's schedules inside one body."),
+    s("naked|nude|no clothes|undressed|exposed|without clothes", "Naked", "Metal",
+      "Being naked in public is exposure without armour — a boundary dream. Metal rules the skin, so the picture is literally about what covers you and who is allowed to see."),
+    s("death|dead|died|dying|dead body|corpse|killing|killed", "Death", "Water",
+      "Death in a dream is an ending, almost never a warning about the body. Something has finished its cycle and is waiting to be buried properly — a role, a habit, a version of you that no longer fits.", { trad: "rebirth" }),
+    s("birth|born|giving birth to", "Birth", "Wood",
+      "Birth is a beginning with a body. The dream is about what has just started, not about who is born."),
+    s("silence|silent|no sound|mute|speechless", "Silence", "Water",
+      "Silence is an answer you are trying out. Some things end without a sound, and the dream is letting you hear that."),
+    s("praying|prayer|ritual|offering|incense", "Prayer", "Earth",
+      "Prayer is a request made in the shape of a habit. Something in you wants to hand a problem to a larger order."),
+    s("ash|ashes|burnt ground|remains", "Ash", "Earth",
+      "Ash is the honest remains of something that burned. It can still be used, and that is not the same as going back."),
+    s("mud|muddy|swamp|marsh", "Mud", "Earth",
+      "Mud is earth and water in an argument. Progress is possible, and it will be a mess, and both of those are true."),
+    s("dust|dusty|abandoned|empty room", "Dust", "Earth",
+      "Dust is what settles when nothing is touched. Something has been left long enough to gather, and the dream is pointing at it."),
+    s("stone|rocks|rock|boulder", "Stone", "Earth",
+      "Stone is the part that will not move. It can be a foundation or a wall, and the dream is asking which one this is."),
+    s("maze|labyrinth|lost in a building", "Maze", "Earth",
+      "A maze is a structure built by someone else's logic. The dream says you are inside a system, and the exit is not where it should be."),
+    s("test results|results day|grades", "Results", "Metal",
+      "Results are a judgement arriving in an envelope. The dream is about the wait, not the number."),
+    s("being pregnant with|pregnant belly", "Belly", "Earth",
+      "A belly is a carrying place. What you are holding is not visible yet, and it is not nothing."),
+    s("hospital bed|sick|sickness|illness|fever|pain", "Illness", "Earth",
+      "A body picture in a dream is not a diagnosis. It usually shows where care has been postponed, and a real symptom belongs with a doctor, not a dictionary."),
+    s("can't breathe|couldn't breathe|choking|no air|suffocating", "Breath", "Metal",
+      "Breath is the first thing you check. Losing it in a dream is fear with a body attached, not a warning about your lungs."),
+    s("paralysed|paralyzed|couldn't move|can't move|frozen in place", "Paralysis", "Earth",
+      "Being unable to move is the oldest fear picture. When it repeats and you wake still unable to move, a sleep specialist can tell you what is happening, and it is a known thing."),
+    s("nightmare|bad dream|terrified|panic|woke up scared|scared", "Nightmare", "Water",
+      "A nightmare is not a curse and not a punishment. It is pressure being discharged in the only language the body has at night."),
+    s("recurring dream|same dream again|every night|keeps coming back", "The Repeat", "Water",
+      "A repeating dream is a message that has not been received yet. It is not a haunting; it is a check-in."),
+    s("baby crying|a crying baby", "Crying Baby", "Water",
+      "A crying baby is a need with no words. Something in your life is asking to be fed and cannot say it politely."),
+    s("laughing crowd|party|celebration|festival", "Celebration", "Fire",
+      "A celebration is joy with witnesses. The dream asks whether the happiness in the room included you."),
+    s("fight with someone|argument|arguing|yelling at someone", "Argument", "Fire",
+      "An argument is a boundary being drawn out loud. The dream is which sentence you have been rehearsing and not delivering."),
+    s("hug|hugging|embrace", "Hug", "Earth",
+      "A hug is support with a body. The dream is showing you where you are touched and held, and whether it was enough."),
+    s("earth|dirt|soil|digging", "Earth", "Earth",
+      "Earth is the ground and the work of keeping it. Digging in a dream is usually about turning over something that has been lying still."),
+    s("snow mountain|ice mountain|glacier", "Glacier", "Water",
+      "A glacier is slow, enormous movement that looks like stillness. Something in your life is changing at a speed you cannot feel yet.")
+  ];
+
+  /* ------------------------------------------------------------------------
+     1. the five questions — the visitor's own answers, with fixed vectors
+     ---------------------------------------------------------------------- */
+  var SETTINGS = [
+    { id: "water_edge", icon: "🌊", label: "Shore, river or sea", noun: "the water's edge", v: V(3, 0, 0, 0, 0),
+      copy: "Water at the edge is feeling at the size it actually is. Whatever you carry, the dream put it where you could see the surface." },
+    { id: "home", icon: "🏠", label: "A house or indoors", noun: "a house", v: V(0, 0, 0, 3, 0),
+      copy: "A house is your own structure. Every room you walked through is a part of your life you have already built." },
+    { id: "road", icon: "🛣️", label: "A road or street", noun: "a road", v: V(0, 2, 0, 1, 0),
+      copy: "A road is a direction you did not fully choose. The dream put you in motion before you had decided where." },
+    { id: "sky", icon: "🌌", label: "Sky or a high place", noun: "a high place", v: V(0, 1, 3, 0, 0),
+      copy: "A high place takes the ground rules out. You were shown your life from above, which is useful and a little cold." },
+    { id: "dark", icon: "🌑", label: "Darkness or underground", noun: "the dark", v: V(3, 0, 0, 1, 0),
+      copy: "Darkness is a room before the light is switched on. Nothing in it is necessarily hostile." },
+    { id: "forest", icon: "⛰️", label: "Mountain or forest", noun: "the forest", v: V(0, 3, 0, 1, 0),
+      copy: "Mountain and forest are a life bigger than one person. You were inside a system and could not see the edge of it." },
+    { id: "workplace", icon: "🏢", label: "School or workplace", noun: "the workplace", v: V(0, 0, 1, 1, 2),
+      copy: "School or workplace is a life graded by other people. The dream sat you in front of the paper." },
+    { id: "maze", icon: "🚪", label: "A strange building", noun: "a strange building", v: V(1, 0, 0, 2, 1),
+      copy: "A strange building is a structure built by someone else's logic. The exit is not where it should be." }
+  ];
+
+  var ACTORS = [
+    { id: "departed", icon: "🕯️", label: "Someone who has passed", v: V(2, 0, 0, 1, 2),
+      copy: "Someone who has passed was in the room. That is love finding a place to stand, not a message from beyond." },
+    { id: "family", icon: "👪", label: "Family", v: V(0, 1, 0, 3, 0),
+      copy: "Family is the oldest system you belong to, and the dream put you back inside it without asking." },
+    { id: "partner", icon: "💞", label: "Partner or lover", v: V(1, 1, 2, 0, 0),
+      copy: "A partner is closeness with a question attached: how much of you is known, and how much is still being performed." },
+    { id: "stranger", icon: "👤", label: "A stranger", v: V(1, 0, 0, 0, 2),
+      copy: "A stranger is a part of you with no history here. It can go anywhere, and that freedom is the point." },
+    { id: "animal", icon: "🐾", label: "An animal", v: V(1, 2, 0, 1, 0),
+      copy: "An animal is instinct carrying a body. It says what you have been feeling before you had words for it." },
+    { id: "self", icon: "🪞", label: "Myself, seen from outside", v: V(1, 0, 2, 0, 1),
+      copy: "Seeing yourself from outside gives you a witness. Some part of you was taking notes on your own life." },
+    { id: "child", icon: "🧸", label: "A baby or child", v: V(1, 3, 0, 0, 0),
+      copy: "A baby or child is a beginning that needs feeding: a plan, a project, or a version of you that arrived before it had a name." },
+    { id: "crowd", icon: "👥", label: "A crowd", v: V(0, 0, 3, 0, 0),
+      copy: "A crowd is other people's attention. The dream asks how much of your life is being lived for the room." }
+  ];
+
+  var VERBS = [
+    { id: "chased", icon: "🏃", label: "Something chased me", v: V(2, 1, 0, 0, 1), charge: -2,
+      past: "were chased", short: "kept moving", copy: {
+        escaped: "Something was on your heels and you got out. In the day that usually means you are handling a pressure better than you feel: you are still moving, and the thing behind you is not gaining.",
+        trapped: "You were chased and could not get away. That is not a warning; it is a picture of something you owe that has no date on paper. The chase ends when the thing gets a name and a day.",
+        woke: "You were chased and woke before the end. That is how the body handles a decision made halfway: it stops the film rather than finish a scene it cannot yet resolve."
+      } },
+    { id: "falling", icon: "🕳️", label: "I was falling", v: V(2, 0, 0, 2, 0), charge: -2,
+      past: "fell", short: "went down", copy: {
+        escaped: "You fell and came through it. The old reading calls that a landing: the loss of control you feared has already partly happened, and you are still here.",
+        trapped: "You fell and could not stop. This is the body rehearsing a plan with a hole in it, not a prediction. Find the hole this week and the dream usually loses interest.",
+        woke: "You fell and woke half decided: the drop stopped before your body did. Something in you is still weighing whether to let go of a plan."
+      } },
+    { id: "flying", icon: "🕊️", label: "I was flying", v: V(0, 1, 3, 0, 0), charge: 2,
+      past: "flew", short: "left the ground", copy: {
+        escaped: "You flew and stayed up. That is an ambition with air under it: the plan you are afraid of is the one that already works.",
+        trapped: "You flew and then could not hold it. Something lifted you and set you down. That is not failure; it is a rehearsal for a longer flight later.",
+        woke: "You flew and woke mid-air. The good part is that your body knows the feeling now. It will come back when the timing does."
+      } },
+    { id: "crossing", icon: "🌉", label: "I was crossing something", v: V(3, 1, 0, 0, 0), charge: 1,
+      past: "crossed it", short: "crossed it", copy: {
+        escaped: "You crossed and reached the other side. A transition has begun whether or not you announced it, and what you carried across is what you keep from the last chapter.",
+        trapped: "You were crossing and never arrived. That is a threshold you are standing at with both feet on the wrong bank. The water is not the problem; the permission is.",
+        woke: "You were crossing when you woke. Half a crossing is still a decision: you have already left the shore you were on."
+      } },
+    { id: "losing", icon: "🫥", label: "I lost something", v: V(1, 0, 0, 0, 3), charge: -1,
+      past: "lost something", short: "lost hold", copy: {
+        escaped: "You lost something and got out anyway. That is the reading of release: the thing is gone, and the life around the gap is intact.",
+        trapped: "You lost something and could not stop looking. Loss in a dream is inventory, not prophecy: the mind checking what it is afraid of living without.",
+        woke: "You lost something and woke before you found it. Whatever went missing in the dream is asking to be counted in the day, not mourned."
+      } },
+    { id: "receiving", icon: "🎁", label: "I was given something", v: V(0, 1, 0, 2, 1), charge: 2,
+      past: "were handed something", short: "were handed something", copy: {
+        escaped: "Something was given to you and you kept it. That is the clearest picture of value arriving: notice what it was, because it is already in your hands in some form.",
+        trapped: "You were given something you could not hold. A gift that does not fit is still information: someone is offering a version of your life you have not agreed to yet.",
+        woke: "You were handed something and woke before you opened it. The offer is still on the table, and the dream is waiting for your answer."
+      } },
+    { id: "fighting", icon: "🤺", label: "I was fighting", v: V(0, 2, 1, 0, 2), charge: -1,
+      past: "fought", short: "met it head-on", copy: {
+        escaped: "You fought and got through. Conflict is being settled by contact rather than avoidance. Say the sentence you fought with in the dream, once, in the day.",
+        trapped: "You fought and could not win. That is not a prediction of defeat; it is a picture of a fight you have been having without naming the stakes.",
+        woke: "You were fighting when you woke. A fight interrupted is a boundary half-drawn: the dream stopped because the day has to finish it."
+      } },
+    { id: "hiding", icon: "🙈", label: "I was hiding", v: V(2, 0, 0, 2, 0), charge: -1,
+      past: "hid", short: "stayed out of sight", copy: {
+        escaped: "You hid and got away with it. Safety has a cost, and the dream is asking what the hiding protects and what it takes.",
+        trapped: "You hid and could not get out. That is the shape of a situation you made small enough to survive in, and too small to live in.",
+        woke: "You were hiding and woke. Something is being kept quiet, and the dream ended before the quiet did."
+      } },
+    { id: "searching", icon: "🔍", label: "I was searching", v: V(1, 2, 0, 1, 0), charge: 0,
+      past: "kept looking", short: "kept looking", copy: {
+        escaped: "You searched and found it. Direction has come back: the thing you are looking for is already on the map, just not where you looked first.",
+        trapped: "You searched and never found it. Not every search is about the object; sometimes it is about how long you are willing to keep looking.",
+        woke: "You were searching when you woke. The dream did not fail to finish; it handed the search back to your day, where it belongs."
+      } },
+    { id: "drowning", icon: "🌊", label: "I was drowning", v: V(4, 0, 0, 0, 0), charge: -2,
+      past: "went under", short: "went under", copy: {
+        escaped: "You were drowning and got out. That is the strongest recovery picture there is: the feeling went over your head and you came up.",
+        trapped: "You were drowning and could not get out. That is feeling without a surface, not a warning about the body. Something is asking for air, and the first breath is usually a sentence said out loud.",
+        woke: "You were drowning and woke gasping. The body stopped the dream at the exact point it needed a breath. That is care, not a curse."
+      } },
+    { id: "speaking", icon: "💬", label: "I was speaking", v: V(0, 1, 2, 0, 0), charge: 1,
+      past: "spoke", short: "said it", copy: {
+        escaped: "You spoke and it landed. Words are the whole subject: something held in your mouth is ready to be said.",
+        trapped: "You were speaking and no one heard. That is a voice with no listener, and it usually points at the one conversation you have been avoiding.",
+        woke: "You were speaking when you woke. The sentence was cut off. The day is where it gets finished."
+      } },
+    { id: "lost_way", icon: "🧭", label: "I lost my way", v: V(1, 1, 0, 1, 0), charge: -1,
+      past: "lost the way", short: "could not find the way", copy: {
+        escaped: "You were lost and found your way. A map was missing and you drew it yourself. That is a competence you have not given yourself credit for.",
+        trapped: "You were lost and could not get out. Direction, not geography, is the subject. Somebody else's map may be the thing keeping you lost.",
+        woke: "You were lost when you woke. The dream did not answer, because the answer is a decision rather than a location."
+      } }
+  ];
+
+  var OUTCOMES = [
+    { id: "escaped", icon: "🚪", label: "I got through it", mult: 1, short: "You got through it." },
+    { id: "trapped", icon: "🔒", label: "I couldn't", mult: -1, short: "You could not get through it." },
+    { id: "woke", icon: "⏰", label: "I woke up mid-way", mult: 0, short: "You woke in the middle of it." }
+  ];
+
+  var EMOTIONS = [
+    { id: "fear", icon: "😨", label: "Fear", v: V(3, 0, 0, 0, 0), charge: -2,
+      copy: "You woke with fear in it. Fear is a signal, not a verdict: it says something matters, not that something bad is coming." },
+    { id: "calm", icon: "😌", label: "Calm", v: V(0, 0, 0, 2, 0), charge: 2,
+      copy: "You woke calm. Calm after a strange dream usually means a part of you has already accepted a change the rest is still arguing about." },
+    { id: "grief", icon: "🥲", label: "Grief", v: V(1, 0, 0, 0, 3), charge: -1,
+      copy: "You woke with grief. Grief in a dream is love with nowhere to go for the moment, and it is allowed to sit with you." },
+    { id: "joy", icon: "😊", label: "Joy", v: V(0, 0, 3, 0, 0), charge: 2,
+      copy: "You woke with joy. That is information about what you actually want, not a promise that it is arriving." },
+    { id: "anger", icon: "😠", label: "Anger", v: V(0, 3, 1, 0, 0), charge: -1,
+      copy: "You woke angry. Anger is a boundary looking for a sentence." },
+    { id: "confuse", icon: "😕", label: "Confusion", v: V(1, 0, 0, 1, 0), charge: 0,
+      copy: "You woke confused. Confusion often means two real things are true at once, and the dream refused to pick for you." }
+  ];
+
+  /* ------------------------------------------------------------------------
+     2. vector maths, type rules, reversals
+     ---------------------------------------------------------------------- */
+  var CLASH = { W: "F", F: "W", M: "O", O: "M", E: "W" };
+  var LETTER = { Water: "W", Wood: "O", Fire: "F", Earth: "E", Metal: "M" };
+
+  function sumVectors(vs) {
+    var t = V(0, 0, 0, 0, 0);
+    for (var i = 0; i < vs.length; i++) {
+      if (!vs[i]) continue;
+      for (var k = 0; k < ELS.length; k++) t[ELS[k]] += (vs[i][ELS[k]] || 0);
+    }
+    return t;
+  }
+  function dominantOf(t) {
+    var best = ELS[0];
+    for (var i = 1; i < ELS.length; i++) if (t[ELS[i]] > t[best]) best = ELS[i];
+    return best;
+  }
+  function absentOf(t) {
+    var out = [];
+    for (var i = 0; i < ELS.length; i++) if (!t[ELS[i]]) out.push(ELS[i]);
+    return out;
+  }
+
+  var TYPES = {
+    ancestral: {
+      label: "An ancestral visitation",
+      line: "Someone who has passed came back and did something ordinary.",
+      read: "The old traditions read a visit from the dead as blessing and family memory; the modern reading is that unfinished love found a place to stand. It is not an omen about your own health or your own time. Take the gesture, not the ghost, as the message."
+    },
+    conception: {
+      label: "A conception dream (태몽), read as folklore",
+      line: "A child arriving in a dream is kept in Korean families as an auspicious sign.",
+      read: "In Korean folk tradition a dream of a child arriving is read as a blessing for a family. That is a cultural story, and it is allowed to comfort. It says nothing about whether anyone is pregnant and nothing about a baby's sex or health; a test is what answers that."
+    },
+    somatic: {
+      label: "A body dream",
+      line: "This one came from the body rather than from the story.",
+      read: "Some dreams are the sleeping brain turning a physical signal into pictures: a fast heart, a hot room, a bad neck, a feeling of no air. It is not a diagnosis. If the same body feeling keeps waking you, that is a conversation for a doctor, not a dictionary."
+    },
+    shadow: {
+      label: "A shadow dream",
+      line: "You met the part of yourself that usually stays out of the room.",
+      read: "The shadow is anger, appetite, fear or ambition that has not been given better words. It arrives as a difficult picture because it has been kept quiet. Nothing here is a curse, and nothing here is a punishment."
+    },
+    anxiety: {
+      label: "An anxiety rehearsal",
+      line: "The night ran the stress test in private, before you had to.",
+      read: "Rehearsing a pressure at night burns off some of the fear, and it also shows you which situation has started to feel bigger than it is. The dream is not a forecast; it is a practice run."
+    },
+    wish: {
+      label: "A wish-fulfilment dream",
+      line: "The dream let you feel the thing you have been wanting.",
+      read: "Wish dreams are not childish. They are how the mind measures a gap. What you enjoyed in the dream is information about what you want; it is not a promise that it is coming."
+    },
+    searching: {
+      label: "A searching dream",
+      line: "The night kept you moving because the answer is a decision.",
+      read: "Searching dreams are about direction rather than about the object. A decision feels like wandering until it is made, and the dream was simply honest about that."
+    },
+    residue: {
+      label: "Day residue, honestly",
+      line: "This looks like the day being filed.",
+      read: "Honestly? A face, a room or a conversation from the week got swept into the night and replayed. That is not a failure of meaning; it is a mind keeping house."
+    }
+  };
+
+  function typeOf(a) {
+    if (a.actor === "departed") return "ancestral";
+    if (a.actor === "child" && a.verb === "receiving") return "conception";
+    if (a.verb === "drowning" && a.emotion === "fear") return "somatic";
+    if (a.actor === "self" && (a.emotion === "grief" || a.verb === "losing")) return "shadow";
+    if (a.tone <= -3) return "anxiety";
+    if (a.tone >= 3) return "wish";
+    if (a.verb === "searching" || a.verb === "lost_way") return "searching";
+    return "residue";
+  }
+
+  var REVERSALS = [
+    { key: "fall_to_landing", when: function (a) { return a.verb === "falling" && a.outcome === "escaped"; },
+      copy: "Here the traditional reversal applies. In the old reading, a fall you survive is a landing: it is a weight already put down, not one still coming." },
+    { key: "water_to_wealth", when: function (a) { return a.verb === "drowning" && a.setting === "water_edge"; },
+      copy: "The traditional reversal applies here. In the old East Asian reading, water is wealth, and deep water you come out of is read as money moving rather than danger arriving." },
+    { key: "visit_as_blessing", when: function (a) { return a.actor === "departed" && a.emotion === "calm"; },
+      copy: "The traditional reversal applies: a visit from someone who has passed, met with calm, is read as a blessing and protection rather than a warning." },
+    { key: "loss_to_release", when: function (a) { return a.verb === "losing" && a.emotion === "calm"; },
+      copy: "The traditional reversal applies: a loss met with calm is read as release. Something was let go, and the letting go is the gift." },
+    { key: "conflict_to_resolve", when: function (a) { return a.verb === "fighting" && a.outcome === "escaped"; },
+      copy: "The traditional reversal applies: a fight you survive is read as a conflict being settled, not one beginning." },
+    { key: "chase_to_obligation", when: function (a) { return a.verb === "chased" && a.outcome === "trapped"; },
+      copy: "The traditional reversal applies: being chased and caught is read in the old books as an obligation you have postponed, not an enemy with a knife." }
+  ];
+
+  /* ------------------------------------------------------------------------
+     3. the chart stage — only when a chart already exists on the page
+     ---------------------------------------------------------------------- */
+  function chartInfo() {
+    var C = window.ACTIVE_CHART_RESULT;
+    if (!C || !C.elemPcts) return null;
+    var pcts = C.elemPcts, top = ELS[0], low = ELS[0];
+    for (var i = 1; i < ELS.length; i++) {
+      if ((pcts[ELS[i]] || 0) > (pcts[top] || 0)) top = ELS[i];
+      if ((pcts[ELS[i]] || 0) < (pcts[low] || 0)) low = ELS[i];
+    }
+    return {
+      pcts: pcts,
+      dm: (C.dmProfile && C.dmProfile.element) || null,
+      yong: C.yongElem || null,
+      top: top,
+      low: low
+    };
+  }
+
+  function chartAngle(dom, absent, info) {
+    if (!info) return null;
+    var p = info.pcts[dom] || 0;
+    var dm = info.dm;
+    if (dm && absent.indexOf(dm) >= 0) {
+      return {
+        branch: "self_absent",
+        copy: "Not one picture in this dream belonged to " + dm + ", the element you are made of (" + p + "% in your chart). A night with none of you in it usually means the day was spent entirely in someone else's weather. Put one thing back on the calendar this week that is only yours."
+      };
+    }
+    if (info.yong && dom === info.yong && p < 25) {
+      return {
+        branch: "compensation",
+        copy: "Your chart is thin on " + dom + ": it sits at " + p + "%, and " + dom + " is what your chart leans on to balance. A night this full of " + dom + " is topping up, not overflow. It tends to feel like relief, or like being allowed to want something."
+      };
+    }
+    if (dom === info.top || p >= 30) {
+      return {
+        branch: "overload",
+        copy: "Your chart already runs heavy on " + dom + " (" + p + "%, your largest share). A dream this full of " + dom + " is an overflow arriving at night rather than a shortage being filled. It usually shows up as pressure, irritability, or a body that will not settle."
+      };
+    }
+    if (dm && CLASH[LETTER[dom]] === LETTER[dm]) {
+      return {
+        branch: "timing_friction",
+        copy: "In your chart " + dom + " pushes against " + dm + ", the element you are made of. That reads as outside pressure meeting a self that is already being managed. Expect a small timing friction this week, and do not read it as a verdict."
+      };
+    }
+    return {
+      branch: "neutral",
+      copy: dom + " sits at " + p + "% in your chart, with " + info.top + " carrying the most and " + info.low + " the least. This dream reads as a nudge toward the balance your chart is already reaching for, not a warning."
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     4. safety guards
+     ---------------------------------------------------------------------- */
+  var GUARD_DEPARTED_GRIEF = "This is grief asking for a person, not for a reading. Whatever the dream did, the person you lost is not being taken from you again, and nothing here is a sign about your own health or your own time. If it helps, do one small thing today that they would have liked, and let that be the whole answer.";
+  var GUARD_RECURRING = "A dream that repeats and keeps you low is worth mentioning to a sleep or mental-health professional. That is a practical step, not a dramatic one.";
+
+  /* ------------------------------------------------------------------------
+     5. reading copy for the parts that are not chips
+     ---------------------------------------------------------------------- */
+  var EL_LINE = {
+    Wood: "growth that will not wait",
+    Fire: "a light switched on in a room you kept shut",
+    Earth: "the ground under a decision",
+    Metal: "a boundary being drawn",
+    Water: "a feeling running under the day"
+  };
+  var EL_NOTE = {
+    Wood: "Wood is the element of growth and the decision you keep postponing.",
+    Fire: "Fire is the element of being seen, and of anger with nowhere to go.",
+    Earth: "Earth is home, the body, and whatever is holding you up.",
+    Metal: "Metal is boundaries, words, and what you believe you are worth.",
+    Water: "Water is feeling, memory, and what you have not said out loud."
+  };
+  var EL_ACTION = {
+    Wood: "Pick the one decision the dream kept circling and put a date on it this week.",
+    Fire: "Say the thing you swallowed, once, to one person, before Friday.",
+    Earth: "Put one obligation down this week, and eat something warm while you do it.",
+    Metal: "Close one open loop today: a message, a bill, or a promise you made to yourself.",
+    Water: "Write the dream down before you speak to anyone, and go to bed thirty minutes earlier for three nights."
+  };
+  var EL_QUESTION = {
+    Wood: "What would you start if nobody would ask you to justify it?",
+    Fire: "Who has been allowed to see the honest version of your anger?",
+    Earth: "What are you holding up that someone else could help carry?",
+    Metal: "Which rule are you still following that you never agreed to?",
+    Water: "What feeling have you been calling by a more convenient name?"
+  };
+
+  function actionFor(type, dom) {
+    if (type === "ancestral") return "Do one small thing this week that they would have liked, and tell one person about the dream.";
+    if (type === "conception") return "Write the dream down and keep it. If it matters to you, share it with the person it concerns.";
+    if (type === "somatic") return "Give your body two early nights in a row, and book the check-up you keep postponing if the same feeling repeats.";
+    if (type === "shadow") return "Write down the thing you would not say out loud, in private, and decide later whether it is true.";
+    if (type === "anxiety") return "Name the appointment you are dreading, then prepare one honest sentence for it before Friday.";
+    if (type === "wish") return "Take one small step toward the thing the dream gave you: a message, a price, a first draft.";
+    if (type === "searching") return "Pick one question you have been circling and write the decision on paper, with a date next to it.";
+    return EL_ACTION[dom];
+  }
+
+  function questionFor(type, dom, symbol) {
+    if (type === "ancestral") return "What would you want to tell them now that they are not in the room?";
+    if (type === "shadow") return "What would that part of you say if you asked it what it wanted?";
+    if (type === "somatic") return "Where in your body did the dream start, and what was happening in your day before it?";
+    if (type === "wish") return "What is the smallest version of that wish you could have this month?";
+    if (symbol) return "Where in your waking life does " + String(symbol).toLowerCase() + " show up with the same shape?";
+    return EL_QUESTION[dom];
+  }
+
+  /* ------------------------------------------------------------------------
+     6. reading the typed words when chips are left empty
+     ---------------------------------------------------------------------- */
+  var STOP = " i a an the my me you your it its in on at of to and or but was were is are am be been being had has have did do does with for from into out up down over under about like as when while then there here this that these those very really just some any all not no so if because about around through after before again still also too only own said told saw seen went came got made make".split(" ");
+
+  function imagePhrase(raw) {
+    var w = String(raw || "").toLowerCase().replace(/[^a-z0-9\s'-]/g, " ").split(/\s+/).filter(Boolean);
+    var keep = [];
+    for (var i = 0; i < w.length; i++) {
+      if (STOP.indexOf(w[i]) >= 0 || w[i].length < 3) continue;
+      keep.push(w[i]);
+      if (keep.length >= 4) break;
+    }
+    return keep.join(" ");
+  }
+
+  function hits(text, list) {
+    var found = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i], at = -1;
+      for (var k = 0; k < item.keys.length; k++) {
+        var key = item.keys[k];
+        var m = text.indexOf(" " + key);
+        while (m >= 0) {
+          var after = text.charAt(m + 1 + key.length);
+          if (after === "" || after === " " || after === "-" || after === "'") { at = m; break; }
+          m = text.indexOf(" " + key, m + 1);
+        }
+        if (at >= 0) break;
+      }
+      if (at >= 0) found.push({ item: item, at: at });
+    }
+    found.sort(function (a, b) { return a.at - b.at; });
+    return found;
+  }
+  function matchSymbols(text, limit) {
+    var found = hits(norm(text), S), out = [], seen = {};
+    for (var i = 0; i < found.length; i++) {
+      var t = found[i].item.title;
+      if (seen[t]) continue;
+      seen[t] = 1;
+      out.push(found[i].item);
+      if (out.length >= (limit || 2)) break;
+    }
+    return out;
+  }
+
+  function infer(text) {
+    var t = norm(text), guess = {};
+    function pick(map, value) { if (!guess[map]) guess[map] = value; }
+    if (/sea|ocean|river|shore|beach|lake|water|rain/.test(t)) pick("setting", "water_edge");
+    else if (/house|home|room|indoors|kitchen|bedroom|living room/.test(t)) pick("setting", "home");
+    else if (/road|street|driving|drive|bus|car|highway/.test(t)) pick("setting", "road");
+    else if (/sky|flying|flew|high place|roof|plane|above/.test(t)) pick("setting", "sky");
+    else if (/dark|underground|basement|cave|black|night/.test(t)) pick("setting", "dark");
+    else if (/forest|mountain|tree|woods|hill/.test(t)) pick("setting", "forest");
+    else if (/school|office|work|class|meeting|desk|exam|boss/.test(t)) pick("setting", "workplace");
+    else if (/building|corridor|hallway|hotel|maze|stairs/.test(t)) pick("setting", "maze");
+
+    if (/dead|died|death|grandma|grandmother|grandpa|grandfather|funeral|passed away/.test(t)) pick("actor", "departed");
+    else if (/mother|father|mom|dad|family|sister|brother|son|daughter|cousin/.test(t)) pick("actor", "family");
+    else if (/partner|husband|wife|boyfriend|girlfriend|lover|my ex/.test(t)) pick("actor", "partner");
+    else if (/stranger|unknown man|unknown woman/.test(t)) pick("actor", "stranger");
+    else if (/snake|otter|dog|cat|animal|bird|fish|whale|dolphin|insect|spider|horse|tiger/.test(t)) pick("actor", "animal");
+    else if (/myself|my own body|watching myself|outside my body/.test(t)) pick("actor", "self");
+    else if (/baby|child|kid|little girl|little boy/.test(t)) pick("actor", "child");
+    else if (/crowd|people|audience|everyone/.test(t)) pick("actor", "crowd");
+
+    if (/chase|chased|chasing|running from|after me/.test(t)) pick("verb", "chased");
+    else if (/fall|falling|fell|drop/.test(t)) pick("verb", "falling");
+    else if (/fly|flying|flew|floating/.test(t)) pick("verb", "flying");
+    else if (/cross|crossing|bridge|ford/.test(t)) pick("verb", "crossing");
+    else if (/lost|lose|losing|missing/.test(t)) pick("verb", "losing");
+    else if (/gave|given|received|gift|handed|found/.test(t)) pick("verb", "receiving");
+    else if (/fight|fighting|hit|argument|punched/.test(t)) pick("verb", "fighting");
+    else if (/hid|hiding|hiding from/.test(t)) pick("verb", "hiding");
+    else if (/search|searching|looking for|looked for/.test(t)) pick("verb", "searching");
+    else if (/drown|drowning|underwater|sinking/.test(t)) pick("verb", "drowning");
+    else if (/said|spoke|speaking|talked|told/.test(t)) pick("verb", "speaking");
+    else if (/lost my way|couldn't find my way|could not find my way/.test(t)) pick("verb", "lost_way");
+
+    if (/woke|wake|awake/.test(t)) pick("outcome", "woke");
+    else if (/trapped|couldn't|could not|stuck|paralysed|paralyzed/.test(t)) pick("outcome", "trapped");
+    else if (/escaped|got through|got away|made it|got out/.test(t)) pick("outcome", "escaped");
+
+    if (/fear|scared|terrified|panic|nightmare/.test(t)) pick("emotion", "fear");
+    else if (/calm|peace|quiet/.test(t)) pick("emotion", "calm");
+    else if (/grief|sad|miss|mourning/.test(t)) pick("emotion", "grief");
+    else if (/joy|happy|glad|delight/.test(t)) pick("emotion", "joy");
+    else if (/angry|anger|mad|furious/.test(t)) pick("emotion", "anger");
+    else if (/confus|confused|strange|weird/.test(t)) pick("emotion", "confuse");
+
+    return guess;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. the reading
+     ---------------------------------------------------------------------- */
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function compute(picks, raw) {
+    var guess = infer(raw);
+    var setting = byId(SETTINGS, picks.setting || guess.setting) || SETTINGS[1];
+    var actor = byId(ACTORS, picks.actor || guess.actor) || ACTORS[5];
+    var verb = byId(VERBS, picks.verb || guess.verb) || VERBS[8];
+    var outcome = byId(OUTCOMES, picks.outcome || guess.outcome) || OUTCOMES[2];
+    var emotion = byId(EMOTIONS, picks.emotion || guess.emotion) || EMOTIONS[5];
+
+    var total = sumVectors([setting.v, actor.v, verb.v, emotion.v]);
+    var dom = dominantOf(total);
+    var absent = absentOf(total);
+    var mult = (outcome.mult || 0.5);
+    var tone = Math.round((verb.charge + emotion.charge) * mult * 10) / 10;
+    if (tone === 0) tone = 0;   /* no -0 in the output */
+    var a = {
+      setting: setting.id, actor: actor.id, verb: verb.id, outcome: outcome.id, emotion: emotion.id,
+      tone: tone, total: total, dom: dom, absent: absent,
+      settingObj: setting, actorObj: actor, verbObj: verb, outcomeObj: outcome, emotionObj: emotion
+    };
+    a.type = typeOf(a);
+    a.reversal = null;
+    for (var i = 0; i < REVERSALS.length; i++) {
+      if (REVERSALS[i].when(a)) { a.reversal = REVERSALS[i]; break; }
+    }
+    a.symbols = matchSymbols(raw, 2);
+    a.chart = chartInfo();
+    a.angle = chartAngle(dom, absent, a.chart);
+    a.guard = null;
+    if (a.actor === "departed" && (a.emotion === "grief" || a.emotion === "fear") && a.outcome === "trapped") a.guard = "departed_grief";
+    else if (picks.recurring && tone <= -3) a.guard = "recurring";
+    return a;
+  }
+
+  function oneLine(a) {
+    var sym = a.symbols[0];
+    var typed = imagePhrase(a.raw || "");
+    var head = sym ? cap(sym.title) : (typed ? cap(typed) : cap(a.settingObj.noun));
+    var tail = a.outcome === "escaped" ? " You got through it."
+      : a.outcome === "trapped" ? " You did not get through it."
+      : " Then you woke.";
+    return head + " · " + a.dom + " — " + EL_LINE[a.dom] + ". You " + a.verbObj.past + "." + tail;
+  }
+
+  function render(picks, raw) {
     var out = el("fp-dream-out");
     if (!out) return false;
-    var raw = String(text || "").trim();
-    var syms = matchSymbols(raw);
-    var nightmare = /nightmare|terrified|scared|woke up|panic|bad dream/.test(raw.toLowerCase());
-    var html = "";
+    raw = String(raw || "").trim();
+    var a = compute(picks || {}, raw);
+    a.raw = raw;
+    var type = TYPES[a.type];
+    var html = "", body = [];
 
-    html += '<div class="fd-head"><span class="fd-kicker">🌙 WHAT THE NIGHT SAID</span>';
-    html += '<b>' + (syms.length ? syms.map(function (x) { return x.title; }).join(" · ") : "A dream with no dictionary picture") + "</b></div>";
+    /* --- one line ------------------------------------------------------- */
+    var line = oneLine(a);
+    html += '<div class="fd-oneline"><span class="fd-kicker">🌙 THE DREAM IN ONE LINE</span><b>' + esc(line) + "</b></div>";
+    body.push(line);
 
-    if (nightmare) {
-      html += '<div class="fd-note">A nightmare is not a prophecy, human. It is the body discharging a pressure it could not put into words during the day — and it tends to repeat only while the pressure stays unspoken.</div>';
-    }
+    /* --- what it is ----------------------------------------------------- */
+    var what = type.line;
+    if (a.guard === "recurring") what += " It has come back before, so the loop matters more than the scene.";
+    html += '<div class="fd-block"><div class="fd-block-k">WHAT IT IS</div><p><strong>' + esc(type.label) + ".</strong> " + esc(what) + "</p></div>";
+    body.push(type.label + " " + what);
 
-    if (syms.length) {
-      html += '<div class="fd-cards">';
-      for (var i = 0; i < syms.length; i++) {
-        var s = syms[i];
-        html += '<div class="fd-card"><div class="fd-card-k">' + esc(s.title) + '<em>' + s.el + "</em></div><p>" + s.text + "</p></div>";
-      }
-      html += "</div>";
-
-      var count = {};
-      syms.forEach(function (s) { count[s.el] = (count[s.el] || 0) + 1; });
-      var lead = syms[0].el;
-      Object.keys(count).forEach(function (k) { if (count[k] > count[lead]) lead = k; });
-
-      html += '<div class="fd-block"><div class="fd-block-k">THE ELEMENT UNDER IT — ' + lead.toUpperCase() + "</div>" +
-        "<p>" + EL_NOTE[lead] + "</p></div>" +
-        '<div class="fd-block is-do"><div class="fd-block-k">WHAT TO DO WITH IT TONIGHT</div>' +
-        "<p>" + EL_ADVICE[lead] + "</p></div>";
+    /* --- the reading ---------------------------------------------------- */
+    var p1, p2, p3;
+    if (a.guard === "departed_grief") {
+      p1 = GUARD_DEPARTED_GRIEF;
+      p2 = "";
+      p3 = "";
     } else {
-      html += '<div class="fd-block"><div class="fd-block-k">A GENERAL READING</div>' +
-        GENERAL.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>";
-      html += '<div class="fd-block is-do"><div class="fd-block-k">WHAT TO DO WITH IT TONIGHT</div>' +
-        "<p>Keep one sentence by the bed: the picture, the feeling, and who was in it. Three nights of that beats any dictionary — including mine.</p></div>";
+      p1 = a.verbObj.copy[a.outcome] || a.verbObj.copy.woke;
+      p2 = a.settingObj.copy + " " + a.actorObj.copy;
+      if (a.symbols.length) {
+        var sy = a.symbols[0];
+        p2 += " And the " + sy.title.toLowerCase() + " was in it too. " + sy.text;
+      }
+      var typed = imagePhrase(raw);
+      if (typed && (!a.symbols.length || typed.toLowerCase().indexOf(a.symbols[0].title.toLowerCase()) < 0)) {
+        p2 += " You kept the words \"" + typed + "\", so let that detail be the hinge of the reading.";
+      }
+      p2 += " " + a.emotionObj.copy;
+      p3 = type.read;
+      if (a.reversal) p3 += " " + a.reversal.copy;
+      if (a.tone >= 3 && a.type !== "wish") p3 += " The night as a whole leans forward rather than heavy.";
+      if (a.tone <= -3 && a.guard !== "recurring") p3 += " The night as a whole leans heavy, so treat it as a signal to slow down rather than as a forecast.";
+      if (a.guard === "recurring") p3 = type.read + " " + GUARD_RECURRING;
+    }
+    html += '<div class="fd-block"><div class="fd-block-k">THE READING</div>' +
+      "<p>" + esc(p1) + "</p>" + (p2 ? "<p>" + esc(p2) + "</p>" : "") + (p3 ? "<p>" + esc(p3) + "</p>" : "") + "</div>";
+    body.push(p1, p2, p3);
+
+    /* --- the element line (always, since it is the engine's spine) ------- */
+    var elLine = "The night's weight sat mostly in " + a.dom + ". " + EL_NOTE[a.dom];
+    if (a.absent.length) elLine += " " + (a.absent.length === 1 ? "Nothing in it carried " + a.absent[0] + "." : "Nothing in it carried " + a.absent.slice(0, 3).join(" or ") + ".");
+    html += '<div class="fd-block is-el"><div class="fd-block-k">THE ELEMENT UNDER IT</div><p>' + esc(elLine) + "</p></div>";
+    body.push(elLine);
+
+    /* --- chart angle ---------------------------------------------------- */
+    if (a.angle) {
+      html += '<div class="fd-block is-chart"><div class="fd-block-k">YOUR CHART\'S ANGLE</div><p>' + esc(a.angle.copy) + "</p></div>";
+      body.push(a.angle.copy);
     }
 
-    html += '<div class="fd-doors">' +
-      '<button type="button" class="fd-door" data-door="chart">→ Read it against my chart · free</button>' +
+    /* --- do this week --------------------------------------------------- */
+    var act = actionFor(a.type, a.dom);
+    html += '<div class="fd-block is-do"><div class="fd-block-k">DO THIS WEEK</div><p>' + esc(act) + "</p></div>";
+    body.push(act);
+
+    /* --- sit with this -------------------------------------------------- */
+    var q = questionFor(a.type, a.dom, a.symbols.length ? a.symbols[0].title : null);
+    html += '<div class="fd-block is-sit"><div class="fd-block-k">SIT WITH THIS</div><p>' + esc(q) + "</p></div>";
+    body.push(q);
+
+    /* --- doors ---------------------------------------------------------- */
+    html += '<div class="fd-doors"><div class="fd-door-k">See which part of your chart this dream touched →</div>' +
+      '<button type="button" class="fd-door" data-door="chart">→ Open my chart (free)</button>' +
       '<button type="button" class="fd-door is-ghost" data-door="full">→ The whole chart, six chapters · $9.99</button>' +
       "</div>" +
-      '<div class="fd-foot">A dream is a night picture, not a forecast — the chart doors above are where the morning work happens.</div>';
+      '<div class="fd-foot">For reflection and entertainment. Your choices, not your dreams, decide what happens next.</div>';
+
+    /* --- the free-tier ceiling ------------------------------------------ */
+    var used = words(body.join(" "));
+    var budget = 320;
+    if (used > budget) {
+      var paras = [p1, p2, p3];
+      for (var i = 0; i < paras.length && used > budget; i++) {
+        var bits = String(paras[i] || "").split(/(?<=[.!?])\s+/);
+        while (bits.length > 1 && used > budget) {
+          var cut = bits.pop();
+          paras[i] = bits.join(" ");
+          used -= words(cut);
+        }
+      }
+      p1 = paras[0]; p2 = paras[1]; p3 = paras[2];
+      html = html.replace(/<div class="fd-block"><div class="fd-block-k">THE READING<\/div>[\s\S]*?<\/div><div class="fd-block is-el">/,
+        '<div class="fd-block"><div class="fd-block-k">THE READING</div><p>' + esc(p1) + "</p>" + (p2 ? "<p>" + esc(p2) + "</p>" : "") + (p3 ? "<p>" + esc(p3) + "</p>" : "") + '</div><div class="fd-block is-el">');
+    }
 
     out.innerHTML = html;
     out.hidden = false;
-    window.__fpLastDream = { text: raw, symbols: syms.map(function (s) { return s.title; }), elements: syms.map(function (s) { return s.el; }) };
+    window.__fpLastDream = {
+      text: raw, picks: { setting: a.setting, actor: a.actor, verb: a.verb, outcome: a.outcome, emotion: a.emotion },
+      tone: a.tone, dom: a.dom, absent: a.absent, type: a.type,
+      reversal: a.reversal ? a.reversal.key : null, chart: !!a.chart,
+      angle: a.angle ? a.angle.branch : null, guard: a.guard,
+      symbols: a.symbols.map(function (x) { return x.title; }),
+      elements: a.symbols.map(function (x) { return x.el; }),
+      words: used, line: line
+    };
     return true;
   }
 
-  function read(fromChip) {
+  /* ------------------------------------------------------------------------
+     8. the panel
+     ---------------------------------------------------------------------- */
+  function selected(group) {
+    var wrap = document.querySelector('#fp-dream-steps [data-group="' + group + '"]');
+    if (!wrap) return null;
+    var b = wrap.querySelector('button[aria-pressed="true"]');
+    return b ? b.getAttribute("data-id") : null;
+  }
+  function selectedAll() {
+    return {
+      setting: selected("setting"), actor: selected("actor"), verb: selected("verb"),
+      outcome: selected("outcome"), emotion: selected("emotion")
+    };
+  }
+  function read() {
     var box = el("fp-dream-text");
-    if (!box) return;
-    var text = String(box.value || "").trim();
-    if (!text && !fromChip) {
-      box.focus();
-      return;
-    }
-    render(text);
+    var raw = box ? String(box.value || "").trim() : "";
+    var rec = el("fp-dream-recurring");
+    var picks = selectedAll();
+    picks.recurring = !!(rec && rec.checked);
+    render(picks, raw);
     if (document.body.classList.contains("fp-panel-dream")) {
       var out = el("fp-dream-out");
       if (out) {
@@ -61354,50 +62351,58 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   function init() {
     var form = el("fp-dream-form");
-    var chips = el("fp-dream-chips");
-    if (form) {
-      form.addEventListener("submit", function (ev) {
-        if (ev && ev.preventDefault) ev.preventDefault();
-        read(false);
-      });
-    }
-    if (chips) {
-      chips.addEventListener("click", function (ev) {
-        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-dream]") : null;
+    var steps = el("fp-dream-steps");
+    if (form) form.addEventListener("submit", function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); read(); });
+    if (steps) {
+      steps.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-id]") : null;
         if (!b) return;
-        var box = el("fp-dream-text");
-        if (!box) return;
-        var word = b.getAttribute("data-dream");
-        var label = String(b.textContent || word).replace(/^\S+\s*/, "").trim() || word;
-        box.value = label;
-        read(true);
+        var wrap = b.parentNode;
+        var on = b.getAttribute("aria-pressed") === "true";
+        var all = wrap.querySelectorAll("button[data-id]");
+        for (var i = 0; i < all.length; i++) {
+          all[i].setAttribute("aria-pressed", "false");
+          all[i].classList.remove("is-on");
+        }
+        if (!on) { b.setAttribute("aria-pressed", "true"); b.classList.add("is-on"); }
       });
     }
+    var rec = el("fp-dream-recurring");
+    if (rec) rec.addEventListener("change", function () {
+      var out = el("fp-dream-out");
+      if (out && !out.hidden) read();
+    });
     var out = el("fp-dream-out");
-    if (out) {
-      out.addEventListener("click", function (ev) {
-        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-door]") : null;
-        if (!b) return;
-        if (typeof window.fpMenuOpen === "function") window.fpMenuOpen(b.getAttribute("data-door"));
-      });
-    }
+    if (out) out.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-door]") : null;
+      if (!b) return;
+      if (typeof window.fpMenuOpen === "function") window.fpMenuOpen(b.getAttribute("data-door"));
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  window.fpDreamRead = render;
+  /* the panel's public face: the site's tests and the router use these */
+  window.fpDreamRead = function (text, picks) { return render(picks || {}, text || ""); };
+  window.fpDreamCalc = function (picks, text) {
+    var r = compute(picks || {}, text || "");
+    return { tone: r.tone, dom: r.dom, absent: r.absent, type: r.type, reversal: r.reversal ? r.reversal.key : null, angle: r.angle ? r.angle.branch : null, guard: r.guard };
+  };
   window.fpDreamState = function () {
-    var out = el("fp-dream-out");
+    var out = el("fp-dream-out"), d = window.__fpLastDream || {};
     return {
       drawn: !!(out && !out.hidden),
-      symbols: (window.__fpLastDream || {}).symbols || [],
-      elements: (window.__fpLastDream || {}).elements || [],
-      cards: document.querySelectorAll("#fp-dream-out .fd-card").length
+      symbols: d.symbols || [], elements: d.elements || [],
+      picks: d.picks || {}, tone: d.tone, dom: d.dom, absent: d.absent || [],
+      type: d.type || null, reversal: d.reversal || null, chart: !!d.chart,
+      angle: d.angle || null, guard: d.guard || null,
+      words: d.words || 0, line: d.line || "",
+      cards: document.querySelectorAll("#fp-dream-out .fd-block").length
     };
   };
+  window.fpDreamUniverse = { settings: SETTINGS, actors: ACTORS, verbs: VERBS, outcomes: OUTCOMES, emotions: EMOTIONS, types: TYPES, symbols: S };
 })();
-
 </script>
 <!-- FP27:FPPANELS_JS:END -->
 </body>
