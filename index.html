@@ -59546,8 +59546,14 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     /* every reading asks for the birth details first; the two info pages
        (the free-reading index and the method note) and a panel that carries its
        own input (the dream reader) have nothing to gate */
-    if (m.kind === "index" || m.kind === "method" || m.noGate) unmountGate();
-    else mountGate(kindHost(m), m);
+    if (m.kind === "index" || m.kind === "method" || m.noGate) {
+      unmountGate();
+      /* a panel with no birth form of its own has nothing to edit */
+      var editBtn = el("fp-vb-edit");
+      if (editBtn) editBtn.hidden = true;
+    } else {
+      mountGate(kindHost(m), m);
+    }
 
     /* the form is the screen, so the menu lands on it, not on whatever part of
        the card was asked for; that part opens after the button (pendingFocus) */
@@ -59607,7 +59613,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   window.fpEditBirth = function () {
     if (!current) return;
     var m = MENUS[current];
-    if (!m) return;
+    if (!m || m.noGate) return;
     mountGate(kindHost(m), m);
     var gate = el("input-box");
     if (gate) scrollToView(gate);
