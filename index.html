@@ -59360,6 +59360,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var input = el("fp-dock-input");
     var chips = el("fp-dock-chips");
     if (form && input) {
+      /* the full hint does not fit a 320px phone; keep the date format visible */
+      try {
+        if (window.innerWidth <= 360) input.setAttribute("placeholder", "Ask — or type 1983-06-24");
+      } catch (e) {}
       form.addEventListener("submit", function (ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
         var v = input.value;
