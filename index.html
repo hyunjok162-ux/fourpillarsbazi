@@ -63705,7 +63705,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     out = out.replace(/\s+·\s+/g, " · ");
     /* 4. "a Odd Talent" -> "an Odd Talent", "a absent level" -> "an absent level".
        Words that begin with a vowel letter but a consonant sound keep "a". */
-    out = out.replace(/\b([Aa]) ([AEIOU][A-Za-z]+)/g, function (m, art, word) {
+    out = out.replace(/\b([Aa]) ([aeiouAEIOU][A-Za-z]+)/g, function (m, art, word) {
       if (/^(one|once|unique|user|usual|uniform|union|univers|europ|ubiquit|uti|use|ure|uri)/i.test(word)) return m;
       return (art === "A" ? "An " : "an ") + word;
     });
