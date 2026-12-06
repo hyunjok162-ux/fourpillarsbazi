@@ -63608,10 +63608,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     /* a paragraph or list item that begins with a lowercase sentence is a
        template joining fragments; the label lines (div/span, short) are left
        alone because "Best for: a first full read" is correct in lowercase. */
-    var blocks = root.querySelectorAll("p, li");
+    var blocks = root.querySelectorAll("p, li, div");
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
-      if (!b.textContent || b.textContent.replace(/\s+/g, " ").length < 40) continue;
+      var t = b.textContent ? b.textContent.replace(/\s+/g, " ").trim() : "";
+      if (t.length < 40) continue;
+      if (/^[^:]{0,18}:/.test(t)) continue;   /* a label line, not a sentence */
       var n = b.firstChild;
       while (n && n.nodeType !== 3) n = n.nextSibling;
       if (!n) continue;
