@@ -4431,7 +4431,7 @@ function getDynamicChapters() {
     const yVal = document.getElementById('byear')?.value || "1983";
     const mVal = document.getElementById('bmonth')?.value || "8";
     const dVal = document.getElementById('bday')?.value || "2";
-    const noTime = document.getElementById('no-time-check')?.checked || false;
+    const noTime = document.getElementById('no-time')?.checked || false;
     let solH = 10, solM = 51;
     const solDisp = document.getElementById('solar-display')?.innerText;
     if (solDisp && solDisp.includes(':') && !solDisp.includes('--')) {
@@ -48707,7 +48707,7 @@ function fprvFloatJump() {
         document.getElementById('hour-pillar-name').innerText = DOUBLE_HOURS_LIST[dhIdx] || "--";
       }
 
-      const noTime = document.getElementById('no-time-check')?.checked || false;
+      const noTime = document.getElementById('no-time')?.checked || false;
 
       if (yearVal && monthVal && dayVal && !yearVal.includes('--') && !monthVal.includes('--') && !dayVal.includes('--')) {
         runSajuFreeCalculations(yearVal, monthVal, dayVal, solHH, solMM, noTime);
@@ -48815,8 +48815,12 @@ function fprvFloatJump() {
         const titleEl = document.getElementById('fp-teaser-title');
         if (pv && lineEl) {
           if (titleEl) titleEl.innerHTML = 'Your 2027 turning point &amp; caution month';
-          lineEl.innerHTML = 'In the Fire Goat year (丁未) your chart meets a <b>' + pv.yearTenGod + '</b> year. ' +
-            'Your best window is <b>' + pv.best.gz + '</b> (' + pv.best.dates + '); the month to watch is <b>' + pv.caution.gz + '</b> (' + pv.caution.dates + '). ' +
+          const enMonth = function (gz) {
+            try { return (STEM_NAMES_EN[gz.charAt(0)] || '') + ' ' + (BRANCH_NAMES_EN[gz.charAt(1)] || ''); } catch (e) { return gz; }
+          };
+          const article = /^[aeiou]/i.test(pv.yearTenGod) ? 'an ' : 'a ';
+          lineEl.innerHTML = 'In the Fire Goat year your chart meets ' + article + '<b>' + pv.yearTenGod + '</b> year. ' +
+            'Your best window is <b>' + enMonth(pv.best.gz) + '</b> (' + pv.best.dates + '); the month to watch is <b>' + enMonth(pv.caution.gz) + '</b> (' + pv.caution.dates + '). ' +
             'What is locked below is <b>why</b> that month presses you, which week inside it needs everything in writing, and the two dates to keep free.';
         }
       } catch (e) {}
@@ -48894,7 +48898,9 @@ function fprvFloatJump() {
         v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*\((?:[\d.]+)\s*pts?\)/g, function (m, n) { return fpQual(n); });
         v = v.replace(/\((?:[\d.]+)\s*pts?\)/g, "");
         v = v.replace(/\b(\d{1,3})\s*\/\s*100\b/g, function (m, n) { return fpQualScore(n); });
-        v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return fpQual(n); });
+        if (!/of you|of the whole|everything/i.test(v)) {
+          v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return fpQual(n); });
+        }
         v = v.replace(/[ \t]{2,}/g, " ");
         if (v !== t.nodeValue) t.nodeValue = v;
       });
@@ -48968,7 +48974,7 @@ function fprvFloatJump() {
 
           // DYNAMIC FREE TOOLS UPDATE (All 5 Discovery Tools via Lunar JS)
           try {
-            const noTime = document.getElementById('no-time-check')?.checked || false;
+            const noTime = document.getElementById('no-time')?.checked || false;
             const ck0 = fpClockField24();
             const sc0 = ck0 ? fpTrueSolarClock(yVal, mVal, dVal, ck0.h, ck0.m) : null;
             let solH = sc0 ? sc0.h : 12, solM = sc0 ? sc0.m : 0;
@@ -48987,7 +48993,7 @@ function fprvFloatJump() {
 
           // DYNAMIC FREE TOOLS UPDATE (All 5 Discovery Tools via Lunar JS)
           try {
-            const noTime = document.getElementById('no-time-check')?.checked || false;
+            const noTime = document.getElementById('no-time')?.checked || false;
             const ck0 = fpClockField24();
             const sc0 = ck0 ? fpTrueSolarClock(yVal, mVal, dVal, ck0.h, ck0.m) : null;
             let solH = sc0 ? sc0.h : 12, solM = sc0 ? sc0.m : 0;
