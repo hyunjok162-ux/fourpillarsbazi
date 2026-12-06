@@ -859,6 +859,8 @@
 .fpv-free-title { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.25; margin: 3px 0 4px; }
 .fpv-free-line { font-size: 11.5px; color: #cbd5e1; line-height: 1.55; margin: 0 0 6px; }
 .fpv-gauges { display: flex; flex-direction: column; gap: 2px; margin: 8px 0; }
+.fpv-disclaimer { font-size: 10.5px; line-height: 1.55; color: #94a3b8; margin: 8px 2px 2px; }
+.fp-bb-note { font-size: 8.5px; line-height: 1.35; color: #94a3b8; margin-top: 2px; max-width: 230px; }
 .fpv-gauge-top { display: flex; justify-content: space-between; font-size: 9.5px; color: #94a3b8; }
 .fpv-gauge-top b { color: #fff; font-size: 10px; }
 .fpv-gauge-bar { height: 6px; background: rgba(255, 255, 255, 0.07); border-radius: 4px; overflow: hidden; margin-top: 3px; }
@@ -8049,6 +8051,7 @@ else fpShelfSync();
       <p class="fpv-free-line" id="wealth-oneline"></p>
       <div class="fpv-chips" id="wealth-chips"></div>
       <div class="fpv-gauges" id="wealth-gauges"></div>
+      <p class="fpv-disclaimer">Nothing here is financial, legal or medical advice — for entertainment and self-reflection only.</p>
       <p class="fpv-teaser" id="wealth-teaser"></p>
     </div>
     <div id="wealth-gate-host"></div>
@@ -59864,6 +59867,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     <div class="fp-bb-left">
       <div class="fp-bb-price"><s>$29.00</s><b>$9.99</b></div>
       <div class="fp-bb-timer" id="fp-bb-timer">Limited-time · ends in <span id="fp-bb-clock">--:--:--</span></div>
+      <div class="fp-bb-note">Entertainment and self-reflection only — not financial, legal or medical advice.</div>
     </div>
     <button type="button" class="fp-bb-cta" id="fp-bb-cta" onclick="fpBuyBarClick()">Unlock Full Reading →</button>
   </div>
