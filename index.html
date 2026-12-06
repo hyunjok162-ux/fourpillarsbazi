@@ -63615,7 +63615,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (el.closest && el.closest(SKIP)) continue;
       if (/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(el.nodeName)) continue;
       var v = t.nodeValue;
-      if (!v || !(/[%\u3400-\u9fff]/.test(v) || /\ba [AEIOU]/.test(v) || /(^|[.!?]\s+)[a-z]/.test(v))) continue;
+      if (!v || !(/[%\u3400-\u9fff]/.test(v) || /\ba [AEIOU]/.test(v) || /(^|[.!?]\s+)[a-z]/.test(v) || /^\s*[a-z]/.test(v))) continue;
       var nv = clean(v);
       if (nv !== v) t.nodeValue = nv;
     }
