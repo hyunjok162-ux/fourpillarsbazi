@@ -2010,11 +2010,12 @@ function sajuFree(y, m, d, h, mi, noTime) {
   h = parseInt(h, 10) || 12;
   mi = parseInt(mi, 10) || 0;
 
-  /* The solar terms are astronomical instants. Feeding the true-solar clock
-     into the calendar library moved a birth at 18:00 KST on ipchun day back
-     across the 17:27 boundary and kept the old year and month. The library
-     gets the legal clock time; only the hour pillar is drawn from the true
-     solar clock below. */
+  /* The solar terms are astronomical instants; a birth has to be compared on
+     the same instant. The calendar library works in UTC+8, so the birth is
+     re-expressed at that offset for the YEAR and MONTH only — a Seoul birth at
+     17:00 KST on ipchun day is 16:00 Beijing time, before a 16:27 term, and
+     used to be read as after it. The day and hour keep the local date: the day
+     changes at local midnight, not at Beijing midnight. */
   var fpCK = null;
   if (!noTime && typeof fpClockField24 === "function") {
     try { fpCK = fpClockField24(); } catch (e) { fpCK = null; }
@@ -2023,6 +2024,29 @@ function sajuFree(y, m, d, h, mi, noTime) {
   const ec = Solar.fromYmdHms(y, m, d, noTime ? 12 : clockH, noTime ? 0 : clockM, 0)
                   .getLunar().getEightChar();
   ec.setSect(2); // 23시대는 당일 일주 유지 (야자시 夜子時 정책)
+
+  if (!noTime && typeof cityDeltaFor === "function") {
+    try {
+      var adjT = cityDeltaFor(y, m, d, clockH, clockM);
+      if (adjT && adjT.offsetMin != null && isFinite(adjT.offsetMin) && (480 - adjT.offsetMin)) {
+        var termInstant = Date.UTC(y, m - 1, d, clockH, clockM, 0) + (480 - adjT.offsetMin) * 60000;
+        var tDt = new Date(termInstant);
+        var ex = Solar.fromYmdHms(tDt.getUTCFullYear(), tDt.getUTCMonth() + 1, tDt.getUTCDate(),
+                                  tDt.getUTCHours(), tDt.getUTCMinutes(), 0)
+                  .getLunar().getEightChar();
+        ["getYear", "getYearGan", "getYearZhi", "getYearShiShenGan", "getYearShiShenZhi", "getYearNaYin",
+         "getYearGanByLiChun", "getYearGanExact", "getYearZhiByLiChun", "getYearZhiExact",
+         "getYearInGanZhi", "getYearInGanZhiByLiChun", "getYearInGanZhiExact",
+         "getMonth", "getMonthGan", "getMonthZhi", "getMonthShiShenGan", "getMonthShiShenZhi", "getMonthNaYin",
+         "getMonthGanExact", "getMonthZhiExact", "getMonthInGanZhi", "getMonthInGanZhiExact"
+        ].forEach(function (k) {
+          if (typeof ex[k] === "function" && typeof ec[k] === "function") {
+            ec[k] = (function (fn) { return function () { return fn.apply(ex, arguments); }; })(ex[k]);
+          }
+        });
+      }
+    } catch (eT) {}
+  }
 
   /* the hour pillar: branch from the true-solar clock, stem from the day stem.
      Under the 夜子時 policy the 23:xx hour still belongs to the same day, so its
