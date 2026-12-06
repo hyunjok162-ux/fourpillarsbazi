@@ -9031,6 +9031,7 @@ function fprvSubmit(e) {
 .fprv-fl-avg[hidden] { display: none !important; }
 .fprv-fl-x {
   flex: 0 0 auto;
+  position: relative;
   width: 22px;
   height: 22px;
   padding: 0;
@@ -9048,6 +9049,12 @@ function fprvSubmit(e) {
   -webkit-tap-highlight-color: transparent;
 }
 .fprv-fl-x:hover { color: #fff; border-color: rgba(245, 158, 11, 0.55); }
+/* the visible circle stays small; the thumb's target does not */
+.fprv-fl-x::after {
+  content: "";
+  position: absolute;
+  inset: -9px -8px -9px -8px;
+}
 .fprv-fl-x:active { transform: scale(0.92); }
 
 /* --- the sliding shelf ---------------------------------------------------- */
