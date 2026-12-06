@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QA 420 wrapper</title>
+<style>
+  html,body{margin:0;background:#1a1a1a;font-family:system-ui,sans-serif;color:#ccc}
+  .bar{padding:8px 12px;font-size:13px}
+  iframe{width:420px;height:900px;border:2px solid #f59e0b;display:block;background:#0b1020}
+</style>
+</head>
+<body>
+<div class="bar">420px viewport preview — <span id="st">loading…</span></div>
+<iframe id="f"></iframe>
+<script>
+const params = new URLSearchParams(location.search);
+const branch = params.get('b') || 'qa-mobile';
+const file = params.get('f') || 'index.html';
+const rawBase = 'https://raw.githubusercontent.com/hyunjok162-ux/fourpillarsbazi/' + branch + '/';
+fetch(rawBase + file + '?t=' + Date.now())
+  .then(r => r.text())
+  .then(html => {
+    html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + rawBase + '">');
+    const f = document.getElementById('f');
+    f.srcdoc = html;
+    document.getElementById('st').textContent = 'loaded ' + file + ' @ ' + branch;
+  })
+  .catch(e => { document.getElementById('st').textContent = 'ERR ' + e; });
+</script>
+</body>
+</html>
