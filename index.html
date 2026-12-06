@@ -48755,7 +48755,9 @@ function fprvFloatJump() {
         y0 += 82;
       });
 
-      const line = (CURRENT_EXPOSED_DATA && CURRENT_EXPOSED_DATA.text1) ? CURRENT_EXPOSED_DATA.text1 : '';
+      const line = (CURRENT_EXPOSED_DATA && CURRENT_EXPOSED_DATA.text1)
+        ? String(CURRENT_EXPOSED_DATA.text1).replace(/^["'“”]+|["'“”]+$/g, '')
+        : '';
       if (line) {
         x.textAlign = 'center';
         x.fillStyle = 'rgba(253,230,138,.92)'; x.font = 'italic 400 30px Georgia, serif';
@@ -48765,15 +48767,20 @@ function fprvFloatJump() {
           if (x.measureText(t).width < W - 200) cur = t; else { rows.push(cur); cur = w; }
         });
         if (cur) rows.push(cur);
-        rows.slice(0, 3).forEach(function (r, i) { x.fillText('“' + r + (i === rows.length - 1 || i === 2 ? '”' : '') , W / 2, y0 + 40 + i * 44); });
+        const shown = rows.slice(0, 3);
+        shown.forEach(function (r, i) {
+          const open = i === 0 ? '“' : '';
+          const close = i === shown.length - 1 ? '”' : '';
+          x.fillText(open + r + close, W / 2, y0 + 44 + i * 44);
+        });
       }
 
       x.fillStyle = 'rgba(148,163,184,.75)'; x.font = '700 24px -apple-system, "Segoe UI", Roboto, sans-serif';
-      x.fillText('fourpillarsbazi.com', W / 2, H - 92);
+      x.fillText('fourpillarsbazi.com', W / 2, H - 124);
       x.fillStyle = 'rgba(100,116,139,.85)'; x.font = '400 20px -apple-system, "Segoe UI", Roboto, sans-serif';
-      x.fillText('free BaZi chart · 6-chapter reading · 365-day calendar', W / 2, H - 56);
+      x.fillText('free BaZi chart · 6-chapter reading · 365-day calendar', W / 2, H - 82);
 
-      saveOrShareCanvasCard(cv, 'four-pillars-chart-card.png');
+      saveOrShareCanvasCard(cv, 'four-pillars-chart-card.png', '📸 Your share card (1080×1350)');
     }
 
     /* ======================================================================
@@ -55583,7 +55590,7 @@ if (document.readyState === "loading") {
     }
 
     // Download Story Cards using Canvas
-    function saveOrShareCanvasCard(canvas, filename) {
+    function saveOrShareCanvasCard(canvas, filename, label) {
       const dataUrl = canvas.toDataURL("image/png");
       let modal = document.getElementById("card-save-modal");
       if (!modal) {
@@ -55592,7 +55599,7 @@ if (document.readyState === "loading") {
         modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.9);display:flex;align-items:center;justify-content:center;padding:16px;";
         modal.innerHTML = '<div style="max-width:360px;width:100%;background:#0f172a;border:1px solid rgba(245,158,11,0.45);border-radius:16px;padding:16px;text-align:center;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.6);">'
           + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'
-          + '<span style="font-size:13px;font-weight:800;color:#fbbf24;">📸 Your 1080×1920 Story Card</span>'
+          + '<span id="csm-title" style="font-size:13px;font-weight:800;color:#fbbf24;">📸 Your 1080×1920 Story Card</span>'
           + '<button type="button" id="csm-close" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;">×</button>'
           + '</div>'
           + '<img id="csm-img" style="width:100%;max-height:55vh;object-fit:contain;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:#020617;" alt="Story Card" />'
@@ -55606,6 +55613,8 @@ if (document.readyState === "loading") {
         modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
       }
       const img = modal.querySelector("#csm-img");
+      const ttl = modal.querySelector("#csm-title");
+      if (ttl) ttl.textContent = label || "📸 Your 1080×1920 Story Card";
       const dl = modal.querySelector("#csm-dl");
       const shareBtn = modal.querySelector("#csm-share");
       img.src = dataUrl;
