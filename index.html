@@ -49080,7 +49080,10 @@ function fprvFloatJump() {
         }
         /* a word left before its own bracket: “Earned Money (Earned Money)” */
         v = v.replace(/\b([A-Za-z][A-Za-z'’-]*(?: [A-Z][A-Za-z'’-]*){0,4})\s*\(\s*\1\s*\)/g, "$1");
-        v = v.replace(/\ba ([aeiou][a-z]+)/g, "an $1");
+        v = v.replace(/\b([Aa]) ([aeiou][a-z]+)/g, function (m, art, word) {
+          if (/^(one|once|unique|user|usual|uniform|union|univers|europ|ubiquit|uti|use|ure|uri)/i.test(word)) return m;
+          return (art === "A" ? "An " : "an ") + word;
+        });
         v = v.replace(/[ \t]{2,}/g, " ");
         if (v !== t.nodeValue) t.nodeValue = v;
       });
@@ -63700,8 +63703,12 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     out = out.replace(/\b([A-Z][A-Za-z'’-]+)\s*\(\s*\1\s*\)/g, "$1");
     out = out.replace(/\s+([,.;:!?])/g, "$1").replace(/[ \t]{2,}/g, " ");
     out = out.replace(/\s+·\s+/g, " · ");
-    /* 4. "a Odd Talent" -> "an Odd Talent", "a absent level" -> "an absent level" */
-    out = out.replace(/\ba ([AEIOU][A-Za-z]+)/g, "an $1").replace(/\bA ([AEIOU][A-Za-z]+)/g, "An $1");
+    /* 4. "a Odd Talent" -> "an Odd Talent", "a absent level" -> "an absent level".
+       Words that begin with a vowel letter but a consonant sound keep "a". */
+    out = out.replace(/\b([Aa]) ([AEIOU][A-Za-z]+)/g, function (m, art, word) {
+      if (/^(one|once|unique|user|usual|uniform|union|univers|europ|ubiquit|uti|use|ure|uri)/i.test(word)) return m;
+      return (art === "A" ? "An " : "an ") + word;
+    });
     /* 5. a sentence that began in lowercase after a full stop */
     out = out.replace(/([.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
     return out;
