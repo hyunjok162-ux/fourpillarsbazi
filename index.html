@@ -2665,7 +2665,7 @@ function updateVolumeCards() {
   const rels = C.relations;
   const nHits = rels && rels.hits ? rels.hits.length : 0;
 
-  setV("dyn-card-1-desc", "core element <strong>" + dm + "</strong> " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " (" + g.hanja + ") · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
+  setV("dyn-card-1-desc", "core element <strong>" + dm + "</strong> " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
   setV("dyn-card-1-sub", g.en + " & core element " + dm);
 
   setV("dyn-card-2-desc", cd
@@ -2676,7 +2676,7 @@ function updateVolumeCards() {
   setV("dyn-card-3-desc", g.en + " read for money: the wealth element " + wealthEl + " is " + fpQual(pcts[wealthEl]) + ", output " + outputEl + " is " + fpQual(pcts[outputEl]) + ", officer pressure " + officerEl + " is " + fpQual(pcts[officerEl]) + ", with " + yongElem + " as the balancing element.");
   setV("dyn-card-3-sub", wealthEl + " Wealth & " + yongElem + " Remedy");
 
-  setV("dyn-card-4-desc", "Spouse seat on <strong>" + P.day.zhi + " " + (BR_EN[P.day.zhi] || P.day.zhi) + "</strong>" + describeDayMonthRelation(P) + ". Partner dynamics, family boundaries and the months friction is likely.");
+  setV("dyn-card-4-desc", "Spouse seat on <strong>" + P.day.zhi + " " + (BR_EN[P.day.zhi] || P.day.zhi) + "</strong>" + describeDayMonthRelation(P) + ". Partner dynamics, family boundaries and the months when friction is likely.");
   setV("dyn-card-4-sub", "Love Seat " + P.day.zhi + " & Boundary Protocols");
 
   const yongLabel = (yongElem === weak[0]) ? (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ", the missing element)") : (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ")");
@@ -3236,7 +3236,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
         return `
           <div class="daewun-card" style="${isCurrent ? 'border-color: var(--gold); box-shadow: 0 0 12px rgba(245,158,11,0.35);' : ''}">
             <div class="dc-age">${sYear}–${eYear} · Ages ${sAge}–${eAge}${isCurrent ? ' (CURRENT)' : ''}</div>
-            <div class="dc-title">${gz} ${elemName}</div>
+            <div class="dc-title">${elemName}</div>
             <span class="dc-badge ${idx < 2 ? 'db-green' : (isCurrent ? 'db-gold' : 'db-purple')}">
               ${isCurrent ? '⭐ Active Decadal Epoch' : (window.FP_CAT ? FP_CAT.tg(tgLabel) : tgLabel)}
             </span>
