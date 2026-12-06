@@ -193,7 +193,14 @@
       --border-gold: rgba(245, 158, 11, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; padding: 14px 10px 120px; }
+    html { color-scheme: dark; scrollbar-color: #2a3552 #0b0e1b; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0b0e1b; }
+    ::-webkit-scrollbar-thumb { background: #2a3552; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4a70; }
+    body.fp-view main, body.fp-view #input-box { scroll-margin-top: 76px; }
+    #input-box { scroll-margin-top: 76px; }
+    body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; padding: 14px 10px 190px; }
     .container { width: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 
     /* Header */
@@ -211,6 +218,7 @@
     .btn-owner-open { background: linear-gradient(135deg, var(--gold), #d97706); color: #000; font-size: 12.5px; font-weight: 900; padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); }
 
     .card { 
+      scroll-margin-top: 76px;
       background: var(--card); 
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -1826,7 +1834,7 @@ window.FP_CAT = (function () {
   var BOSSY = {
     "Wood": "always starting something — a project, a plan, a new version of yourself — and always one step behind your own ambition.",
     "Fire": "performing. You come alive when someone is watching, and quietly crash on the day nobody claps.",
-    "Earth": "carrying everyone's deadlines and calling it just being responsible. You notice the load when your back hurts.",
+    "Earth": "Carrying everyone's deadlines and calling it just being responsible. You notice the load when your back hurts.",
     "Metal": "standards. You would rather redo it yourself than watch it done wrong, and your inner critic works nights.",
     "Water": "reading the room. You feel the mood before anyone speaks, then say nothing and carry it home."
   };
@@ -2889,8 +2897,8 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   const yGan = ec.getYearGan(), yZhi = ec.getYearZhi();
   const mGan = ec.getMonthGan(), mZhi = ec.getMonthZhi();
   const dGan = ec.getDayGan(), dZhi = ec.getDayZhi();
-  const tGan = noTime ? "—" : ec.getTimeGan();
-  const tZhi = noTime ? "—" : ec.getTimeZhi();
+  const tGan = noTime ? "?" : ec.getTimeGan();
+  const tZhi = noTime ? "?" : ec.getTimeZhi();
 
   const yShiShenGan = ec.getYearShiShenGan();
   const mShiShenGan = ec.getMonthShiShenGan();
@@ -2921,11 +2929,12 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
       year: { gan: yGan, zhi: yZhi, s_en: STEM_NAMES_EN[yGan]||yGan, b_en: BRANCH_NAMES_EN[yZhi]||yZhi, tg_s: yShiShenGan, tg_z: yShiShenZhi, stage: STAGE_NAMES_EN[yStage]||yStage, hide: yHide },
       month: { gan: mGan, zhi: mZhi, s_en: STEM_NAMES_EN[mGan]||mGan, b_en: BRANCH_NAMES_EN[mZhi]||mZhi, tg_s: mShiShenGan, tg_z: mShiShenZhi, stage: STAGE_NAMES_EN[mStage]||mStage, hide: mHide },
       day: { gan: dGan, zhi: dZhi, s_en: STEM_NAMES_EN[dGan]||dGan, b_en: BRANCH_NAMES_EN[dZhi]||dZhi, tg_s: dShiShenGan, tg_z: dShiShenZhi, stage: STAGE_NAMES_EN[dStage]||dStage, hide: dHide },
-      time: { gan: tGan, zhi: tZhi, s_en: noTime?"—":(STEM_NAMES_EN[tGan]||tGan), b_en: noTime?"—":(BRANCH_NAMES_EN[tZhi]||tZhi), tg_s: tShiShenGan, tg_z: tShiShenZhi, stage: noTime?"—":(STAGE_NAMES_EN[tStage]||tStage), hide: tHide }
+      time: { gan: tGan, zhi: tZhi, s_en: noTime?"Unknown":(STEM_NAMES_EN[tGan]||tGan), b_en: noTime?"Unknown":(BRANCH_NAMES_EN[tZhi]||tZhi), tg_s: tShiShenGan, tg_z: tShiShenZhi, stage: noTime?"—":(STAGE_NAMES_EN[tStage]||tStage), hide: tHide }
     }
   };
 
   try { if (typeof fpFillTeaser === 'function') fpFillTeaser(); } catch (e) {}
+  try { if (typeof fpScrubNumbers === 'function') setTimeout(function () { fpScrubNumbers(); }, 60); } catch (e) {}
   const P = window.ACTIVE_CHART_RESULT.pillars;
   const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
@@ -3090,9 +3099,9 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   setHtml('tbl-d-branch', `${P.day.b_en}<span class="hanja-sub">${P.day.zhi} · ${P.day.tg_z[0]||''}</span>`);
   setHtml('tbl-d-stage', `<span class="life-stage-badge" style="color: var(--gold); border: 1px solid var(--border-gold);">${P.day.stage}</span>`);
 
-  setHtml('tbl-h-stem', noTime ? `—<span class="hanja-sub">3-Pillars Mode</span>` : `${P.time.s_en}<span class="hanja-sub">${P.time.gan} · ${P.time.tg_s}</span>`);
-  setHtml('tbl-h-branch', noTime ? `—<span class="hanja-sub">Hour Excluded</span>` : `${P.time.b_en}<span class="hanja-sub">${P.time.zhi} · ${(P.time.tg_z[0]||'')}</span>`);
-  setHtml('tbl-h-stage', noTime ? `<span class="life-stage-badge">—</span>` : `<span class="life-stage-badge">${P.time.stage}</span>`);
+  setHtml('tbl-h-stem', noTime ? `?<span class="hanja-sub">Time unknown</span>` : `${P.time.s_en}<span class="hanja-sub">${P.time.gan} · ${P.time.tg_s}</span>`);
+  setHtml('tbl-h-branch', noTime ? `?<span class="hanja-sub">3 pillars only</span>` : `${P.time.b_en}<span class="hanja-sub">${P.time.zhi} · ${(P.time.tg_z[0]||'')}</span>`);
+  setHtml('tbl-h-stage', noTime ? `<span class="life-stage-badge">?</span>` : `<span class="life-stage-badge">${P.time.stage}</span>`);
 
   // 6. Update 5-Elements Progress Bars with DYNAMIC roles Labels based on core element
   const ELEM_CYCLE = ["Wood", "Fire", "Earth", "Metal", "Water"];
@@ -3109,23 +3118,23 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   };
 
   setHtml('bar-earth-label', `<span>Earth</span> · <span>${getElemTG("Earth")}</span>`);
-  setHtml('bar-earth-txt', `${elemPcts.Earth}% (${Math.round(elemScores.Earth)} pts)`);
+  setHtml('bar-earth-txt', `${fpQual(elemPcts.Earth)}`);
   document.getElementById('bar-earth-fill')?.setAttribute('style', `width: ${elemPcts.Earth}%; background: var(--gold);`);
 
   setHtml('bar-water-label', `<span>Water</span> · <span>${getElemTG("Water")}</span>`);
-  setHtml('bar-water-txt', `${elemPcts.Water}% (${Math.round(elemScores.Water)} pts)`);
+  setHtml('bar-water-txt', `${fpQual(elemPcts.Water)}`);
   document.getElementById('bar-water-fill')?.setAttribute('style', `width: ${elemPcts.Water}%; background: var(--cyan);`);
 
   setHtml('bar-metal-label', `<span>Metal</span> · <span>${getElemTG("Metal")}</span>`);
-  setHtml('bar-metal-txt', `${elemPcts.Metal}% (${Math.round(elemScores.Metal)} pts)`);
+  setHtml('bar-metal-txt', `${fpQual(elemPcts.Metal)}`);
   document.getElementById('bar-metal-fill')?.setAttribute('style', `width: ${elemPcts.Metal}%; background: #e2e8f0;`);
 
   setHtml('bar-fire-label', `<span>Fire</span> · <span>${getElemTG("Fire")}</span>`);
-  setHtml('bar-fire-txt', `${elemPcts.Fire}% (${Math.round(elemScores.Fire)} pts)`);
+  setHtml('bar-fire-txt', `${fpQual(elemPcts.Fire)}`);
   document.getElementById('bar-fire-fill')?.setAttribute('style', `width: ${elemPcts.Fire}%; background: #f87171;`);
 
   setHtml('bar-wood-label', `<span>Wood</span> · <span>${getElemTG("Wood")}</span>`);
-  setHtml('bar-wood-txt', `${elemPcts.Wood}% (${Math.round(elemScores.Wood)} pts)`);
+  setHtml('bar-wood-txt', `${fpQual(elemPcts.Wood)}`);
   document.getElementById('bar-wood-fill')?.setAttribute('style', `width: ${elemPcts.Wood}%; background: #4ade80;`);
 
   // 7. Update Circulation Loop (Numbers & Dynamic Text)
@@ -4707,7 +4716,7 @@ function getDynamicChapters() {
       { yr: "2028", gz: "Earth Monkey", role: "pressure · odd talent", desc: "殺印相生. Pressure piles on the demands and odd talent converts them into credentialed authority. Promotion and licensing favour you." },
       { yr: "2029", gz: "Earth Rooster", role: "duty · support", desc: "The most settled professional year in this set. Duty and support: reputation, institutional trust and a certified title." },
       { yr: "2030", gz: "Metal Dog", role: "odd talent · pressure", desc: "Consolidate. Odd talent and pressure ask for boundaries, capital in one place, and a vault you actually lock." },
-      { yr: "2031", gz: "Metal Boar", role: "support ·twin", desc: "Peak autonomy. Support over twin, your 建祿 seat: the year to be the person in charge of your own work." }
+      { yr: "2031", gz: "Metal Boar", role: "support · twin", desc: "Peak autonomy. Support over twin, your 建祿 seat: the year to be the person in charge of your own work." }
     ],
     "癸": [
       { yr: "2026", gz: "Fire Horse", role: "earned money · side money", desc: "Money arrives from two directions at once. The stem's earned money and the branch's side money: collect it, and let the cash flow stay boring." },
@@ -6330,7 +6339,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 
   <form class="fp-dock-form" id="fp-dock-form" autocomplete="off">
     <input id="fp-dock-input" type="text" inputmode="text" maxlength="120" aria-label="Ask the Cat Oracle" placeholder="Ask — money, love, health, a dream — or type 1983-06-24">
-    <button type="submit" id="fp-dock-send" aria-label="Send question">➤</button>
+    <button type="submit" id="fp-dock-send" aria-label="Send question">→</button>
   </form>
 </section>
 
@@ -6645,7 +6654,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
     <div style="min-width: 0;">
       <div id="fpux-tool-banner-title" style="font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px; color: #e9d5ff;">Past Life Oracle</div>
       <div id="fpux-tool-banner-line" style="font-size: 11px; line-height: 1.5; color: #cbd5e1; margin-top: 3px;">Enter your birth date below to reveal your past life.</div>
-      <div id="fpux-tool-banner-hint" style="font-size: 10.5px; line-height: 1.5; color: #a5b4fc; margin-top: 4px;">Press Reveal My Saju ✨ and this reading opens straight away.</div>
+      <div id="fpux-tool-banner-hint" style="font-size: 10.5px; line-height: 1.5; color: #a5b4fc; margin-top: 4px;">Press Show my reading ✨ and this reading opens straight away.</div>
     </div>
   </div>
 </div>
@@ -7312,7 +7321,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
         </div>
         <div style="font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">Awaiting Birth Date Calibration</div>
         <div style="font-size: 11.5px; color: #94a3b8; max-width: 360px; margin: 0 auto; line-height: 1.5;">
-          Enter your birth date in the form above and click <strong style="color: var(--gold);">Reveal My Saju ✨</strong> to reveal your 2027 theme, your best month and the month to watch.
+          Enter your birth date in the form above and tap <strong style="color: var(--gold);">Show my reading ✨</strong> to reveal your 2027 theme, your best month and the month to watch.
         </div>
       </div>
 
@@ -8088,12 +8097,12 @@ else fpShelfSync();
           <div class="daewun-card">
             <div class="dc-age">Ages 22–31</div>
             <div class="dc-title">壬戌 Water Dog</div>
-            <span class="dc-badge db-gold">0.5twin</span>
+            <span class="dc-badge db-gold">0.5 · Twin</span>
           </div>
           <div class="daewun-card">
             <div class="dc-age">Ages 32–41</div>
             <div class="dc-title">癸亥 Water Boar</div>
-            <span class="dc-badge db-green">1.7rival</span>
+            <span class="dc-badge db-green">1.7 · Rival</span>
           </div>
           <div class="daewun-card active-now">
             <div class="dc-age" style="color: var(--gold);">Ages 42–51 (CURRENT)</div>
@@ -8568,7 +8577,7 @@ function fprvWhen(ts) {
 
 function fprvInitial(name) {
   var s = String(name || "").trim();
-  if (!s) return "✧";
+  if (!s) return "R";
   var first = s.charAt(0);
   return first.toUpperCase();
 }
@@ -9007,7 +9016,7 @@ function fprvSubmit(e) {
   position: fixed;
   left: 10px;
   right: 10px;
-  bottom: var(--fprv-fl-bottom, 12px);
+  bottom: var(--fprv-fl-bottom, 12px); /* raised above the buy bar in JS */
   margin: 0 auto;
   width: auto;
   max-width: 440px;
@@ -9224,7 +9233,7 @@ body.fprv-float-on:not(.fp-barb) { padding-bottom: calc(120px + var(--fprv-fl-h,
       <div class="fprv-fl-head">
         <span class="fprv-fl-title">✨ Reader Takeaways</span>
         <span class="fprv-fl-avg" id="fprv-fl-avg" hidden></span>
-        <button type="button" class="fprv-fl-x" id="fprv-fl-x" aria-label="Hide reader takeaways" onclick="fprvFloatClose()">✕</button>
+        <button type="button" class="fprv-fl-x" id="fprv-fl-x" aria-label="Hide reader takeaways" onclick="fprvFloatClose()">×</button>
       </div>
       <div class="fprv-fl-rail" id="fprv-fl-rail" aria-label="What readers said — tap a card to open the board"></div>
       <div class="fprv-fl-dots" id="fprv-fl-dots" aria-hidden="true" hidden></div>
@@ -9604,7 +9613,7 @@ function fprvFloatJump() {
   <!-- Unified Reading Modal -->
   <div id="report-modal">
     <div class="modal-sheet">
-      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <button class="modal-close-btn" onclick="closeModal()">×</button>
       <div id="modal-tag" class="modal-tag">✨ YOUR READING</div>
       <h2 id="modal-title" class="modal-title">Engine Reading</h2>
       
@@ -48746,8 +48755,8 @@ function fprvFloatJump() {
         x.fillStyle = '#cbd5e1'; x.font = '700 26px -apple-system, "Segoe UI", Roboto, sans-serif';
         x.fillText(k, 92, y0 + 24);
         x.textAlign = 'right';
-        x.fillStyle = '#f8fafc'; x.font = '800 26px -apple-system, "Segoe UI", Roboto, sans-serif';
-        x.fillText(v + '%', W - 92, y0 + 24);
+        x.fillStyle = '#f8fafc'; x.font = '800 24px -apple-system, "Segoe UI", Roboto, sans-serif';
+        x.fillText(fpQual(v), W - 92, y0 + 24);
         x.fillStyle = 'rgba(148,163,184,.18)';
         x.fillRect(92, y0 + 38, W - 184, 16);
         x.fillStyle = COL[k];
@@ -48809,6 +48818,31 @@ function fprvFloatJump() {
         }
       } catch (e) {}
     }
+    /* the gate re-parents the form, so on a phone the first tap can land while
+       the button is still moving. One click should still submit: if nothing is
+       on the table a moment after a reveal tap, run it once more. */
+    document.addEventListener('click', function (e) {
+      const t = e.target && e.target.closest ? e.target.closest('#fp-gate-cta, #input-box .btn-reveal, #input-box .btn-reveal *') : null;
+      if (!t) return;
+      setTimeout(function () {
+        const dash = document.getElementById('dashboard-box');
+        const up = (dash && dash.style.display === 'block');
+        if (!up) { try { triggerScan(); } catch (err) {} }
+      }, 2200);
+    }, true);
+
+    /* every reading is drawn by a different module; sweep once when it opens */
+    (function () {
+      if (typeof window.fpMenuOpen !== 'function' || window.fpMenuOpen.__fpScrub) return;
+      var open = window.fpMenuOpen;
+      window.fpMenuOpen = function () {
+        var out = open.apply(this, arguments);
+        setTimeout(function () { try { fpScrubNumbers(); } catch (e) {} }, 700);
+        return out;
+      };
+      window.fpMenuOpen.__fpScrub = true;
+    })();
+
     function fpTeaserBuy(full) {
       try {
         if (full) { if (typeof startCheckout === 'function') return startCheckout(); }
@@ -48817,6 +48851,51 @@ function fprvFloatJump() {
       if (typeof fpMenuOpen === 'function') fpMenuOpen(full ? 'full' : 'y2027');
     }
 
+
+    /* ---- qualitative vocabulary: the reading speaks in words, not scores ---
+       Percentages and /100 scores invited contradictions between a title and
+       its own body (22% vs 0%), so every strength is expressed as a step:
+       Dominant, Strong, Moderate, Present, Scarce, Absent. */
+    function fpQual(pct) {
+      const n = Number(pct) || 0;
+      if (n <= 0) return "Absent";
+      if (n < 7) return "Scarce";
+      if (n < 14) return "Present";
+      if (n < 22) return "Moderate";
+      if (n < 30) return "Strong";
+      return "Dominant";
+    }
+    function fpQualScore(v) {
+      const n = Number(v) || 0;
+      if (n >= 78) return "Very high";
+      if (n >= 62) return "High";
+      if (n >= 46) return "Medium";
+      if (n >= 30) return "Low";
+      return "Very low";
+    }
+    /* last-resort sweep over rendered text: no “34% (3 pts)”, “94/100” or
+       “22%” may survive in a reading, whatever template produced it */
+    function fpScrubNumbers(root) {
+      root = root || document.body;
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const hits = [];
+      while (walker.nextNode()) hits.push(walker.currentNode);
+      hits.forEach(function (t) {
+        const p = t.parentNode;
+        if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)) return;
+        let v = t.nodeValue;
+        if (!/[%\d]/.test(v)) return;
+        v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*\((?:[\d.]+)\s*pts?\)/g, function (m, n) { return fpQual(n); });
+        v = v.replace(/\((?:[\d.]+)\s*pts?\)/g, "");
+        v = v.replace(/\b(\d{1,3})\s*\/\s*100\b/g, function (m, n) { return fpQualScore(n); });
+        v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return fpQual(n); });
+        v = v.replace(/[ \t]{2,}/g, " ");
+        if (v !== t.nodeValue) t.nodeValue = v;
+      });
+    }
+    window.fpScrubNumbers = fpScrubNumbers;
+
     function triggerScan() {
       const mVal = document.getElementById('bmonth').value;
       const dVal = document.getElementById('bday').value;
@@ -48824,6 +48903,22 @@ function fprvFloatJump() {
       
       if (!mVal || !dVal || !yVal) {
         alert("Please select your birth date (Month, Day, Year) before calculating.");
+        return;
+      }
+
+      /* the city sets the longitude used by the true-solar correction, and the
+         gender sets the luck-cycle direction. Neither may fall back silently
+         to a default the visitor never chose. */
+      const cityEl = document.getElementById('city-search');
+      const cityRaw = cityEl ? String(cityEl.value || '').trim() : '';
+      if (!cityRaw || (typeof resolveCityKey === 'function' && !resolveCityKey(cityRaw))) {
+        alert("Choose your birth city first. The city sets your true solar time, so without it the hour pillar would be a guess.");
+        if (cityEl) { try { cityEl.focus(); cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+        return;
+      }
+      if (!document.querySelector('.gender-btn.active')) {
+        alert("Choose Female or Male. Gender sets the direction of your ten-year cycles.");
+        try { document.querySelectorAll('.gender-btn')[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
         return;
       }
 
@@ -50745,7 +50840,7 @@ const FP27_ELEM = {
     hanja: "金", colors: "white, silver, steel grey", dir: "West", dirWhy: "the direction of harvest and clean decisions",
     habits: ["One deliberate declutter per week", "Write decisions down and keep only the list you wrote", "Keep one appointment that is only with yourself"],
     foods: "pungent notes, pears, rice, clear broths", spaces: "clean lines, white walls, quiet air",
-    hours: "17:00–19:00 (You)", body: "lungs, skin, breath", note: "Metal cuts and clarifies; it also leaves marks."
+    hours: "17:00–19:00 (Rooster hour)", body: "lungs, skin, breath", note: "Metal cuts and clarifies; it also leaves marks."
   },
   Water: {
     hanja: "水", colors: "navy, ink blue, black", dir: "North", dirWhy: "the direction of depth and winter rest",
@@ -50960,7 +51055,8 @@ function fp27Windows() {
     if (i === 11) m.end = new Date(2028, 1, 3);
     m.label = fp27NiceDate(m.start) + " – " + fp27NiceDate(m.end);
     m.monthsLabel = fp27NiceDateY(m.start) + " – " +
-      (m.end.getFullYear() !== m.start.getFullYear() ? fp27NiceDateY(m.end) : fp27NiceDate(m.end));
+      (m.end.getFullYear() !== m.start.getFullYear() ? fp27NiceDateY(m.end) : fp27NiceDate(m.end)) +
+      (m.end.getFullYear() !== m.start.getFullYear() ? " (2027 chart year, runs into Jan " + m.end.getFullYear() + ")" : "");
     // confirm the month pillar the engine gives for a day inside the window
     try {
       const mid = new Date(m.start.getTime() + Math.round((m.end - m.start) / 2));
@@ -53655,7 +53751,7 @@ function fpvChannelScores(x) {
       line: "You are paid for judgement rather than presence. Your chart does well when the invoice is written before the work expands." },
     { key: "business", title: "Business / product",
       score: 20 + w["偏財"] * 1.2 + g.peer * 0.45 + g.output * 0.45 + (strong ? 8 : 0) - (weak ? 2 : 0),
-      line: "You build something that runs without you. The risk is that " + (x.groups.peer >= 25 ? "the friends-and-rivals side of your chart gives away equity and energy to partners" : "your making side keeps redesigning what should already be selling") + "." },
+      line: "You build something that runs without you. The risk is that " + (x.groups.peer >= 25 ? "the friends-and-rivals side of your chart gives away equity and energy to partners" : "the maker in you keeps redesigning what should already be selling") + "." },
     { key: "invest", title: "Investing / assets",
       score: 20 + w["偏財"] * 0.9 + g.resource * 0.6 + (p[x.wealthEl] || 0) * 0.45 + (strong ? 4 : 0) - (weak ? 7 : 0),
       line: (p[x.wealthEl] || 0) === 0 ? "Your Wealth element is " + x.wealthEl + " and it registers at 0% of the chart — there is no asset-holding instinct here, only the discipline you impose. Keep this channel small and automated, or hand it to someone whose chart is built for it." : (p[x.wealthEl] || 0) <= 4 ? "Your Wealth element is " + x.wealthEl + " at only " + (p[x.wealthEl] || 0) + "% of the chart — thin enough that assets are storage to maintain rather than a game to play. Keep it boring, automatic and small." : "Your Wealth element is " + x.wealthEl + " at " + (p[x.wealthEl] || 0) + "% — enough to hold assets, but the entry price decides everything." }
@@ -53758,7 +53854,7 @@ function fpvWealthTiming(x) {
   items.push({
     title: "Keep the wallet still · " + (caution.length ? caution.map(function (m) { return m.monthsLabel; }).join(" & ") : "the thinnest months"),
     body: (caution.length
-      ? "In " + caution.map(function (m) { return m.monthsLabel + " (" + m.gauge + "/100)"; }).join(" and ") + " the month presses on your chart or scores below the year's average. "
+      ? "In " + caution.map(function (m) { return m.monthsLabel + " (" + fpQualScore(m.gauge) + " pressure)"; }).join(" and ") + " the month presses on your chart and scores below the year's average. "
       : "The year's thinnest months carry resistance rather than disaster. ") +
       "Do not sign, do not launch, and do not buy an asset you cannot hold for two years in these windows. " + (light.length ? "The year's light months are " + light.map(function (m) { return m.gz; }).join(", ") + "; schedule maintenance there, not decisions." : ""),
     note: "Best for: admin, collections, repairs, saying no."
@@ -53802,7 +53898,7 @@ function fpvWealthReport() {
     title: "How your chart is actually built to earn",
     intro: "Money in this system is not one number. It is the balance between four parts of you: what you control (money), what you produce (output), who you share it with (friends and rivals), and what protects you (support). Your chart's proportions give money a shape — and the shape decides which strategy is cheap for you and which one is expensive.",
     items: [
-      { n: "WEALTH", title: "Your Wealth star is " + x.wealthEl + " at " + (x.pcts[x.wealthEl] || 0) + "% of the chart", body: x.groups.wealth === 0 ? "Neither Earned Money (正財) nor Side Money (偏財) registers in your weight, so this chart carries no Wealth star at all — 0%. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts — a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wTotal <= 8 ? "Earned Money (正財) is " + x.wPct["正財"] + "% and Side Money (偏財) is " + x.wPct["偏財"] + "% of your weight — " + wTotal + "% together, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, Earned Money (正財) is " + x.wPct["正財"] + "% and Side Money (偏財) is " + x.wPct["偏財"] + "% of your weight, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you — raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
+      { n: "WEALTH", title: "Your Wealth star is " + fpQual(wTotal) + " in this chart", body: x.groups.wealth === 0 ? "Neither Earned Money (正財) nor Side Money (偏財) registers in your weight, so this chart carries no Wealth star at all. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts — a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wTotal <= 8 ? "Earned Money (正財) and Side Money (偏財) are both faint in your weight, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, the two kinds of money read as " + fpQual(x.wPct["正財"]) + " earned and " + fpQual(x.wPct["偏財"]) + " opportunistic, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you — raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
       { n: "OUTPUT", title: "Your Output engine runs at " + Math.round(x.groups.output) + "%", body: "Output (食傷) is what turns your skill into something sellable — the product, the content, the explanation, the taste. " + (x.groups.output === 0 ? "In your chart it does not register at all — 0% of your weight. Nothing here is built to package, publish or sell what you make, so do not try to become the product: the work earns through the structure around it, a named role, a team, a partner or a platform that owns the selling. Buy the packaging, or borrow someone whose chart is output-heavy, and your income turns out steadier than this chart would suggest." : "At this level " + (x.groups.output >= 26 ? "it is your strongest commercial asset and your chart should be putting more of your income through it: a thing you make once and sell many times." : "it is supportive rather than dominant: you are better at doing the work than at packaging it, so you should buy the packaging or borrow a partner whose chart is output-heavy.")) },
       { n: "COMPANION", title: "You share " + Math.round(x.groups.peer) + "% of the chart with others", body: "Companion (比劫) is the sharing star: collaborators, competitors, and the friends who ask. " + (x.groups.peer === 0 ? "In your chart it does not register at all — 0%. There is no default instinct to split, lend or compete over money, which removes the most common leak in BaZi charts but leaves you short on the other thing the star gives: leverage through other people. Build the partnerships deliberately, with written terms, because the chart will not prompt you to." : x.groups.peer >= 25 ? "At this level it is the single largest risk to your retention. Your chart gives generously and calls it investment, and the ledger never gets written. Every strategy below assumes you build one wall around shared money." : "At this level it is a modest strength: you can work with others without your money becoming the group's money.") },
       { n: "RESOURCE", title: "Your protection runs at " + Math.round(x.groups.resource) + "%", body: "Resource (印) is protection: credentials, contracts, savings, the safety that lets you take a risk. " + (x.groups.resource >= 24 ? "Your chart has enough of it to hold assets, which is why the retention line below is the number to optimise rather than the earning line." : "It is thin, so your chart can earn faster than it protects. The fix is structural, not psychological: automate the transfer out of the spending account on payday.") }
@@ -53830,7 +53926,7 @@ function fpvWealthReport() {
         note: i === 0 ? "This is the channel to build the next 24 months around." : i === 3 ? "Keep this small, boring and automated — or outsource it." : ""
       };
     }),
-    block: { title: "Your leverage formula", body: "Your chart's leverage is " + channels[0].title.toLowerCase() + " multiplied by " + (x.groups.output >= 24 ? "output: one thing made once and sold many times" : "narrow expertise: one problem solved repeatedly for people who cannot solve it") + ". " + ((x.pcts[x.wealthEl] || 0) === 0 ? "With no Wealth element in the chart, the fields that suit your reset element " + x.yong + " are " + FPV_FIELDS[x.yong] : "The fields that suit the " + x.wealthEl + " wealth element in your chart are " + FPV_FIELDS[x.wealthEl]) + ". " + (x.groups.officer >= 26 ? "Avoid fields where a hierarchy owns your client relationship; your " + x.offEl + " officer energy is already high and will make you good at serving a structure you do not own." : "You can work inside a structure without disappearing into it, which is rarer than it sounds.") }
+    block: { title: "Your leverage formula", body: "Your chart's leverage is " + channels[0].title.toLowerCase() + " multiplied by " + (x.groups.output >= 24 ? "output: one thing made once and sold many times" : "narrow expertise: one problem solved repeatedly for people who cannot solve it") + ". " + ((x.pcts[x.wealthEl] || 0) === 0 ? "With no Wealth element in the chart, the fields that suit your reset element " + x.yong + " are " + FPV_FIELDS[x.yong] : "The fields that suit the " + x.wealthEl + " wealth element in your chart are " + FPV_FIELDS[x.wealthEl]) + ". " + (channels[0].key === "salary" ? "Choose the hierarchy deliberately: a named role, a defined ladder, a budget and a title you control. Your " + x.offEl + " officer energy is high, and it works best inside a structure you have chosen rather than one that chose you." : x.groups.officer >= 26 ? "Do not let a hierarchy own your client relationship; your " + x.offEl + " officer energy is already high, and serving a structure you do not own will cost you more than it pays." : "You can work inside a structure without disappearing into it, which is rarer than it sounds.") }
   });
 
   sections.push({
@@ -53841,7 +53937,7 @@ function fpvWealthReport() {
       { n: "PARTNER", title: "Work with " + x.yong + " and " + x.hee + " people", body: "core elements of " + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return x.yong === x.hee ? FP_EL_OF_STEM[s] === x.yong : (FP_EL_OF_STEM[s] === x.yong || FP_EL_OF_STEM[s] === x.hee); }).map(fpvStemName)) + " — " + x.yong + " and " + x.hee + " — are the collaborators whose presence makes your judgement cheaper. They are usually the ones who ask the boring question you skipped. The partner who brings the deal, however, is a " + x.wealthEl + " type: " + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return FP_EL_OF_STEM[s] === x.wealthEl; }).map(fpvStemName)) + ". Keep them close, and keep the contract closer.", note: "Add one " + x.yong + " collaborator before you add another client." },
       { n: "AVOID", title: "Do not co-sign with " + x.offEl, body: "A partner or relative whose core element is " + x.offEl + " (" + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return FP_EL_OF_STEM[s] === x.offEl; }).map(fpvStemName)) + ") adds the element your chart already experiences as pressure. In business this shows up as a partner who is certain, senior-sounding, and permanently in charge of the decisions you were supposed to share. Your chart will let them, and call it respect.", note: "Rule: no joint debt with anyone whose chart is " + x.offEl + "-heavy." },
       { n: "ENVIRONMENT", title: "Set the room for " + x.yong, body: "Your reset element " + x.yong + " is what your chart uses to recover, and it works on money the way it works on energy: " + (FP27_ELEM[x.yong] ? FP27_ELEM[x.yong].colors + " in the space, " + FP27_ELEM[x.yong].dir.toLowerCase() + " for the desk, peak hours " + FP27_ELEM[x.yong].hours + ". " + FP27_ELEM[x.yong].note : "colours and hours that match " + x.yong + ".")
-        , note: "Cheapest upgrade available to you." }
+        , note: "The cheapest change you can make." }
     ],
     steps: [
       "Put one fixed transfer to savings on payday, before any discretionary spending exists in the account.",
@@ -53862,7 +53958,7 @@ function fpvWealthReport() {
   sections.push({
     num: "06", kicker: "KEEP IT",
     title: "Your printable summary",
-    intro: "A print-ready version for the wall: the type, the three leaks, the channel ranking and the 2027 windows — set on paper instead of a screenshot.",
+    intro: "A print-ready version for the wall: the type, the three leaks, the channel ranking and the 2027 windows — set on paper instead of a screenshot. This is a traditional reading for self-reflection, not financial advice.",
     items: [], print: true
   });
 
@@ -53911,7 +54007,7 @@ function fpvSetText(id, text) {
 
 function fpvGaugeHtml(k, v, tone) {
   const col = tone === "bad" ? "#fb7185" : tone === "mid" ? "#fbbf24" : "#34d399";
-  return '<div class="fpv-gauge"><div class="fpv-gauge-top"><span>' + fpvEsc(k) + "</span><b>" + v + '</b></div><div class="fpv-gauge-bar"><i style="width:' + fpvClamp(v, 3, 100) + "%;background:" + col + ';"></i></div></div>';
+  return '<div class="fpv-gauge"><div class="fpv-gauge-top"><span>' + fpvEsc(k) + "</span><b>" + fpQualScore(v) + '</b></div><div class="fpv-gauge-bar"><i style="width:' + fpvClamp(v, 3, 100) + "%;background:" + col + ';"></i></div></div>';
 }
 
 function fpvRadarSvg(bars) {
@@ -54911,7 +55007,7 @@ if (document.readyState === "loading") {
   <!-- Sample Report Preview Modal -->
   <div id="sample-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 99998; overflow-y: auto; padding: 18px 12px 50px;">
     <div style="max-width: 520px; margin: 16px auto; background: linear-gradient(150deg, #141a2c, #0b0f1b); border: 1.5px solid var(--border-gold); border-radius: 18px; padding: 22px 18px; position: relative; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
-      <button onclick="closeSampleModal()" aria-label="Close" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">✕</button>
+      <button onclick="closeSampleModal()" aria-label="Close" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">×</button>
       <h2 style="font-size: 19px; color: #fff; font-weight: 900; margin-bottom: 2px;">📄 Sample Report Preview</h2>
       <div style="font-size: 11px; color: var(--muted);">The 6-Chapter Full Reading · 6 chapters</div>
       <div id="sample-modal-content" style="margin-top: 14px;"></div>
@@ -54923,7 +55019,7 @@ if (document.readyState === "loading") {
   <!-- VIP Early Access Waitlist Modal -->
   <div id="waitlist-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 99999; overflow-y: auto; padding: 18px 12px 60px;">
     <div style="max-width: 440px; margin: 24px auto; background: linear-gradient(150deg, #161b2e, #0d111e); border: 2px solid var(--gold); border-radius: 20px; padding: 26px 20px; position: relative; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
-      <button onclick="closeWaitlist()" aria-label="Close" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">✕</button>
+      <button onclick="closeWaitlist()" aria-label="Close" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">×</button>
       <div style="font-size: 34px; margin-bottom: 8px;">👑</div>
       <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 10.5px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">LAUNCHING SOON · VIP EARLY ACCESS</span>
       <h2 style="font-size: 18px; color: #fff; margin: 12px 0 8px; font-weight: 900;">Join the VIP Early Access List</h2>
@@ -54952,7 +55048,7 @@ if (document.readyState === "loading") {
     <!-- Coming Soon VIP Modal (Replaces Paywall) -->
   <div id="paywall-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 99999; overflow-y: auto; padding: 20px 12px 60px;">
     <div style="max-width: 460px; margin: 30px auto; background: linear-gradient(150deg, #161b2e, #0d111e); border: 2px solid var(--gold); border-radius: 20px; padding: 28px 22px; box-shadow: 0 15px 50px rgba(0,0,0,0.8); position: relative; text-align: center;">
-      <button onclick="closePaywall()" style="position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">✕</button>
+      <button onclick="closePaywall()" style="position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">×</button>
       
       <div style="font-size: 36px; margin-bottom: 10px;">👑</div>
       <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">LAUNCHING SOON · PRIVATE BETA</span>
@@ -55012,7 +55108,7 @@ if (document.readyState === "loading") {
 <!-- ===== 2027 FULL FORECAST: report modal ===== -->
 <div id="fp27-modal" role="dialog" aria-modal="true" aria-label="2027 Full Forecast dossier">
   <div class="fp27-sheet">
-    <button class="modal-close-btn" onclick="close2027Report()" aria-label="Close">✕</button>
+    <button class="modal-close-btn" onclick="close2027Report()" aria-label="Close">×</button>
     <div id="fp27-body"></div>
   </div>
 </div>
@@ -55037,7 +55133,7 @@ if (document.readyState === "loading") {
   <!-- Unified Reading Modal -->
   <div id="report-modal">
     <div class="modal-sheet">
-      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <button class="modal-close-btn" onclick="closeModal()">×</button>
       <div id="modal-tag" class="modal-tag">✨ YOUR READING</div>
       <h2 id="modal-title" class="modal-title">Engine Reading</h2>
       
