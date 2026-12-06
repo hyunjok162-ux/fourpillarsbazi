@@ -49242,8 +49242,26 @@ function fillDemoData() {
   }
 
   // Base share URL with cache buster query so messengers refresh previews
+  /* a shared link carries the page, never a campaign tag or click id that a
+     messenger or ad put in the address bar */
+  function fpCleanShareUrl(href) {
+    try {
+      var u = new URL(href || window.location.href, window.location.origin);
+      ["fbclid", "gclid", "dclid", "msclkid", "igshid", "mc_cid", "mc_eid", "ref", "ref_src", "si"].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
+      var keys = [];
+      u.searchParams.forEach(function (v, k) { if (/^utm_/i.test(k)) keys.push(k); });
+      keys.forEach(function (k) { u.searchParams.delete(k); });
+      if (!u.searchParams.toString()) u.search = "";
+      return u.origin + u.pathname + (u.search || "") + (u.hash || "");
+    } catch (e) {
+      return "https://fourpillarsbazi.com/";
+    }
+  }
+  window.fpCleanShareUrl = fpCleanShareUrl;
   function getShareUrl() {
-    return 'https://fourpillarsbazi.com/?v=10';
+    return fpCleanShareUrl("https://fourpillarsbazi.com/");
   }
 
   // Tool 1: Archetype Story Card
@@ -52590,8 +52608,27 @@ function fp27BuildPdf(R, pageTargetLabel) {
   return doc.build();
 }
 
+/* ---- in-app browsers ------------------------------------------------------
+   Instagram, Facebook, KakaoTalk and the like run a WebView with no download
+   shelf and no print dialog. A PDF request there looks broken, so say what to
+   do instead of failing quietly. */
+function fpInAppBrowser() {
+  try {
+    var ua = String(navigator.userAgent || "");
+    return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|KAKAOTALK|NAVER|EverytimeApp/i.test(ua);
+  } catch (e) { return false; }
+}
+function fpPdfBlockedNotice() {
+  var msg = "Open in Safari or Chrome to save your PDF";
+  try { if (typeof showToast === "function") { showToast(msg); return true; } } catch (e) {}
+  try { alert(msg); } catch (e) {}
+  return true;
+}
+window.fpInAppBrowser = fpInAppBrowser;
+
 /* ---- download ----------------------------------------------------------- */
 function download2027Dossier() {
+  if (fpInAppBrowser()) { fpPdfBlockedNotice(); return; }
   let R = window.FP27_REPORT;
   if (!R) { R = fp27Build(); }
   if (!R) { showToast("Add your birth date first."); return; }
@@ -60026,7 +60063,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   <div class="fp-bb-in">
     <div class="fp-bb-left">
       <div class="fp-bb-price"><s>$29.00</s><b>$9.99</b></div>
-      <div class="fp-bb-timer" id="fp-bb-timer">Limited-time · ends in <span id="fp-bb-clock">--:--:--</span></div>
+      <div class="fp-bb-timer" id="fp-bb-timer">Unlocks instantly on screen + downloadable 13-page PDF</div>
       <div class="fp-bb-note">Entertainment and self-reflection only — not financial, legal or medical advice.</div>
     </div>
     <button type="button" class="fp-bb-cta" id="fp-bb-cta" onclick="fpBuyBarClick()">Unlock Full Reading →</button>
@@ -60305,15 +60342,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return false;
   }
   function tick() {
-    var now = new Date();
-    var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
-    var left = Math.max(0, Math.floor((mid.getTime() - now.getTime()) / 1000));
-    if (clock) {
-      clock.textContent =
-        ("0" + Math.floor(left / 3600)).slice(-2) + ":" +
-        ("0" + Math.floor((left % 3600) / 60)).slice(-2) + ":" +
-        ("0" + (left % 60)).slice(-2);
-    }
+    /* the old bar ran a clock that reset at midnight, so the same "limited
+       time" came back every day. A buyer is told what is inside instead. */
     document.body.classList.toggle("fp-bb-hidden", blocked());
     try {
       var paid = (typeof isPaidCustomer === "function") && isPaidCustomer();
@@ -63567,8 +63597,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     out = out.replace(/\s+·\s+/g, " · ");
     /* 4. "a Odd Talent" -> "an Odd Talent" */
     out = out.replace(/\ba ([AEIOU][A-Za-z])/g, "an $1").replace(/\bA ([AEIOU][A-Za-z])/g, "An $1");
-    /* 5. a sentence that began in lowercase after a full stop */
-    out = out.replace(/(^|[.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+    /* 5. a sentence that began in lowercase after a full stop, or at the start
+       of a node whose text begins with a newline/indent */
+    out = out.replace(/([.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+    out = out.replace(/^(\s*)([a-z])/, function (m, sp, c) { return sp + c.toUpperCase(); });
     return out;
   }
 
