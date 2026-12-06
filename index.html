@@ -3011,11 +3011,11 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   const elArchTitle = document.getElementById('dyn-arch-title');
   const elArchSub = document.getElementById('dyn-arch-sub');
   if (elArchTitle) elArchTitle.innerText = dmProfile.title;
-  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · <span>${FP_CAT.gyeok(gyeokInfo.hanja)}</span> · <span>your loudest signal:</span> <strong>${FP_CAT.tg(res.strongest)}</strong>`;
+  if (elArchSub) elArchSub.innerHTML = `<strong>${dmProfile.name}</strong> · <span>${FP_CAT.gyeok(gyeokInfo.hanja).replace(/^./, c => c.toUpperCase())}</span> · <span>your loudest signal:</span> <strong>${FP_CAT.tg(res.strongest)}</strong>`;
 
   // 4. Update Analytical Metadata Grid (4 boxes)
   // Box 1: Core Structure
-  setHtml('dyn-meta-structure', `${FP_CAT.gyeok(gyeokInfo.hanja)}`);
+  setHtml('dyn-meta-structure', `${FP_CAT.gyeok(gyeokInfo.hanja).replace(/^./, c => c.toUpperCase())}`);
 
   // Box 2: Elemental Constitution (신강·신약 판정 with 경계 구간 Boundary Zone)
   const dmElem = STEM_ELEMENT_MAP[dm] || "Water";
@@ -5557,6 +5557,9 @@ body.fp-cat-all .fp-catptr { display: none !important; }
   z-index: 55;
   display: flex;
   justify-content: center;
+  /* the strip is full-width but only its contents are a control: a card behind
+     the bar's empty edges can still be tapped (the bar never steals the menu) */
+  pointer-events: none;
   padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, rgba(13, 9, 4, 0.97), rgba(6, 5, 4, 0.99));
   border-top: 1px solid rgba(245, 158, 11, 0.45);
@@ -5570,6 +5573,7 @@ body.fp-cat-all .fp-catptr { display: none !important; }
   gap: 10px;
   width: 100%;
   max-width: 520px;
+  pointer-events: auto;
 }
 .fp-bb-price { display: flex; align-items: baseline; gap: 7px; line-height: 1; }
 .fp-bb-price s { font-size: 12px; color: #7c8598; }
@@ -6359,6 +6363,11 @@ body.fp-view:not(.fp-gate-on) { padding-bottom: 122px; }
   -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
   mask-image: linear-gradient(to right, #000 90%, transparent 100%);
 }
+/* the floating Reader Takeaways shelf belongs to the menu: it must never sit
+   on the birth form or over a reading that is being read */
+body.fp-gate-on #fprv-float,
+body.fp-view #fprv-float { display: none !important; }
+
 @media (max-width: 480px) {
   /* the quick-question chips wrap instead of being cut off mid-word */
   .fp-dock-chips {
@@ -6366,14 +6375,18 @@ body.fp-view:not(.fp-gate-on) { padding-bottom: 122px; }
     -webkit-mask-image: none; mask-image: none;
   }
   .fp-dock-chips button { font-size: 10px; padding: 6px 9px; }
-  /* the featured rail shows a clean sliver of the next card, not half a badge */
-  .fp-rail { position: relative; }
-  .fp-rail-card { flex: 0 0 86%; }
-  .fp-rail::after {
-    content: ""; position: absolute; right: 0; top: 0; bottom: 10px; width: 30px;
-    pointer-events: none; border-radius: 0 16px 16px 0;
-    background: linear-gradient(90deg, rgba(8, 11, 22, 0), rgba(8, 11, 22, 0.96));
+  /* the category tabs wrap as well, so “Free Tools” and “2027” are never
+     clipped at the right edge by the scroller */
+  #fp-catbar .fp-cat-scroll {
+    flex-wrap: wrap; overflow-x: visible; padding-right: 2px;
+    -webkit-mask-image: none; mask-image: none;
   }
+  /* one card per screen, so a long title (“Who Were You in a Past Life?”)
+     is never cut by the next card's edge */
+  .fp-rail { position: relative; }
+  .fp-rail-card { flex: 0 0 100%; max-width: none; }
+  .fp-rail-t { white-space: normal; overflow-wrap: anywhere; }
+  .fp-rail::after { display: none; }
   /* the ten-year cycle strip keeps its last card clear of the edge */
   .fp-luck-strip, .dc-strip { padding-right: 24px; }
 }
@@ -6713,7 +6726,7 @@ body.fp-view:not(.fp-gate-on) { padding-bottom: 122px; }
       <div style="background: #0f1424; border: 1px solid #334155; border-radius: 12px; padding: 11px 10px;">
         <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: #94a3b8;">FREE · NO SIGN-UP</div>
         <div style="font-size: 12.5px; font-weight: 900; color: #fff; margin: 3px 0 6px; line-height: 1.3;">Four Pillars Chart + Summary</div>
-        <div style="font-size: 10.5px; line-height: 1.6; color: #cbd5e1;">• Your 4 pillars &amp; five-element weights<br>• core element &amp; structure summary<br>• All 5 discovery tools<br>• 2027 yearly preview</div>
+        <div style="font-size: 10.5px; line-height: 1.6; color: #cbd5e1;">• Your 4 pillars &amp; five-element weights<br>• Core element &amp; structure summary<br>• All 5 discovery tools<br>• 2027 yearly preview</div>
       </div>
       <div style="background: linear-gradient(150deg, rgba(245,158,11,0.16), rgba(15,20,36,0.9)); border: 2px solid var(--gold); border-radius: 12px; padding: 11px 10px;">
         <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: var(--gold);">FULL READING · US$9.99 ONCE</div>
@@ -8518,7 +8531,7 @@ else fpShelfSync();
             <div class="fprv-a-in">
               <p><strong>The US$9.99 Full Reading is the whole chart.</strong> Six chapters — about ten pages — written from your own pillars: core element and structure, your ten-year luck cycles, career and wealth, love and relationships, health and daily care, and an interactive 365-day calendar of your power days. Buy it once and it stays open on the device you bought it on.</p>
               <p><strong>The US$2.99 2027 Forecast is one year only.</strong> A 13-page 2027 dossier with a 12-month calendar of your best months and your caution months, read against the cycle you are in.</p>
-              <p>If you only care about next year, $2.99 is the cheaper yes. If you want to understand the chart itself — the part that stays true after 2027 — that is the $9.99 one. Both are one-time purchases, neither is a subscription, and neither includes the other.</p>
+              <p>If you only care about next year, $2.99 is the cheaper choice. If you want to understand the chart itself — the part that stays true after 2027 — that is the $9.99 one. Both are one-time purchases, neither is a subscription, and neither includes the other.</p>
             </div>
           </div>
         </div>
@@ -8852,8 +8865,16 @@ function fprvSetOpen(item, open) {
     a.removeAttribute("aria-hidden");
     /* measured in pixels so the transition has a real start and end value */
     a.style.maxHeight = a.scrollHeight + "px";
+    /* …and released once it has opened. A fixed pixel height measured on one
+       layout clips the last lines when the answer reflows (a narrower screen,
+       a rotated phone, a late font), which is what cut the text under FAQ 1. */
+    clearTimeout(a.__fpFit);
+    a.__fpFit = setTimeout(function () {
+      if (item.classList.contains("open")) a.style.maxHeight = "none";
+    }, 340);
   } else {
-    a.style.maxHeight = a.scrollHeight + "px";
+    clearTimeout(a.__fpFit);
+    if (a.style.maxHeight === "none" || !a.style.maxHeight) a.style.maxHeight = a.scrollHeight + "px";
     void a.offsetHeight;                       /* flush the start value */
     item.classList.remove("open");
     q.setAttribute("aria-expanded", "false");
@@ -8881,7 +8902,10 @@ function fprvToggleFaq(btn) {
 (function fprvFaqResize() {
   var refit = function () {
     var open = document.querySelectorAll("#fprv-faq .fprv-item.open .fprv-a");
-    for (var i = 0; i < open.length; i++) open[i].style.maxHeight = open[i].scrollHeight + "px";
+    for (var i = 0; i < open.length; i++) {
+      if (open[i].style.maxHeight === "none") continue;   /* already free */
+      open[i].style.maxHeight = open[i].scrollHeight + "px";
+    }
   };
   window.addEventListener("resize", refit);
   window.addEventListener("orientationchange", function () { setTimeout(refit, 250); });
@@ -48994,6 +49018,18 @@ function fprvFloatJump() {
       if (n < 30) return "Strong";
       return "Dominant";
     }
+    /* a share of the chart read as a phrase, so “You share … with others”
+       keeps its grammar: a strong portion, a scarce portion, or none */
+    function fpQualPortion(pct) {
+      const n = Number(pct) || 0;
+      if (n <= 0) return "none";
+      if (n < 7) return "a scarce portion";
+      if (n < 14) return "a modest portion";
+      if (n < 22) return "a moderate portion";
+      if (n < 30) return "a strong portion";
+      return "a large portion";
+    }
+    window.fpQualPortion = fpQualPortion;
     function fpQualScore(v) {
       const n = Number(v) || 0;
       if (n >= 78) return "Very high";
@@ -49027,12 +49063,24 @@ function fprvFloatJump() {
         if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)) return;
         let v = t.nodeValue;
         if (!/[%\d]/.test(v)) return;
+        var art = function (q) { return /^[AEIOU]/.test(q) ? "an" : "a"; };
+        var low = function (q) { return String(q).toLowerCase(); };
         v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*\((?:[\d.]+)\s*pts?\)/g, function (m, n) { return fpQual(n); });
         v = v.replace(/\((?:[\d.]+)\s*pts?\)/g, "");
         v = v.replace(/\b(\d{1,3})\s*\/\s*100\b/g, function (m, n) { return fpQualScore(n); });
+        /* “at 0%”, “runs at 21%” → a phrase with the right article */
+        v = v.replace(/\bat\s+(\d{1,3}(?:\.\d+)?)\s*%/gi, function (m, n) { var q = low(fpQual(n)); return "at " + art(q) + " " + q + " level"; });
+        /* “36% of the chart” → “a dominant portion of the chart” */
+        v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*of (?:your|the) chart/gi, function (m, n) {
+          var q = low(fpQual(n));
+          return q === "absent" ? "no meaningful portion of the chart" : art(q) + " " + q + " portion of the chart";
+        });
         if (!/of you|of the whole|everything/i.test(v)) {
-          v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return fpQual(n); });
+          v = v.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return low(fpQual(n)); });
         }
+        /* a word left before its own bracket: “Earned Money (Earned Money)” */
+        v = v.replace(/\b([A-Za-z][A-Za-z'’-]*(?: [A-Z][A-Za-z'’-]*){0,4})\s*\(\s*\1\s*\)/g, "$1");
+        v = v.replace(/\ba ([aeiou][a-z]+)/g, "an $1");
         v = v.replace(/[ \t]{2,}/g, " ");
         if (v !== t.nodeValue) t.nodeValue = v;
       });
@@ -49080,6 +49128,9 @@ function fprvFloatJump() {
         "CALCULATING YOUR FOUR PILLARS & FIVE ELEMENTS...",
         (window.FP_SCAN_FINAL || "OPENING YOUR IN-DEPTH 6-CHAPTER READING...")
       ];
+      /* the box keeps its old line until the first tick; write the first line
+         now so the visitor never reads the previous reading's last step */
+      if (scanTxt) scanTxt.innerText = steps[0];
       let i = 0;
       const timer = setInterval(() => {
         i++;
@@ -53712,7 +53763,7 @@ function fpvLoveReport() {
     items: [
       {
         n: "AVOID", title: "The type that drains you",
-        body: "A partner whose birth element is " + x.offEl + " adds the thing your chart already reads as pressure — " + x.offEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful. The same warning applies to an " + fpvList(partners.avoidBranches.map(fpvBranchName)) + " day animal, which pulls against your love seat.",
+        body: "A partner whose birth element is " + x.offEl + " adds the thing your chart already reads as pressure — " + x.offEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful. The same warning applies to a partner whose day animal is " + fpvList(partners.avoidBranches.map(fpvBranchName)) + ", which pulls against your love seat.",
         note: "Day animals to be careful with: " + (partners.avoidBranches.length ? fpvList(partners.avoidBranches.map(fpvBranchName)) : "none in particular — watch the element instead")
       },
       {
@@ -53934,7 +53985,10 @@ function fpvChannelScores(x) {
       line: "You build something that runs without you. The risk is that " + (x.groups.peer >= 25 ? "the friends-and-rivals side of your chart gives away equity and energy to partners" : "the maker in you keeps redesigning what should already be selling") + "." },
     { key: "invest", title: "Investing / assets",
       score: 20 + w["偏財"] * 0.9 + g.resource * 0.6 + (p[x.wealthEl] || 0) * 0.45 + (strong ? 4 : 0) - (weak ? 7 : 0),
-      line: (p[x.wealthEl] || 0) === 0 ? "Your Wealth element is " + x.wealthEl + " and it registers at 0% of the chart — there is no asset-holding instinct here, only the discipline you impose. Keep this channel small and automated, or hand it to someone whose chart is built for it." : (p[x.wealthEl] || 0) <= 4 ? "Your Wealth element is " + x.wealthEl + " at only " + (p[x.wealthEl] || 0) + "% of the chart — thin enough that assets are storage to maintain rather than a game to play. Keep it boring, automatic and small." : "Your Wealth element is " + x.wealthEl + " at " + (p[x.wealthEl] || 0) + "% — enough to hold assets, but the entry price decides everything." }
+      /* the five elements are one scale, the ten gods another: say which one
+         this line is reading, so “Absent” on the Wealth star cannot look like
+         a contradiction of a strong Water element */
+      line: (p[x.wealthEl] || 0) === 0 ? "Your Wealth element is " + x.wealthEl + ", and it is missing from your five elements altogether — there is no asset-holding instinct here, only the discipline you impose. Keep this channel small and automated, or hand it to someone whose chart is built for it." : (p[x.wealthEl] || 0) <= 4 ? "Your Wealth element is " + x.wealthEl + ", and it fills only a thin share of your five elements — thin enough that assets are storage to maintain rather than a game to play. Keep it boring, automatic and small." : "Your Wealth element is " + x.wealthEl + ", and it fills a " + (fpQual(x.pcts[x.wealthEl]) || "solid").toLowerCase() + " share of your five elements — enough to hold assets, but the entry price decides everything." }
   ];
   rows.forEach(function (r) { r.score = Math.round(fpvClamp(r.score, 18, 96)); });
   rows.sort(function (a, b) { return (b.score - a.score) || (FP_EL_ORDER.indexOf(a.key) - FP_EL_ORDER.indexOf(b.key)); });
@@ -54078,10 +54132,10 @@ function fpvWealthReport() {
     title: "How your chart is actually built to earn",
     intro: "Money in this system is not one number. It is the balance between four parts of you: what you control (money), what you produce (output), who you share it with (friends and rivals), and what protects you (support). Your chart's proportions give money a shape — and the shape decides which strategy is cheap for you and which one is expensive.",
     items: [
-      { n: "WEALTH", title: "Your Wealth star is " + fpQual(wTotal) + " in this chart", body: x.groups.wealth === 0 ? "Neither Earned Money (正財) nor Side Money (偏財) registers in your weight, so this chart carries no Wealth star at all. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts — a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wTotal <= 8 ? "Earned Money (正財) and Side Money (偏財) are both faint in your weight, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, the two kinds of money read as " + fpQual(x.wPct["正財"]) + " earned and " + fpQual(x.wPct["偏財"]) + " opportunistic, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you — raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
-      { n: "OUTPUT", title: "Your Output engine runs at " + Math.round(x.groups.output) + "%", body: "Output (食傷) is what turns your skill into something sellable — the product, the content, the explanation, the taste. " + (x.groups.output === 0 ? "In your chart it does not register at all — 0% of your weight. Nothing here is built to package, publish or sell what you make, so do not try to become the product: the work earns through the structure around it, a named role, a team, a partner or a platform that owns the selling. Buy the packaging, or borrow someone whose chart is output-heavy, and your income turns out steadier than this chart would suggest." : "At this level " + (x.groups.output >= 26 ? "it is your strongest commercial asset and your chart should be putting more of your income through it: a thing you make once and sell many times." : "it is supportive rather than dominant: you are better at doing the work than at packaging it, so you should buy the packaging or borrow a partner whose chart is output-heavy.")) },
-      { n: "COMPANION", title: "You share " + Math.round(x.groups.peer) + "% of the chart with others", body: "Companion (比劫) is the sharing star: collaborators, competitors, and the friends who ask. " + (x.groups.peer === 0 ? "In your chart it does not register at all — 0%. There is no default instinct to split, lend or compete over money, which removes the most common leak in BaZi charts but leaves you short on the other thing the star gives: leverage through other people. Build the partnerships deliberately, with written terms, because the chart will not prompt you to." : x.groups.peer >= 25 ? "At this level it is the single largest risk to your retention. Your chart gives generously and calls it investment, and the ledger never gets written. Every strategy below assumes you build one wall around shared money." : "At this level it is a modest strength: you can work with others without your money becoming the group's money.") },
-      { n: "RESOURCE", title: "Your protection runs at " + Math.round(x.groups.resource) + "%", body: "Resource (印) is protection: credentials, contracts, savings, the safety that lets you take a risk. " + (x.groups.resource >= 24 ? "Your chart has enough of it to hold assets, which is why the retention line below is the number to optimise rather than the earning line." : "It is thin, so your chart can earn faster than it protects. The fix is structural, not psychological: automate the transfer out of the spending account on payday.") }
+      { n: "WEALTH", title: "Your Wealth star is " + fpQual(wTotal) + " among your ten gods", body: x.groups.wealth === 0 ? "Neither Earned Money (正財) nor Side Money (偏財) registers in your weight, so this chart carries no Wealth star at all. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts — a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wTotal <= 8 ? "Earned Money (正財) and Side Money (偏財) are both faint in your weight, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, the two kinds of money read as " + fpQual(x.wPct["正財"]) + " earned and " + fpQual(x.wPct["偏財"]) + " opportunistic, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you — raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
+      { n: "OUTPUT", title: "Your Output engine is " + fpQual(x.groups.output) + " here", body: "Output (食傷) is what turns your skill into something sellable — the product, the content, the explanation, the taste. " + (x.groups.output === 0 ? "In your chart it does not register at all — 0% of your weight. Nothing here is built to package, publish or sell what you make, so do not try to become the product: the work earns through the structure around it, a named role, a team, a partner or a platform that owns the selling. Buy the packaging, or borrow someone whose chart is output-heavy, and your income turns out steadier than this chart would suggest." : "At this level " + (x.groups.output >= 26 ? "it is your strongest commercial asset and your chart should be putting more of your income through it: a thing you make once and sell many times." : "it is supportive rather than dominant: you are better at doing the work than at packaging it, so you should buy the packaging or borrow a partner whose chart is output-heavy.")) },
+      { n: "COMPANION", title: "You share " + fpQualPortion(x.groups.peer) + " of the chart with others", body: "Companion (比劫) is the sharing star: collaborators, competitors, and the friends who ask. " + (x.groups.peer === 0 ? "In your chart it does not register at all — 0%. There is no default instinct to split, lend or compete over money, which removes the most common leak in BaZi charts but leaves you short on the other thing the star gives: leverage through other people. Build the partnerships deliberately, with written terms, because the chart will not prompt you to." : x.groups.peer >= 25 ? "At this level it is the single largest risk to your retention. Your chart gives generously and calls it investment, and the ledger never gets written. Every strategy below assumes you build one wall around shared money." : "At this level it is a modest strength: you can work with others without your money becoming the group's money.") },
+      { n: "RESOURCE", title: "Your protection is " + fpQual(x.groups.resource) + " here", body: "Resource (印) is protection: credentials, contracts, savings, the safety that lets you take a risk. " + (x.groups.resource >= 24 ? "Your chart has enough of it to hold assets, which is why the retention line below is the number to optimise rather than the earning line." : "It is thin, so your chart can earn faster than it protects. The fix is structural, not psychological: automate the transfer out of the spending account on payday.") }
     ],
     bars: axes,
     block: { title: "The one-sentence diagnosis", body: "You are " + x.dmEn + ". " + fpvCap(FPV_DM[x.dm].money) + ". " + fpvCap(bWealth.text) + ". " + type.short }
@@ -54293,7 +54347,10 @@ function fpvSectionHtml(s, tool) {
   if (s.intro) h += '<p class="fpv-sec-i">' + fpvEsc(s.intro) + "</p>";
   if (s.bars && s.bars.length) {
     h += '<div class="fpv-axes">' + s.bars.map(function (b) {
-      return '<div class="fpv-axis"><div class="fpv-axis-top"><span>' + fpvEsc(b.k) + "</span><b>" + b.v + '</b></div><div class="fpv-axis-bar"><i style="width:' + fpvClamp(b.v, 3, 100) + '%"></i></div></div>';
+      /* the bar keeps its length, the label speaks in words: a number here read
+         as a second, contradicting score next to the ten-god verdicts */
+      var axisWord = (typeof fpQualScore === "function" ? fpQualScore(b.v) : "");
+      return '<div class="fpv-axis"><div class="fpv-axis-top"><span>' + fpvEsc(b.k) + "</span><b>" + fpvEsc(axisWord) + '</b></div><div class="fpv-axis-bar"><i style="width:' + fpvClamp(b.v, 3, 100) + '%"></i></div></div>';
     }).join("") + "</div>";
   }
   (s.items || []).forEach(function (it) {
@@ -54415,7 +54472,7 @@ function fpvRenderLove() {
     : "");
   fpvSetText("love-teaser", R.teaser);
   fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
-  fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">love seat · ' + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
+  fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">Love seat · ' + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
   fpvSet("love-gate-host", fpvGateHtml("love", R));
   fpvSet("love-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · THE FIRE GOAT YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("love");
@@ -54434,7 +54491,7 @@ function fpvRenderWealth() {
   fpvSetText("wealth-oneline", R.oneLine);
   fpvSetText("wealth-teaser", R.teaser);
   fpvSet("wealth-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
-  fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' money</span><span class="fpv-chip dim">day animal · ' + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
+  fpvSet("wealth-chips", '<span class="fpv-chip">' + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">' + fpvEsc(x.wealthEl) + ' money</span><span class="fpv-chip dim">Day animal · ' + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.type.name) + "</span>");
   fpvSet("wealth-gate-host", fpvGateHtml("wealth", R));
   fpvSet("wealth-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · THE FIRE GOAT YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.wealthUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
   fpvApplyGate("wealth");
@@ -60886,9 +60943,45 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       chart:    "CALCULATING YOUR FOUR PILLARS...",
       health:   "READING YOUR BODY BALANCE..."
     };
+    /* Which reading is the visitor actually looking at, read from the page at
+       the moment the button is pressed. `current` lags one step behind two
+       paths: the site's own Exposes You / Past Life tabs switch the panel
+       without telling the menu, and a tool opened from the dock is not a menu
+       view at all. The gate form is mounted inside the open reading's card, so
+       its host is the exact answer while the form is up; after the reveal the
+       visible card answers. */
+    var SCAN_CARDS = [
+      ["free-tool-exposed", "exposed"], ["free-tool-pastlife", "pastlife"],
+      ["free-tool-compat", "compat"], ["free-tool-celeb", "celeb"],
+      ["free-tool-love199", "love"], ["free-tool-wealth199", "wealth"],
+      ["fp-health-card", "health"], ["fp-dream-card", "dream"],
+      ["dashboard-box", "chart"]
+    ];
+    function openReadingKey() {
+      var gate = el("input-box");
+      var i, e;
+      /* the shared form answers while it is on screen; on the Past Life tab the
+         site hides the card that holds it, so it must not answer then */
+      if (gate && gate.offsetParent !== null) {
+        for (i = 0; i < SCAN_CARDS.length; i++) {
+          e = el(SCAN_CARDS[i][0]);
+          if (e && e.contains(gate) && e.offsetParent !== null) return SCAN_CARDS[i][1];
+        }
+      }
+      for (i = 0; i < SCAN_CARDS.length; i++) {
+        e = el(SCAN_CARDS[i][0]);
+        if (!e) continue;
+        if (e.style && e.style.display === "none") continue;
+        if (e.offsetParent === null) continue;
+        var r = e.getBoundingClientRect();
+        if (r.width < 60 || r.height < 60) continue;
+        return SCAN_CARDS[i][1];
+      }
+      return current || "";
+    }
     var wrapped = function () {
       try {
-        window.FP_SCAN_FINAL = (current && SCAN[current]) || "OPENING YOUR IN-DEPTH 6-CHAPTER READING...";
+        window.FP_SCAN_FINAL = SCAN[openReadingKey()] || "OPENING YOUR IN-DEPTH 6-CHAPTER READING...";
       } catch (e) {}
       var ready = fieldValue("byear") && fieldValue("bmonth") && fieldValue("bday");
       var out = run.apply(this, arguments);
@@ -63564,14 +63657,21 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return "dominant";
   }
 
+  /* "a dominant", "an absent" — the article has to agree with the word */
+  function art(q) { return /^[aeiou]/i.test(q) ? "an" : "a"; }
+
   function clean(v) {
     if (!v) return v;
     var out = v;
     /* 1. the old percentage scores, in the shapes the templates print them */
-    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*of your chart/gi, function (m, n) { return "a " + qual(n) + " share of your chart"; });
+    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*of (?:your|the) chart/gi, function (m, n) {
+      var q = qual(n);
+      return q === "absent" ? "no meaningful portion of the chart" : art(q) + " " + q + " portion of the chart";
+    });
     out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*support/gi, function (m, n) { return qual(n) + " support"; });
+    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*backing/gi, function (m, n) { return qual(n) + " backing"; });
     out = out.replace(/\(\s*(\d{1,3}(?:\.\d+)?)\s*%\s*\)/g, function (m, n) { return "(" + qual(n) + ")"; });
-    out = out.replace(/\bat\s+(\d{1,3}(?:\.\d+)?)\s*%/gi, function (m, n) { return "at a " + qual(n) + " level"; });
+    out = out.replace(/\bat\s+(\d{1,3}(?:\.\d+)?)\s*%/gi, function (m, n) { var q = qual(n); return "at " + art(q) + " " + q + " level"; });
     out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return qual(n); });
     out = out.replace(/\b(\d{1,3})\s*\/\s*100\b/g, function (m, n) {
       n = Number(n) || 0;
@@ -63595,10 +63695,13 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     }
     /* 3. spacing left by a removed glyph */
     out = out.replace(/\(\s*\)/g, "").replace(/\[\s*\]/g, "");
+    /* the same English name inside its own bracket: "Earned Money (Earned Money)" */
+    out = out.replace(/\b([A-Z][A-Za-z'’-]*(?: [A-Z][A-Za-z'’-]*){0,4})\s*\(\s*\1\s*\)/g, "$1");
+    out = out.replace(/\b([A-Z][A-Za-z'’-]+)\s*\(\s*\1\s*\)/g, "$1");
     out = out.replace(/\s+([,.;:!?])/g, "$1").replace(/[ \t]{2,}/g, " ");
     out = out.replace(/\s+·\s+/g, " · ");
-    /* 4. "a Odd Talent" -> "an Odd Talent" */
-    out = out.replace(/\ba ([AEIOU][A-Za-z])/g, "an $1").replace(/\bA ([AEIOU][A-Za-z])/g, "An $1");
+    /* 4. "a Odd Talent" -> "an Odd Talent", "a absent level" -> "an absent level" */
+    out = out.replace(/\ba ([AEIOU][A-Za-z]+)/g, "an $1").replace(/\bA ([AEIOU][A-Za-z]+)/g, "An $1");
     /* 5. a sentence that began in lowercase after a full stop */
     out = out.replace(/([.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
     return out;
