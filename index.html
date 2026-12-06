@@ -2665,7 +2665,7 @@ function updateVolumeCards() {
   const rels = C.relations;
   const nHits = rels && rels.hits ? rels.hits.length : 0;
 
-  setV("dyn-card-1-desc", "core element <strong>" + dm + "</strong> " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " (" + g.hanja + ") · " + dom[0] + " dominant at " + dom[1] + "%" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
+  setV("dyn-card-1-desc", "core element <strong>" + dm + "</strong> " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " (" + g.hanja + ") · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
   setV("dyn-card-1-sub", g.en + " & core element " + dm);
 
   setV("dyn-card-2-desc", cd
@@ -2673,14 +2673,14 @@ function updateVolumeCards() {
     : "Your ten-year cycles and the 2026–2031 annual timeline, scored against core element " + dm + ".");
   setV("dyn-card-2-sub", cd ? (cd.gz + " Decadal Epoch & Annual Guide") : "Decadal Epoch & Annual Guide");
 
-  setV("dyn-card-3-desc", g.en + " read for money: wealth element " + wealthEl + " at " + (pcts[wealthEl] || 0) + "%, output " + outputEl + " at " + (pcts[outputEl] || 0) + "%, officer pressure " + officerEl + " at " + (pcts[officerEl] || 0) + "%, with " + yongElem + " as the balancing element.");
+  setV("dyn-card-3-desc", g.en + " read for money: the wealth element " + wealthEl + " is " + fpQual(pcts[wealthEl]) + ", output " + outputEl + " is " + fpQual(pcts[outputEl]) + ", officer pressure " + officerEl + " is " + fpQual(pcts[officerEl]) + ", with " + yongElem + " as the balancing element.");
   setV("dyn-card-3-sub", wealthEl + " Wealth & " + yongElem + " Remedy");
 
   setV("dyn-card-4-desc", "Spouse seat on <strong>" + P.day.zhi + " " + (BR_EN[P.day.zhi] || P.day.zhi) + "</strong>" + describeDayMonthRelation(P) + ". Partner dynamics, family boundaries and the months friction is likely.");
   setV("dyn-card-4-sub", "Love Seat " + P.day.zhi + " & Boundary Protocols");
 
-  const yongLabel = (yongElem === weak[0]) ? (yongElem + " at " + (pcts[yongElem] || 0) + "% (the missing element)") : (yongElem + " at " + (pcts[yongElem] || 0) + "%");
-  setV("dyn-card-5-desc", P.month.zhi + " month climate · remedy " + yongLabel + " · weakest element " + weak[0] + " at " + weak[1] + "% — the daily regimen that rebalances this chart.");
+  const yongLabel = (yongElem === weak[0]) ? (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ", the missing element)") : (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ")");
+  setV("dyn-card-5-desc", P.month.zhi + " month climate · remedy " + yongLabel + " · weakest element " + weak[0] + " (" + fpQual(weak[1]) + ") — the daily regimen that rebalances this chart.");
   setV("dyn-card-5-sub", yongElem + " Regimen & " + weak[0] + " Replenishment");
 
   setV("dyn-card-6-desc", "A live 365-day calendar of power days and sudden-shift-free windows, filtered by your branches " + zhis.filter(z => z && z !== "—").join("·") + (nHits ? " and the " + nHits + " watch-out pattern" + (nHits > 1 ? "s" : "") + " found in your chart." : " (no sudden shift, repeat friction or weak joint found)."));
@@ -48879,7 +48879,9 @@ function fprvFloatJump() {
     /* last-resort sweep over rendered text: no “34% (3 pts)”, “94/100” or
        “22%” may survive in a reading, whatever template produced it */
     function fpScrubNumbers(root) {
-      root = root || document.body;
+      /* only the reading surfaces — marketing copy such as “FREE” must keep
+         its own words, and “100% free” is not a strength reading */
+      root = root || document.querySelector('#dashboard-box, #wealth-live, #report-modal, [id$="-live"], .fpv-report');
       if (!root) return;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
       const hits = [];
