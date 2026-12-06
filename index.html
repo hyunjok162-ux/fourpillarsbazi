@@ -162,7 +162,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Four Pillars">
   <meta property="og:url" content="https://fourpillarsbazi.com/">
-  <meta property="og:title" content="The Four Pillars ✦ Free Saju Chart + Full 6-Chapter Reading ($9.99)">
+  <meta property="og:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
   <meta property="og:description" content="Free Four Pillars chart, element weights and core element summary, plus 5 free tools. Unlock the full 6-chapter reading and 365-day auspicious calendar — US$9.99 one-time, no subscription.">
   <!-- KakaoTalk & Global Social OpenGraph tags (Centered 3D Cat Oracle) -->
   <meta property="og:image" content="https://iili.io/nUHUUYP.jpg">
@@ -172,7 +172,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Four Pillars - Classical Saju & Past Life Oracle">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Four Pillars ✦ Free Saju Chart + Full 6-Chapter Reading ($9.99)">
+  <meta name="twitter:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
   <meta name="twitter:description" content="Free Four Pillars chart and summary + 5 free tools. Full 6-chapter reading and 365-day calendar — US$9.99 one-time.">
   <meta name="twitter:image" content="https://iili.io/nUHUUYP.jpg">
 
@@ -432,7 +432,7 @@
     .fp-tldr ul { margin: 0; padding: 0; list-style: none; }
     .fp-tldr li { position: relative; padding-left: 14px; font-size: 12.2px; line-height: 1.62; color: #dbeafe; margin-bottom: 4px; overflow-wrap: break-word; }
     .fp-tldr li:last-child { margin-bottom: 0; }
-    .fp-tldr li::before { content: "▸"; position: absolute; left: 0; top: 2px; font-size: 10px; color: var(--cyan); }
+    .fp-tldr li::before { content: "›"; position: absolute; left: 0; top: 2px; font-size: 10px; color: var(--cyan); }
     .fp-tldr li strong { color: #fff; }
 
     .fp-pane-foot { display: flex; gap: 8px; margin: 16px 0 6px; }
@@ -2637,6 +2637,10 @@ function updateVolumeCards() {
   const C = window.ACTIVE_CHART_RESULT;
   if (!C) return;
   const P = C.pillars, dm = C.dm, g = C.gyeokInfo, pcts = C.elemPcts || {};
+  const fpStemEn = function (z) {
+    return ({ "甲": "Yang Wood", "乙": "Yin Wood", "丙": "Yang Fire", "丁": "Yin Fire", "戊": "Yang Earth",
+              "己": "Yin Earth", "庚": "Yang Metal", "辛": "Yin Metal", "壬": "Yang Water", "癸": "Yin Water" })[z] || z;
+  };
   const setV = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const dmElem = STEM_ELEMENT_MAP[dm] || "Water";
   // 五行: the core element controls its Wealth element, generates its Output, and is controlled by Officer
@@ -2665,11 +2669,11 @@ function updateVolumeCards() {
   const rels = C.relations;
   const nHits = rels && rels.hits ? rels.hits.length : 0;
 
-  setV("dyn-card-1-desc", "core element <strong>" + dm + "</strong> " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
-  setV("dyn-card-1-sub", g.en + " & core element " + dm);
+  setV("dyn-card-1-desc", "core element <strong>" + fpStemEn(dm) + "</strong> · " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
+  setV("dyn-card-1-sub", g.en + " & core element " + fpStemEn(dm));
 
   setV("dyn-card-2-desc", cd
-    ? "Current epoch <strong>" + cd.gz + "</strong> (" + cd.sYear + "–" + cd.eYear + " · ages " + cd.sAge + "–" + cd.eAge + "), then the 2026–2031 annual timeline scored against core element " + dm + "."
+    ? "Current epoch <strong>" + cd.gz + "</strong> (" + cd.sYear + "–" + cd.eYear + " · ages " + cd.sAge + "–" + cd.eAge + "), then the 2026–2031 annual timeline scored against core element " + fpStemEn(dm) + "."
     : "Your ten-year cycles and the 2026–2031 annual timeline, scored against core element " + dm + ".");
   setV("dyn-card-2-sub", cd ? (cd.gz + " Decadal Epoch & Annual Guide") : "Decadal Epoch & Annual Guide");
 
@@ -3158,13 +3162,13 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
 
     circChainEl.innerHTML = `
       ${getElemBadge("Earth", "var(--gold)", "#f59e0b")}
-      <span class="circ-arrow">➔</span>
+      <span class="circ-arrow">→</span>
       ${getElemBadge("Metal", "#fff", "#e2e8f0")}
-      <span class="circ-arrow">➔</span>
+      <span class="circ-arrow">→</span>
       ${getElemBadge("Water", "var(--cyan)", "#38bdf8")}
-      <span class="circ-arrow">➔</span>
+      <span class="circ-arrow">→</span>
       ${getElemBadge("Wood", "var(--emerald)", "#4ade80")}
-      <span class="circ-arrow">➔</span>
+      <span class="circ-arrow">→</span>
       ${getElemBadge("Fire", "#f87171", "#f87171")}
     `;
   }
@@ -6274,6 +6278,44 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
 }
 </style>
 <!-- FP27:FPPANELS_CSS:END -->
+
+<style id="fp-mobile-qa">
+/* ===== 420px phone fixes (mobile layout QA) ============================== */
+html { scroll-padding-top: 70px; }
+/* the fixed reading bar is 51px tall; the page used 48px of top padding, so
+   the first line of every card (STEP 1, Saved on this device) slid under it */
+body.fp-view { padding-top: 64px !important; }
+/* the fixed purchase bar must never sit on the last row of a reading */
+body.fp-view:not(.fp-gate-on) { padding-bottom: 122px; }
+.fp-tool-back { min-height: 51px; box-sizing: border-box; }
+/* INFO badge on the wide menu card: keep it off the subtitle line */
+.fp-hm-card.wide .fp-hm-line { padding-right: 50px; }
+.fp-hm-card.wide .fp-hm-tag { top: 9px; right: 9px; }
+/* a tab row that runs past the edge fades, and keeps a little air at the end */
+#fp-catbar .fp-cat-scroll {
+  padding-right: 26px;
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+}
+@media (max-width: 480px) {
+  /* the quick-question chips wrap instead of being cut off mid-word */
+  .fp-dock-chips {
+    flex-wrap: wrap; overflow-x: visible; padding-bottom: 3px;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .fp-dock-chips button { font-size: 10px; padding: 6px 9px; }
+  /* the featured rail shows a clean sliver of the next card, not half a badge */
+  .fp-rail { position: relative; }
+  .fp-rail-card { flex: 0 0 86%; }
+  .fp-rail::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 10px; width: 30px;
+    pointer-events: none; border-radius: 0 16px 16px 0;
+    background: linear-gradient(90deg, rgba(8, 11, 22, 0), rgba(8, 11, 22, 0.96));
+  }
+  /* the ten-year cycle strip keeps its last card clear of the edge */
+  .fp-luck-strip, .dc-strip { padding-right: 24px; }
+}
+</style>
 </head>
 
 <body>
@@ -6624,7 +6666,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
       <div class="oqp-desc" style="font-size: 12.5px; color: #fff; margin: 6px 0 12px; font-weight: 700; line-height: 1.5;">지유 님 전용 관리자 모드: $9.99 전 6권(10페이지) 마스터 리포트를 무제한 전체 열람합니다.</div>
       <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
         <button class="btn-owner-open" onclick="openFullDossier()" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-size: 13.5px; font-weight: 900; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">
-          📖 10페이지 전체 풀 리포트 즉시 열람 ➔
+          📖 10페이지 전체 풀 리포트 즉시 열람 →
         </button>
         <button onclick="exitOwnerMode()" style="background: rgba(255,255,255,0.1); color: #cbd5e1; font-size: 12px; font-weight: 700; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;">
           일반 사용자 모드로 전환
@@ -6638,7 +6680,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
       <div style="font-size: 12.5px; color: #fff; margin: 6px 0 12px; font-weight: 700; line-height: 1.5;">Thank you — your purchase is active on this device. All 6 chapters (10 pages) and the 365-day calendar are open to you.</div>
       <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
         <button onclick="openFullDossier()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 13.5px; font-weight: 900; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
-          📖 Open My Full 10-Page Report ➔
+          📖 Open My Full 10-Page Report →
         </button>
       </div>
       <div style="font-size: 10px; color: #94a3b8; margin-top: 8px; line-height: 1.5;">Access is remembered in this browser only. To open it on another device, use the link on your receipt. <a href="javascript:void(0)" onclick="revokePaidAccess()" style="color: #94a3b8; text-decoration: underline;">Clear access on this device</a></div>
@@ -6898,7 +6940,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
                 <span>🌐 Solar time check</span>
                 <span id="solar-delta" style="color: var(--cyan);">-- min</span>
               </div>
-              <div>Clock on your record: <strong id="clock-display" class="lsb-val">-- : --</strong> ➔ Sun time: <strong id="solar-display" style="color: var(--gold);">-- : --</strong></div>
+              <div>Clock on your record: <strong id="clock-display" class="lsb-val">-- : --</strong> → Sun time: <strong id="solar-display" style="color: var(--gold);">-- : --</strong></div>
               <div>Hour block: <strong id="hour-pillar-name" class="lsb-val">-- : -- (enter a birth time)</strong></div>
               <div class="hours-collapsible" onclick="toggleHoursTable()">▼ Show all 12 hour blocks</div>
               
@@ -6926,7 +6968,7 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
               <summary style="font-size: 11.5px; font-weight: 800; color: var(--gold); cursor: pointer;">📍 My city is not in the list</summary>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
                 <div>
-                  <div style="font-size: 10px; color: #94a3b8; margin-bottom: 3px;">LONGITUDE (°, east + / west −)</div>
+                  <div style="font-size: 10px; color: #94a3b8; margin-bottom: 3px;">LONGITUDE (°, east + / west -)</div>
                   <input type="number" id="manual-lon" step="0.01" min="-180" max="180" placeholder="e.g. -71.06" oninput="updateSolarTime()" style="width: 100%; padding: 8px; font-size: 12px; border-radius: 6px; background: rgba(0,0,0,0.5); border: 1px solid var(--border); color: #fff;">
                 </div>
                 <div>
@@ -7093,10 +7135,10 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
           <th>Year Pillar<br>(Ancestral Root)</th>
         </tr>
         <tr>
-          <td id="tbl-h-stem" style="color: #e2e8f0;">Yang Metal<span class="hanja-sub">庚 ·odd talent</span></td>
+          <td id="tbl-h-stem" style="color: #e2e8f0;">Yang Metal<span class="hanja-sub">庚 · Odd Talent</span></td>
           <td id="tbl-d-stem" style="color: #38bdf8;">Yang Water<span class="hanja-sub">壬 · You</span></td>
-          <td id="tbl-m-stem" style="color: #fbbf24;">Yin Earth<span class="hanja-sub">己 ·duty</span></td>
-          <td id="tbl-y-stem" style="color: #60a5fa;">Yin Water<span class="hanja-sub">癸 ·rival</span></td>
+          <td id="tbl-m-stem" style="color: #fbbf24;">Yin Earth<span class="hanja-sub">己 · Duty</span></td>
+          <td id="tbl-y-stem" style="color: #60a5fa;">Yin Water<span class="hanja-sub">癸 · Rival</span></td>
         </tr>
         <tr>
           <td id="tbl-h-branch" style="color: #fbbf24;">Dog Pillar<span class="hanja-sub">戌 · Seven Killings (戊)</span></td>
@@ -7172,13 +7214,13 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
         </div>
         <div class="circ-chain" id="dyn-circ-chain">
           <span style="color: var(--gold);">Earth (53%)</span>
-          <span class="circ-arrow">➔</span>
+          <span class="circ-arrow">→</span>
           <span style="color: #fff; background: rgba(255,255,255,0.12); padding: 2px 6px; border-radius: 4px;">Metal · reset element</span>
-          <span class="circ-arrow">➔</span>
+          <span class="circ-arrow">→</span>
           <span style="color: var(--cyan);">Water (14%)</span>
-          <span class="circ-arrow">➔</span>
+          <span class="circ-arrow">→</span>
           <span style="color: var(--emerald);">Wood (10%)</span>
-          <span class="circ-arrow">➔</span>
+          <span class="circ-arrow">→</span>
           <span style="color: #f87171;">Fire (10%)</span>
         </div>
         <div class="circ-desc" id="dyn-circ-desc" data-fp-gate="circulation">
@@ -7426,7 +7468,7 @@ function fpShelfSync() {
   try { paid = (typeof isPaidCustomer === "function") && isPaidCustomer(); } catch (e) {}
   var c = document.getElementById("fp-contents-cta-btn");
   if (c) {
-    c.innerHTML = paid ? "📖 Open My Full 10-Page Report ➔" : "Unlock My Full Reading — $9.99";
+    c.innerHTML = paid ? "📖 Open My Full 10-Page Report →" : "Unlock My Full Reading — $9.99";
     c.setAttribute("onclick", paid ? "openFullDossier()" : "startCheckout()");
   }
 }
@@ -7644,10 +7686,10 @@ else fpShelfSync();
                 💬 WhatsApp
               </button>
               <button type="button" onclick="shareSocialExposed('x')" style="flex: 1; background: #000; border: 1px solid #333; color: #fff; padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
-                𝕏 Post
+                X Post
               </button>
               <button type="button" onclick="shareSocialExposed('facebook')" style="flex: 1; background: #1877F2; border: none; color: #fff; padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
-                📘 FB
+                FB
               </button>
             </div>
           </div>
@@ -7663,7 +7705,7 @@ else fpShelfSync();
             </button>
 
             <button type="button" onclick="openTool('past-life')" class="btn" style="width: 100%; justify-content: center; background: rgba(168, 85, 247, 0.15); border: 1.5px solid #a855f7; color: #e9d5ff; font-size: 13px; padding: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              🏛 See Who You Were In A Past Life ➔
+              🏛 See Who You Were In A Past Life →
             </button>
 
             <button type="button" onclick="rerollExposedTrait()" style="background: none; border: none; color: #94a3b8; font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px; margin-top: 4px;">
@@ -7714,7 +7756,7 @@ else fpShelfSync();
             <div style="margin: 0 auto 14px; width: 140px; height: 140px; border-radius: 20px; padding: 3px; background: linear-gradient(135deg, #a855f7, #ffd700); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.45); position: relative;">
               <img id="pl-portrait-img" src="./assets/img_06.webp" alt="Past Life Cat Portrait" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px; display: block;">
               <div id="pl-cat-badge" style="position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid #ffd700; color: #ffd700; font-size: 10px; font-weight: 800; padding: 2px 10px; border-radius: 10px; white-space: nowrap;">
-                PAST LIFE ✦ CAT ARCHETYPE
+                PAST LIFE · CAT ARCHETYPE
               </div>
             </div>
 
@@ -7728,8 +7770,8 @@ else fpShelfSync();
             </div>
 
             <div style="text-align: left; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; color: #e2e8f0; margin-top: 12px;">
-              <div style="margin-bottom: 8px;"><strong style="color: #38bdf8;">✦ What you carried into this life:</strong> <span id="pl-carried">a deep sense of fairness and the instinct to bring order.</span></div>
-              <div><strong style="color: #f43f5e;">✦ Your unfinished lesson:</strong> <span id="pl-lesson">learning to accept imperfection and letting others share the burden.</span></div>
+              <div style="margin-bottom: 8px;"><strong style="color: #38bdf8;">· What you carried into this life:</strong> <span id="pl-carried">a deep sense of fairness and the instinct to bring order.</span></div>
+              <div><strong style="color: #f43f5e;">· Your unfinished lesson:</strong> <span id="pl-lesson">learning to accept imperfection and letting others share the burden.</span></div>
             </div>
           </div>
 
@@ -7758,10 +7800,10 @@ else fpShelfSync();
                 💬 WhatsApp
               </button>
               <button type="button" onclick="shareSocialPastLife('x')" style="flex: 1; background: #000; border: 1px solid #333; color: #fff; padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
-                𝕏 Post
+                X Post
               </button>
               <button type="button" onclick="shareSocialPastLife('facebook')" style="flex: 1; background: #1877F2; border: none; color: #fff; padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
-                📘 FB
+                FB
               </button>
             </div>
           </div>
@@ -7773,7 +7815,7 @@ else fpShelfSync();
             </button>
             
             <button type="button" onclick="openTool('exposed')" class="btn" style="width: 100%; justify-content: center; background: rgba(245, 158, 11, 0.15); border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; padding: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              🔮 Back to Saju Exposes You ➔
+              🔮 Back to Saju Exposes You →
             </button>
           </div>
 
@@ -7877,7 +7919,7 @@ else fpShelfSync();
             <option value="work">💼 Career & Business Partnership</option>
           </select>
           <button onclick="checkCompatibilityMatch()" style="background: linear-gradient(135deg, #e11d48, #be123c); border: none; color: #fff; font-weight: 800; font-size: 12px; padding: 9px 16px; border-radius: 8px; cursor: pointer; white-space: nowrap;">
-            Check Match ➔
+            Check Match →
           </button>
         </div>
       </div>
@@ -7888,7 +7930,7 @@ else fpShelfSync();
           <div style="font-size: 22px; font-weight: 900; color: #fb7185;"><span id="compat-score">74</span> <span style="font-size: 13px; font-weight: 700; color: #94a3b8;">/ 100</span></div>
           <div id="compat-grade" style="font-size: 12px; font-weight: 800; color: var(--gold);">Strong Match</div>
         </div>
-        <div id="compat-badge" style="display: inline-block; background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin: 6px 0;">✦ Dynamic Attraction ✦</div>
+        <div id="compat-badge" style="display: inline-block; background: rgba(244, 63, 94, 0.2); color: #fda4af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin: 6px 0;">· Dynamic Attraction ·</div>
         <p id="compat-narrative" style="display: none;">Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.</p>
         <!-- 1. Couple Archetype · 2. First Spark (free) -->
         <div id="compat-free"></div>
@@ -7930,7 +7972,7 @@ else fpShelfSync();
   </div>
 
   <div id="celeb-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">✦</div>
+    <div class="fpv-pending-ico">·</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Enter your birth date above — sixteen public birth dates are waiting to be compared with yours.</div>
   </div>
@@ -7986,7 +8028,7 @@ else fpShelfSync();
   </div>
 
   <div id="love-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">✦</div>
+    <div class="fpv-pending-ico">·</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Reveal your chart to see your love archetype, your green flags and the one pattern that keeps repeating.</div>
   </div>
@@ -8032,7 +8074,7 @@ else fpShelfSync();
   </div>
 
   <div id="wealth-pending" class="fpv-pending">
-    <div class="fpv-pending-ico">✦</div>
+    <div class="fpv-pending-ico">·</div>
     <div class="fpv-pending-t">Awaiting Birth Date Calibration</div>
     <div class="fpv-pending-s">Reveal your chart to see your Wealth DNA type, your earning structure and where the money actually leaks.</div>
   </div>
@@ -8174,7 +8216,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-1-desc">Your core element, your structure, your elemental constitution and any classical star patterns — read from your exact birth moment.</div>
         <div class="engine-foot">
           <span id="dyn-card-1-sub" style="font-size: 11px; color: var(--muted);">core element & Structure Analysis</span>
-          <span class="engine-btn">Open chapter ➔</span>
+          <span class="engine-btn">Open chapter →</span>
         </div>
       </div>
 
@@ -8188,7 +8230,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-2-desc">Ten-year major cycles with the epoch you are in now, a 2026–2031 annual timeline and a twelve-month heatmap.</div>
         <div class="engine-foot">
           <span id="dyn-card-2-sub" style="font-size: 11px; color: var(--muted);">Decadal Epoch & Annual Guide</span>
-          <span class="engine-btn" style="background: var(--cyan);">Open chapter ➔</span>
+          <span class="engine-btn" style="background: var(--cyan);">Open chapter →</span>
         </div>
       </div>
 
@@ -8202,7 +8244,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-3-desc">Career and money built on your own structure: which element carries your wealth, how it is held, and the fields that suit you.</div>
         <div class="engine-foot">
           <span id="dyn-card-3-sub" style="font-size: 11px; color: var(--muted);">Wealth Element & Asset Preservation</span>
-          <span class="engine-btn">Open chapter ➔</span>
+          <span class="engine-btn">Open chapter →</span>
         </div>
       </div>
 
@@ -8216,7 +8258,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-4-desc">day animal: partner dynamics, family boundaries and the timing that favours commitment.</div>
         <div class="engine-foot">
           <span id="dyn-card-4-sub" style="font-size: 11px; color: var(--muted);">Love Seat & Boundary Protocols</span>
-          <span class="engine-btn" style="background: var(--rose); color: #fff;">Open chapter ➔</span>
+          <span class="engine-btn" style="background: var(--rose); color: #fff;">Open chapter →</span>
         </div>
       </div>
 
@@ -8230,7 +8272,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-5-desc">Seasonal and constitutional care: the element your chart needs, the one it lacks, and the daily habits that supply it.</div>
         <div class="engine-foot">
           <span id="dyn-card-5-sub" style="font-size: 11px; color: var(--muted);">Constitutional Harmony & Longevity</span>
-          <span class="engine-btn" style="background: var(--emerald); color: #000;">Open chapter ➔</span>
+          <span class="engine-btn" style="background: var(--emerald); color: #000;">Open chapter →</span>
         </div>
       </div>
 
@@ -8244,7 +8286,7 @@ else fpShelfSync();
         <div class="engine-desc" id="dyn-card-6-desc">A live 365-day calendar of power days and sudden-shift-free windows, filtered by your own four branches.</div>
         <div class="engine-foot">
           <span id="dyn-card-6-sub" style="font-size: 11px; color: var(--muted);">Interactive 365-Day Calendar Engine</span>
-          <span class="engine-btn" style="background: var(--purple); color: #fff;">Open chapter ➔</span>
+          <span class="engine-btn" style="background: var(--purple); color: #fff;">Open chapter →</span>
         </div>
       </div>
     </div>
@@ -48733,7 +48775,7 @@ function fprvFloatJump() {
       x.strokeStyle = 'rgba(245,158,11,.55)'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56);
       x.textAlign = 'center';
       x.fillStyle = '#f59e0b'; x.font = '700 30px -apple-system, "Segoe UI", Roboto, sans-serif';
-      x.fillText('✦  T H E   F O U R   P I L L A R S', W / 2, 112);
+      x.fillText('·  T H E   F O U R   P I L L A R S', W / 2, 112);
       x.fillStyle = 'rgba(148,163,184,.9)'; x.font = '400 24px -apple-system, "Segoe UI", Roboto, sans-serif';
       x.fillText('MY BAZI CHART', W / 2, 158);
 
@@ -48953,7 +48995,7 @@ function fprvFloatJump() {
         "EVALUATING TRUE HOUR PILLAR FORMULA (五鼠遁)...",
         "MAPPING TEN GODS, BRANCH RELATIONS & SEASONAL BALANCE...",
         "CALCULATING YOUR FOUR PILLARS & FIVE ELEMENTS...",
-        "OPENING YOUR IN-DEPTH 6-CHAPTER READING..."
+        (window.FP_SCAN_FINAL || "OPENING YOUR IN-DEPTH 6-CHAPTER READING...")
       ];
       let i = 0;
       const timer = setInterval(() => {
@@ -50012,7 +50054,7 @@ function fillDemoData() {
       const ctaLabel = document.getElementById('main-cta-label');
       if (cta && ctaLabel) {
         if (paid) {
-          ctaLabel.innerHTML = '📖 Open My Full 10-Page Report ➔';
+          ctaLabel.innerHTML = '📖 Open My Full 10-Page Report →';
           cta.setAttribute('onclick', 'openFullDossier()');
         } else {
           ctaLabel.innerHTML = 'Unlock My Full Reading — $9.99';
@@ -50022,7 +50064,7 @@ function fillDemoData() {
       if (CHECKOUT_URL) {
         const payBtn = document.getElementById('paywall-pay-btn');
         if (payBtn) payBtn.style.display = 'block';
-        document.querySelectorAll('.engine-btn').forEach(function (b) { b.innerHTML = paid ? 'Open chapter ➔' : 'In the full reading ↓'; });
+        document.querySelectorAll('.engine-btn').forEach(function (b) { b.innerHTML = paid ? 'Open chapter →' : 'In the full reading ↓'; });
         try { if (typeof fpShelfSync === 'function') fpShelfSync(); } catch (e) {}
       }
     }
@@ -50513,7 +50555,7 @@ function fillDemoData() {
           fpLanding(i, C) +
           '<div class="fp-pane-foot">' +
             (i > 1 ? '<button type="button" class="fp-navbtn" onclick="fpDossierTab(' + (i - 1) + ')">‹ ' + FPK('Chapter ' + (i - 1), (i - 1) + '장') + '</button>' : '') +
-            (i < 7 ? '<button type="button" class="fp-navbtn" onclick="fpDossierTab(' + (i + 1) + ')">' + (i === 6 ? FPK('365-Day Calendar', '365일 달력') : FPK('Chapter ' + (i + 1), (i + 1) + '장')) + ' ›</button>' : '<button type="button" class="fp-navbtn" onclick="fpDossierTab(1)">↺ ' + FPK('Back to Chapter 1', '1장으로') + '</button>') +
+            (i < 7 ? '<button type="button" class="fp-navbtn" onclick="fpDossierTab(' + (i + 1) + ')">' + (i === 6 ? FPK('365-Day Calendar', '365일 달력') : FPK('Chapter ' + (i + 1), (i + 1) + '장')) + ' ›</button>' : '<button type="button" class="fp-navbtn" onclick="fpDossierTab(1)">← ' + FPK('Back to Chapter 1', '1장으로') + '</button>') +
           '</div>' +
           '</section>';
       }
@@ -50591,7 +50633,7 @@ function runQuickCompat() {
   if (score < 55) score = 58;
 
   let grade = "Growth Match";
-  if (score >= 80) grade = "Destined Harmony ✦";
+  if (score >= 80) grade = "Destined Harmony ·";
   else if (score >= 65) grade = "Strong Match";
   else if (score >= 50) grade = "Balanced Match";
 
@@ -50599,13 +50641,13 @@ function runQuickCompat() {
   gradeEl.innerText = grade;
 
   if (score >= 80) {
-    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">✦ Harmony Bond ✦</span>';
+    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">· Harmony Bond ·</span>';
     descEl.innerText = "A rare and profound alignment. Your celestial pillars connect across multiple axes, fostering immediate recognition, mutual respect, and effortless depth.";
   } else if (score >= 65) {
-    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">✦ Dynamic Attraction ✦</span>';
+    badgeEl.innerHTML = '<span style="background: rgba(244, 63, 94, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fb7185;">· Dynamic Attraction ·</span>';
     descEl.innerText = "Your charts lean toward each other with natural pull. There is magnetic chemistry and enough complementary contrast to keep romance vibrant and enduring.";
   } else {
-    badgeEl.innerHTML = '<span style="background: rgba(251, 191, 36, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fbbf24;">✦ Complementary Contrast ✦</span>';
+    badgeEl.innerHTML = '<span style="background: rgba(251, 191, 36, 0.2); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fbbf24;">· Complementary Contrast ·</span>';
     descEl.innerText = "You two run on different rhythms. This bond grows through conscious understanding rather than passive ease, offering unique growth.";
   }
 }
@@ -52746,7 +52788,7 @@ const FPV_CELEBS = [
    -------------------------------------------------------------------------- */
 const FPV_CATS = [
   {
-    id: "obsidian", name: "The Obsidian Panther", stem: "壬", glyph: "☾", tarot: "II",
+    id: "obsidian", name: "The Obsidian Panther", stem: "壬", glyph: "🌙", tarot: "II",
     arcana: "The High Priestess", element: "Water", season: "any",
     keywords: ["Depth", "Strategy", "Quiet Command"],
     line: "You are the one who hears the whole river before anyone else notices it moving.",
@@ -52756,7 +52798,7 @@ const FPV_CATS = [
     gift: "You calm a crisis by naming the true thing in it."
   },
   {
-    id: "rain", name: "The Silver Rain Cat", stem: "癸", glyph: "☂", tarot: "XVIII",
+    id: "rain", name: "The Silver Rain Cat", stem: "癸", glyph: "🌧️", tarot: "XVIII",
     arcana: "The Moon", element: "Water", season: "any",
     keywords: ["Intuition", "Tenderness", "Hidden Strength"],
     line: "You arrive like weather — quietly, everywhere, and impossible to ignore by morning.",
@@ -52766,7 +52808,7 @@ const FPV_CATS = [
     gift: "You make people feel safe enough to tell the truth."
   },
   {
-    id: "solar", name: "The Solar Lion", stem: "丙", glyph: "☀", tarot: "XIX",
+    id: "solar", name: "The Solar Lion", stem: "丙", glyph: "☀️", tarot: "XIX",
     arcana: "The Sun", element: "Fire", season: "any",
     keywords: ["Radiance", "Courage", "Open Heart"],
     line: "You do not enter a room; the room reorganises around you.",
@@ -52776,7 +52818,7 @@ const FPV_CATS = [
     gift: "You give other people permission to be seen."
   },
   {
-    id: "ember", name: "The Ember Cat", stem: "丁", glyph: "✦", tarot: "IX",
+    id: "ember", name: "The Ember Cat", stem: "丁", glyph: "·", tarot: "IX",
     arcana: "The Hermit", element: "Fire", season: "any",
     keywords: ["Devotion", "Focus", "Private Flame"],
     line: "Your warmth is not for the crowd; it is a lamp kept lit for one person at a time.",
@@ -52786,7 +52828,7 @@ const FPV_CATS = [
     gift: "You make one person at a time feel like the only person."
   },
   {
-    id: "jade", name: "The Jade Tiger", stem: "甲", glyph: "❧", tarot: "IV",
+    id: "jade", name: "The Jade Tiger", stem: "甲", glyph: "🌿", tarot: "IV",
     arcana: "The Emperor", element: "Wood", season: "any",
     keywords: ["Principle", "Growth", "Protection"],
     line: "You grow slowly, in one direction, and you do not bend for weather.",
@@ -52796,7 +52838,7 @@ const FPV_CATS = [
     gift: "You make people braver about the long game."
   },
   {
-    id: "willow", name: "The Willow Cat", stem: "乙", glyph: "❀", tarot: "VI",
+    id: "willow", name: "The Willow Cat", stem: "乙", glyph: "🌸", tarot: "VI",
     arcana: "The Lovers", element: "Wood", season: "any",
     keywords: ["Grace", "Adaptation", "Charm"],
     line: "You survive by bending, and you make bending look like a decision.",
@@ -52816,7 +52858,7 @@ const FPV_CATS = [
     gift: "You make a crisis feel survivable by standing in it."
   },
   {
-    id: "sand", name: "The Sand Cat", stem: "己", glyph: "◍", tarot: "III",
+    id: "sand", name: "The Sand Cat", stem: "己", glyph: "🌗", tarot: "III",
     arcana: "The Empress", element: "Earth", season: "any",
     keywords: ["Nurture", "Detail", "Quiet Power"],
     line: "You notice the small thing that keeps everything alive.",
@@ -52826,7 +52868,7 @@ const FPV_CATS = [
     gift: "You make ordinary days feel looked after."
   },
   {
-    id: "blade", name: "The Blade Cat", stem: "庚", glyph: "⚔", tarot: "VII",
+    id: "blade", name: "The Blade Cat", stem: "庚", glyph: "⚔️", tarot: "VII",
     arcana: "The Chariot", element: "Metal", season: "any",
     keywords: ["Decisiveness", "Loyalty", "Clean Action"],
     line: "You cut the knot other people are still describing.",
@@ -52836,7 +52878,7 @@ const FPV_CATS = [
     gift: "You end what has been dragging for months."
   },
   {
-    id: "moth", name: "The Silver Moth Cat", stem: "辛", glyph: "◇", tarot: "XI",
+    id: "moth", name: "The Silver Moth Cat", stem: "辛", glyph: "💎", tarot: "XI",
     arcana: "Justice", element: "Metal", season: "any",
     keywords: ["Refinement", "Precision", "Discernment"],
     line: "You see the flaw and the beauty in the same glance.",
@@ -52846,7 +52888,7 @@ const FPV_CATS = [
     gift: "You make people feel they could be more refined than they are."
   },
   {
-    id: "frostfire", name: "The Frostfire Cat", stem: "*", glyph: "❅", tarot: "XIII",
+    id: "frostfire", name: "The Frostfire Cat", stem: "*", glyph: "❄️", tarot: "XIII",
     arcana: "Transformation", element: "Fire", season: "winter",
     keywords: ["Resilience", "Contradiction", "Late Bloom"],
     line: "You are a warm thing that learned to survive a cold season.",
@@ -52856,7 +52898,7 @@ const FPV_CATS = [
     gift: "You keep hope alive in conditions that should have ended it."
   },
   {
-    id: "monsoon", name: "The Monsoon Cat", stem: "*", glyph: "☔", tarot: "XVI",
+    id: "monsoon", name: "The Monsoon Cat", stem: "*", glyph: "🌊", tarot: "XVI",
     arcana: "The Tower", element: "Water", season: "summer",
     keywords: ["Intensity", "Renewal", "Deep Feeling"],
     line: "You arrive as relief and leave the landscape changed.",
@@ -54434,7 +54476,7 @@ function fpvDrawCelebCard(canvas, R) {
   /* the connector */
   ctx.fillStyle = "rgba(250,204,21,0.9)";
   ctx.font = "400 46px Georgia, serif";
-  ctx.fillText("✦", W / 2, 620);
+  ctx.fillText("·", W / 2, 620);
 
   /* element radar */
   const cx = W / 2, cy = 955, rad = 122;
@@ -54570,12 +54612,12 @@ function fpvDrawCatCard(canvas, R) {
   ctx.beginPath(); ctx.moveTo(W / 2 - 130, afterName + 104); ctx.lineTo(W / 2 + 130, afterName + 104); ctx.stroke();
   ctx.fillStyle = "rgba(250,204,21,0.8)";
   ctx.font = "400 20px Georgia, serif";
-  ctx.fillText("✦", W / 2, afterName + 116);
+  ctx.fillText("·", W / 2, afterName + 116);
 
   /* keywords */
   ctx.fillStyle = "rgba(226,232,240,0.95)";
   ctx.font = "700 22px 'Helvetica Neue', Arial, sans-serif";
-  ctx.fillText(c.keywords.join("   ✦   ").toUpperCase(), W / 2, afterName + 166);
+  ctx.fillText(c.keywords.join("   ·   ").toUpperCase(), W / 2, afterName + 166);
 
   /* oracle */
   ctx.fillStyle = "rgba(255,255,255,0.96)";
@@ -54592,7 +54634,7 @@ function fpvDrawCatCard(canvas, R) {
   ctx.fillText(c.lucky.color + "  ·  " + c.lucky.hours, W / 2, endY + 52);
   ctx.fillStyle = "rgba(148,163,184,0.8)";
   ctx.font = "italic 400 18px Georgia, serif";
-  ctx.fillText("⚑  " + c.shadow, W / 2, endY + 84);
+  ctx.fillText("·  " + c.shadow, W / 2, endY + 84);
 
   ctx.fillStyle = "rgba(250,204,21,0.9)";
   ctx.font = "700 19px 'Helvetica Neue', Arial, sans-serif";
@@ -54608,7 +54650,7 @@ function fpvDrawCatCard(canvas, R) {
   ctx.beginPath(); ctx.arc(W / 2, sy, 34, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = "rgba(250,204,21,0.9)";
   ctx.font = "400 20px Georgia, serif";
-  ctx.fillText("✦", W / 2, sy + 7);
+  ctx.fillText("·", W / 2, sy + 7);
 
   /* footer */
   ctx.fillStyle = "rgba(250,204,21,0.95)";
@@ -55029,7 +55071,7 @@ if (document.readyState === "loading") {
       <h2 style="font-size: 19px; color: #fff; font-weight: 900; margin-bottom: 2px;">📄 Sample Report Preview</h2>
       <div style="font-size: 11px; color: var(--muted);">The 6-Chapter Full Reading · 6 chapters</div>
       <div id="sample-modal-content" style="margin-top: 14px;"></div>
-      <button onclick="closeSampleModal(); openFullDossier();" style="width: 100%; margin-top: 6px; background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; font-weight: 900; font-size: 13px; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;">🔓 Unlock My Full Reading — US$9.99 ➔</button>
+      <button onclick="closeSampleModal(); openFullDossier();" style="width: 100%; margin-top: 6px; background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; font-weight: 900; font-size: 13px; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;">🔓 Unlock My Full Reading — US$9.99 →</button>
       <button onclick="closeSampleModal()" style="width: 100%; margin-top: 8px; background: rgba(255,255,255,0.08); color: #cbd5e1; font-weight: 700; font-size: 12px; padding: 11px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;">Back to Main Portal ↩</button>
     </div>
   </div>
@@ -55088,10 +55130,10 @@ if (document.readyState === "loading") {
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button id="paywall-pay-btn" onclick="startCheckout()" style="display: none; background: linear-gradient(135deg, #ffd700, #f59e0b); border: none; color: #000; font-weight: 900; font-size: 13.5px; padding: 13px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">
-          🔓 Pay US$9.99 · Unlock the Full 10-Page Report ➔
+          🔓 Pay US$9.99 · Unlock the Full 10-Page Report →
         </button>
         <button onclick="closePaywall(); document.getElementById('free-tools-heading').scrollIntoView({behavior: 'smooth'});" style="background: linear-gradient(135deg, #ffd700, #f59e0b); border: none; color: #000; font-weight: 900; font-size: 13px; padding: 12px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">
-          Explore 5 Free Discovery Tools ➔
+          Explore 5 Free Discovery Tools →
         </button>
         <button onclick="closePaywall(); openSamplePreview();" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 25px; cursor: pointer;">
           📄 View Free Sample Report Preview
@@ -55414,30 +55456,30 @@ if (document.readyState === "loading") {
       const grade = grades.find(g => score >= g.min) || grades[grades.length - 1];
 
       // Badges tailored to relationship mode
-      let badge = "✦ Chart Dynamics ✦";
+      let badge = "· Chart Dynamics ·";
       if (mode === 'love') {
         if (sRel.startsWith("combo") && (bRel === "liuhe" || bRel === "sanhe")) {
-          badge = "✦ Twin Flame Bond (天合地合) ✦";
+          badge = "· Twin Flame Bond (天合地合) ·";
         } else if (bRel === "liuhe") {
-          badge = "✦ Earthly Soulmate (六合) ✦";
+          badge = "· Earthly Soulmate (六合) ·";
         } else if (sRel.startsWith("combo")) {
-          badge = "✦ Heavenly Magnetism (pairing in the birth letters) ✦";
+          badge = "· Heavenly Magnetism (pairing in the birth letters) ·";
         } else if (bRel === "chong") {
           badge = "⚡ High-Voltage Passion & Friction (對沖) ⚡";
         } else {
-          badge = "✦ Romance & Chemistry ✦";
+          badge = "· Romance & Chemistry ·";
         }
       } else if (mode === 'friend') {
         if (sRel.startsWith("combo") && (bRel === "liuhe" || bRel === "sanhe")) {
-          badge = "✦ Golden Bond of Destined Friends (天合地合) ✦";
+          badge = "· Golden Bond of Destined Friends (天合地合) ·";
         } else if (bRel === "sanhe" || bRel === "liuhe") {
-          badge = "✦ Unbreakable Harmony (三合/六合) ✦";
+          badge = "· Unbreakable Harmony (三合/六合) ·";
         } else if (sRel === "same") {
           badge = "🤝 Kindred Spirits (同根比肩) 🤝";
         } else if (bRel === "chong") {
           badge = "⚡ Dynamic Perspectives & Reality Checks (對沖) ⚡";
         } else {
-          badge = "✦ Deep Comradeship & Resonance ✦";
+          badge = "· Deep Comradeship & Resonance ·";
         }
       } else if (mode === 'work') {
         if (bRel === "sanhe") {
@@ -55445,7 +55487,7 @@ if (document.readyState === "loading") {
         } else if (sRel === "you_shape" || sRel === "they_shape") {
           badge = "💼 Complementary Mastery & Role Synergy 💼";
         } else if (sRel.startsWith("combo") || bRel === "liuhe") {
-          badge = "✦ Smooth Executive Partnership (合) ✦";
+          badge = "· Smooth Executive Partnership (合) ·";
         } else if (bRel === "chong") {
           badge = "⚡ High-Stakes Friction · Clarify Contracts (對沖) ⚡";
         } else if (sRel === "same") {
@@ -55530,7 +55572,7 @@ if (document.readyState === "loading") {
           </div>
         </div>
         <button type="button" onclick="calculateDuoComparison()" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #a855f7, #7c3aed); border: none; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;">
-          Compare Us Now ➔
+          Compare Us Now →
         </button>
       </div>
 
@@ -58507,6 +58549,15 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return s.replace(/\s+/g, " ").trim();
   }
 
+  function stemEn(z) {
+    return ({ "甲": "Yang Wood", "乙": "Yin Wood", "丙": "Yang Fire", "丁": "Yin Fire", "戊": "Yang Earth",
+              "己": "Yin Earth", "庚": "Yang Metal", "辛": "Yin Metal", "壬": "Yang Water", "癸": "Yin Water" })[z] || z;
+  }
+  function branchEn(z) {
+    return ({ "子": "Rat", "丑": "Ox", "寅": "Tiger", "卯": "Rabbit", "辰": "Dragon", "巳": "Snake",
+              "午": "Horse", "未": "Goat", "申": "Monkey", "酉": "Rooster", "戌": "Dog", "亥": "Pig" })[z] || z;
+  }
+
   function branchLine() {
     var h = firstHit(); if (!h) return "";
     var a = zhiAt(h.a), b = zhiAt(h.b);
@@ -58514,7 +58565,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var where = (h.a === "day" || h.b === "day")
       ? "sits on your day seat"
       : "runs between your " + (POS_EN[h.a] || h.a) + " and your " + (POS_EN[h.b] || h.b) + " seats";
-    return a + b + " " + (REL_EN[h.type] || "friction") + " " + where + ".";
+    return branchEn(a) + "\u2013" + branchEn(b) + " " + (REL_EN[h.type] || "friction") + " " + where + ".";
   }
 
   function dyInfo() { return (C() && C().currentDaYun) || null; }
@@ -58543,8 +58594,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (e1) {
       var dx1 = "";
       if (sup != null) {
-        dx1 = "Day master " + c.dm + " is supported by " + sup + "% of your chart while " + dom[0] +
-              " carries " + dom[1] + "% \u2014 a chart shaped like this hides what it needs instead of asking twice.";
+        var qSup = (typeof fpQual === "function" ? fpQual(sup) : "Moderate").toLowerCase();
+        var qDom = (typeof fpQual === "function" ? fpQual(dom[1]) : "Moderate").toLowerCase();
+        dx1 = "Your day master is " + stemEn(c.dm) + ", and " + qSup + " support from the rest of the chart is what keeps it standing. " +
+              dom[0] + " is the loudest element here (" + qDom + ") \u2014 a chart shaped like this hides what it needs instead of asking twice.";
       }
       var b1 = branchLine();
       if (b1) dx1 += " " + b1;
@@ -60300,9 +60353,16 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     catch (e) { window.scrollTo(0, y); }
   }
 
-  function scrollToView(node) {
+  function scrollToView(node, instant) {
     if (!node) return;
-    var top = node.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 54;
+    var barEl = document.querySelector(".fp-tool-back");
+    var off = (barEl && barEl.offsetHeight ? barEl.offsetHeight : 54) + 12;
+    var top = node.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    if (instant) {
+      top = Math.max(0, top);
+      try { window.scrollTo(0, top); } catch (e) { window.scrollTo(0, top); }
+      return;
+    }
     scrollToY(top);
   }
 
@@ -60405,8 +60465,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     pendingFocus = null;
     unmountGate();
     var target = menu ? el(menu.card) : null;
-    if (target) scrollToView(target);
-    if (want) setTimeout(function () { scrollToView(want); }, 120);
+    if (target) scrollToView(target, true);
+    if (want) setTimeout(function () { scrollToView(want, true); }, 120);
   }
 
   function watchReveal() {
@@ -60540,11 +60600,16 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       mountGate(kindHost(m), m);
     }
 
-    /* the form is the screen, so the menu lands on it, not on whatever part of
-       the card was asked for; that part opens after the button (pendingFocus) */
-    var gate = el("input-box");
-    if (gate && body().classList.contains("fp-gate-on")) scrollToView(gate);
-    else scrollToView(target);
+    /* Every reading opens at the very top of its own screen. The old smooth
+       scroll was still running when the visitor tapped Show my reading, and the
+       first tap only stopped the scroll — so this jump is instant, and the form
+       (or the card) always starts below the fixed bar. */
+    try { window.scrollTo(0, 0); } catch (e) { window.scrollTo(0, 0); }
+    if (pendingFocus && !body().classList.contains("fp-gate-on")) {
+      var wantEl = document.querySelector(pendingFocus);
+      pendingFocus = null;
+      if (wantEl) setTimeout(function () { scrollToView(wantEl, true); }, 60);
+    }
     return true;
   };
 
@@ -60686,7 +60751,21 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function wrapReveal() {
     if (typeof window.triggerScan !== "function" || window.triggerScan.__fpGate) return;
     var run = window.triggerScan;
+    /* each free tool says what it is doing, not the paid 6-chapter line */
+    var SCAN = {
+      exposed:  "READING YOUR CHART...",
+      pastlife: "SEARCHING YOUR PAST LIVES...",
+      compat:   "ANALYZING COMPATIBILITY...",
+      celeb:    "MATCHING YOUR CHART TO THE STARS...",
+      love:     "READING YOUR LOVE FLAGS...",
+      wealth:   "TRACING YOUR WEALTH DNA...",
+      chart:    "CALCULATING YOUR FOUR PILLARS...",
+      health:   "READING YOUR BODY BALANCE..."
+    };
     var wrapped = function () {
+      try {
+        window.FP_SCAN_FINAL = (current && SCAN[current]) || "OPENING YOUR IN-DEPTH 6-CHAPTER READING...";
+      } catch (e) {}
       var ready = fieldValue("byear") && fieldValue("bmonth") && fieldValue("bday");
       var out = run.apply(this, arguments);
       if (ready && body().classList.contains("fp-gate-on")) watchReveal();
@@ -63305,6 +63384,147 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 })();
 </script>
 <!-- FP27:FPPANELS_JS:END -->
+
+<script id="fp-read-clean">
+/* ==========================================================================
+   READING TEXT CLEAN-UP
+   The readings are written in English, but several templates still printed the
+   chart's own Chinese characters inside the prose (core element 壬, 戌 Dog,
+   Spouse seat on 戌), the old percentage scores, and sentences that began in
+   lowercase after a period. This pass rewrites those strings in the reading
+   surfaces only: the chart tables keep their hanja, because there the glyph is
+   the chart itself.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var SCOPES = [
+    "#dashboard-box", "#free-tool-exposed", "#free-tool-pastlife", "#free-tool-compat",
+    "#free-tool-celeb", "#free-tool-love199", "#free-tool-wealth199",
+    "#report-modal", "#fp27-modal", "#report-2027-modal", "#fpc-dossier", ".fpv-report"
+  ].join(",");
+  var SKIP = ".pillar-table,.hanja-sub,.fpv-your-pillar,canvas,svg,script,style,textarea,input,select,[data-keep-hanja]";
+
+  var TERMS = {
+    "正官格": "Duty structure", "七殺格": "Pressure structure", "正財格": "Earned Money structure",
+    "偏財格": "Side Money structure", "食神格": "Easy Talent structure", "傷官格": "Sharp Tongue structure",
+    "偏印格": "Odd Talent structure", "正印格": "Support structure", "建祿格": "Established Lu structure",
+    "陽刃格": "Yang Blade structure", "正官": "Duty", "七殺": "Pressure", "七杀": "Pressure",
+    "正財": "Earned Money", "正财": "Earned Money", "偏財": "Side Money", "偏财": "Side Money",
+    "食神": "Easy Talent", "傷官": "Sharp Tongue", "伤官": "Sharp Tongue", "偏印": "Odd Talent",
+    "正印": "Support", "比肩": "Twin", "劫財": "Rival", "劫财": "Rival", "建祿": "Established Lu",
+    "陽刃": "Yang Blade", "華蓋": "Canopy Star", "天乙貴人": "Noble Star", "貴人": "Noble Star",
+    "六合": "union", "三合": "trine", "沖": "clash", "刑": "punishment", "破": "destruction",
+    "害": "harm", "合": "union", "用神": "reset element", "喜神": "supporting element",
+    "格局": "structure", "調候": "climate", "身強": "strong", "身弱": "weak", "五行": "five elements",
+    "陰": "Yin", "陽": "Yang", "煞": "pressure", "祿": "lu", "命": "life", "運": "luck", "柱": "pillar",
+    "金": "Metal", "木": "Wood", "水": "Water", "火": "Fire", "土": "Earth"
+  };
+  var STEM = {
+    "甲": "Yang Wood", "乙": "Yin Wood", "丙": "Yang Fire", "丁": "Yin Fire", "戊": "Yang Earth",
+    "己": "Yin Earth", "庚": "Yang Metal", "辛": "Yin Metal", "壬": "Yang Water", "癸": "Yin Water"
+  };
+  var BRANCH = {
+    "子": "Rat", "丑": "Ox", "寅": "Tiger", "卯": "Rabbit", "辰": "Dragon", "巳": "Snake",
+    "午": "Horse", "未": "Goat", "申": "Monkey", "酉": "Rooster", "戌": "Dog", "亥": "Pig"
+  };
+  var HANJA = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+
+  function qual(n) {
+    n = Number(n) || 0;
+    if (n <= 0) return "absent";
+    if (n < 7) return "scarce";
+    if (n < 14) return "present";
+    if (n < 22) return "moderate";
+    if (n < 30) return "strong";
+    return "dominant";
+  }
+
+  function clean(v) {
+    if (!v) return v;
+    var out = v;
+    /* 1. the old percentage scores, in the shapes the templates print them */
+    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*of your chart/gi, function (m, n) { return "a " + qual(n) + " share of your chart"; });
+    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%\s*support/gi, function (m, n) { return qual(n) + " support"; });
+    out = out.replace(/\(\s*(\d{1,3}(?:\.\d+)?)\s*%\s*\)/g, function (m, n) { return "(" + qual(n) + ")"; });
+    out = out.replace(/\bat\s+(\d{1,3}(?:\.\d+)?)\s*%/gi, function (m, n) { return "at a " + qual(n) + " level"; });
+    out = out.replace(/(\d{1,3}(?:\.\d+)?)\s*%/g, function (m, n) { return qual(n); });
+    out = out.replace(/\b(\d{1,3})\s*\/\s*100\b/g, function (m, n) {
+      n = Number(n) || 0;
+      return n >= 78 ? "very high" : n >= 62 ? "high" : n >= 46 ? "medium" : n >= 30 ? "low" : "very low";
+    });
+    out = out.replace(/\(\s*\d+(?:\.\d+)?\s*pts?\s*\)/gi, "");
+    /* 2. the chart's own characters, in prose only */
+    if (HANJA.test(out)) {
+      var keys = Object.keys(TERMS).sort(function (a, b) { return b.length - a.length; });
+      for (var k = 0; k < keys.length; k++) {
+        if (out.indexOf(keys[k]) >= 0) out = out.split(keys[k]).join(TERMS[keys[k]]);
+      }
+      out = out.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, function (ch) {
+        return STEM[ch] || BRANCH[ch] || "";
+      });
+      /* "Yang Water 壬" becomes "Yang Water Yang Water" */
+      out = out.replace(/\b(Yang|Yin) (Wood|Fire|Earth|Metal|Water)\s+\1 \2\b/g, "$1 $2");
+      out = out.replace(/\b(Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig)\s+\1\b/g, "$1");
+    }
+    /* 3. spacing left by a removed glyph */
+    out = out.replace(/\(\s*\)/g, "").replace(/\[\s*\]/g, "");
+    out = out.replace(/\s+([,.;:!?])/g, "$1").replace(/[ \t]{2,}/g, " ");
+    out = out.replace(/\s+·\s+/g, " · ");
+    /* 4. "a Odd Talent" -> "an Odd Talent" */
+    out = out.replace(/\ba ([AEIOU][A-Za-z])/g, "an $1").replace(/\bA ([AEIOU][A-Za-z])/g, "An $1");
+    /* 5. a sentence that began in lowercase after a full stop */
+    out = out.replace(/(^|[.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+    return out;
+  }
+
+  function cleanElement(root) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var hits = [];
+    while (walker.nextNode()) hits.push(walker.currentNode);
+    for (var i = 0; i < hits.length; i++) {
+      var t = hits[i], el = t.parentElement;
+      if (!el) continue;
+      if (el.closest && el.closest(SKIP)) continue;
+      if (/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(el.nodeName)) continue;
+      var v = t.nodeValue;
+      if (!v || !(/[%\u3400-\u9fff]/.test(v) || /\ba [AEIOU]/.test(v) || /(^|[.!?]\s+)[a-z]/.test(v))) continue;
+      var nv = clean(v);
+      if (nv !== v) t.nodeValue = nv;
+    }
+  }
+
+  function sweep() {
+    var rs = document.querySelectorAll(SCOPES);
+    for (var i = 0; i < rs.length; i++) {
+      if (rs[i].style && rs[i].style.display === "none" && !rs[i].textContent) continue;
+      cleanElement(rs[i]);
+    }
+  }
+  window.fpCleanReadingText = sweep;
+
+  var pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    setTimeout(function () { pending = false; try { sweep(); } catch (e) {} }, 140);
+  }
+  try {
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var n = muts[i].target;
+        var el = n.nodeType === 1 ? n : n.parentElement;
+        if (el && el.closest && el.closest(SCOPES)) { schedule(); return; }
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) {}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
+  window.addEventListener("load", schedule);
+  setTimeout(schedule, 1200);
+  setTimeout(schedule, 3200);
+})();
+</script>
 </body>
 
 </html>
