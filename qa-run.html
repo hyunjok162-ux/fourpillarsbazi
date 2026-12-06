@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QA bulk reading text</title>
+<style>
+  html,body{margin:0;background:#0d1117;color:#c9d1d9;font:12px/1.45 ui-monospace,Menlo,monospace}
+  #out{padding:10px;white-space:pre-wrap}
+  .bad{color:#ff7b72}.ok{color:#7ee787}.h{color:#79c0ff}
+  iframe{position:fixed;left:-9999px;top:0;width:420px;height:900px;border:0}
+</style>
+</head>
+<body>
+<pre id="out">starting…</pre>
+<iframe id="f" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+const out = document.getElementById('out');
+const log = (s, cls) => { out.innerHTML += (cls ? '<span class="' + cls + '">' + s + '</span>' : s) + '\n'; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+try {
+  localStorage.setItem('the_four_pillars_owner', 'master');
+  localStorage.setItem('the_four_pillars_paid', '1');
+  localStorage.setItem('fp27_access', '1');
+} catch (e) {}
+
+const raw = 'https://raw.githubusercontent.com/hyunjok162-ux/fourpillarsbazi/qa-mobile/';
+fetch(raw + 'index.html?t=' + Date.now())
+  .then(r => r.text())
+  .then(html => {
+    html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + raw + '">');
+    const f = document.getElementById('f');
+    f.addEventListener('load', () => setTimeout(() => runAll(f.contentWindow, f.contentDocument), 800));
+    f.srcdoc = html;
+  })
+  .catch(e => log('fetch error ' + e, 'bad'));
+
+const CHARTS = [
+  { y: 1983, m: 8,  d: 2,  hh: '11', mm: '30', ap: 'AM', nt: false, city: 'Seoul, South Korea', g: 'F', label: '1983-08-02 11:30 Seoul F' },
+  { y: 1983, m: 6,  d: 24, hh: '12', mm: '00', ap: 'AM', nt: true,  city: 'Seoul, South Korea', g: 'F', label: '1983-06-24 no-time Seoul F' },
+  { y: 1990, m: 12, d: 31, hh: '11', mm: '50', ap: 'PM', nt: false, city: 'Seoul, South Korea', g: 'M', label: '1990-12-31 23:50 Seoul M' },
+  { y: 2000, m: 2,  d: 29, hh: '12', mm: '10', ap: 'AM', nt: false, city: 'Seoul, South Korea', g: 'F', label: '2000-02-29 00:10 Seoul F' },
+  { y: 1975, m: 1,  d: 1,  hh: '05', mm: '05', ap: 'AM', nt: false, city: 'Busan, South Korea', g: 'F', label: '1975-01-01 05:05 Busan F' },
+  { y: 1962, m: 11, d: 11, hh: '12', mm: '00', ap: 'PM', nt: false, city: 'Seoul, South Korea', g: 'M', label: '1962-11-11 12:00 Seoul M' },
+  { y: 2015, m: 8,  d: 20, hh: '01', mm: '58', ap: 'PM', nt: false, city: 'Seoul, South Korea', g: 'F', label: '2015-08-20 13:58 Seoul F' },
+  { y: 1955, m: 7,  d: 7,  hh: '07', mm: '45', ap: 'PM', nt: false, city: 'New York, USA', g: 'M', label: '1955-07-07 19:45 New York M' }
+];
+
+function setSel(d, id, v) { const e = d.getElementById(id); if (e) { e.value = String(v); } }
+function collect(root) {
+  if (!root) return '';
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement;
+    if (!p) continue;
+    if (p.closest && p.closest('.pillar-table,.hanja-sub,.fpv-your-pillar,script,style,textarea,option')) continue;
+    const t = String(n.nodeValue || '').trim();
+    if (t) out.push(t);
+  }
+  return out.join(' ');
+}
+function check(label, txt) {
+  const issues = [];
+  const push = (kind, re) => {
+    const m = txt.match(re);
+    if (m) { const i = Math.max(0, txt.indexOf(m[0]) - 50); issues.push(kind + ' x' + (txt.match(new RegExp(re.source, 'g')) || []).length + ' :: ' + txt.slice(i, i + 130).replace(/\s+/g, ' ')); }
+  };
+  push('hanja', /[\u3400-\u4dbf\u4e00-\u9fff]/);
+  push('percent', /\d\s*%/);
+  push('pts', /\bpts?\b|\b\d+\s*\/\s*100\b/);
+  push('a+vowel', /\ba [AEIOU]/);
+  push('tofu', /[\u25af\ufffd]/);
+  const low = txt.match(/(^|[.!?]\s+)[a-z][a-z']+/g);
+  if (low && low.length) issues.push('lowercase-start x' + low.length + ' :: ' + low.slice(0, 3).join(' | '));
+  return issues;
+}
+
+async function runAll(w, d) {
+  const O = w;
+  log('ready; owner=' + (typeof O.isOwner === 'function' ? O.isOwner() : '?'), 'h');
+  let total = 0;
+  for (const c of CHARTS) {
+    log('\n=== ' + c.label, 'h');
+    try {
+      setSel(d, 'byear', c.y); setSel(d, 'bmonth', c.m); setSel(d, 'bday', c.d);
+      setSel(d, 'bhour', c.hh); setSel(d, 'bmin', c.mm); setSel(d, 'bampm', c.ap);
+      const nt = d.getElementById('no-time');
+      if (nt && !!nt.checked !== !!c.nt) { nt.checked = !!c.nt; if (typeof O.toggleNoTime === 'function') O.toggleNoTime(nt); }
+      const cs = d.getElementById('city-search'); if (cs) cs.value = c.city;
+      if (typeof O.handleCityInput === 'function') O.handleCityInput(c.city);
+      const gb = d.querySelectorAll('.gender-btn');
+      const gi = c.g === 'F' ? 0 : 1;
+      if (gb[gi]) (typeof O.setG === 'function' ? O.setG(gb[gi]) : gb[gi].classList.add('active'));
+      O.triggerScan();
+      await sleep(3400);
+
+      const scopes = ['#dashboard-box', '#free-tool-exposed', '#free-tool-pastlife', '#free-tool-compat', '#free-tool-celeb', '#free-tool-love199', '#free-tool-wealth199'];
+      for (const s of scopes) {
+        const el = d.querySelector(s);
+        if (!el) continue;
+        const txt = collect(el);
+        if (txt.length < 80) { continue; }
+        const iss = check(s, txt);
+        if (iss.length) { total += iss.length; log('  [' + s + ']'); iss.forEach(x => log('    ! ' + x, 'bad')); }
+      }
+      // paid: 6 chapters + 365-day calendar
+      if (typeof O.openFullDossier === 'function') {
+        try {
+          O.openFullDossier();
+          await sleep(900);
+          const rm = d.getElementById('modal-content-area') || d.getElementById('report-modal');
+          const txt = collect(rm);
+          const iss = check('report', txt);
+          log('  [6 chapters] ' + txt.length + ' chars' + (iss.length ? '' : ' clean'));
+          iss.forEach(x => log('    ! ' + x, 'bad')); total += iss.length;
+          const closeBtn = rm.querySelector('[onclick*="close"], .fp-close, [onclick*="Close"]');
+          if (closeBtn) closeBtn.click(); else { const m = d.getElementById('report-modal'); if (m) m.style.display = 'none'; }
+        } catch (e) { log('    dossier error ' + e, 'bad'); }
+      }
+      // paid: 2027
+      if (typeof O.open2027Report === 'function') {
+        try {
+          O.open2027Report();
+          await sleep(900);
+          const txt = collect(d.getElementById('fp27-body'));
+          const iss = check('2027', txt);
+          log('  [2027] ' + txt.length + ' chars' + (iss.length ? '' : ' clean'));
+          iss.forEach(x => log('    ! ' + x, 'bad')); total += iss.length;
+          if (typeof O.close2027Report === 'function') O.close2027Report();
+        } catch (e) { log('    2027 error ' + e, 'bad'); }
+      }
+      // saved no-time flag
+      try {
+        const rec = JSON.parse(localStorage.getItem('fp_saved_birth_v1') || 'null');
+        log('  [saved] noTime=' + (rec ? rec.noTime : 'none') + ' (expected ' + c.nt + ')', rec && !!rec.noTime === !!c.nt ? 'ok' : 'bad');
+      } catch (e) {}
+    } catch (e) { log('  chart error ' + e, 'bad'); }
+  }
+  log('\nDONE total issues: ' + total, total ? 'bad' : 'ok');
+  document.title = 'QA DONE ' + total;
+}
+</script>
+</body>
+</html>

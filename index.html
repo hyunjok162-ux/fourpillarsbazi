@@ -2669,7 +2669,7 @@ function updateVolumeCards() {
   const rels = C.relations;
   const nHits = rels && rels.hits ? rels.hits.length : 0;
 
-  setV("dyn-card-1-desc", "core element <strong>" + fpStemEn(dm) + "</strong> · " + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || "") + " · " + g.en + " · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
+  setV("dyn-card-1-desc", "core element <strong>" + ((DM_PROFILES[dm] && DM_PROFILES[dm].name) || fpStemEn(dm)) + "</strong> · " + g.en + " · " + dom[0] + " dominant in your chart" + (stars.length ? " · " + stars.join(" · ") : "") + ".");
   setV("dyn-card-1-sub", g.en + " & core element " + fpStemEn(dm));
 
   setV("dyn-card-2-desc", cd
@@ -63400,7 +63400,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var SCOPES = [
     "#dashboard-box", "#free-tool-exposed", "#free-tool-pastlife", "#free-tool-compat",
     "#free-tool-celeb", "#free-tool-love199", "#free-tool-wealth199",
-    "#report-modal", "#fp27-modal", "#report-2027-modal", "#fpc-dossier", ".fpv-report"
+    "#report-modal", "#fp27-modal", "#report-2027-modal", "#fpc-dossier", ".fpv-report",
+    ".engines-grid", "#paid-shelf"
   ].join(",");
   var SKIP = ".pillar-table,.hanja-sub,.fpv-your-pillar,canvas,svg,script,style,textarea,input,select,[data-keep-hanja]";
 
