@@ -4184,7 +4184,7 @@ function buildChapter6(C) {
       <div class="mc-title">How This Calendar Is Built For You</div>
       <div class="mc-body">
         ${fpP('Every day has its own element and animal, cycling through sixty combinations. That daily pair meets the fixed shape of your birth chart, and the meeting is what an old almanac is really measuring. A day is good for <em>you</em> not because it is lucky in general, but because its animal fits your ' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + ' day animal, or it carries your reset element ' + F.yong + ', or it lands on one of the two animals old readers call your helper star: ' + noble.split('').map(function (z) { return (typeof BR_EN !== 'undefined' && BR_EN[z]) || z; }).join(' or ') + '.')}
-        ${fpP('The calendar below is filtered by four things: <strong>your day animal (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + ')</strong> — the private seat, and the first place a day can land as a surprise — <strong>your month animal (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.monthZhi]) || F.monthZhi) + ')</strong>, <strong>your reset element ' + F.yong + '</strong>, and the <strong>helper animal</strong> for a ' + F.dmEn + ' chart. Which animal brings the sudden shift depends on the chart: for you it is the ' + ((typeof BR_EN !== 'undefined' && BR_EN[clashBranch]) || (clashBranch || "—")) + ', so any day carrying it sets that reaction off.')}
+        ${fpP('The calendar below is filtered by four things: <strong>your day animal (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + ')</strong> — the private seat, and the first place a day can land as a surprise — <strong>your month animal (' + ((typeof BR_EN !== 'undefined' && BR_EN[F.monthZhi]) || F.monthZhi) + ')</strong>, <strong>your reset element ' + F.yong + '</strong>, and the <strong>helper animal</strong> for a chart like yours. Which animal brings the sudden shift depends on the chart: for you it is the ' + ((typeof BR_EN !== 'undefined' && BR_EN[clashBranch]) || (clashBranch || "—")) + ', so any day carrying it sets that reaction off.')}
         ${fpH4('Reading the five colours')}
         ${fpUl([
           '<strong style="color:#6ee7b7;">Power</strong> — a natural fit, a helper animal or your reset element sits on the day: sign, launch, propose, ask.',
@@ -63433,7 +63433,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     "#dashboard-box", "#free-tool-exposed", "#free-tool-pastlife", "#free-tool-compat",
     "#free-tool-celeb", "#free-tool-love199", "#free-tool-wealth199",
     "#report-modal", "#fp27-modal", "#report-2027-modal", "#fpc-dossier", ".fpv-report",
-    ".engines-grid", "#paid-shelf"
+    ".engines-grid", "#paid-shelf", "#free-tool-preview2027"
   ].join(",");
   var SKIP = ".pillar-table,.hanja-sub,.fpv-your-pillar,canvas,svg,script,style,textarea,input,select,[data-keep-hanja]";
 
@@ -63446,7 +63446,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     "食神": "Easy Talent", "傷官": "Sharp Tongue", "伤官": "Sharp Tongue", "偏印": "Odd Talent",
     "正印": "Support", "比肩": "Twin", "劫財": "Rival", "劫财": "Rival", "建祿": "Established Lu",
     "陽刃": "Yang Blade", "華蓋": "Canopy Star", "天乙貴人": "Noble Star", "貴人": "Noble Star",
-    "六合": "union", "三合": "trine", "沖": "clash", "刑": "punishment", "破": "destruction",
+    "六合": "union", "三合": "trine", "制殺": "taming the pressure", "制杀": "taming the pressure", "沖": "clash", "刑": "punishment", "破": "destruction",
     "害": "harm", "合": "union", "用神": "reset element", "喜神": "supporting element",
     "格局": "structure", "調候": "climate", "身強": "strong", "身弱": "weak", "五行": "five elements",
     "陰": "Yin", "陽": "Yang", "煞": "pressure", "祿": "lu", "命": "life", "運": "luck", "柱": "pillar",
