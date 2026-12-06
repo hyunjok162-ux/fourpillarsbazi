@@ -63558,6 +63558,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       /* "Yang Water 壬" becomes "Yang Water Yang Water" */
       out = out.replace(/\b(Yang|Yin) (Wood|Fire|Earth|Metal|Water)\s+\1 \2\b/g, "$1 $2");
       out = out.replace(/(Yang|Yin) (Wood|Fire|Earth|Metal|Water)(Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig|Boar)\b/g, "$1 $2 $3");
+      out = out.replace(/(\d)([A-Za-z])/g, "$1 $2");
       out = out.replace(/\b(Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig)\s+\1\b/g, "$1");
     }
     /* 3. spacing left by a removed glyph */
