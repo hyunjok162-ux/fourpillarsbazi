@@ -1888,7 +1888,9 @@ window.FP_CAT = (function () {
     }
     var html = "";
     for (var j = 0; j < out.length; j++) {
-      html += (j ? '<br><span class="fp-gear-dot" aria-hidden="true">\u2022</span> ' : "") + out[j] + ".";
+      var line = out[j];
+      if (!j) line = line.charAt(0).toUpperCase() + line.slice(1);
+      html += (j ? '<br><span class="fp-gear-dot" aria-hidden="true">\u2022</span> ' : "") + line + ".";
     }
     return html;
   }
@@ -63597,10 +63599,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     out = out.replace(/\s+·\s+/g, " · ");
     /* 4. "a Odd Talent" -> "an Odd Talent" */
     out = out.replace(/\ba ([AEIOU][A-Za-z])/g, "an $1").replace(/\bA ([AEIOU][A-Za-z])/g, "An $1");
-    /* 5. a sentence that began in lowercase after a full stop, or at the start
-       of a node whose text begins with a newline/indent */
+    /* 5. a sentence that began in lowercase after a full stop */
     out = out.replace(/([.!?]\s+)([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
-    out = out.replace(/^(\s*)([a-z])/, function (m, sp, c) { return sp + c.toUpperCase(); });
     return out;
   }
 
@@ -63615,7 +63615,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       if (el.closest && el.closest(SKIP)) continue;
       if (/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(el.nodeName)) continue;
       var v = t.nodeValue;
-      if (!v || !(/[%\u3400-\u9fff]/.test(v) || /\ba [AEIOU]/.test(v) || /(^|[.!?]\s+)[a-z]/.test(v) || /^\s*[a-z]/.test(v))) continue;
+      if (!v || !(/[%\u3400-\u9fff]/.test(v) || /\ba [AEIOU]/.test(v) || /(^|[.!?]\s+)[a-z]/.test(v))) continue;
       var nv = clean(v);
       if (nv !== v) t.nodeValue = nv;
     }
