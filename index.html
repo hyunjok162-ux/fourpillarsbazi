@@ -2475,7 +2475,7 @@ const REL_TYPE_INFO = {
 
 function analyzeBranchRelations(P, noTime) {
   const pos = [["year", P.year.zhi], ["month", P.month.zhi], ["day", P.day.zhi]];
-  if (!noTime && P.time && P.time.zhi && P.time.zhi !== "—") pos.push(["hour", P.time.zhi]);
+  if (!noTime && P.time && P.time.zhi && P.time.zhi !== "—" && P.time.zhi !== "?") pos.push(["hour", P.time.zhi]);
   const hits = [];
   const push = (type, a, b) => hits.push({ type: type, a: a, b: b });
   for (let i = 0; i < pos.length; i++) {
@@ -48818,9 +48818,16 @@ function fprvFloatJump() {
           const enMonth = function (gz) {
             try { return (STEM_NAMES_EN[gz.charAt(0)] || '') + ' ' + (BRANCH_NAMES_EN[gz.charAt(1)] || ''); } catch (e) { return gz; }
           };
-          const article = /^[aeiou]/i.test(pv.yearTenGod) ? 'an ' : 'a ';
-          lineEl.innerHTML = 'In the Fire Goat year your chart meets ' + article + '<b>' + pv.yearTenGod + '</b> year. ' +
-            'Your best window is <b>' + enMonth(pv.best.gz) + '</b> (' + pv.best.dates + '); the month to watch is <b>' + enMonth(pv.caution.gz) + '</b> (' + pv.caution.dates + '). ' +
+          const monthName = function (gz) {
+            try { return (BRANCH_NAMES_EN[gz.charAt(1)] || '') + ' month'; } catch (e) { return 'month'; }
+          };
+          const withYear = function (m) {
+            const d = String(m.dates || '');
+            const end = d.split('–')[1] || '';
+            return m.gz === '癸丑' ? d + ', 2028' : d;
+          };
+          lineEl.innerHTML = 'In the Fire Goat year your chart moves under the <b>' + pv.yearTenGod + '</b> current. ' +
+            'Your best window is the <b>' + monthName(pv.best.gz) + '</b> (' + withYear(pv.best) + '); the month to watch is the <b>' + monthName(pv.caution.gz) + '</b> (' + withYear(pv.caution) + '). ' +
             'What is locked below is <b>why</b> that month presses you, which week inside it needs everything in writing, and the two dates to keep free.';
         }
       } catch (e) {}
@@ -53057,8 +53064,8 @@ function fpvChart() {
   if (!C || !C.pillars || !C.pillars.day || !C.pillars.day.gan) return null;
   const F = fpFacts(C);
   const P = C.pillars;
-  const timeGan = (P.time && P.time.gan && P.time.gan !== "—") ? P.time.gan : null;
-  const timeZhi = (P.time && P.time.zhi && P.time.zhi !== "—") ? P.time.zhi : null;
+  const timeGan = (P.time && P.time.gan && P.time.gan !== "—" && P.time.gan !== "?") ? P.time.gan : null;
+  const timeZhi = (P.time && P.time.zhi && P.time.zhi !== "—" && P.time.zhi !== "?") ? P.time.zhi : null;
   const branches = [P.year.zhi, P.month.zhi, P.day.zhi, timeZhi].filter(Boolean);
   const stems = [P.year.gan, P.month.gan, P.day.gan, timeGan].filter(Boolean);
   const gb = document.querySelector(".gender-btn.active");
