@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QA 420 wrapper v2</title>
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #f{width:420px;height:945px;border:0;display:block;background:#0b1020}
+  #st{position:fixed;right:6px;bottom:6px;font:11px system-ui;color:#f59e0b;background:#000a;padding:2px 6px;z-index:9}
+</style>
+</head>
+<body>
+<iframe id="f"></iframe><span id="st">loading…</span>
+<script>
+const params = new URLSearchParams(location.search);
+const branch = params.get('b') || 'qa-mobile';
+const file = params.get('f') || 'index.html';
+if (params.get('owner') === '1') {
+  try {
+    localStorage.setItem('the_four_pillars_owner', 'master');
+    localStorage.setItem('the_four_pillars_paid', '1');
+    localStorage.setItem('fp27_access', '1');
+  } catch (e) {}
+}
+const rawBase = 'https://raw.githubusercontent.com/hyunjok162-ux/fourpillarsbazi/' + branch + '/';
+fetch(rawBase + file + '?t=' + Date.now())
+  .then(r => r.text())
+  .then(html => {
+    html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + rawBase + '">');
+    const open = params.get('open');
+    if (open) {
+      html = html.replace('</body>', '<script>setTimeout(function(){try{window.fpMenuOpen(' + JSON.stringify(open) + ')}catch(e){}},900)<\/script></body>');
+    }
+    document.getElementById('f').srcdoc = html;
+    document.getElementById('st').textContent = file + ' @ ' + branch + (open ? ' · ' + open : '');
+  })
+  .catch(e => { document.getElementById('st').textContent = 'ERR ' + e; });
+</script>
+</body>
+</html>
