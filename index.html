@@ -8953,6 +8953,597 @@ function fprvSubmit(e) {
 </script>
 <!-- FP27:FPRV:END -->
 
+<!-- FP27:FPRVFLOAT:START -->
+<!-- (generated from saju_work/src — edit there and re-run this script) -->
+
+<style id="fprv-float-styles">
+/* ==========================================================================
+   FLOATING READER TAKEAWAYS  ·  a dark-glass shelf that rides just above the
+   fixed $9.99 bar (or on the bottom edge when that bar is not on screen).
+   --------------------------------------------------------------------------
+   Nothing here writes a review: the shelf draws only the rows the live board
+   returns (`FPRV_LIST`), and it stays away entirely while there are none.
+   Layout only — no price, link or reading is touched.
+   ========================================================================== */
+:root { --fprv-fl-bottom: 12px; --fprv-fl-h: 0px; }
+
+#fprv-float {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: var(--fprv-fl-bottom, 12px);
+  margin: 0 auto;
+  width: auto;
+  max-width: 440px;
+  z-index: 54;
+  box-sizing: border-box;
+  padding: 9px 10px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 158, 11, 0.30);
+  background:
+    linear-gradient(160deg, rgba(24, 30, 50, 0.86), rgba(9, 12, 22, 0.93));
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  color: #e2e8f0;
+  font-family: inherit;
+  text-align: left;
+  overflow: hidden;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+#fprv-float[hidden] { display: none !important; }
+#fprv-float.is-in { animation: fprvFlIn 0.34s ease both; }
+@keyframes fprvFlIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- header --------------------------------------------------------------- */
+.fprv-fl-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 1px 7px;
+  min-width: 0;
+}
+.fprv-fl-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.15px;
+  color: #fde68a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fprv-fl-avg {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #fbbf24;
+  letter-spacing: 0.2px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  white-space: nowrap;
+}
+.fprv-fl-avg[hidden] { display: none !important; }
+.fprv-fl-x {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fprv-fl-x:hover { color: #fff; border-color: rgba(245, 158, 11, 0.55); }
+.fprv-fl-x:active { transform: scale(0.92); }
+
+/* --- the sliding shelf ---------------------------------------------------- */
+.fprv-fl-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 1px 1px 2px;
+  margin: 0;
+  max-width: 100%;
+  /* the next card fades in at the right edge instead of being cut mid-letter */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+}
+.fprv-fl-rail::-webkit-scrollbar { display: none; }
+
+.fprv-fl-card {
+  flex: 0 0 84%;
+  max-width: 340px;
+  min-width: 0;
+  scroll-snap-align: center;
+  display: block;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border-radius: 11px;
+  padding: 8px 10px 9px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.fprv-fl-card:hover { border-color: rgba(245, 158, 11, 0.42); }
+.fprv-fl-card:active { transform: scale(0.99); }
+
+.fprv-fl-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+.fprv-fl-stars {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  letter-spacing: 0.6px;
+  color: #fbbf24;
+  line-height: 1;
+}
+.fprv-fl-name {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fff;
+  max-width: 40%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fprv-fl-when {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.fprv-fl-quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  word-break: break-word;
+}
+
+.fprv-fl-rail.is-solo .fprv-fl-card { flex-basis: 100%; max-width: none; }
+
+/* --- dots ----------------------------------------------------------------- */
+.fprv-fl-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 6px;
+  height: 11px;
+}
+.fprv-fl-dots[hidden] { display: none !important; }
+.fprv-fl-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.32);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.fprv-fl-dots i.on { width: 12px; border-radius: 3px; background: #fbbf24; }
+
+/* two whole cards on a wide screen, so the shelf reads as a shelf */
+@media (min-width: 520px) {
+  .fprv-fl-card { flex-basis: calc((100% - 8px) / 2); scroll-snap-align: start; }
+}
+@media (max-width: 360px) {
+  #fprv-float { left: 7px; right: 7px; padding: 8px 8px 7px; border-radius: 14px; }
+  .fprv-fl-card { flex-basis: 90%; padding: 7px 9px 8px; }
+  .fprv-fl-title { font-size: 10.5px; }
+  .fprv-fl-quote { font-size: 11px; }
+}
+
+/* keep the page's own footer clear of the shelf while it is on screen */
+body.fp-barb.fprv-float-on { padding-bottom: calc(172px + var(--fprv-fl-h, 0px) + 14px) !important; }
+body.fprv-float-on:not(.fp-barb) { padding-bottom: calc(120px + var(--fprv-fl-h, 0px) + 14px) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #fprv-float.is-in { animation: none !important; }
+  .fprv-fl-card, .fprv-fl-dots i { transition: none !important; }
+}
+
+</style>
+
+    <!-- Floating reader-takeaway shelf: rides above the $9.99 bar, or on the
+         bottom edge where that bar is not shown.  It draws only the rows the
+         live board returned; with no rows it never appears. -->
+    <div id="fprv-float" role="complementary" aria-label="Reader takeaways" hidden>
+      <div class="fprv-fl-head">
+        <span class="fprv-fl-title">✨ Reader Takeaways</span>
+        <span class="fprv-fl-avg" id="fprv-fl-avg" hidden></span>
+        <button type="button" class="fprv-fl-x" id="fprv-fl-x" aria-label="Hide reader takeaways" onclick="fprvFloatClose()">✕</button>
+      </div>
+      <div class="fprv-fl-rail" id="fprv-fl-rail" aria-label="What readers said — tap a card to open the board"></div>
+      <div class="fprv-fl-dots" id="fprv-fl-dots" aria-hidden="true" hidden></div>
+    </div>
+<script id="fprv-float-script">
+/* ===== FLOATING READER TAKEAWAYS ==========================================
+   A small dark-glass shelf fixed to the bottom of the screen, sitting just
+   above the $9.99 purchase bar while that bar is showing and on the bottom
+   edge when it is not.
+
+   Rules it keeps:
+   - It never invents a review. The cards are built from `FPRV_LIST`, the rows
+     the live board (FPRV_API) returned, newest first.
+   - No rows means no shelf — an empty shelf is worse than none.
+   - Nothing but layout and navigation is added: no price, link, reading or
+     calculation is touched, and the board's own section stays the record.
+   - Closing it hides it for the rest of today (localStorage, so a reload or a
+     new tab the same day stays quiet).
+   ========================================================================== */
+var FPRV_FL_KEY = "fprvFloatClosed";
+var FPRV_FL_TURN = 5200;          /* ms a card stays before the shelf turns */
+var FPRV_FL_MAX = 8;              /* newest rows the shelf carries */
+
+var fprvFlTimer = null;
+var fprvFlIdx = 0;
+var fprvFlPaused = false;         /* the reader took the wheel: stop turning */
+var fprvFlJumping = false;        /* a turn of ours, not a swipe of theirs */
+var fprvFlSig = "";               /* what is drawn right now */
+
+function fprvFlEl(id) { return document.getElementById(id); }
+
+function fprvFlTrack(name, params) {
+  try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+}
+
+function fprvFlDay() {
+  var d = new Date();
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+
+function fprvFlClosed() {
+  try {
+    var raw = localStorage.getItem(FPRV_FL_KEY);
+    if (!raw) return false;
+    var o = JSON.parse(raw);
+    return !!o && o.day === fprvFlDay();
+  } catch (e) { return false; }
+}
+
+/* short and honest: "just now", "20m ago", "3h ago", "2d ago", then a date */
+function fprvFlWhen(ts) {
+  var t = new Date(ts);
+  if (!ts || isNaN(t.getTime())) return "";
+  var s = (Date.now() - t.getTime()) / 1000;
+  if (s < 90) return "just now";
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + "m ago";
+  if (s < 86400) return Math.round(s / 3600) + "h ago";
+  if (s < 86400 * 7) return Math.round(s / 86400) + "d ago";
+  try { return t.toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+  catch (e) { return String(ts).slice(0, 10); }
+}
+
+function fprvFlStars(n) {
+  var s = "";
+  for (var i = 1; i <= 5; i++) s += (i <= n ? "★" : "☆");
+  return s;
+}
+
+/* ---- drawing ------------------------------------------------------------- */
+function fprvFlCard(r) {
+  var name = String(r.name || "").trim() || "Anonymous";
+  var quote = String(r.quote || "").trim();
+  var when = fprvFlWhen(r.ts);
+  var place = String(r.place || "").trim();
+
+  var card = document.createElement("button");
+  card.type = "button";
+  card.className = "fprv-fl-card";
+  card.setAttribute(
+    "aria-label",
+    (r.stars ? r.stars + " out of 5 stars. " : "") + name +
+    (place ? " in " + place : "") + (when ? ", " + when : "") +
+    (quote ? ". " + quote : "") + " — open all reader takeaways"
+  );
+  card.onclick = function () { fprvFloatJump(); };
+
+  var top = document.createElement("span");
+  top.className = "fprv-fl-top";
+
+  if (r.stars) {
+    var stars = document.createElement("span");
+    stars.className = "fprv-fl-stars";
+    stars.setAttribute("aria-hidden", "true");
+    stars.textContent = fprvFlStars(r.stars);
+    top.appendChild(stars);
+  }
+
+  var who = document.createElement("span");
+  who.className = "fprv-fl-name";
+  who.textContent = name;
+  top.appendChild(who);
+
+  if (when || place) {
+    var meta = document.createElement("span");
+    meta.className = "fprv-fl-when";
+    meta.textContent = (place ? place + " · " : "") + when;
+    top.appendChild(meta);
+  }
+  card.appendChild(top);
+
+  if (quote) {
+    var text = document.createElement("span");
+    text.className = "fprv-fl-quote";
+    text.textContent = quote;                 /* text, never markup */
+    card.appendChild(text);
+  }
+  return card;
+}
+
+function fprvFlBuild() {
+  var rail = fprvFlEl("fprv-fl-rail");
+  var dots = fprvFlEl("fprv-fl-dots");
+  var avg = fprvFlEl("fprv-fl-avg");
+  if (!rail) return;
+
+  var list = (FPRV_LIST || []).slice(0, FPRV_FL_MAX);
+  rail.textContent = "";
+  if (dots) dots.textContent = "";
+
+  var sum = 0, rated = 0;
+  for (var i = 0; i < list.length; i++) {
+    rail.appendChild(fprvFlCard(list[i]));
+    if (list[i].stars) { sum += list[i].stars; rated++; }
+  }
+
+  if (dots) {
+    if (list.length > 1) {
+      for (var d = 0; d < list.length; d++) {
+        var dot = document.createElement("i");
+        if (d === 0) dot.className = "on";
+        dots.appendChild(dot);
+      }
+    }
+    dots.hidden = list.length < 2;
+  }
+  if (avg) {
+    if (rated) {
+      avg.textContent = (Math.round((sum / rated) * 10) / 10).toFixed(1) + " ★" +
+        (list.length > 1 ? " · " + list.length : "");
+      avg.hidden = false;
+    } else {
+      avg.hidden = true;
+    }
+  }
+
+  rail.classList.toggle("is-solo", list.length === 1);
+
+  fprvFlIdx = 0;
+  fprvFlJumping = true;
+  try { rail.scrollLeft = 0; } catch (e) {}
+  fprvFlSyncDots();
+}
+
+/* ---- the turn ------------------------------------------------------------ */
+function fprvFlCenter(i) {
+  var rail = fprvFlEl("fprv-fl-rail");
+  if (!rail || !rail.children.length) return;
+  var cards = rail.children;
+  if (i < 0 || i >= cards.length) return;
+  var rr = rail.getBoundingClientRect();
+  var cr = cards[i].getBoundingClientRect();
+  var left = rail.scrollLeft + (cr.left - rr.left) - (rr.width - cr.width) / 2;
+  fprvFlJumping = true;
+  try { rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" }); }
+  catch (e) { rail.scrollLeft = Math.max(0, left); }
+}
+
+function fprvFlTurn() {
+  var rail = fprvFlEl("fprv-fl-rail");
+  var el = fprvFlEl("fprv-float");
+  if (!rail || !el || el.hidden || fprvFlPaused) return;
+  if (rail.children.length < 2) return;
+  if (document.hidden) return;
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  } catch (e) {}
+  fprvFlIdx = (fprvFlIdx + 1) % rail.children.length;
+  fprvFlCenter(fprvFlIdx);
+}
+
+function fprvFlStartTimer() {
+  if (fprvFlTimer) return;
+  fprvFlTimer = setInterval(fprvFlTurn, FPRV_FL_TURN);
+}
+function fprvFlStopTimer() {
+  if (fprvFlTimer) { clearInterval(fprvFlTimer); fprvFlTimer = null; }
+}
+
+function fprvFlSyncDots() {
+  var rail = fprvFlEl("fprv-fl-rail");
+  var dots = fprvFlEl("fprv-fl-dots");
+  if (!rail || !dots) return;
+  var cards = rail.children;
+  if (!cards.length) return;
+  var rr = rail.getBoundingClientRect(), best = 0, bestD = Infinity;
+  for (var i = 0; i < cards.length; i++) {
+    var cr = cards[i].getBoundingClientRect();
+    var d = Math.abs((cr.left - rr.left) - (rr.width - cr.width) / 2);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  fprvFlIdx = best;
+  for (var k = 0; k < dots.children.length; k++) {
+    dots.children[k].className = k === best ? "on" : "";
+  }
+}
+
+/* ---- placing it above the purchase bar ----------------------------------- */
+function fprvFlPlace() {
+  var bar = document.getElementById("fp-buy-bar");
+  var h = 0;
+  if (bar) {
+    var cs = window.getComputedStyle(bar);
+    if (cs.display !== "none" && cs.visibility !== "hidden") h = bar.offsetHeight || 0;
+  }
+  document.documentElement.style.setProperty("--fprv-fl-bottom", (h ? h + 10 : 12) + "px");
+  var el = fprvFlEl("fprv-float");
+  var own = (el && !el.hidden) ? (el.offsetHeight || 0) : 0;
+  document.documentElement.style.setProperty("--fprv-fl-h", own + "px");
+}
+
+/* ---- when it may show ---------------------------------------------------- */
+function fprvFlBlocked() {
+  var b = document.body.classList;
+  /* a modal, the Gumroad overlay or the birth gate owns the screen, and a
+     reading in progress is the reader's own page — stay out of all of them */
+  if (b.contains("fp-bb-hidden") || b.contains("fp-gate-on") || b.contains("fp-view")) return true;
+  /* never sit on top of a field the reader is typing into */
+  try {
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+      var t = String(a.type || "").toLowerCase();
+      if (t !== "button" && t !== "submit" && t !== "checkbox" && t !== "radio") return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function fprvFlShow(el) {
+  if (!el.hidden) return;
+  el.hidden = false;
+  el.classList.remove("is-in");
+  void el.offsetWidth;
+  el.classList.add("is-in");
+  document.body.classList.add("fprv-float-on");
+  fprvFlPlace();
+  fprvFlStartTimer();
+}
+
+function fprvFlHide(el) {
+  if (el.hidden) { document.body.classList.remove("fprv-float-on"); return; }
+  el.hidden = true;
+  el.classList.remove("is-in");
+  document.body.classList.remove("fprv-float-on");
+  fprvFlStopTimer();
+}
+
+function fprvFloatUpdate(rebuild) {
+  var el = fprvFlEl("fprv-float");
+  if (!el) return;
+  var list = FPRV_LIST || [];
+
+  if (!list.length || fprvFlClosed() || fprvFlBlocked()) {
+    fprvFlHide(el);
+    fprvFlSig = "";
+    return;
+  }
+
+  var sig = list.length + "|" + (list[0] ? list[0].id : "") + "|" +
+            (list[list.length - 1] ? list[list.length - 1].id : "");
+  if (rebuild || sig !== fprvFlSig) {
+    fprvFlBuild();
+    fprvFlSig = sig;
+  }
+  fprvFlShow(el);
+  fprvFlPlace();
+}
+
+/* ---- the reader's own hand ----------------------------------------------- */
+function fprvFloatClose() {
+  try {
+    localStorage.setItem(FPRV_FL_KEY, JSON.stringify({ day: fprvFlDay(), at: Date.now() }));
+  } catch (e) {}
+  fprvFlTrack("fprv_float_close", {});
+  var el = fprvFlEl("fprv-float");
+  if (el) fprvFlHide(el);
+  fprvFlSig = "";
+}
+
+function fprvFloatJump() {
+  fprvFlTrack("fprv_float_open_board", {});
+  var sec = document.getElementById("fprv-review");
+  if (!sec) return;
+  try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  catch (e) { sec.scrollIntoView(); }
+}
+
+/* ---- boot ---------------------------------------------------------------- */
+(function fprvFlBoot() {
+  var rail = fprvFlEl("fprv-fl-rail");
+  if (rail) {
+    rail.addEventListener("scroll", function () {
+      fprvFlSyncDots();
+      if (fprvFlJumping) { fprvFlJumping = false; }
+    }, { passive: true });
+
+    /* once the reader swipes the shelf themselves, it stops turning under them */
+    var takeOver = function () {
+      fprvFlPaused = true;
+      fprvFlStopTimer();
+    };
+    rail.addEventListener("pointerdown", takeOver, { passive: true });
+    rail.addEventListener("touchstart", takeOver, { passive: true });
+    rail.addEventListener("wheel", takeOver, { passive: true });
+    rail.addEventListener("keydown", takeOver);
+  }
+
+  var run = function () {
+    try { fprvFloatUpdate(true); } catch (e) {}
+    try { fprvFlPlace(); } catch (e) {}
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+  window.addEventListener("load", run);
+  window.addEventListener("resize", function () { fprvFlPlace(); });
+  window.addEventListener("orientationchange", function () { setTimeout(fprvFlPlace, 250); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    try { fprvFloatUpdate(false); } catch (e) {}
+    fprvFlPlace();
+  });
+
+  /* the board's own re-draws (first load, a new post, "show all") rebuild the
+     shelf from the same rows, so the two can never disagree */
+  if (typeof window.fprvRender === "function" && !window.fprvRender.__fprvFlWrapped) {
+    var orig = window.fprvRender;
+    window.fprvRender = function () {
+      try { orig.apply(window, arguments); } catch (e) {}
+      try { fprvFloatUpdate(true); } catch (e) {}
+    };
+    window.fprvRender.__fprvFlWrapped = true;
+  }
+
+  /* the purchase bar hides and shows itself while modals open; follow it */
+  setInterval(function () {
+    try { fprvFloatUpdate(false); } catch (e) {}
+  }, 1200);
+})();
+
+</script>
+<!-- FP27:FPRVFLOAT:END -->
+
 <footer>
       <div class="trust-links">
         <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
