@@ -2836,6 +2836,16 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   h = parseInt(h, 10) || 12;
   mi = parseInt(mi, 10) || 0;
 
+  /* the birth clock on the form is the source of truth: whichever caller we
+     came from, apply the true-solar correction here so every path agrees */
+  if (!noTime && typeof fpClockField24 === 'function' && typeof fpTrueSolarClock === 'function') {
+    const ck = fpClockField24();
+    if (ck) {
+      const sc = fpTrueSolarClock(y, m, d, ck.h, ck.m);
+      if (sc) { h = sc.h; mi = sc.m; }
+    }
+  }
+
   const res = sajuFree(y, m, d, h, mi, noTime);
   const ec = res.ec;
 
@@ -2915,6 +2925,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     }
   };
 
+  try { if (typeof fpFillTeaser === 'function') fpFillTeaser(); } catch (e) {}
   const P = window.ACTIVE_CHART_RESULT.pillars;
   const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
@@ -7032,6 +7043,10 @@ body.fp-panel-dream #fp-dream-card { display: block !important; }
         <div class="arch-tag">✨ YOUR CORE ARCHETYPE</div>
         <div class="arch-title" id="dyn-arch-title">THE DEEP OCEAN</div>
         <div class="arch-sub" id="dyn-arch-sub">壬 · Duty structure · Officer Confusion</div>
+        <button type="button" id="fp-share-card-btn" onclick="fpShareSummaryCard()"
+          style="margin-top:12px; display:inline-flex; align-items:center; gap:7px; background:linear-gradient(135deg, rgba(245,158,11,.16), rgba(56,189,248,.10)); border:1px solid rgba(245,158,11,.5); color:#fde68a; font-size:12px; font-weight:800; padding:9px 15px; border-radius:20px; cursor:pointer;">
+          📸 Save my chart card
+        </button>
       </div>
 
       <!-- Engine 8-Module Analytical Metadata Grid -->
@@ -8111,6 +8126,25 @@ else fpShelfSync();
           <strong>2026 outlook (Fire Horse year):</strong> Fire Wealth energy brings dynamic commercial momentum. Anchor your assets in formal credentials, certified contracts, and institutional equity rather than speculative turbulence.
         </div>
       </div>
+
+    <!-- FREE RESULT → PAID TEASER: the one line that is still locked -->
+    <div class="card" id="fp-teaser-lock" style="display:none; margin-top: 24px; border:1px solid rgba(245,158,11,.5); background:linear-gradient(160deg, rgba(245,158,11,.10), rgba(15,20,36,.9) 55%);">
+      <div style="font-size:10px; font-weight:900; letter-spacing:1.4px; color:var(--gold); text-transform:uppercase;">🔒 The part that is not free</div>
+      <h3 id="fp-teaser-title" style="font-size:17px; color:#fff; margin:8px 0 6px; line-height:1.35;">Your 2027 turning point &amp; caution month</h3>
+      <p id="fp-teaser-line" style="font-size:13.5px; color:#e2e8f0; line-height:1.65; margin:0 0 12px;">Add your birth details to see the two 2027 months that will press hardest on your chart.</p>
+      <div style="position:relative; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,.18); background:#0b0e1b; padding:12px 14px;">
+        <div id="fp-teaser-blur" style="filter:blur(4.5px); opacity:.55; font-size:13px; color:#cbd5e1; line-height:1.7; user-select:none; pointer-events:none;">
+          The exact week inside that month that needs a written agreement, the seat it presses in your chart, and the two dates to keep free.<br>
+          Chapter 2 (your ten-year cycles) and Chapter 6 (all 365 days) open together in the full reading.
+        </div>
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+          <span style="font-size:11px; font-weight:900; color:#fde68a; background:rgba(7,9,19,.85); border:1px solid rgba(245,158,11,.45); padding:6px 12px; border-radius:20px;">LOCKED · 6 chapters + 365-day calendar</span>
+        </div>
+      </div>
+      <button type="button" onclick="fpTeaserBuy(true)" style="width:100%; margin-top:12px; background:linear-gradient(135deg,#f59e0b,#d97706); color:#000; border:none; border-radius:12px; padding:13px; font-size:14.5px; font-weight:900; cursor:pointer; box-shadow:0 8px 22px rgba(245,158,11,.3);">Unlock the full reading — $9.99</button>
+      <button type="button" onclick="fpTeaserBuy(false)" style="width:100%; margin-top:8px; background:transparent; color:#fde68a; border:1px solid rgba(245,158,11,.45); border-radius:12px; padding:11px; font-size:13px; font-weight:800; cursor:pointer;">Or just the 2027 forecast — $2.99</button>
+      <div style="font-size:10px; color:#64748b; text-align:center; margin-top:8px;">One-time · 30-day refund · 365-day calendar included in the full reading</div>
+    </div>
 
     <div class="sec-head" data-fp-cats="full" style="margin-top: 36px;">
       <h2 style="color: var(--gold);">📚 What's Inside the 6-Chapter Full Reading</h2>
@@ -9555,6 +9589,7 @@ function fprvFloatJump() {
 
 <footer>
       <div class="trust-links">
+        <a href="/guides/">BaZi Guides</a>
         <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
         <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a>
         <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Refund Policy</a>
@@ -48560,6 +48595,39 @@ function fprvFloatJump() {
       return adj ? adj.delta : 0;
     }
 
+
+    /* ---- ONE true-solar clock for every reveal path -----------------------
+       The quick "Show my reading" form, the saved-chart restore and the main
+       button all end up here. Computing the corrected clock from the form
+       fields (city longitude + equation of time) instead of scraping a display
+       element means a hidden or not-yet-rendered box can never send the chart
+       back to a 12:00 default: 1983-08-02 11:30 Seoul must always be 10:51
+       solar, the Snake hour. */
+    function fpTrueSolarClock(y, m, d, h24, mi) {
+      const yy = parseInt(y, 10) || 1983, mm = parseInt(m, 10) || 8, dd = parseInt(d, 10) || 2;
+      let hh = parseInt(h24, 10); if (isNaN(hh)) hh = 12;
+      const mmi = parseInt(mi, 10) || 0;
+      let delta = 0;
+      try { const adj = cityDeltaFor(yy, mm, dd, hh, mmi); if (adj && isFinite(adj.delta)) delta = adj.delta; } catch (e) {}
+      let total = hh * 60 + mmi + delta;
+      while (total < 0) total += 1440;
+      total = total % 1440;
+      return { h: Math.floor(total / 60) % 24, m: Math.floor(total % 60), delta: delta };
+    }
+    function fpClockField24() {
+      const hEl = document.getElementById('bhour');
+      const mEl = document.getElementById('bmin');
+      const apEl = document.getElementById('bampm');
+      if (!hEl || !mEl || !apEl) return null;
+      let h = parseInt(hEl.value, 10);
+      if (isNaN(h)) return null;
+      const ap = String(apEl.value || 'AM').toUpperCase();
+      h = h % 12;
+      if (ap === 'PM') h += 12;
+      const mi = parseInt(mEl.value, 10);
+      return { h: h, m: isNaN(mi) ? 0 : mi };
+    }
+
     function updateSolarTime() {
       const hEl = document.getElementById('bhour')?.value;
       const mEl = document.getElementById('bmin')?.value;
@@ -48634,6 +48702,114 @@ function fprvFloatJump() {
       }
     }
 
+
+    /* ======================================================================
+       SHAREABLE SUMMARY CARD (4:5, 1080x1350) — day master, element bars and
+       the one line the reader can post to a story or a thread.
+       ====================================================================== */
+    function fpShareSummaryCard() {
+      const C = window.ACTIVE_CHART_RESULT;
+      if (!C || !C.pillars) { if (typeof showToast === 'function') showToast('Reveal your chart first ✨'); return; }
+      const ELS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+      const COL = { Wood: '#34d399', Fire: '#f87171', Earth: '#fbbf24', Metal: '#e2e8f0', Water: '#38bdf8' };
+      const W = 1080, H = 1350;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const x = cv.getContext('2d');
+      const g = x.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0b1020'); g.addColorStop(.55, '#070913'); g.addColorStop(1, '#12101c');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = 'rgba(245,158,11,.55)'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56);
+      x.textAlign = 'center';
+      x.fillStyle = '#f59e0b'; x.font = '700 30px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText('✦  T H E   F O U R   P I L L A R S', W / 2, 112);
+      x.fillStyle = 'rgba(148,163,184,.9)'; x.font = '400 24px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText('MY BAZI CHART', W / 2, 158);
+
+      const name = (document.getElementById('uname') && document.getElementById('uname').value.trim()) || '';
+      if (name) { x.fillStyle = '#e2e8f0'; x.font = '700 30px -apple-system, "Segoe UI", Roboto, sans-serif'; x.fillText(name.toUpperCase(), W / 2, 224); }
+
+      const p = (typeof DM_PROFILES !== 'undefined' && DM_PROFILES[C.dm]) || null;
+      x.fillStyle = '#f8fafc'; x.font = '700 150px "Noto Serif KR", "Apple SD Gothic Neo", serif';
+      x.fillText(C.dm, W / 2, 410);
+      const el = (p && p.element) || (C.dmProfile && C.dmProfile.element) || '';
+      const pol = ('甲丙戊庚壬'.indexOf(C.dm) >= 0) ? 'Yang' : 'Yin';
+      x.fillStyle = '#fde68a'; x.font = '800 44px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText(pol + ' ' + el + ' Day Master', W / 2, 476);
+      x.fillStyle = 'rgba(203,213,225,.92)'; x.font = '400 30px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText((p && p.title) ? p.title : 'Your core pattern', W / 2, 524);
+
+      const pcts = C.elemPcts || {};
+      let y0 = 600;
+      ELS.forEach(function (k) {
+        const v = Math.max(0, Math.min(100, pcts[k] || 0));
+        x.textAlign = 'left';
+        x.fillStyle = '#cbd5e1'; x.font = '700 26px -apple-system, "Segoe UI", Roboto, sans-serif';
+        x.fillText(k, 92, y0 + 24);
+        x.textAlign = 'right';
+        x.fillStyle = '#f8fafc'; x.font = '800 26px -apple-system, "Segoe UI", Roboto, sans-serif';
+        x.fillText(v + '%', W - 92, y0 + 24);
+        x.fillStyle = 'rgba(148,163,184,.18)';
+        x.fillRect(92, y0 + 38, W - 184, 16);
+        x.fillStyle = COL[k];
+        x.fillRect(92, y0 + 38, Math.max(10, (W - 184) * v / 100), 16);
+        y0 += 82;
+      });
+
+      const line = (CURRENT_EXPOSED_DATA && CURRENT_EXPOSED_DATA.text1) ? CURRENT_EXPOSED_DATA.text1 : '';
+      if (line) {
+        x.textAlign = 'center';
+        x.fillStyle = 'rgba(253,230,138,.92)'; x.font = 'italic 400 30px Georgia, serif';
+        const words = line.split(/\s+/); let rows = [], cur = '';
+        words.forEach(function (w) {
+          const t = (cur + ' ' + w).trim();
+          if (x.measureText(t).width < W - 200) cur = t; else { rows.push(cur); cur = w; }
+        });
+        if (cur) rows.push(cur);
+        rows.slice(0, 3).forEach(function (r, i) { x.fillText('“' + r + (i === rows.length - 1 || i === 2 ? '”' : '') , W / 2, y0 + 40 + i * 44); });
+      }
+
+      x.fillStyle = 'rgba(148,163,184,.75)'; x.font = '700 24px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText('fourpillarsbazi.com', W / 2, H - 92);
+      x.fillStyle = 'rgba(100,116,139,.85)'; x.font = '400 20px -apple-system, "Segoe UI", Roboto, sans-serif';
+      x.fillText('free BaZi chart · 6-chapter reading · 365-day calendar', W / 2, H - 56);
+
+      saveOrShareCanvasCard(cv, 'four-pillars-chart-card.png');
+    }
+
+    /* ======================================================================
+       FREE RESULT → PAID TEASER: a personalised 2027 caution line plus the
+       locked chapters. Filled from the chart that was just drawn.
+       ====================================================================== */
+    function fpFillTeaser() {
+      const box = document.getElementById('fp-teaser-lock');
+      const C = window.ACTIVE_CHART_RESULT;
+      if (!box || !C || !C.pillars || !C.pillars.day) return;
+      const dash0 = document.getElementById('dashboard-box');
+      const up = (dash0 && dash0.style.display === 'block') ||
+                 (typeof fpuxChartIsUp === 'function' && fpuxChartIsUp());
+      if (!up) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      try {
+        const dayBranch = C.pillars.day.zhi;
+        const pv = (typeof preview2027 === 'function') ? preview2027({ dayMaster: C.dm, dayBranch: dayBranch }) : null;
+        const lineEl = document.getElementById('fp-teaser-line');
+        const titleEl = document.getElementById('fp-teaser-title');
+        if (pv && lineEl) {
+          if (titleEl) titleEl.innerHTML = 'Your 2027 turning point &amp; caution month';
+          lineEl.innerHTML = 'In the Fire Goat year (丁未) your chart meets a <b>' + pv.yearTenGod + '</b> year. ' +
+            'Your best window is <b>' + pv.best.gz + '</b> (' + pv.best.dates + '); the month to watch is <b>' + pv.caution.gz + '</b> (' + pv.caution.dates + '). ' +
+            'What is locked below is <b>why</b> that month presses you, which week inside it needs everything in writing, and the two dates to keep free.';
+        }
+      } catch (e) {}
+    }
+    function fpTeaserBuy(full) {
+      try {
+        if (full) { if (typeof startCheckout === 'function') return startCheckout(); }
+        else if (typeof start2027Checkout === 'function') return start2027Checkout();
+      } catch (e) {}
+      if (typeof fpMenuOpen === 'function') fpMenuOpen(full ? 'full' : 'y2027');
+    }
+
     function triggerScan() {
       const mVal = document.getElementById('bmonth').value;
       const dVal = document.getElementById('bday').value;
@@ -48686,13 +48862,9 @@ function fprvFloatJump() {
           // DYNAMIC FREE TOOLS UPDATE (All 5 Discovery Tools via Lunar JS)
           try {
             const noTime = document.getElementById('no-time-check')?.checked || false;
-            let solH = 12, solM = 0;
-            const solDisp = document.getElementById('solar-display')?.innerText;
-            if (solDisp && solDisp.includes(':') && !solDisp.includes('--')) {
-              const parts = solDisp.split(':');
-              solH = parseInt(parts[0], 10) || 12;
-              solM = parseInt(parts[1], 10) || 0;
-            }
+            const ck0 = fpClockField24();
+            const sc0 = ck0 ? fpTrueSolarClock(yVal, mVal, dVal, ck0.h, ck0.m) : null;
+            let solH = sc0 ? sc0.h : 12, solM = sc0 ? sc0.m : 0;
             runSajuFreeCalculations(yVal, mVal, dVal, solH, solM, noTime);
           } catch(err) {
             console.error("Error in runSajuFreeCalculations:", err);
@@ -48709,13 +48881,9 @@ function fprvFloatJump() {
           // DYNAMIC FREE TOOLS UPDATE (All 5 Discovery Tools via Lunar JS)
           try {
             const noTime = document.getElementById('no-time-check')?.checked || false;
-            let solH = 12, solM = 0;
-            const solDisp = document.getElementById('solar-display')?.innerText;
-            if (solDisp && solDisp.includes(':') && !solDisp.includes('--')) {
-              const parts = solDisp.split(':');
-              solH = parseInt(parts[0], 10) || 12;
-              solM = parseInt(parts[1], 10) || 0;
-            }
+            const ck0 = fpClockField24();
+            const sc0 = ck0 ? fpTrueSolarClock(yVal, mVal, dVal, ck0.h, ck0.m) : null;
+            let solH = sc0 ? sc0.h : 12, solM = sc0 ? sc0.m : 0;
             runSajuFreeCalculations(yVal, mVal, dVal, solH, solM, noTime);
           } catch(err) {
             console.error("Error in runSajuFreeCalculations:", err);
@@ -56221,12 +56389,20 @@ function fpuxRevealChart() {
      solar clock back out of the page), so the chart that comes back is the
      same one the visitor saw before they left */
   var solH = 12, solM = 0;
-  var solEl = fpuxEl("solar-display");
-  var solTxt = solEl ? solEl.innerText : "";
-  if (solTxt && solTxt.indexOf(":") >= 0 && solTxt.indexOf("--") < 0) {
-    var parts = solTxt.split(":");
-    solH = parseInt(parts[0], 10) || 12;
-    solM = parseInt(parts[1], 10) || 0;
+  try {
+    if (typeof fpClockField24 === "function" && typeof fpTrueSolarClock === "function") {
+      var ck = fpClockField24();
+      if (ck) { var sc = fpTrueSolarClock(y, m, d, ck.h, ck.m); if (sc) { solH = sc.h; solM = sc.m; } }
+    }
+  } catch (e) {}
+  if (solH === 12 && solM === 0) {
+    var solEl = fpuxEl("solar-display");
+    var solTxt = solEl ? solEl.innerText : "";
+    if (solTxt && solTxt.indexOf(":") >= 0 && solTxt.indexOf("--") < 0) {
+      var parts = solTxt.split(":");
+      solH = parseInt(parts[0], 10) || 12;
+      solM = parseInt(parts[1], 10) || 0;
+    }
   }
   if (typeof runSajuFreeCalculations === "function") {
     try { runSajuFreeCalculations(y, m, d, solH, solM, false); } catch (e) {}
