@@ -63604,8 +63604,26 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     return out;
   }
 
+  function capitaliseBlockStarts(root) {
+    /* a paragraph or list item that begins with a lowercase sentence is a
+       template joining fragments; the label lines (div/span, short) are left
+       alone because "Best for: a first full read" is correct in lowercase. */
+    var blocks = root.querySelectorAll("p, li");
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (!b.textContent || b.textContent.replace(/\s+/g, " ").length < 40) continue;
+      var n = b.firstChild;
+      while (n && n.nodeType !== 3) n = n.nextSibling;
+      if (!n) continue;
+      var v = String(n.nodeValue || "");
+      var m = v.match(/^(\s*)([a-z])/);
+      if (m) n.nodeValue = m[1] + m[2].toUpperCase() + v.slice(m[0].length);
+    }
+  }
+
   function cleanElement(root) {
     if (!root) return;
+    try { capitaliseBlockStarts(root); } catch (e) {}
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var hits = [];
     while (walker.nextNode()) hits.push(walker.currentNode);
