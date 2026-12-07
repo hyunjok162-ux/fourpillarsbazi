@@ -314,6 +314,8 @@
     .dc-age { font-size: 10px; font-weight: 800; color: var(--muted); }
     .dc-title { font-size: 12px; font-weight: 900; color: #1E1C1A; margin: 2px 0; }
     .dc-badge { font-size: 9.5px; font-weight: 800; padding: 2px 5px; border-radius: 4px; display: inline-block; margin-top: 3px; }
+    /* one score line per luck card: the badge never breaks onto a second line */
+    .daewun-card .dc-badge { white-space: nowrap; }
     .db-gold { background: rgba(169, 124, 21, 0.2); color: var(--gold); }
     .db-green { background: rgba(31, 122, 92, 0.2); color: var(--emerald); }
     .db-rose { background: rgba(168, 62, 76, 0.2); color: var(--rose); }
@@ -5984,12 +5986,11 @@ body.fp-view .fp-dock { display: none !important; }
 .fp-typing i:nth-child(3) { animation-delay: 0.32s; }
 @keyframes fpType { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2.5px); } }
 
+/* the questions wrap onto as many rows as they need: a sideways scroller cut
+   or faded the last chip at the right edge, so "My dream?" was half readable */
 .fp-dock-chips {
-  display: flex; gap: 5px; overflow-x: auto; padding: 1px 1px 6px;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  /* the row keeps going past the edge: fade it instead of cutting a chip */
-  -webkit-mask-image: linear-gradient(to right, #1E1C1A 86%, transparent 100%);
-  mask-image: linear-gradient(to right, #1E1C1A 86%, transparent 100%);
+  display: flex; flex-wrap: wrap; gap: 5px; overflow: visible; padding: 1px 1px 6px;
+  -webkit-overflow-scrolling: touch;
 }
 .fp-dock-chips::-webkit-scrollbar { display: none; }
 .fp-dock-chips button {
@@ -8220,12 +8221,12 @@ else fpShelfSync();
           <div class="daewun-card">
             <div class="dc-age">Ages 2–11</div>
             <div class="dc-title">庚申 Metal Monkey</div>
-            <span class="dc-badge db-green">4.4 Excellent (印星)</span>
+            <span class="dc-badge db-green">4.4 · Excellent (Resource)</span>
           </div>
           <div class="daewun-card">
             <div class="dc-age">Ages 12–21</div>
             <div class="dc-title">辛酉 Metal Rooster</div>
-            <span class="dc-badge db-green">4.4 Excellent (印星)</span>
+            <span class="dc-badge db-green">4.4 · Excellent (Resource)</span>
           </div>
           <div class="daewun-card">
             <div class="dc-age">Ages 22–31</div>
@@ -8240,17 +8241,17 @@ else fpShelfSync();
           <div class="daewun-card active-now">
             <div class="dc-age" style="color: var(--gold);">Ages 42–51 (CURRENT)</div>
             <div class="dc-title" style="color: var(--gold);">甲子 Wood Rat</div>
-            <span class="dc-badge db-gold">⭐ 1.2 easy talent制殺 (Good)</span>
+            <span class="dc-badge db-gold">⭐ 1.2 · Easy Talent (Good)</span>
           </div>
           <div class="daewun-card">
             <div class="dc-age">Ages 52–61</div>
             <div class="dc-title">乙丑 Wood Ox</div>
-            <span class="dc-badge db-rose">-2.0 Caution (未戌丑)</span>
+            <span class="dc-badge db-rose">-2.0 · Caution (Ox–Dog–Goat)</span>
           </div>
           <div class="daewun-card">
             <div class="dc-age">Ages 62–71</div>
             <div class="dc-title">丙寅 Fire Tiger</div>
-            <span class="dc-badge db-rose">-2.7side money</span>
+            <span class="dc-badge db-rose">-2.7 · Side Money</span>
           </div>
         </div>
       </div>
@@ -65041,7 +65042,7 @@ body.fp-view .fp-tool-back {
   #dashboard-box .analysis-meta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #dashboard-box .engines-grid { grid-template-columns: 1fr 1fr 1fr; }
   .timeline-scroll { flex-wrap: wrap; overflow: visible; }
-  .timeline-scroll .daewun-card { min-width: 0; flex: 1 1 120px; }
+  .timeline-scroll .daewun-card { min-width: 0; flex: 1 1 auto; }
   .sim-box, .circulation-card, .friction-card { max-width: none; }
 
   /* ---- the fixed purchase bar: a centred desk bar ---------------------- */
@@ -65107,6 +65108,7 @@ body.fp-view .fp-tool-back {
 
 
 
+
 <style id="fp-pastel">
 /* ==========================================================================
    PASTEL CANDY  ·  the 아기자기 pass
@@ -65115,7 +65117,7 @@ body.fp-view .fp-tool-back {
    rules.  This layer keeps every size, structure and behaviour and turns the
    surfaces soft and toy-like instead: butter / lavender / peach / mint / sky
    blocks, chunky 2.5px pastel borders, a sticker shadow (0 4px 0) that lifts
-   on hover, rounded Fredoka headings over Nunito, and a few ✦ ✧ 🐾 sprinkles.
+   on hover, rounded Fredoka headings over Nunito, and a few SVG 🐾 sprinkles.
    It loads last, so it wins over the dark and cream layers without editing
    them.
    ========================================================================== */
@@ -65278,13 +65280,21 @@ strong, b { color: #3E3244; }
 .fp-hero-byline { color: #74657C !important; }
 .fp-hero-byline::before { content: "🐾 "; }
 
-/* three floating sprinkles, nothing more */
+/* three floating sprinkles, nothing more.  The mark is a drawn SVG, not a star
+   character: a font on some phone that does not carry U+2726 shows a hollow
+   box instead, and this card is the first thing a visitor sees. */
 .fp-hero-head::before, .fp-hero-head::after {
-  position: absolute; color: #F2C979; line-height: 1; pointer-events: none;
+  position: absolute; pointer-events: none; background: center / contain no-repeat;
   animation: fpTwinkle 4s ease-in-out infinite;
 }
-.fp-hero-head::before { content: "✦"; left: 8px; top: -8px; font-size: 18px; }
-.fp-hero-head::after { content: "✧"; right: 10px; top: 2px; font-size: 14px; color: #C7B2F2; animation-delay: 1.1s; }
+.fp-hero-head::before {
+  content: ""; left: 8px; top: -8px; width: 17px; height: 17px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F2C979' d='M12 1.6 13.7 10.3 22.4 12 13.7 13.7 12 22.4 10.3 13.7 1.6 12 10.3 10.3Z'/%3E%3C/svg%3E");
+}
+.fp-hero-head::after {
+  content: ""; right: 10px; top: 2px; width: 13px; height: 13px; animation-delay: 1.1s;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C7B2F2' stroke-width='1.8' stroke-linejoin='round' d='M12 2.4 13.6 10.4 21.6 12 13.6 13.6 12 21.6 10.4 13.6 2.4 12 10.4 10.4Z'/%3E%3C/svg%3E");
+}
 .fp-hero-bubble + .fp-hero-byline { position: relative; }
 @keyframes fpTwinkle {
   0%, 100% { opacity: 0.35; transform: scale(0.9) rotate(-6deg); }
@@ -65340,6 +65350,37 @@ strong, b { color: #3E3244; }
   border-color: #E8965F !important;
   color: #4A2A16 !important;
 }
+/* the chips wrap on every screen size: the row used to scroll sideways and fade
+   its last chip at the right edge, so "My dream?" looked half cut off */
+.fp-dock-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 6px !important;
+  padding: 2px 2px 4px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+/* the conversation above the chips: solid paper, so an earlier bubble never
+   reads as washed out behind the ones that came after it */
+.fp-dock-log {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.fp-dock-log .fp-mb {
+  background: #FFF9FC !important;
+  border-color: #E7D9F6 !important;
+  color: #43324E !important;
+  box-shadow: 0 2px 0 rgba(214, 196, 244, 0.3) !important;
+}
+.fp-dock-log .fp-mb b, .fp-dock-log .fp-mb strong { color: #A2456C !important; }
+.fp-dock-log .fp-dmsg.is-me .fp-mb {
+  background: linear-gradient(135deg, #E6BC57, #B07A12) !important;
+  border-color: #C08A1C !important;
+  color: #21170A !important;
+}
+.fp-dock-log .fp-dmsg.is-me .fp-mb b, .fp-dock-log .fp-dmsg.is-me .fp-mb strong { color: #4A2A16 !important; }
+.fp-dock-log .fp-typing { background: #FFF9FC !important; }
 #fp-dock-input {
   background: #FFFDF8 !important;
   border: 2px solid #DCCDF7 !important;
@@ -65384,11 +65425,33 @@ strong, b { color: #3E3244; }
   border-radius: 999px !important;
   box-shadow: 0 2px 0 rgba(245, 223, 155, 0.55) !important;
 }
-.fp-hm-kicker::before { content: "\263E  "; color: #B99BE8; }
-.fp-hm-kicker::after { content: "  \2726"; color: #EFC265; }
+/* crescent and star, drawn rather than typed: U+263E and U+2726 are missing
+   from some device fonts, and the badge and the title then show a box */
+.fp-hm-kicker::before, .fp-hm-kicker::after {
+  content: ""; display: inline-block; width: 10px; height: 10px;
+  vertical-align: -1px; background: center / contain no-repeat;
+}
+.fp-hm-kicker::before {
+  margin: 0 6px 0 0;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B99BE8' d='M20.9 13.6A8.9 8.9 0 1 1 10.9 3.2 7.1 7.1 0 0 0 20.9 13.6Z'/%3E%3C/svg%3E");
+}
+.fp-hm-kicker::after {
+  margin: 0 0 0 6px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23EFC265' d='M12 1.6 13.7 10.3 22.4 12 13.7 13.7 12 22.4 10.3 13.7 1.6 12 10.3 10.3Z'/%3E%3C/svg%3E");
+}
 .fp-hm-title { font-size: 21px !important; color: #4A3A55 !important; line-height: 1.25 !important; margin: 8px 0 4px !important; }
-.fp-hm-title::before { content: "✦ "; color: #FFB9CD; }
-.fp-hm-title::after { content: " ✧"; color: #C7B2F2; }
+.fp-hm-title::before, .fp-hm-title::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  background: center / contain no-repeat;
+}
+.fp-hm-title::before {
+  width: 14px; height: 14px; margin: 0 7px 0 0;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFB9CD' d='M12 1.6 13.7 10.3 22.4 12 13.7 13.7 12 22.4 10.3 13.7 1.6 12 10.3 10.3Z'/%3E%3C/svg%3E");
+}
+.fp-hm-title::after {
+  width: 11px; height: 11px; margin: 0 0 0 7px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C7B2F2' stroke-width='1.8' stroke-linejoin='round' d='M12 2.4 13.6 10.4 21.6 12 13.6 13.6 12 21.6 10.4 13.6 2.4 12 10.4 10.4Z'/%3E%3C/svg%3E");
+}
 .fp-hm-sub { color: #6E5E78 !important; }
 .fp-hm-note { color: #74657C !important; }
 
