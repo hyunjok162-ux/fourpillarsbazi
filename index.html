@@ -161,12 +161,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
   <meta name="google-site-verification" content="U7e3hDJLpYqrRgRsU19Pb-uypR-arahLMYFTwzIrtGc" />
   <meta name="robots" content="index,follow">
-  <meta name="description" content="Free Four Pillars (Saju) chart, element weights and core summary in seconds, plus six free readings. Full 6-chapter reading and 365-day calendar: US$9.99 once. Your birth details stay on this device and are never sent to our servers; Google Analytics and Google AdSense set their own cookies — see our Privacy Policy.">
+  <meta name="description" content="Free Four Pillars (Saju) chart, element weights and core summary in seconds, plus four free readings. Full 6-chapter reading and 365-day calendar: US$9.99 once. Your birth details stay on this device and are never sent to our servers; Google Analytics and Google AdSense set their own cookies — see our Privacy Policy.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Four Pillars">
   <meta property="og:url" content="https://fourpillarsbazi.com/">
   <meta property="og:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
-  <meta property="og:description" content="Free Four Pillars chart, element weights and core element summary, plus six free readings. Unlock the full 6-chapter reading and 365-day auspicious calendar — US$9.99 one-time, no subscription.">
+  <meta property="og:description" content="Free Four Pillars chart, element weights and core element summary, plus four free readings. Unlock the full 6-chapter reading and 365-day auspicious calendar — US$9.99 one-time, no subscription.">
   <!-- KakaoTalk & Global Social OpenGraph tags (Centered 3D Cat Oracle) -->
   <meta property="og:image" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
   <meta property="og:image:secure_url" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
@@ -176,7 +176,7 @@
   <meta property="og:image:alt" content="The Four Pillars - Classical Saju & Past Life Oracle">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
-  <meta name="twitter:description" content="Free Four Pillars chart and summary + six free readings. Full 6-chapter reading and 365-day calendar — US$9.99 one-time.">
+  <meta name="twitter:description" content="Free Four Pillars chart and summary + four free readings. Full 6-chapter reading and 365-day calendar — US$9.99 one-time.">
   <meta name="twitter:image" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
 
     <style>
@@ -2741,20 +2741,20 @@ function updateVolumeCards() {
   setV("dyn-card-2-desc", cd
     ? "Current epoch <strong>" + cd.gz + "</strong> (" + cd.sYear + "–" + cd.eYear + " · ages " + cd.sAge + "–" + cd.eAge + "), then the 2027–2032 annual timeline scored against core element " + fpStemEn(dm) + "."
     : "Your ten-year cycles and the 2027–2032 annual timeline, scored against core element " + dm + ".");
-  setV("dyn-card-2-sub", cd ? (cd.gz + " Decadal Epoch & Annual Guide") : "Decadal Epoch & Annual Guide");
+  setV("dyn-card-2-sub", cd ? (cd.gz + " \u00b7 ten-year cycles") : "Ten-year cycles & the year ahead");
 
   setV("dyn-card-3-desc", g.en + " read for money: the wealth element " + wealthEl + " is " + fpQual(pcts[wealthEl]) + ", output " + outputEl + " is " + fpQual(pcts[outputEl]) + ", officer pressure " + officerEl + " is " + fpQual(pcts[officerEl]) + ", with " + yongElem + " as the balancing element.");
   setV("dyn-card-3-sub", wealthEl + " Wealth & " + yongElem + " Remedy");
 
   setV("dyn-card-4-desc", "Spouse seat on <strong>" + P.day.zhi + " " + (BR_EN[P.day.zhi] || P.day.zhi) + "</strong>" + describeDayMonthRelation(P) + ". Partner dynamics, family boundaries and the months when friction is likely.");
-  setV("dyn-card-4-sub", "Partner Seat " + P.day.zhi + " & Boundary Protocols");
+  setV("dyn-card-4-sub", "Partner seat " + P.day.zhi + (BR_EN[P.day.zhi] ? " " + BR_EN[P.day.zhi] : "") + " & where the lines go");
 
   const yongLabel = (yongElem === weak[0]) ? (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ", the missing element)") : (yongElem + " (" + fpQual(pcts[yongElem] || 0) + ")");
   setV("dyn-card-5-desc", P.month.zhi + " month climate · remedy " + yongLabel + " · weakest element " + weak[0] + " (" + fpQual(weak[1]) + ") — the daily regimen that rebalances this chart.");
   setV("dyn-card-5-sub", yongElem + " Regimen & " + weak[0] + " Replenishment");
 
   setV("dyn-card-6-desc", "A live 365-day calendar of power days, and the days with nothing sudden in them, filtered by your branches " + zhis.filter(z => z && z !== "—").join("·") + (nHits ? " and the " + nHits + " watch-out pattern" + (nHits > 1 ? "s" : "") + " found in your chart." : " (no sudden shift, repeat friction or weak joint found)."));
-  setV("dyn-card-6-sub", "365-Day Calendar \u2014 Sudden Shifts Flagged");
+  setV("dyn-card-6-sub", "365 days, with the risky ones marked");
 }
 
 // ===== Sample report preview modal =====
@@ -2792,12 +2792,12 @@ function openSampleModal() {
     }
   } else {
     const samples = [
-      ["1️⃣ CORE DESTINY ENGINE", "Chapter 1 — The Blueprint of Your core element", "A note before we begin: Saju describes tendencies, constitutional balance and timing, not fixed fate. Read this volume as an architectural map of how you are built. Section 1 opens with your four pillars at a glance, the twelve life stages, and the weighted distribution of the five elements — including the letters underneath inside every branch that most calculators skip."],
-      ["2️⃣ 10-YEAR LIFE CYCLES", "Chapter 2 — Decadal Epochs & Annual Timelines", "Your natal chart is the house you were born with; the ten-year luck pillars are the weather passing over it. This volume lays out each decade with its ages and years, names the epoch you are in now, and then walks the next six years month by month, so a demanding season can be planned for rather than absorbed."],
-      ["3️⃣ WEALTH & CAREER ENGINE", "Chapter 3 — Asset Preservation for Your Structure", "Wealth in classical Saju is not a number, it is a channel: the element your core element controls, and whether the chart can hold it. This volume reads your structure for career alignment, names the fields that suit it, and sets out three pillars of preservation — stability, growth and mastery — with the clauses to insist on."],
-      ["4️⃣ LOVE & RELATIONSHIP MATRIX", "Chapter 4 — The Partner Seat & Chemistry Dynamics", "Your day animal is the partner seat: the seat you sit on in private. This volume reads who tends to arrive there, how the seat interacts with your career seat, where boundaries need to be written down, and which months favour commitment rather than repair."],
-      ["5️⃣ HEALTH & VITALITY BLUEPRINT", "Chapter 5 — Seasonal Balance & Constitutional Medicine", "Beyond balance, a chart has a climate. This volume reads whether yours runs hot, cold, wet or dry, which element is thinnest, and turns that into a daily regimen — food, rest, movement, environment — that supplies the missing element without overcorrecting."],
-      ["6️⃣ AUSPICIOUS DATES SELECTOR", "Chapter 6 — 365-Day Auspicious Timing Selector", "A calendar is only useful if it is filtered by your own branches. This volume marks power days for contracts, launches and commitments, flags the days that clash with your day animal, and gives a month-by-month friction forecast so the same week does not carry both a signing and a family obligation."]
+      ["1️⃣ CORE DESTINY ENGINE", "Chapter 1 — The blueprint of who you are", "A note before we begin: Saju describes tendencies, constitutional balance and timing, not fixed fate. Read this volume as an architectural map of how you are built. Section 1 opens with your four pillars at a glance, the twelve life stages, and the weighted distribution of the five elements — including the letters underneath inside every branch that most calculators skip."],
+      ["2️⃣ 10-YEAR LIFE CYCLES", "Chapter 2 — Your ten-year cycles, year by year", "Your natal chart is the house you were born with; the ten-year luck pillars are the weather passing over it. This volume lays out each decade with its ages and years, names the epoch you are in now, and then walks the next six years month by month, so a demanding season can be planned for rather than absorbed."],
+      ["3️⃣ WEALTH & CAREER ENGINE", "Chapter 3 — Where your money sits, and how to keep it", "Wealth in classical Saju is not a number, it is a channel: the element your core element controls, and whether the chart can hold it. This volume reads your structure for career alignment, names the fields that suit it, and sets out three pillars of preservation — stability, growth and mastery — with the clauses to insist on."],
+      ["4️⃣ LOVE & RELATIONSHIP MATRIX", "Chapter 4 — Who you attract, and how you fight", "Your day animal is the partner seat: the seat you sit on in private. This volume reads who tends to arrive there, how the seat interacts with your career seat, where boundaries need to be written down, and which months favour commitment rather than repair."],
+      ["5️⃣ HEALTH & VITALITY BLUEPRINT", "Chapter 5 — Your body's climate, and daily habits", "Beyond balance, a chart has a climate. This volume reads whether yours runs hot, cold, wet or dry, which element is thinnest, and turns that into a daily regimen — food, rest, movement, environment — that supplies the missing element without overcorrecting."],
+      ["6️⃣ AUSPICIOUS DATES SELECTOR", "Chapter 6 — Your 365 good days, marked", "A calendar is only useful if it is filtered by your own branches. This volume marks power days for contracts, launches and commitments, flags the days that clash with your day animal, and gives a month-by-month friction forecast so the same week does not carry both a signing and a family obligation."]
     ];
     samples.forEach(s => {
       html += '<div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px dashed rgba(169, 124, 21, 0.25);">' +
@@ -3310,7 +3310,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
             <div class="dc-age">${sYear}–${eYear} · Ages ${sAge}–${eAge}${isCurrent ? ' (CURRENT)' : ''}</div>
             <div class="dc-title">${elemName}</div>
             <span class="dc-badge ${idx < 2 ? 'db-green' : (isCurrent ? 'db-gold' : 'db-purple')}">
-              ${isCurrent ? '⭐ Active Decadal Epoch' : (window.FP_CAT ? FP_CAT.tg(tgLabel) : tgLabel)}
+              ${isCurrent ? '⭐ Current 10-year cycle' : (window.FP_CAT ? FP_CAT.tg(tgLabel) : tgLabel)}
             </span>
           </div>
         `;
@@ -3756,7 +3756,7 @@ function buildChapter3(C) {
 
     <div class="master-chapter">
       <div class="mc-num">Section 3</div>
-      <div class="mc-title">Asset Preservation &amp; Risk Guardrails</div>
+      <div class="mc-title">Keeping money safe</div>
       <div class="mc-body">
         ${fpBox('', '<strong>Read this as strategy, not forecasting.</strong> Nothing here predicts returns, prices or market direction, and it is not investment, tax or legal advice. The chart describes tendencies in how this structure earns, holds and leaks — the guardrails are habits to consider, and any figure you invest is your own decision with a licensed adviser where you need one.')}
         ${fpP(risk)}
@@ -3891,7 +3891,7 @@ function buildChapter4(C) {
   return `
     <div class="master-chapter">
       <div class="mc-num">Section 1</div>
-      <div class="mc-title">Partner Seat Profile &amp; Partner Dynamics</div>
+      <div class="mc-title">Who you attract, and why</div>
       <div class="mc-body">
         ${fpP('<strong>Your partner seat is the ' + ((typeof BR_EN !== 'undefined' && BR_EN[F.dayZhi]) || F.dayZhi) + ' — your day animal — on ' + fpElWord(branchEl) + ', sitting at ' + ((P.day && P.day.stage) || '—') + '.</strong> The day is the private half of you: the seat you sit on when nobody is watching, and the seat a partner eventually shares. This seat sits at ' + (FP_STAGE[stageKey] || 'a transitional stage') + '.')}
         ${fpP(FP_BRANCH_SPOUSE[F.dayZhi] || '')}
@@ -3904,7 +3904,7 @@ function buildChapter4(C) {
 
     <div class="master-chapter">
       <div class="mc-num">Section 2</div>
-      <div class="mc-title">Boundary Protocols &amp; Conflict Resolution</div>
+      <div class="mc-title">Boundaries, and how you fight</div>
       <div class="mc-body">
         ${fpP(fric)}
         ${fpP('<strong>Your own edge.</strong> ' + FP_DM_BOUND[F.dm])}
@@ -3985,7 +3985,7 @@ function buildChapter5(C) {
   return `
     <div class="master-chapter">
       <div class="mc-num">Section 1</div>
-      <div class="mc-title">Constitutional Balance &amp; Vulnerable Systems</div>
+      <div class="mc-title">Your constitution &amp; weak spots</div>
       <div class="mc-body">
         ${fpP('<strong>Your chart\'s climate.</strong> You were born in the ' + ((typeof BR_EN !== 'undefined' && BR_EN[F.monthZhi]) || F.monthZhi) + ' month, which the classical calendars read as ' + cl.txt + '. In the seasonal-balance tradition this is the first thing a classical reader looks at, because it describes what the constitution tends to run short of. This is a traditional Five-Element wellness lens, not a medical assessment or a diagnosis. Your climate reads as <strong>' + cl.label + '</strong>, and that is the baseline your daily habits either correct or amplify.')}
         ${fpP('<strong>The elements in your body.</strong> Your strongest element is ' + fpElWord(topEl) + ' at ' + topPct + '% and your thinnest is ' + fpElWord(lowEl) + ' at ' + lowPct + '%. Your reset element is ' + fpElWord(F.yong) + ' and your supportive element is ' + fpElWord(F.hee) + '. In the classical correspondence each element governs a set of organs; an element in excess overworks its system, and an element in deficit leaves its system under-supported.')}
@@ -6577,7 +6577,7 @@ body.fp-view #fprv-float { display: none !important; }
       <h3>🩺 Health &amp; Body Balance</h3>
       <p>No chart words needed. This is where you get tight, where you run out of energy, and what makes it worse — read from your birth moment.</p>
       <div class="fp-who"><b>What's draining my energy?</b> The answer is a body pattern, not a diagnosis.</div>
-      <div style="font-size:10.5px;font-weight:800;color:#8A6410;margin-top:4px;">Sold separately — the US$9.99 Full Reading does not include this reading.</div>
+      <div style="font-size:10.5px;font-weight:800;color:#8A6410;margin-top:4px;">Chapter 5 covers health at chapter length; this dossier goes further on the body — sold separately.</div>
     </div>
   </div>
 
@@ -6616,7 +6616,7 @@ body.fp-view #fprv-float { display: none !important; }
   <div class="fpv-tool-head">
     <div class="fpv-tool-art free-occult"><img src="./assets/icon_spirit_cat.webp" alt="A violet-eyed black cat holding a crescent moon" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge">FREE TOOL · NIGHT SYMBOLS</div>
+      <div class="fpv-tool-badge">FREE · DREAM SYMBOLS</div>
       <h3>🌙 Dream Meaning</h3>
       <p>Five quick taps: where you were, who was there, what happened, how it ended, how you woke. The engine reads the picture, the element under it, and what your chart does with it.</p>
       <div class="fp-who"><b>Symbol &amp; Five-Element Reading Engine.</b> Same answers, same reading — no birth details needed for one dream.</div>
@@ -6718,7 +6718,7 @@ body.fp-view #fprv-float { display: none !important; }
       <div style="background: #FFFFFF; border: 1px solid #D9CCB6; border-radius: 12px; padding: 11px 10px;">
         <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: #6A6154;">FREE · NO SIGN-UP</div>
         <div style="font-size: 12.5px; font-weight: 900; color: #1E1C1A; margin: 3px 0 6px; line-height: 1.3;">Four Pillars Chart + Summary</div>
-        <div style="font-size: 10.5px; line-height: 1.6; color: #4A4237;">• Your 4 pillars &amp; five-element weights<br>• Core element &amp; structure summary<br>• All six free readings<br>• 2027 yearly preview</div>
+        <div style="font-size: 10.5px; line-height: 1.6; color: #4A4237;">• Your 4 pillars &amp; five-element weights<br>• Core element &amp; structure summary<br>• All four free readings<br>• 2027 yearly preview</div>
       </div>
       <div style="background: linear-gradient(150deg, rgba(169, 124, 21, 0.16), rgba(238, 242, 246, 0.9)); border: 2px solid var(--gold); border-radius: 12px; padding: 11px 10px;">
         <div style="font-size: 9.5px; font-weight: 900; letter-spacing: 1px; color: var(--gold);">FULL READING · US$9.99 ONCE</div>
@@ -7082,7 +7082,7 @@ body.fp-view #fprv-float { display: none !important; }
   <div class="paid-top-head">
     <span class="paid-top-kicker">SIX ONE-TIME READINGS</span>
     <h2>Your chart is free. Go deeper.</h2>
-    <p>One full reading and five short dossiers, each written from your own four pillars. Every one is a one-time payment with no subscription, and each is bought on its own.</p>
+    <p>One full reading and five single-topic dossiers, each written from your own four pillars. Every one is a one-time payment with no subscription, and each is bought on its own.</p>
   </div>
 
   <div class="paid-top-card paid-top-gold" id="paid-top-lifetime">
@@ -7123,7 +7123,7 @@ body.fp-view #fprv-float { display: none !important; }
       <li>13-page print-ready PDF</li>
     </ul>
     <button type="button" class="pt-btn pt-btn-green" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button>
-    <div class="pt-note">Includes the free 2027 teaser once your chart is revealed</div>
+    <div class="pt-note">The free teaser is the first page of this; the dossier is all twelve months.</div>
   </div>
 
   <div class="paid-top-foot">🔒 Secure Gumroad checkout · your birth details stay on this device</div>
@@ -7565,7 +7565,7 @@ else fpShelfSync();
     <!-- ========================================== -->
     <div class="sec-head" id="free-tools-heading" data-fp-cats="free" style="margin-top: 36px;">
       <h2 style="color: #0F6D82;">✨ Free Readings</h2>
-      <span style="color: #6A6154;">Six free readings · shareable · nothing to buy here</span>
+      <span style="color: #6A6154;">Four free readings — What You Hide, Past Life, Celebrity Match, Dream Meaning · shareable · nothing to buy here</span>
     </div>
 
         <!-- Free Tool 1: Day Pillar Identity & Story Card -->
@@ -7588,7 +7588,7 @@ else fpShelfSync();
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('exposed')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/img_03.webp" alt="Cat Oracle" loading="lazy" decoding="async"></span>
-              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
+              <span class="fpv-tool-badge launch">FREE · LIMITED TIME</span>
             </div>
             <div class="fp-rail-t">What You Hide</div>
             <div class="fp-rail-s">The habit you hide in public, named by your own chart.</div>
@@ -7598,7 +7598,7 @@ else fpShelfSync();
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('pastlife')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/img_05.webp" alt="Past Life Oracle" loading="lazy" decoding="async"></span>
-              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
+              <span class="fpv-tool-badge launch">FREE · LIMITED TIME</span>
             </div>
             <div class="fp-rail-t">Who Were You in a Past Life?</div>
             <div class="fp-rail-s">The soul lesson your chart keeps bringing back.</div>
@@ -7608,7 +7608,7 @@ else fpShelfSync();
           <button type="button" class="fp-rail-card" role="listitem" onclick="fpFreeOpen('celeb')">
             <div class="fp-rail-top">
               <span class="fp-rail-art"><img src="./assets/icon_celeb_match.webp?v=2" alt="Celebrity match cats" loading="lazy" decoding="async"></span>
-              <span class="fpv-tool-badge launch">LIMITED-TIME FREE</span>
+              <span class="fpv-tool-badge launch">FREE · LIMITED TIME</span>
             </div>
             <div class="fp-rail-t">Celebrity BaZi Match</div>
             <div class="fp-rail-s">Your day animal against sixteen public birth dates.</div>
@@ -7680,7 +7680,7 @@ else fpShelfSync();
             <img src="./assets/img_03.webp" alt="Cat Oracle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
           </div>
           <div>
-            <div style="font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;">TOOL 1 · CANDID INSIGHT</div>
+            <div style="font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;">FREE · CANDID INSIGHT</div>
             <div style="font-size: 17px; font-weight: 900; color: #1E1C1A; line-height: 1.3;">What You Hide 🔮</div>
             <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">What your chart reveals about the habits you hide in public. Zero fluff.</div>
 <div class="fp-who"><b>Who it's for:</b> anyone who wants the honest read on themselves, not the flattering one.</div>
@@ -7691,7 +7691,7 @@ else fpShelfSync();
         <div id="ph-tool-1" style="text-align: center; padding: 22px 16px; background: rgba(120, 100, 66, 0.048); border-radius: 12px; border: 1px dashed rgba(169, 124, 21, 0.3);">
           <div style="font-size: 24px; margin-bottom: 6px;">🔮</div>
           <div style="font-size: 13px; font-weight: 700; color: var(--gold);">Waiting for your birth moment</div>
-          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Enter your birth date above to let the Cat Oracle expose your hidden celestial traits.</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Enter your birth date above to let the Cat Oracle reveal your hidden traits.</div>
         </div>
 
         <!-- Calculated Result Area -->
@@ -7794,9 +7794,9 @@ else fpShelfSync();
             <img src="./assets/img_05.webp" alt="Past Life Oracle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
           </div>
           <div>
-            <div style="font-size: 10px; font-weight: 800; color: #6B4C9A; letter-spacing: 1.5px; text-transform: uppercase;">TOOL 2 · SOUL ARCHETYPE</div>
+            <div style="font-size: 10px; font-weight: 800; color: #6B4C9A; letter-spacing: 1.5px; text-transform: uppercase;">FREE · SOUL ARCHETYPE</div>
             <div style="font-size: 17px; font-weight: 900; color: #1E1C1A; line-height: 1.3;">Who Were You in a Past Life? 🏛</div>
-            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Your ancient Eastern Karmic career and unfinished soul lessons.</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">The work your soul did in a past life, and the lesson it left unfinished.</div>
 <div class="fp-who"><b>Who it's for:</b> the ones who feel a pull toward a place or an era they have never seen.</div>
           </div>
         </div>
@@ -7805,7 +7805,7 @@ else fpShelfSync();
         <div id="ph-tool-2" style="text-align: center; padding: 22px 16px; background: rgba(120, 100, 66, 0.048); border-radius: 12px; border: 1px dashed rgba(107, 76, 154, 0.3);">
           <div style="font-size: 24px; margin-bottom: 6px;">🏛</div>
           <div style="font-size: 13px; font-weight: 700; color: #6B4C9A;">Waiting for your birth moment</div>
-          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Enter your birth date above to reveal your ancient past life archetype and karmic contract.</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Enter your birth date above to reveal who you were, and the lesson you carried into this life.</div>
         </div>
 
         <!-- Calculated Result Area -->
@@ -7926,6 +7926,13 @@ else fpShelfSync();
 .fpv-veil-skel i:nth-child(2) { width: 88%; }
 .fpv-veil-skel i:nth-child(3) { width: 72%; }
 .fpv-veil-skel i:nth-child(4) { width: 94%; }
+/* one-topic scope: says plainly what this dossier is, and what it is not */
+.fpv-scope {
+  font-size: 11.5px; line-height: 1.55; color: #4A3A1C;
+  background: rgba(169, 124, 21, 0.08); border-left: 3px solid #D9BE7E;
+  border-radius: 0 8px 8px 0; padding: 8px 10px; margin: 9px 0 0;
+}
+.fpv-scope b { color: #8A6410; }
 </style>
 
       <!-- FP27:FPVTOOLS:START -->
@@ -7934,7 +7941,7 @@ else fpShelfSync();
 <!-- ===== VIRAL TOOLS: 3 launch-free readings + 1 fandom tool ===== -->
 <div class="sec-head fpv-head" style="margin-top: 34px;" id="more-readings-heading">
   <h2 style="color: #8A6410;">💘 Shareable Readings</h2>
-  <span style="color: #6A6154;">The celebrity match is free · the two dossiers below it are US$2.99 each, sold on their own</span>
+  <span style="color: #6A6154;">The celebrity match is free · the three dossiers in the next section are US$2.99 each, sold on their own</span>
 </div>
 
 <!-- ============================ TOOL A · CELEBRITY MATCH ============================ -->
@@ -7942,7 +7949,7 @@ else fpShelfSync();
   <div class="fpv-tool-head">
     <div class="fpv-tool-art free-occult"><img src="./assets/icon_celeb_match.webp?v=2" alt="Two violet-eyed black occult cats — one cupping a crystal ball, one holding the red thread of fate" width="68" height="68" loading="lazy" decoding="async"></div>
     <div class="fpv-tool-title">
-      <div class="fpv-tool-badge">FREE TOOL · FANDOM FRIENDSHIP</div>
+      <div class="fpv-tool-badge">FREE · FANDOM FRIENDSHIP</div>
       <h3>Celebrity BaZi Match</h3>
       <p>Your day animal — the animal of the day you were born — against sixteen public birth dates. Not the birth-year zodiac. No photos, no gossip, just the classical comparison.</p>
 <div class="fp-who"><b>Who it's for:</b> the fan who wants their bias's day animal next to their own.</div>
@@ -8007,6 +8014,7 @@ else fpShelfSync();
           <h3 style="font-size: 17px; color: #1E1C1A; margin: 0;">💫 Soul Resonance & Chemistry Matrix</h3>
         </div>
       </div>
+      <div class="fpv-scope"><b>One relationship, read deeply.</b> A single-topic report sold on its own — the US$9.99 Full Reading covers love in one chapter, not at this depth.</div>
       <div class="fpv-price-strip">
         <span class="fpv-price-now">US$2.99</span>
         <span class="fpv-price-note">one-time · score &amp; archetype free</span>
@@ -8091,6 +8099,7 @@ else fpShelfSync();
       <h3>Love Red Flag &amp; Green Flag</h3>
       <p>Six deep sections read from your partner seat, your partner pattern and the way you fight. Two lines are free; the rest unlocks with its own license key.</p>
 <div class="fp-who"><b>Who it's for:</b> anyone who keeps falling for the same type and wants to know why.</div>
+      <div class="fpv-scope"><b>Love, read deeply.</b> A single-topic report sold on its own — the US$9.99 Full Reading covers love in one chapter, not at this depth.</div>
     </div>
   </div>
 
@@ -8137,6 +8146,7 @@ else fpShelfSync();
       <h3>Wealth DNA Archetype</h3>
       <p>Your money structure, your three real leaks, the channel that fits and the 2027 windows. Two lines are free; the rest unlocks with its own license key.</p>
 <div class="fp-who"><b>Who it's for:</b> the person who earns okay but never sees where the money went.</div>
+      <div class="fpv-scope"><b>Money, read deeply.</b> A single-topic report sold on its own — the US$9.99 Full Reading covers money in one chapter, not at this depth.</div>
     </div>
   </div>
 
@@ -8176,20 +8186,20 @@ else fpShelfSync();
 
 <!-- FP27:FPVTOOLS:END -->
       <div class="fp-catptr" data-fp-cats="love">
-        <div class="fp-catptr-k">💞 Deeper in the full reading</div>
-        <p>Chapter 4 is the partner seat: who you attract, the pattern you keep repeating, and the year it shifts.</p>
+        <div class="fp-catptr-k">💞 Love: one chapter, or one whole report?</div>
+        <p>The $9.99 Full Reading gives love one chapter (Chapter 4) inside the whole chart. The $2.99 Love Red Flag dossier above is a separate single-topic report that spends all of itself on love. Buy the one you want — neither includes the other.</p>
         <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
       </div>
 
       <div class="fp-catptr" data-fp-cats="money">
-        <div class="fp-catptr-k">💰 Deeper in the full reading</div>
-        <p>Chapter 3 reads career and money together — the channels that pay you and the years the current runs.</p>
+        <div class="fp-catptr-k">💰 Money: one chapter, or one whole report?</div>
+        <p>The $9.99 Full Reading covers money in one chapter (Chapter 3) together with career. The $2.99 Wealth DNA dossier above is a separate single-topic report on money alone. Buy the one you want — neither includes the other.</p>
         <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
       </div>
 
       <div class="fp-catptr" data-fp-cats="free">
         <div class="fp-catptr-k">📖 Everything above runs on your own chart</div>
-        <p>The full reading writes it out in ten pages: your core element, ten-year cycles, career and money, love, health, and 365 good days.</p>
+        <p>The $9.99 Full Reading is the whole chart at chapter length — your core element, ten-year cycles, career and money, love, health, and 365 good days. The $2.99 dossiers each take one topic deeper. Neither includes the other.</p>
         <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
       </div>
     </div><!-- /unified-tools-section -->
@@ -8249,7 +8259,7 @@ else fpShelfSync();
           </div>
         </div>
         <div class="sim-content" id="sim-text">
-          <strong>2027 outlook (Fire Goat year):</strong> Fire Wealth energy brings dynamic commercial momentum. Anchor your assets in formal credentials, certified contracts, and institutional equity rather than speculative turbulence.
+          <strong>2027 outlook (Fire Goat year):</strong> Fire money energy brings real commercial momentum. Keep money in things with paperwork — contracts, titles, registered ownership — not in bets.
         </div>
       </div>
 
@@ -8301,7 +8311,7 @@ else fpShelfSync();
         <div class="engine-title">⏳ 2. 10-Year Life Cycles & Annual Luck</div>
         <div class="engine-desc" id="dyn-card-2-desc">Ten-year major cycles with the epoch you are in now, a 2027–2032 annual timeline and a twelve-month heatmap.</div>
         <div class="engine-foot">
-          <span id="dyn-card-2-sub" style="font-size: 11px; color: var(--muted);">Decadal Epoch & Annual Guide</span>
+          <span id="dyn-card-2-sub" style="font-size: 11px; color: var(--muted);">Ten-year cycles & the year ahead</span>
           <span class="engine-btn" style="background: var(--cyan);">Open chapter →</span>
         </div>
       </div>
@@ -8315,7 +8325,7 @@ else fpShelfSync();
         <div class="engine-title">💰 3. Career & Wealth Engine</div>
         <div class="engine-desc" id="dyn-card-3-desc">Career and money built on your own structure: which element carries your wealth, how it is held, and the fields that suit you.</div>
         <div class="engine-foot">
-          <span id="dyn-card-3-sub" style="font-size: 11px; color: var(--muted);">Wealth Element & Asset Preservation</span>
+          <span id="dyn-card-3-sub" style="font-size: 11px; color: var(--muted);">Where your money sits & how to keep it</span>
           <span class="engine-btn">Open chapter →</span>
         </div>
       </div>
@@ -8329,7 +8339,7 @@ else fpShelfSync();
         <div class="engine-title">❤️ 4. Love & Relationship Matrix</div>
         <div class="engine-desc" id="dyn-card-4-desc">Your day animal in love: partner dynamics, family boundaries and the timing that favours commitment.</div>
         <div class="engine-foot">
-          <span id="dyn-card-4-sub" style="font-size: 11px; color: var(--muted);">Partner Seat & Boundary Protocols</span>
+          <span id="dyn-card-4-sub" style="font-size: 11px; color: var(--muted);">Who you attract & where the lines go</span>
           <span class="engine-btn" style="background: var(--rose); color: #1E1C1A;">Open chapter →</span>
         </div>
       </div>
@@ -8343,7 +8353,7 @@ else fpShelfSync();
         <div class="engine-title">🌿 5. Health & Vitality Blueprint</div>
         <div class="engine-desc" id="dyn-card-5-desc">Seasonal and constitutional care: the element your chart needs, the one it lacks, and the daily habits that supply it.</div>
         <div class="engine-foot">
-          <span id="dyn-card-5-sub" style="font-size: 11px; color: var(--muted);">Constitutional Harmony & Longevity</span>
+          <span id="dyn-card-5-sub" style="font-size: 11px; color: var(--muted);">Health, balance & daily habits</span>
           <span class="engine-btn" style="background: var(--emerald); color: #1E1C1A;">Open chapter →</span>
         </div>
       </div>
@@ -8357,7 +8367,7 @@ else fpShelfSync();
         <div class="engine-title">🗓️ 6. Auspicious Dates & Timing Selector</div>
         <div class="engine-desc" id="dyn-card-6-desc">A live 365-day calendar of power days, and the days with nothing sudden in them, filtered by your own four branches.</div>
         <div class="engine-foot">
-          <span id="dyn-card-6-sub" style="font-size: 11px; color: var(--muted);">Interactive 365-Day Calendar Engine</span>
+          <span id="dyn-card-6-sub" style="font-size: 11px; color: var(--muted);">365 days, with the risky ones marked</span>
           <span class="engine-btn" style="background: var(--purple); color: #1E1C1A;">Open chapter →</span>
         </div>
       </div>
@@ -8516,6 +8526,7 @@ else fpShelfSync();
           <div class="fprv-a" id="fprv-a3">
             <div class="fprv-a-in">
               <p><strong>The US$9.99 Full Reading is the whole chart.</strong> Six chapters — about ten pages — written from your own pillars: core element and structure, your ten-year luck cycles, career and wealth, love and relationships, health and daily care, and an interactive 365-day calendar of your power days. Buy it once and it stays open on the device you bought it on.</p>
+              <p><strong>Same subject, different depth.</strong> The Full Reading covers every subject at chapter length — six chapters, ten pages, the whole chart. Each $2.99 dossier takes one subject (money, love, the couple, health, or next year) and spends its whole length on that alone: deeper on that one thing, silent on everything else. They overlap in subject, never in purchase.</p>
               <p><strong>The US$2.99 dossiers are each sold separately.</strong> There are five of them — the 2027 Full Forecast, Soul Resonance, Love Red Flags, Wealth DNA and Health &amp; Body Balance — and none is included in the US$9.99 Full Reading. The 2027 Forecast is one year only: a 13-page dossier with a 12-month calendar of your best months and your caution months, read against the cycle you are in.</p>
               <p>If you only care about next year, $2.99 is the cheaper choice. If you want to understand the chart itself — the part that stays true after 2027 — that is the $9.99 one. Every product is a one-time purchase, none is a subscription, and none includes another: buy only the one you want.</p>
             </div>
@@ -60387,7 +60398,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     love: "<b>Love, chemistry and the partner seat.</b> For anyone who keeps asking \u201care we actually compatible?\u201d",
     money: "<b>Money structure and the years it moves.</b> For the person who earns fine but never sees where it goes.",
     y2027: "<b>2027, month by month.</b> For planners who want next year\u2019s dates before January.",
-    free: "<b>Six free readings from your own chart.</b> No sign-up \u2014 tap a card to open it."
+    free: "<b>Four free readings from your own chart.</b> No sign-up \u2014 tap a card to open it."
   };
   var TOOL_CARDS = {
     exposed: "free-tool-exposed",
