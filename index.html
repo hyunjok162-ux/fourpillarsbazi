@@ -161,15 +161,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
   <meta name="google-site-verification" content="U7e3hDJLpYqrRgRsU19Pb-uypR-arahLMYFTwzIrtGc" />
   <meta name="robots" content="index,follow">
-  <meta name="description" content="Free Four Pillars (Saju) chart, element weights and core element summary in seconds, plus 5 free discovery tools. The full 6-chapter reading and interactive 365-day auspicious calendar are one US$9.99 one-time purchase. Every calculation runs locally in your browser.">
+  <meta name="description" content="Free Four Pillars (Saju) chart, element weights and core summary in seconds, plus 5 free tools. Full 6-chapter reading and 365-day calendar: US$9.99 once. Your birth details stay on this device and are never sent to our servers; Google Analytics and Google AdSense set their own cookies — see our Privacy Policy.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Four Pillars">
   <meta property="og:url" content="https://fourpillarsbazi.com/">
   <meta property="og:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
   <meta property="og:description" content="Free Four Pillars chart, element weights and core element summary, plus 5 free tools. Unlock the full 6-chapter reading and 365-day auspicious calendar — US$9.99 one-time, no subscription.">
   <!-- KakaoTalk & Global Social OpenGraph tags (Centered 3D Cat Oracle) -->
-  <meta property="og:image" content="https://iili.io/nUHUUYP.jpg">
-  <meta property="og:image:secure_url" content="https://iili.io/nUHUUYP.jpg">
+  <meta property="og:image" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -177,7 +177,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Four Pillars · Free Saju Chart + Full 6-Chapter Reading ($9.99)">
   <meta name="twitter:description" content="Free Four Pillars chart and summary + 5 free tools. Full 6-chapter reading and 365-day calendar — US$9.99 one-time.">
-  <meta name="twitter:image" content="https://iili.io/nUHUUYP.jpg">
+  <meta name="twitter:image" content="https://fourpillarsbazi.com/assets/og-cover.jpg">
 
     <style>
     :root {
@@ -9034,6 +9034,28 @@ function fprvAgain() {
   if (msg && msg.focus) msg.focus();
 }
 
+/* ---- light spam screen (client side) --------------------------------------
+   Not a security boundary: the form endpoint keeps its own checks. This only
+   stops the obvious junk before it leaves the browser, and a blocked line gets
+   one plain "didn't go through" message with no reason attached, so the rules
+   cannot be tuned against. */
+var FPRV_SPAM_LINE = "That didn't go through. Try a short, plain line or two about what your reading got right or wrong.";
+var FPRV_SPAM_WORDS = /(fuck|shit|bitch|cunt|asshole|bastard|dickhead|pussy|whore|slut|nigg|faggot|retard)/i;
+var FPRV_SPAM_LINK = /(https?:\/\/|www\.|\b[a-z0-9][a-z0-9-]{0,62}\.(com|net|org|ru|xyz|info|top|link|shop|biz|online|site|club|icu|live|kr|io|co)\b)/i;
+function fprvLooksLikeSpam(t) {
+  t = String(t || "").trim();
+  if (!t) return false;
+  if (FPRV_SPAM_LINK.test(t)) return true;
+  if (FPRV_SPAM_WORDS.test(t)) return true;
+  if (/(.)\1{4,}/.test(t)) return true;      /* one character five times or more */
+  var letters = t.match(/[A-Za-z]/g) || [];
+  if (letters.length >= 20) {
+    var upper = t.match(/[A-Z]/g) || [];
+    if (upper.length / letters.length > 0.7) return true;   /* shouting */
+  }
+  return false;
+}
+
 /* ---- submit -------------------------------------------------------------- */
 function fprvSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
@@ -9050,9 +9072,18 @@ function fprvSubmit(e) {
     if (msgEl) msgEl.focus();
     return false;
   }
-  if (msg.length > 600) msg = msg.slice(0, 600);
   /* a filled honeypot is a bot: show the thank-you, send nothing */
   if (honey) { FPRV_LIST = FPRV_LIST.slice(); fprvThanks(""); return false; }
+  if (msg.length > 600 || (msg.length > 0 && msg.length < 2)) {
+    fprvSay(FPRV_SPAM_LINE, false);
+    if (msgEl) msgEl.focus();
+    return false;
+  }
+  if (fprvLooksLikeSpam(msg) || fprvLooksLikeSpam(name) || fprvLooksLikeSpam(place)) {
+    fprvSay(FPRV_SPAM_LINE, false);
+    if (msgEl) msgEl.focus();
+    return false;
+  }
   if (!FPRV_API) { fprvFallback(navigator.onLine ? "blocked" : "offline"); return false; }
   if (!navigator.onLine) { fprvFallback("offline"); return false; }
 
@@ -9766,8 +9797,9 @@ function fprvFloatJump() {
 <footer>
       <div class="trust-links">
         <a href="/guides/">BaZi Guides</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/about/">About</a>
         <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Refund Policy</a>
         <a href="javascript:void(0)" onclick="openPolicyModal('business')">Business & Support</a>
       </div>
@@ -56517,10 +56549,13 @@ if (document.readyState === "loading") {
             <li style="margin-bottom: 8px;"><strong>Clean URLs:</strong> We never append your birth coordinates to shareable URLs or query parameters.</li>
             <li style="margin-bottom: 8px;"><strong>Purchase access (this browser only):</strong> after a purchase, an unlock flag is saved in your browser's <code>localStorage</code> so your report reopens without entering anything again. It holds no birth data, stays on your device, and can be cleared at any time from your browser settings.</li>
             <li style="margin-bottom: 8px;"><strong>Payments are handled by Gumroad:</strong> the US$9.99 6-Chapter Full Reading is sold through our third-party payment provider, <strong>Gumroad</strong> (<a href="https://gumroad.com" target="_blank" rel="noopener" style="color: var(--gold);">gumroad.com</a>). When you buy, your email address and payment details (card or wallet information) are entered on Gumroad's own checkout and processed by Gumroad under its privacy policy and terms; we never see or store your card details.</li>
-            <li style="margin-bottom: 8px;"><strong>VIP early-access list (optional):</strong> if you choose to join the launch list, the email address and optional first name you type are sent to and stored by our hosting provider (Netlify) so we can send one launch email. Nothing else is collected, the list is never sold or shared, and you can ask us to delete your entry at any time.</li>
-            <li><strong>No Tracking Pixels:</strong> We do not sell tracking profiles to third-party ad brokers.</li>
+            <li style="margin-bottom: 8px;"><strong>VIP early-access list (optional):</strong> if you choose to join the launch list, the email address and optional first name you type are used only to send you a single launch email. Nothing else is collected, the list is never sold or shared, and you can ask us to delete your entry at any time.</li>
+            <li style="margin-bottom: 8px;"><strong>Reader takeaways:</strong> if you post one, the words and the optional first name and city go to a Google Sheet and our inbox, and the ones you chose to show appear publicly on the page. Ask us to remove yours at any time.</li>
+            <li style="margin-bottom: 8px;"><strong>Analytics &amp; advertising (Google):</strong> this site uses Google Analytics 4 (<code>G-7TG8FK14WP</code>) to count visits and Google AdSense (<code>pub-7401489676912206</code>) to show ads. Both set their own cookies and receive your IP address, device details and the pages you open. Google and its partners may use cookies to serve ads based on your earlier visits to this and other sites; you can opt out of personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color: var(--gold);">adssettings.google.com</a>. Your birth details are never sent to Google or anyone else.</li>
+            <li><strong>No data selling:</strong> we do not sell personal information to data brokers.</li>
           </ul>
-          <p style="color: #6A6154; font-size: 11px; margin-top: 14px;">Last updated: November 2026</p>
+          <p style="margin-top: 14px;"><a href="/privacy/" style="color: var(--gold); font-weight: 800;">Read the full policy →</a></p>
+          <p style="color: #6A6154; font-size: 11px; margin-top: 10px;">Last updated: December 2026</p>
         `
       },
       terms: {
@@ -56532,7 +56567,13 @@ if (document.readyState === "loading") {
             <li style="margin-bottom: 8px;"><strong>Entertainment & Self-Reflection:</strong> All readings, archetypes, and forecasts are generated through classical mathematical algorithms for self-exploration and spiritual amusement.</li>
             <li style="margin-bottom: 8px;"><strong>Professional Disclaimer:</strong> Readings do NOT constitute licensed psychological therapy, medical diagnosis, legal counsel, or financial investment advice.</li>
             <li style="margin-bottom: 8px;"><strong>Personal Autonomy:</strong> You remain 100% responsible for your real-world choices, relationships, and financial commitments.</li>
+            <li style="margin-bottom: 8px;"><strong>Who may use it:</strong> you must be 16 or older to use the site, post a takeaway or buy a report.</li>
+            <li style="margin-bottom: 8px;"><strong>Purchases:</strong> every paid report is a one-time purchase sold through Gumroad, our merchant of record. There is no subscription and no automatic renewal. The full 6-chapter reading and 365-day calendar are US$9.99; the smaller dossiers and the 2027 forecast are US$2.99 each.</li>
+            <li style="margin-bottom: 8px;"><strong>Refunds:</strong> any paid report can be refunded in full within 30 days of purchase — just email us.</li>
+            <li style="margin-bottom: 8px;"><strong>No scraping or AI training:</strong> our text, charts, artwork and code may not be crawled, copied or used as training data for machine-learning models.</li>
+            <li><strong>Governing law:</strong> these terms are governed by the laws of the Republic of Korea.</li>
           </ul>
+          <p style="margin-top: 14px;"><a href="/terms/" style="color: var(--gold); font-weight: 800;">Read the full terms →</a></p>
         `
       },
       refund: {
@@ -56693,7 +56734,7 @@ if (document.readyState === "loading") {
       if (PASTLIFE_PORTRAITS[patternKey]) {
         img.src = PASTLIFE_PORTRAITS[patternKey];
       } else {
-        img.src = "https://iili.io/nSZwSv1.webp";
+        img.src = "./assets/img_12.jpg";
       }
     }
   </script>
@@ -62839,7 +62880,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
                 '<button type="button" id="fh-restore-submit" onclick="fhRestoreAccess()">Unlock</button>' +
                 '<div id="fh-restore-msg" class="fh-restore-msg"></div>' +
               "</div>" +
-              '<div class="fh-veil-foot">For self-reflection and wellness only — not medical advice.</div>' +
+              '<div class="fh-veil-foot">For self-reflection and wellness only — not medical advice or a diagnosis.</div>' +
             "</div>" +
           "</div>" +
         "</div>";
@@ -64883,7 +64924,7 @@ body.fp-view .fp-tool-back {
   font-weight: 900; font-size: 12px; padding: 9px; border-radius: 9px; cursor: pointer;
 }
 .fh-restore-msg { font-size: 10.5px; line-height: 1.5; color: #0F6D82; margin-top: 6px; min-height: 14px; }
-.fh-veil-foot { font-size: 9px; color: #7A7161; margin-top: 9px; line-height: 1.5; }
+.fh-veil-foot { font-size: 11px; font-weight: 700; color: #6A6154; margin-top: 10px; line-height: 1.5; }
 .fh-lock .fh-lock-k { color: #8A6410 !important; }
 
 .fh-spot-cost { font-size: 11px !important; line-height: 1.62 !important; color: #6A6154 !important; background: #FBF7EF; border-radius: 8px; padding: 8px 10px; margin: 0 0 9px !important; }
