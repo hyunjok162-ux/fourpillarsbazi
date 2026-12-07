@@ -8010,7 +8010,12 @@ else fpShelfSync();
                 <li>2027 timing for the two of you</li>
               </ul>
               <button type="button" class="fpv-btn gold" onclick="fpcStartCheckout()">Unlock the couple dossier — US$2.99</button>
-              <button type="button" class="fpv-link" onclick="fpcOpenRestore()">Already bought it? Restore access</button>
+              <button type="button" class="fpv-link" onclick="fpcToggleRestore()">Already bought it? Restore access</button>
+              <div class="fh-restore-box" id="fpc-restore-box" hidden>
+                <input id="fpc-restore-input" type="text" placeholder="Paste your licence key" autocomplete="off">
+                <button type="button" onclick="fpcRestoreAccess()">Unlock my couple dossier</button>
+                <div class="fh-restore-msg" id="fpc-restore-msg"></div>
+              </div>
               <div class="fpv-veil-foot">US$2.99 once · opens on this device · licence key by email</div>
             </div>
           </div>
@@ -60019,20 +60024,43 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     else window.location.href = FPC_URL;
   };
 
-  window.fpcOpenRestore = function () {
-    /* the same receipt-key door as the other two dossiers */
-    if (typeof fpvOpenRestore === "function") {
-      fpvOpenRestore("love");
-      var t = document.getElementById("fpv-restore-title");
-      var s = document.getElementById("fpv-restore-sub");
-      var b = document.getElementById("fpv-restore-submit");
-      var fi = document.getElementById("fpv-restore-for");
-      if (t) t.textContent = "Restore your Couple BaZi Dossier";
-      if (s) s.textContent = "Paste the licence key from your Couple BaZi Dossier receipt. Each US$2.99 reading has its own key.";
-      if (b) b.textContent = "Unlock my couple dossier";
-      if (fi) fi.textContent = "Couple BaZi Dossier · US$2.99";
-      window.__FPC_RESTORE = true;
+  /* the receipt-key door, verified against this product only */
+  window.fpcToggleRestore = function () {
+    var box = document.getElementById("fpc-restore-box");
+    if (!box) return;
+    box.hidden = !box.hidden;
+    if (!box.hidden) { try { document.getElementById("fpc-restore-input").focus(); } catch (e) {} }
+  };
+
+  window.fpcRestoreAccess = function () {
+    var input = document.getElementById("fpc-restore-input");
+    var msg = document.getElementById("fpc-restore-msg");
+    var key = (input && input.value || "").trim();
+    if (!key || key.length < 8) {
+      if (msg) { msg.style.color = "#A83E4C"; msg.textContent = "That key looks incomplete — paste the whole thing from your receipt."; }
+      return;
     }
+    if (msg) { msg.style.color = "#0F6D82"; msg.textContent = "Checking\u2026"; }
+    var body = new URLSearchParams();
+    body.set("product_id", FPC_PRODUCT_ID);
+    body.set("license_key", key);
+    body.set("increment_uses_count", "false");
+    fetch(FPV_VERIFY_URL, { method: "POST", body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var pch = (d && d.purchase) || {};
+        var dead = pch.refunded === true || pch.chargebacked === true || pch.disputed === true;
+        if (d && d.success === true && !dead) {
+          fpcGrant(key);
+          if (msg) { msg.style.color = "#1F7A5C"; msg.textContent = "Unlocked \u2014 parts 3\u20137 are open below."; }
+        } else if (msg) {
+          msg.style.color = "#A83E4C";
+          msg.textContent = "That key did not match a purchase of the couple dossier.";
+        }
+      })
+      .catch(function () {
+        if (msg) { msg.style.color = "#A83E4C"; msg.textContent = "Could not reach the store. Check the connection and try again."; }
+      });
   };
 
   window.fpcRevoke = function () {
@@ -64251,6 +64279,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 
 
+
+
 <style id="fp-cream-polish">
 /* ==========================================================================
    CREAM & IVORY  ·  the warm-paper pass
@@ -64672,11 +64702,11 @@ body.fp-view .fp-tool-back {
 .fh-buy { width: 100%; }
 .fh-restore { display: block; width: 100%; background: none; border: none; color: #6A6154; font-size: 10.5px; font-weight: 700; text-decoration: underline; cursor: pointer; margin-top: 8px; padding: 5px; }
 .fh-restore-box { margin-top: 8px; text-align: left; }
-#fh-restore-input {
+.fh-restore-box input {
   width: 100%; box-sizing: border-box; background: #FBF7EF; border: 1px solid #D9CCB6;
   border-radius: 9px; padding: 10px 11px; font-size: 12px; color: #1E1C1A; outline: none;
 }
-#fh-restore-submit {
+.fh-restore-box button {
   width: 100%; margin-top: 6px; background: #FFFFFF; border: 1px solid #E2CEA0; color: #8A6410;
   font-weight: 900; font-size: 12px; padding: 9px; border-radius: 9px; cursor: pointer;
 }
