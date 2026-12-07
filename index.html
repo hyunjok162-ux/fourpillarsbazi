@@ -3319,7 +3319,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
   } catch(err) {
     console.error("DaYun timeline dashboard error:", err);
   }
-  if (typeof setSimYear === "function") setSimYear(2026);
+  if (typeof setSimYear === "function") setSimYear(2027);
 
   // 8. Update 5 Free Discovery Tools
   // Tool 1: Exposed
@@ -4705,100 +4705,86 @@ function getDynamicChapters() {
     });
   } catch(e) {}
 
-  /* 2026 is the same pillar for everyone, so the Fire line is built from the chart:
-     the branch 午 meets the day animal differently in every reading. */
-  const dRel2026 = (function () {
-    const z = (P.day && P.day.zhi) ? P.day.zhi : "";
-    if (!z || z === "—") return "";
-    if (z === "午") return " Your own day animal is 午, so the year doubles it: the money theme lands on your private life first.";
-    if (fpPair(FP_CHONG, "午", z)) return " 午 clashes your day animal " + z + ", so the money that moves this year also shakes the house. Decide now what you will not renegotiate.";
-    if (fpPair(FP_HE, "午", z)) return " 午 combines with your day animal " + z + ", which makes this a year of easy agreements.";
-    if (fpPair(FP_XING, "午", z)) return " 午 punishes your day animal " + z + ", so paperwork and family duty will take hours you meant to spend earning.";
-    if (fpPair(FP_HAI, "午", z)) return " 午 harms your day animal " + z + ", so the expectations stay unspoken until they cost something. Say them first.";
-    return " 午 has no direct relation to your day animal " + z + ", so the pressure of the year stays at work rather than at home.";
-  })();
-  const ren2026Desc = "Fire is your wealth element, and 2026 arrives as 丙午, the strongest Fire year of the cycle: income, pricing and visibility all move." + dRel2026;
-
   const ANNUAL_PLANS = {
     "甲": [
-      { yr: "2026", gz: "Fire Horse", role: "easy talent · sharp tongue", desc: "Your ideas get out this year. The stem's easy talent rewards making, teaching and shipping; the branch's sharp tongue brings visibility you did not have to ask for. Put the good idea in a contract before the applause fades." },
       { yr: "2027", gz: "Fire Goat", role: "sharp tongue · earned money", desc: "Sharp vision meets real money. Sharp tongue argues for the better version; earned money pays for it. Good for royalties, licensing and anything that carries your name and a price." },
       { yr: "2028", gz: "Earth Monkey", role: "side money · pressure", desc: "Expansion with teeth. Side money opens new ground; pressure makes you defend it. Scale only what you are prepared to run." },
       { yr: "2029", gz: "Earth Rooster", role: "earned money · duty", desc: "Earned money meets earned position, and 己 combines with your own stem. A year when a formal role and a fair fee arrive in the same conversation." },
       { yr: "2030", gz: "Metal Dog", role: "pressure · side money", desc: "Pruning season. Pressure cuts what does not work; side money finds the value in what is left. Decide what to keep before something else decides for you." },
-      { yr: "2031", gz: "Metal Pig", role: "duty · odd talent", desc: "Authority backed by learning. Duty brings the title; odd talent brings the mentor and the credential behind it." }
+      { yr: "2031", gz: "Metal Pig", role: "duty · odd talent", desc: "Authority backed by learning. Duty brings the title; odd talent brings the mentor and the credential behind it." },
+      { yr: "2032", gz: "Water Rat", role: "odd talent · support", desc: "The study year that pays. Odd talent and support pour teachers, institutions and credentials into you; take the qualification you have been circling and let it raise your price." },
     ],
     "乙": [
-      { yr: "2026", gz: "Fire Horse", role: "sharp tongue · easy talent", desc: "Your voice is the loudest thing in the room. The stem's sharp tongue and the branch's easy talent reward publishing, teaching and performing. Charge for it." },
       { yr: "2027", gz: "Fire Goat", role: "easy talent · side money", desc: "Easy production, easy money. Easy talent makes the work pleasant; side money turns it into side income. The trap is giving away the thing that came easily." },
       { yr: "2028", gz: "Earth Monkey", role: "earned money · duty", desc: "Money with a title on it. Earned money raises income; duty makes the role official. Ask for the promotion in writing." },
       { yr: "2029", gz: "Earth Rooster", role: "side money · pressure", desc: "Fast opportunity, sharper pressure. Side money brings the deal; pressure makes you answerable for it. Accept the offer and write the terms first." },
       { yr: "2030", gz: "Metal Dog", role: "duty · earned money", desc: "Duty becomes income. Duty asks you to take a standard seriously; earned money pays you for it. Say yes to the responsibility, not to the unpaid version of it." },
-      { yr: "2031", gz: "Metal Pig", role: "pressure · support", desc: "殺印相生: pressure over support. Hard responsibility arrives with the protection to carry it — a sponsor, a credential, a structure that backs you." }
+      { yr: "2031", gz: "Metal Pig", role: "pressure · support", desc: "殺印相生: pressure over support. Hard responsibility arrives with the protection to carry it — a sponsor, a credential, a structure that backs you." },
+      { yr: "2032", gz: "Water Rat", role: "support · odd talent", desc: "Help arrives without being asked for. Support brings a sponsor; odd talent gives you a way to use it. Accept the help, then show what you built with it." },
     ],
     "丙": [
-      { yr: "2026", gz: "Fire Horse", role: "twin · rival", desc: "Your own year at full volume. Twin and rival put you at the centre of everything, with peers competing for the same stage. Share the credit, not the account." },
       { yr: "2027", gz: "Fire Goat", role: "rival · sharp tongue", desc: "Big feelings, sharp tongue. Rival stirs the rivalry; sharp tongue says the brilliant thing out loud. Keep the receipts and the audience." },
       { yr: "2028", gz: "Earth Monkey", role: "easy talent · side money", desc: "The commercial year. Easy talent converts warmth into product; side money turns the product into cash flow. Price it before you launch it." },
       { yr: "2029", gz: "Earth Rooster", role: "sharp tongue · earned money", desc: "Craft that pays. Sharp tongue refines the work; earned money pays the invoice. A good year to raise the rate and stand behind the number." },
       { yr: "2030", gz: "Metal Dog", role: "side money · easy talent", desc: "Harvest. Side money brings the windfall; easy talent keeps it enjoyable. Convert the burst into something that survives the next quiet season." },
-      { yr: "2031", gz: "Metal Pig", role: "earned money · pressure", desc: "Fire meets water pressure. Earned money pays well; pressure attaches a cost to it. Take the role, and decide the hours before you accept." }
+      { yr: "2031", gz: "Metal Pig", role: "earned money · pressure", desc: "Fire meets water pressure. Earned money pays well; pressure attaches a cost to it. Take the role, and decide the hours before you accept." },
+      { yr: "2032", gz: "Water Rat", role: "pressure · duty", desc: "Two authorities, one calendar. Pressure and duty put you in a chain of command with more than one boss; pick the one whose judgement you trust and get the mandate in writing." },
     ],
     "丁": [
-      { yr: "2026", gz: "Fire Horse", role: "rival · twin", desc: "Crowded with peers. Rival and twin fill the year with friends, rivals and co-founders. Keep one budget, one account, and one decision that is only yours." },
       { yr: "2027", gz: "Fire Goat", role: "twin · easy talent", desc: "Your own engine, running clean. Twin steadies you; easy talent makes the work enjoyable. Build the craft, and let yourself enjoy it." },
       { yr: "2028", gz: "Earth Monkey", role: "sharp tongue · earned money", desc: "Say it, then price it. Sharp tongue sharpens your judgement; earned money pays for the result. The year to charge for precision." },
       { yr: "2029", gz: "Earth Rooster", role: "easy talent · side money", desc: "Quiet earning. Easy talent keeps the work pleasant; side money brings money from an unexpected direction. Do not undersell the thing you find easy." },
       { yr: "2030", gz: "Metal Dog", role: "earned money · sharp tongue", desc: "Steady money, sharp opinions. Earned money rewards the finished job; sharp tongue makes you want to rewrite the rules. Pick one battle." },
-      { yr: "2031", gz: "Metal Pig", role: "side money · duty", desc: "Unexpected income inside a formal frame. Side money brings the money; duty turns it into a contract, a licence or a title." }
+      { yr: "2031", gz: "Metal Pig", role: "side money · duty", desc: "Unexpected income inside a formal frame. Side money brings the money; duty turns it into a contract, a licence or a title." },
+      { yr: "2032", gz: "Water Rat", role: "duty · pressure", desc: "A title with an emergency inside it. Duty makes the role official; pressure supplies the crisis. Agree the scope before you accept the badge." },
     ],
     "戊": [
-      { yr: "2026", gz: "Fire Horse", role: "odd talent · support", desc: "The study year. Odd talent and support pour support into you: teachers, institutions, credentials. Use it to qualify for something, not to postpone something." },
       { yr: "2027", gz: "Fire Goat", role: "support · rival", desc: "Backing arrives, and so does a queue. Support brings a sponsor; rival brings people who want a share. Accept the help and write the split." },
       { yr: "2028", gz: "Earth Monkey", role: "twin · easy talent", desc: "Your own hands. Twin doubles your capacity; easy talent makes the output good. A year to build the thing under your own name." },
       { yr: "2029", gz: "Earth Rooster", role: "rival · sharp tongue", desc: "Friction. Rival puts a peer in your path; sharp tongue makes you say exactly what you think of it. Keep the argument about the work separate from the money." },
       { yr: "2030", gz: "Metal Dog", role: "easy talent · twin", desc: "Steady production. Easy talent and twin reward routine, systems and repetition. A mountain grows by being worked." },
-      { yr: "2031", gz: "Metal Pig", role: "sharp tongue · side money", desc: "Restructure, and profit from it. Sharp tongue finds the flaw; side money finds the buyer. Dismantle something and sell the parts." }
+      { yr: "2031", gz: "Metal Pig", role: "sharp tongue · side money", desc: "Restructure, and profit from it. Sharp tongue finds the flaw; side money finds the buyer. Dismantle something and sell the parts." },
+      { yr: "2032", gz: "Water Rat", role: "side money · earned money", desc: "Both kinds of money in one year. Side money opens the door; earned money makes it a contract. Price the repeatable part and put it on paper." },
     ],
     "己": [
-      { yr: "2026", gz: "Fire Horse", role: "support · odd talent", desc: "Support, and a lot of it. Support and odd talent bring institutions, teachers and quiet help. Ask for it in writing instead of assuming the goodwill." },
       { yr: "2027", gz: "Fire Goat", role: "odd talent · twin", desc: "Solitude as a strategy. Odd talent rewards private study; twin gives you your own ground. Go deep, but do not disappear." },
       { yr: "2028", gz: "Earth Monkey", role: "rival · sharp tongue", desc: "Shared resources, plain speech. Rival pushes a partner or sibling into your budget; sharp tongue gives you the words to name it. Say the number early." },
       { yr: "2029", gz: "Earth Rooster", role: "twin · easy talent", desc: "Your ground gets fertile. Twin and easy talent reward the version of the work that is genuinely yours. Plant what you intend to keep." },
       { yr: "2030", gz: "Metal Dog", role: "sharp tongue · rival", desc: "Family and money in the same conversation. Sharp tongue argues; rival shares. Write the plan down before the argument repeats itself." },
-      { yr: "2031", gz: "Metal Pig", role: "easy talent · earned money", desc: "Easy money from real work. Easy talent makes the work good; earned money pays it steadily. A good year to teach, package and price." }
+      { yr: "2031", gz: "Metal Pig", role: "easy talent · earned money", desc: "Easy money from real work. Easy talent makes the work good; earned money pays it steadily. A good year to teach, package and price." },
+      { yr: "2032", gz: "Water Rat", role: "earned money · side money", desc: "The year the books pay you back. Earned money rewards the work you already do well; side money finds a second buyer for it. Raise the rate before you add hours." },
     ],
     "庚": [
-      { yr: "2026", gz: "Fire Horse", role: "pressure · duty", desc: "Maximum authority pressure. The stem's pressure and the branch's duty: a promotion, an overload, or both. Name the fee and the boundary before you say yes." },
       { yr: "2027", gz: "Fire Goat", role: "duty · support", desc: "官印相生. Legitimate authority backed by credentials: appointments, licensing and formal promotion all favour you. Sign the thing that makes the position real." },
       { yr: "2028", gz: "Earth Monkey", role: "odd talent · twin", desc: "Learn it, then own it. Odd talent gives you the study; twin gives you the platform. Build under your own name." },
       { yr: "2029", gz: "Earth Rooster", role: "support · rival", desc: "Support with a rival attached. Support brings institutional backing; rival brings a colleague who wants the same thing. Take the help, keep the account separate." },
       { yr: "2030", gz: "Metal Dog", role: "twin · odd talent", desc: "Your own engine. Twin doubles the blade; odd talent gives you the unusual angle. Independent work pays better than employment this year." },
-      { yr: "2031", gz: "Metal Pig", role: "rival · easy talent", desc: "Output and competition. Rival sharpens the rivalry; easy talent gives you the thing to sell. Publish it, and sign your name." }
+      { yr: "2031", gz: "Metal Pig", role: "rival · easy talent", desc: "Output and competition. Rival sharpens the rivalry; easy talent gives you the thing to sell. Publish it, and sign your name." },
+      { yr: "2032", gz: "Water Rat", role: "easy talent · sharp tongue", desc: "Make it, then say it out loud. Easy talent makes the work good; sharp tongue makes people notice. Publish before you polish it again." },
     ],
     "辛": [
-      { yr: "2026", gz: "Fire Horse", role: "duty · pressure", desc: "Authority from both directions. Duty puts a title on you and pressure brings the pressure that comes with it. Protect the reputation; it is doing the earning." },
       { yr: "2027", gz: "Fire Goat", role: "pressure · odd talent", desc: "Pressure with a private exit. Pressure pushes hard; odd talent gives you a quiet method. Solve it your own way and do not broadcast the strain." },
       { yr: "2028", gz: "Earth Monkey", role: "support · rival", desc: "Backing and a competitor. Support provides the structure; rival provides the person who wants part of it. Accept the support, ring-fence what is yours." },
       { yr: "2029", gz: "Earth Rooster", role: "odd talent · twin", desc: "Your own standards, your own name. Odd talent and twin reward the speciality. Raise the price of it." },
       { yr: "2030", gz: "Metal Dog", role: "rival · support", desc: "Shared costs, institutional help. Rival brings the group; support brings the framework. Put the agreement in writing." },
-      { yr: "2031", gz: "Metal Pig", role: "twin · sharp tongue", desc: "Expression year. Twin gives you the authority; sharp tongue gives you the voice. Say the thing — and be careful who is in the room." }
+      { yr: "2031", gz: "Metal Pig", role: "twin · sharp tongue", desc: "Expression year. Twin gives you the authority; sharp tongue gives you the voice. Say the thing — and be careful who is in the room." },
+      { yr: "2032", gz: "Water Rat", role: "sharp tongue · easy talent", desc: "Your voice, sharpened and paid for. Sharp tongue says the true thing once; easy talent makes it worth reading. Charge for the skill, not the hours." },
     ],
     "壬": [
-      { yr: "2026", gz: "Fire Horse", role: "side money · earned money", desc: ren2026Desc },
       { yr: "2027", gz: "Fire Goat", role: "earned money · duty", desc: "earned money combines with your own stem and duty makes it official. A good year for appointments, long-term equity and formal partnership." },
       { yr: "2028", gz: "Earth Monkey", role: "pressure · odd talent", desc: "殺印相生. Pressure piles on the demands and odd talent converts them into credentialed authority. Promotion and licensing favour you." },
       { yr: "2029", gz: "Earth Rooster", role: "duty · support", desc: "The most settled professional year in this set. Duty and support: reputation, institutional trust and a certified title." },
       { yr: "2030", gz: "Metal Dog", role: "odd talent · pressure", desc: "Consolidate. Odd talent and pressure ask for boundaries, capital in one place, and a vault you actually lock." },
-      { yr: "2031", gz: "Metal Pig", role: "support · twin", desc: "Peak autonomy. Support over twin, your 建祿 seat: the year to be the person in charge of your own work." }
+      { yr: "2031", gz: "Metal Pig", role: "support · twin", desc: "Peak autonomy. Support over twin, your 建祿 seat: the year to be the person in charge of your own work." },
+      { yr: "2032", gz: "Water Rat", role: "twin · rival", desc: "Your own year at full volume. Twin and rival fill it with peers, allies and competitors. Choose the partnership worth the friction and keep the rest at arm's length." },
     ],
     "癸": [
-      { yr: "2026", gz: "Fire Horse", role: "earned money · side money", desc: "Money arrives from two directions at once. The stem's earned money and the branch's side money: collect it, and let the cash flow stay boring." },
       { yr: "2027", gz: "Fire Goat", role: "side money · pressure", desc: "A high-leverage opportunity with real responsibility attached. Side money opens it; pressure makes you carry it. Decide the size of the bet first." },
       { yr: "2028", gz: "Earth Monkey", role: "duty · support", desc: "Duty and support together:  legitimacy, a formal appointment, and institutional backing behind it." },
       { yr: "2029", gz: "Earth Rooster", role: "pressure · odd talent", desc: "Specialist authority proved under pressure. Pressure and odd talent: turn one difficult case into a permanent reputation." },
       { yr: "2030", gz: "Metal Dog", role: "support · duty", desc: "Harvest the knowledge and formalise it. Support and duty: a credential, a licence, a written body of work." },
-      { yr: "2031", gz: "Metal Pig", role: "odd talent ·rival", desc: "Maximum energy and independence. Odd talent over rival at your peak: a year to run your own thing instead of supporting someone else's." }
+      { yr: "2031", gz: "Metal Pig", role: "odd talent ·rival", desc: "Maximum energy and independence. Odd talent over rival at your peak: a year to run your own thing instead of supporting someone else's." },
+      { yr: "2032", gz: "Water Rat", role: "rival · twin", desc: "A crowded, generous year. Rival puts someone on your ground; twin tells you to hold it. Share the cost, not the credit, and keep one project entirely yours." },
     ]
   };
   const currentAnnual = ANNUAL_PLANS[dm] || ANNUAL_PLANS["壬"];
@@ -8258,8 +8244,8 @@ else fpShelfSync();
         <div class="sim-header">
           <span style="font-size: 12px; font-weight: 800; color: #1E1C1A;">🗓️ Annual Forecast Simulator</span>
           <div class="sim-toggles">
-            <button class="sim-btn active" id="btn-2026" onclick="setSimYear(2026)">2026 · Fire Horse</button>
-            <button class="sim-btn" id="btn-2027" onclick="setSimYear(2027)">2027 · Fire Goat</button>
+            <button class="sim-btn" id="btn-2026" onclick="setSimYear(2026)">2026 · Fire Horse</button>
+            <button class="sim-btn active" id="btn-2027" onclick="setSimYear(2027)">2027 · Fire Goat</button>
           </div>
         </div>
         <div class="sim-content" id="sim-text">
@@ -48744,7 +48730,7 @@ function fprvFloatJump() {
         } else if (curDM === "丙") {
           txt.innerHTML = "<strong>2026 Strategic Guidance (丙午 Fire Horse · 比肩 Companion / 丙 & 劫財 Rival / 午 · 帝旺):</strong> Tremendous solar drive and competitive leadership. Channel intense creative energy into collaborative systems and avoid speculative financial leaps.";
         } else if (curDM === "癸") {
-          txt.innerHTML = "<strong>2027 outlook (Fire Goat year · Earned Money with Side Money behind it):</strong> Direct commercial compensation and lucrative yield for sustained strategic contributions. Anchor assets in verified contracts and institutional partnerships.";
+          txt.innerHTML = "<strong>2026 outlook (Fire Horse year · Earned Money with Side Money behind it):</strong> Direct commercial compensation and lucrative yield for sustained strategic contributions. Anchor assets in verified contracts and institutional partnerships.";
         } else {
           let renNote = "Expansive market opportunities and cross-border commercial leverage.";
           if (activeCycleGz.includes("子")) {
@@ -48752,7 +48738,7 @@ function fprvFloatJump() {
           } else if (activeCycleGz.includes("卯")) {
             renNote += " Your active 乙卯 major cycle harmonizes with annual Fire energy (Wood generates Fire), while Day Branch 戌 forms the auspicious 卯戌 combination.";
           }
-          txt.innerHTML = `<strong>2027 outlook (Fire Goat year · Side Money with Earned Money behind it):</strong> ${renNote} Align with high-integrity mentors and maintain disciplined operational boundaries.`;
+          txt.innerHTML = `<strong>2026 outlook (Fire Horse year · Side Money with Earned Money behind it):</strong> ${renNote} Align with high-integrity mentors and maintain disciplined operational boundaries.`;
         }
       } else {
         if (curDM === "甲") {
@@ -50647,10 +50633,10 @@ function fillDemoData() {
           cd ? FPK('You are in the <strong>' + cd.gz + '</strong> decade (' + cd.sYear + '–' + cd.eYear + '): the ground under you is new, and movement is easier than it looks.',
                    '지금은 <strong>' + cd.gz + '</strong> 대운(' + cd.sYear + '–' + cd.eYear + ')입니다. 발밑이 새로 깔린 시기라 움직임이 생각보다 수월합니다.')
              : FPK('Your ten-year map is in Section 1: eight cycles with the years and ages each one covers.', '1절에 여덟 구간의 대운과 나이·연도가 정리되어 있습니다.'),
-          FPK('<strong>2026 is a Fire Horse year</strong>: money and visibility move, and the annual pillar meets your core element directly.',
-              '<strong>2026년은 병오(화 말)년</strong>입니다. 돈과 노출이 움직이고, 세운이 일간과 바로 맞닿습니다.'),
-          FPK((clash ? 'The year clashes with your decade branch, so <strong>consolidate</strong> rather than speculate.' : 'Use 2026 to consolidate, 2028–2029 to take the title, and 2030 to hold what you have.'),
-              (clash ? '세운이 대운 지지와 충하니 <strong>투기보다 정리</strong>가 맞습니다.' : '2026년은 정리, 2028~2029년은 직함을 얻는 해, 2030년은 지키는 해로 쓰세요.'))
+          FPK('<strong>2027 is a Fire Goat year</strong>: the six years below start here, one card per year, read against your own chart.',
+              '<strong>2027년은 정미(화 염소)년</strong>입니다. 아래 여섯 해를 한 해씩 카드로 읽습니다.'),
+          FPK((clash ? 'The year clashes with your decade branch, so <strong>consolidate</strong> rather than speculate.' : 'Use 2027 to consolidate, 2028–2029 to take the title, and 2030 to hold what you have.'),
+              (clash ? '세운이 대운 지지와 충하니 <strong>투기보다 정리</strong>가 맞습니다.' : '2027년은 정리, 2028~2029년은 직함을 얻는 해, 2030년은 지키는 해로 쓰세요.'))
         ]);
       }
       if (n === 3) {
