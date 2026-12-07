@@ -3006,6 +3006,7 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
 
   try { if (typeof fpFillTeaser === 'function') fpFillTeaser(); } catch (e) {}
   try { if (typeof fpScrubNumbers === 'function') setTimeout(function () { fpScrubNumbers(); }, 60); } catch (e) {}
+  try { if (typeof fpPriceSoon === 'function') fpPriceSoon(); } catch (e) {}
   const P = window.ACTIVE_CHART_RESULT.pillars;
   const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
@@ -3287,7 +3288,8 @@ function runSajuFreeCalculations(y, m, d, h, mi, noTime) {
     const dirTagEl = document.getElementById('dyn-daewoon-dir-tag');
 
     if (dirTagEl) {
-      dirTagEl.innerText = isFem ? "Forward sequence" : "Reverse sequence";
+      dirTagEl.innerText = !activeGB ? "Pick Female / Male in Birth details to set the direction"
+                         : (isFem ? "Forward sequence" : "Reverse sequence");
     }
 
     if (scrollEl && daYunList && daYunList.length > 0) {
@@ -48598,6 +48600,23 @@ function fprvFloatJump() {
       updateSolarTime();
     }
 
+    /* The city a visitor was born in, guessed from the clock their own device
+       is set to. Same time zone means same offset; the longitude of the zone's
+       own city keeps the true-solar correction honest until they change it. */
+    function fpCityFromBrowserTz() {
+      try {
+        const tz = String((Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '');
+        if (!tz || typeof CITIES === 'undefined') return null;
+        const same = Object.keys(CITIES).filter(k => CITIES[k] && CITIES[k].tz === tz);
+        if (!same.length) return null;
+        if (same.length === 1) return same[0];
+        const tail = tz.split('/').pop().replace(/_/g, ' ').toLowerCase();
+        const named = same.filter(k => k.toLowerCase().indexOf(tail) === 0);
+        return named[0] || same[0];
+      } catch (e) { return null; }
+    }
+    window.fpCityFromBrowserTz = fpCityFromBrowserTz;
+
     let currentCityKey = "";
     let currentHourPillar = "庚戌";
     let curData = masterData["庚戌"];
@@ -49013,6 +49032,7 @@ function fprvFloatJump() {
       window.fpMenuOpen = function () {
         var out = open.apply(this, arguments);
         setTimeout(function () { try { fpScrubNumbers(); } catch (e) {} }, 700);
+        try { if (typeof fpPriceSoon === 'function') fpPriceSoon(); } catch (e) {}
         return out;
       };
       window.fpMenuOpen.__fpScrub = true;
@@ -49112,6 +49132,58 @@ function fprvFloatJump() {
     }
     window.fpScrubNumbers = fpScrubNumbers;
 
+    /* ---- the price under the decision --------------------------------------
+       The number a visitor is about to pay must not read as a footnote. Every
+       US$2.99 / $9.99 written inside a sentence — a lock line, a button, the
+       small print — is set one step larger in the price colour. Text only:
+       nothing is added to or removed from the sentence. */
+    function fpPriceSpotlight(root) {
+      root = root || document.body;
+      if (!root || !document.createTreeWalker) return 0;
+      var SKIP = '.fp-price-big,.fp-hm-tag,.fp27-price,.fp27-unlock-price,.fpv-price-now,' +
+        '.fpv-price-strip,.pt-price,.price-now,.fp-rail-price,.fp-bb-price,.fprice,' +
+        '#fp-buy-bar,script,style,textarea,option,select';
+      var RE = /(US\$\s?\d+\.\d{2}|\$\s?\d+\.\d{2})/;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var hits = [], n;
+      while ((n = walker.nextNode())) {
+        var v = n.nodeValue;
+        if (!v || v.indexOf('$') < 0 || !RE.test(v)) continue;
+        var parent = n.parentElement;
+        if (!parent || (parent.closest && parent.closest(SKIP))) continue;
+        hits.push(n);
+      }
+      hits.forEach(function (node) {
+        var parts = String(node.nodeValue).split(/(US\$\s?\d+\.\d{2}|\$\s?\d+\.\d{2})/);
+        if (parts.length < 2) return;
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part, i) {
+          if (!part) return;
+          if (i % 2 === 1) {
+            var b = document.createElement('span');
+            b.className = 'fp-price-big';
+            b.textContent = part;
+            frag.appendChild(b);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      });
+      return hits.length;
+    }
+    window.fpPriceSpotlight = fpPriceSpotlight;
+    /* the readings draw on their own timers; sweep a few times after each pass */
+    var fpPriceSweeps = null;
+    function fpPriceSoon() {
+      clearTimeout(fpPriceSweeps);
+      var at = [120, 520, 1400, 3000];
+      at.forEach(function (ms) {
+        setTimeout(function () { try { fpPriceSpotlight(); } catch (e) {} }, ms);
+      });
+    }
+    window.fpPriceSoon = fpPriceSoon;
+
     function triggerScan() {
       const mVal = document.getElementById('bmonth').value;
       const dVal = document.getElementById('bday').value;
@@ -49119,24 +49191,32 @@ function fprvFloatJump() {
       
       if (!mVal || !dVal || !yVal) {
         alert("Please select your birth date (Month, Day, Year) before calculating.");
-        return;
+        return false;
       }
 
-      /* the city sets the longitude used by the true-solar correction, and the
-         gender sets the luck-cycle direction. Neither may fall back silently
-         to a default the visitor never chose. */
+      /* The hour pillar needs a longitude, so the form asks for a birth city.
+         Most visitors type the date, press the button and never scroll down to
+         that field — so when it is empty the city their own device clock is set
+         to is written into the field (visible, and editable) rather than
+         stopping the reading. A city that cannot be guessed is still asked for. */
       const cityEl = document.getElementById('city-search');
       const cityRaw = cityEl ? String(cityEl.value || '').trim() : '';
       if (!cityRaw || (typeof resolveCityKey === 'function' && !resolveCityKey(cityRaw))) {
-        alert("Choose your birth city first. The city sets your true solar time, so without it the hour pillar would be a guess.");
-        if (cityEl) { try { cityEl.focus(); cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
-        return;
+        const guess = (typeof fpCityFromBrowserTz === 'function') ? fpCityFromBrowserTz() : null;
+        if (guess && cityEl) {
+          cityEl.value = guess;
+          try { if (typeof handleCityInput === 'function') handleCityInput(guess); } catch (e) {}
+          const hint = document.getElementById('city-hint');
+          if (hint) hint.insertAdjacentHTML('beforeend', ' <em style="font-style:normal;color:#A9603F;">(picked from this device\u2019s clock \u2014 change it if you were born elsewhere)</em>');
+        } else {
+          alert("Choose your birth city first. The city sets your true solar time, so without it the hour pillar would be a guess.");
+          if (cityEl) { try { cityEl.focus(); cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+          return false;
+        }
       }
-      if (!document.querySelector('.gender-btn.active')) {
-        alert("Choose Female or Male. Gender sets the direction of your ten-year cycles.");
-        try { document.querySelectorAll('.gender-btn')[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-        return;
-      }
+      /* Gender only turns the ten-year cycles forward or backward. A visitor who
+         has not picked one still gets the reading; the cycle panel says the
+         direction was not set, and Birth details keeps the two buttons. */
 
       const scanBox = document.getElementById('scan-overlay');
       const scanTxt = document.getElementById('scan-txt');
@@ -49219,6 +49299,7 @@ function fprvFloatJump() {
           }
         }
       }, 250);
+      return true;
     }
 
 function fillDemoData() {
@@ -60762,6 +60843,8 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var edit = el("fp-vb-edit");
     if (edit) edit.hidden = true;
     body().classList.add("fp-gate-on");
+    /* the gate's own line carries the price of the reading */
+    try { if (typeof window.fpPriceSoon === 'function') window.fpPriceSoon(); } catch (e) {}
   }
 
   function unmountGate() {
@@ -60778,6 +60861,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   /* the reading is drawn: put the form away and stay on the reading */
   function afterReveal() {
     if (!body().classList.contains("fp-gate-on")) return;
+    try { if (typeof window.fpPriceSoon === 'function') window.fpPriceSoon(); } catch (e) {}
     var menu = current ? MENUS[current] : null;
     var want = pendingFocus ? document.querySelector(pendingFocus) : null;
     pendingFocus = null;
@@ -61122,7 +61206,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       } catch (e) {}
       var ready = fieldValue("byear") && fieldValue("bmonth") && fieldValue("bday");
       var out = run.apply(this, arguments);
-      if (ready && body().classList.contains("fp-gate-on")) watchReveal();
+      /* triggerScan returns false when it stopped to ask for something; the form
+         must then stay on screen, because there is no reading behind it */
+      if (ready && out !== false && body().classList.contains("fp-gate-on")) watchReveal();
       return out;
     };
     wrapped.__fpGate = true;
@@ -61208,6 +61294,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     wrapSwitches();
     wrapReveal();
     openDeepLink();
+    try { if (typeof window.fpPriceSoon === 'function') window.fpPriceSoon(); } catch (e) {}
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -65015,6 +65102,10 @@ body.fp-view .fp-tool-back {
 
 
 
+
+
+
+
 <style id="fp-pastel">
 /* ==========================================================================
    PASTEL CANDY  ·  the 아기자기 pass
@@ -65728,6 +65819,120 @@ footer p, footer a, .trust-links a { color: #7A6A84 !important; }
   .fp-hero-portrait img { width: 152px !important; height: 152px !important; }
   .fp-hm-card { padding: 12px 10px 11px !important; border-radius: 22px !important; }
   .fp-hm-card .fp-hm-emoji { width: 32px !important; height: 32px !important; font-size: 17px !important; }
+}
+
+/* --------------------------------------------------------------------------
+   12. THE PRICE, LOUD ENOUGH  ·  the number a visitor is deciding on
+   --------------------------------------------------------------------------
+   The figure on a menu card was an 8.5px footnote and the price inside a lock
+   line read as the end of a sentence. Everything a visitor pays is now set at
+   a size they can read at arm's length — a candy chip on the card, a hollower
+   gold jar on the two paid doors, and one step up for a price written inside a
+   sentence (see fpPriceSpotlight in the page script).
+   -------------------------------------------------------------------------- */
+
+/* --- the menu card badge ------------------------------------------------- */
+.fp-hm-card .fp-hm-tag {
+  top: 8px !important; right: 7px !important;
+  font-size: 13px !important; font-weight: 900 !important;
+  letter-spacing: 0.1px !important; line-height: 1.1 !important;
+  padding: 4px 9px !important;
+  border: 2px solid #EADFF7 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 0 rgba(160, 130, 170, 0.16) !important;
+}
+.fp-hm-card .fp-hm-tag.paid, .fp-hm-card.waspaid .fp-hm-tag {
+  color: #8E1F45 !important;
+  background: linear-gradient(135deg, #FFE6EF, #FFC6DA) !important;
+  border-color: #F2688F !important;
+  box-shadow: 0 2px 0 rgba(242, 104, 143, 0.32) !important;
+}
+.fp-hm-card.free .fp-hm-tag, .fp-hm-card .fp-hm-tag.free {
+  color: #0E5B3F !important;
+  background: linear-gradient(135deg, #E2F8EC, #BEEBD2) !important;
+  border-color: #5FBE8C !important;
+  box-shadow: 0 2px 0 rgba(95, 190, 140, 0.32) !important;
+}
+/* $9.99 / $2.99 carry the struck-through old price above the number, so the
+   figure itself can be large without widening the chip into the card title */
+.fp-hm-card .fp-hm-tag.price, .fp-hm-card.gold .fp-hm-tag, .fp-hm-card.green .fp-hm-tag {
+  display: inline-flex !important; flex-direction: column !important; align-items: flex-end !important;
+  font-size: 14.5px !important; line-height: 1.05 !important;
+  padding: 3px 9px 4px !important;
+  color: #6B3D05 !important;
+  background: linear-gradient(135deg, #FFF3CC, #FFD98A) !important;
+  border-color: #D9972B !important;
+  box-shadow: 0 2px 0 rgba(217, 151, 43, 0.35) !important;
+}
+.fp-hm-card .fp-hm-tag.price s {
+  font-size: 9.5px !important; font-weight: 800 !important; line-height: 1.1 !important;
+  color: #7B5518 !important; margin: 0 0 1px !important;
+  text-decoration-color: #B4293F !important; text-decoration-thickness: 1.5px !important;
+}
+/* the badge sits above the title, so the title may use the whole card width */
+.fp-hm-card .fp-hm-name,
+.fp-hm-card.waspaid .fp-hm-name,
+.fp-hm-card.gold .fp-hm-name,
+.fp-hm-card.green .fp-hm-name { padding-right: 0 !important; }
+.fp-hm-card.wide .fp-hm-name { padding-right: 58px !important; }
+/* INFO is not a price: it keeps the smaller, quieter chip */
+.fp-hm-card.wide .fp-hm-tag { font-size: 11.5px !important; padding: 3px 8px !important; }
+
+/* --- a paid reading's own header tag ------------------------------------ */
+.fpv-tool-badge.paid {
+  font-size: 12px !important; font-weight: 900 !important; letter-spacing: 0.5px !important;
+  color: #8E1F45 !important;
+  background: linear-gradient(135deg, #FFE9F0, #FFD4E2) !important;
+  border: 2px solid #F2688F !important;
+  padding: 5px 11px !important;
+}
+
+/* --- the price bar at the top of a dossier ------------------------------- */
+.fpv-price-strip { padding: 11px 14px !important; }
+.fpv-price-strip .fpv-price-now { font-size: 21px !important; letter-spacing: 0.4px !important; color: #8E1F45 !important; }
+.fpv-price-strip .fpv-price-note { font-size: 11px !important; }
+.fpv-tool-badge.paid + * { line-height: 1.5; }
+
+/* --- the lock line that ends in the price -------------------------------- */
+.fpv-peek-lock, .fh-peek-lock { font-size: 12.5px !important; }
+#compat-lock-line-fpc { font-size: 12px !important; }
+
+/* --- a price inside a sentence (fpPriceSpotlight) ------------------------ */
+.fp-price-big {
+  font-size: 1.14em !important; font-weight: 900 !important;
+  color: #A3244F !important; letter-spacing: 0.2px !important; white-space: nowrap;
+  /* the page styles bare spans in some headers (the BEST VALUE badge); the
+     price must never pick that chip up */
+  background: transparent !important; background-image: none !important;
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; text-decoration: none !important;
+}
+.fp-chat-bub .fp-price-big { color: #8E1F45 !important; }
+
+/* --- the 2027 unlock row: struck price, number, "one-time", one line ----- */
+.fp27-unlock-price {
+  display: inline-flex !important; flex-wrap: wrap !important; align-items: baseline !important;
+  gap: 2px 8px !important; font-size: 19px !important;
+}
+.fp27-unlock-price em { font-size: 9.5px !important; white-space: nowrap !important; }
+.fp27-btn-gold { font-size: 13px !important; }
+.fp27-btn-gold .fp27-price { font-size: 15.5px !important; }
+
+/* --- the fixed purchase bar --------------------------------------------- */
+#fp-buy-bar .fp-bb-price b { font-size: 24px !important; letter-spacing: -0.2px !important; }
+
+@media (max-width: 400px) {
+  /* a long badge (US$2.99 · WELLNESS READING) sits beside a 68px cover on a
+     narrow phone: it may fold onto a second line rather than push the page */
+  .fpv-tool-badge.paid { white-space: normal !important; }
+}
+
+@media (max-width: 360px) {
+  .fp-hm-card .fp-hm-tag { font-size: 12px !important; padding: 3px 7px !important; }
+  .fp-hm-card .fp-hm-tag.price,
+  .fp-hm-card.gold .fp-hm-tag,
+  .fp-hm-card.green .fp-hm-tag { font-size: 13px !important; }
+  .fp27-unlock-price { font-size: 17px !important; }
 }
 </style>
 </body>
