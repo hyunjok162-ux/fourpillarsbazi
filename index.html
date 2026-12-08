@@ -5276,32 +5276,20 @@ body.fp-cat-free [data-fp-cats]:not([data-fp-cats~="free"]) { display: none !imp
 /* the two-column index replaces the long stack of free-tool cards */
 body.fp-freeclosed .fp-fulltool { display: none !important; }
 body.fp-freeone .fp-fulltool:not(.fp-on) { display: none !important; }
-/* the paid heading only exists while a dossier below it is on screen */
-/* the five-dossier section is part of the landing shelf: heading, index and the
-   2027 card belong to the “everything” view, not to a single lane */
-body:not(.fp-cat-all) #paid-dossiers-heading,
-body:not(.fp-cat-all) #fp-dos-index { display: none !important; }
 body:not(.fp-cat-y2027) #fp-conv-col-2027 { display: none !important; }
 
-/* five compact dossier cards on the landing, so the section visibly holds all
-   five $2.99 products before any of them is opened */
-.fp-dos-index { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0 4px; }
-.fp-dos-index .fp-dos-card.wide { grid-column: 1 / -1; }
-@media (min-width: 900px) {
-  .fp-dos-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .fp-dos-index .fp-dos-card.wide { grid-column: auto; }
-}
-.fp-dos-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  text-align: left; background: #FFFFFF; border: 1px solid rgba(15, 109, 130, 0.28);
-  border-radius: 13px; padding: 11px 12px; cursor: pointer; font-family: inherit;
-  box-shadow: 0 2px 10px rgba(96, 78, 46, 0.06);
-}
-.fp-dos-card:active { transform: scale(0.99); }
-.fp-dos-ico { font-size: 17px; line-height: 1.2; }
-.fp-dos-t { font-size: 12.5px; font-weight: 900; color: #1E1C1A; line-height: 1.3; }
-.fp-dos-s { font-size: 10.5px; line-height: 1.45; color: #4A4237; }
-.fp-dos-p { font-size: 9.5px; font-weight: 800; color: #8A6410; margin-top: 3px; letter-spacing: 0.2px; }
+/* --- one list, not two ---------------------------------------------------
+   The menu grid at the top of the page already names every reading, free and
+   paid, so the landing no longer prints the ✨ Free Readings index or the
+   💸 US$2.99 list again underneath it. The free index is still a view of its
+   own — 🗂️ All Free Readings in the grid and the Free Tools tab both open it —
+   so it shows only while that view (body.fp-view) is on screen. Nothing here
+   changes how a reading opens: every card still carries its own pointer. */
+body:not(.fp-view) #free-tools-heading,
+body:not(.fp-view) .fp-free-index { display: none !important; }
+/* with the index folded away the section has nothing left above the bridge
+   note, so it drops the 32px it kept for the rail */
+body:not(.fp-view) #unified-tools-section { margin-top: 8px !important; }
 #tool-tabs-bar { display: none !important; }
 .sec-head.fpv-head { display: none !important; }
 
@@ -7185,7 +7173,7 @@ body.fp-view #fprv-float { display: none !important; }
           <button type="button" class="fp-cat-tab" role="tab" data-cat="y2027" aria-selected="false" tabindex="-1">2027</button>
           <button type="button" class="fp-cat-tab" role="tab" data-cat="free" aria-selected="false" tabindex="-1">Free Tools</button>
         </div>
-        <div class="fp-cat-note" id="fp-cat-note"><b>Every reading on one shelf.</b> Pick a lane above, or keep scrolling.</div>
+        <div class="fp-cat-note" id="fp-cat-note"><b>Every reading is in the menu above.</b> Pick a lane, or scroll on to the full reading.</div>
       </nav>
       <!-- FP:CATTABS:END -->
 
@@ -7810,50 +7798,9 @@ else fpShelfSync();
   </div>
 </div>
 
-<!-- ==========================================================================
-     THE US$2.99 DOSSIERS  ·  each one is a separate purchase. None of them is
-     part of the US$9.99 Full Reading, and the full reading is not part of them.
-     ========================================================================== -->
-<div class="sec-head" id="paid-dossiers-heading" data-fp-cats="dossiers" style="margin-top: 34px;">
-  <h2 style="color: #0F6D82;">💸 The US$2.99 Dossiers</h2>
-  <span style="color: #6A6154;">Sold separately · not included in the US$9.99 Full Reading</span>
-</div>
-      <!-- ALL FIVE $2.99 DOSSIERS, ONE SECTION: five compact cards, each opening
-           its own reading. The full cards below carry the actual pitch. -->
-      <div class="fp-dos-index" id="fp-dos-index" data-fp-cats="dossiers" role="list" aria-label="The five US$2.99 dossiers">
-        <button type="button" class="fp-dos-card" role="listitem" onclick="fpMenuOpen('compat')">
-          <span class="fp-dos-ico">💫</span>
-          <span class="fp-dos-t">Soul Resonance</span>
-          <span class="fp-dos-s">Two charts, one table: what you two do to each other.</span>
-          <span class="fp-dos-p">US$2.99 · sold separately</span>
-        </button>
-        <button type="button" class="fp-dos-card" role="listitem" onclick="fpMenuOpen('love')">
-          <span class="fp-dos-ico">❤️</span>
-          <span class="fp-dos-t">Love Red Flag &amp; Green Flag</span>
-          <span class="fp-dos-s">Why you pick the same person, and what it costs.</span>
-          <span class="fp-dos-p">US$2.99 · sold separately</span>
-        </button>
-        <button type="button" class="fp-dos-card" role="listitem" onclick="fpMenuOpen('wealth')">
-          <span class="fp-dos-ico">💰</span>
-          <span class="fp-dos-t">Wealth DNA</span>
-          <span class="fp-dos-s">Where your money keeps going: three leaks, named.</span>
-          <span class="fp-dos-p">US$2.99 · sold separately</span>
-        </button>
-        <button type="button" class="fp-dos-card" role="listitem" onclick="fpMenuOpen('health')">
-          <span class="fp-dos-ico">🩺</span>
-          <span class="fp-dos-t">Health &amp; Body Balance</span>
-          <span class="fp-dos-s">Where your body stores the day, and what makes it worse.</span>
-          <span class="fp-dos-p">US$2.99 · sold separately</span>
-        </button>
-        <button type="button" class="fp-dos-card wide" role="listitem" onclick="fpMenuOpen('y2027')">
-          <span class="fp-dos-ico">📅</span>
-          <span class="fp-dos-t">2027 Full Forecast</span>
-          <span class="fp-dos-s">Twelve months, four life areas each, every date scored on your chart.</span>
-          <span class="fp-dos-p">US$2.99 · sold separately</span>
-        </button>
-      </div>
-
-
+<!-- THE US$2.99 DOSSIERS each keep their own full card below (health, love,
+     wealth, the couple, 2027); the menu grid above already lists all five, so
+     no second index of them is printed here. -->
 <section id="fp-health-card" class="fp-panel-card fp-health-card" aria-label="Health and Body Balance">
   <div class="fpv-tool-head">
     <div class="fpv-tool-art"><img src="./assets/img_04.webp" alt="The Cat Oracle" width="68" height="68" loading="lazy" decoding="async"></div>
@@ -8189,8 +8136,8 @@ else fpShelfSync();
 
 <!-- FP27:FPVTOOLS:END -->
       <div class="fp-catptr" data-fp-cats="free love money full y2027">
-        <div class="fp-catptr-k">📖 Everything above runs on your own chart</div>
-        <p>The US$9.99 Full Reading is the whole chart at chapter length — your core element, ten-year cycles, career and money, love, health, and 365 good days. The US$2.99 dossiers each take one topic deeper: money, love, the couple, the body, or next year. Love gets one chapter there and one whole report here; money gets one chapter there and one whole report here. They overlap in subject, never in purchase — buy the one you want, and neither includes the other.</p>
+        <div class="fp-catptr-k">📖 Every question above runs on your own chart</div>
+        <p>Pick one and I answer it from your four pillars — the free ones now, the paid ones the moment they are yours. The US$9.99 Full Reading is the whole chart at chapter length: your core element, ten-year cycles, career and money, love, health, and 365 good days. The US$2.99 dossiers each take one topic deeper — money, love, the couple, the body, or next year. They overlap in subject, never in purchase: buy the one you want, and neither includes the other.</p>
         <button type="button" onclick="fpCatGo('full')">See the $9.99 reading →</button>
       </div>
     </div><!-- /unified-tools-section -->
@@ -55715,7 +55662,7 @@ if (document.readyState === "loading") {
         <button id="paywall-pay-btn" onclick="startCheckout()" style="display: none; background: linear-gradient(135deg, #C99A1E, #B07A12); border: none; color: #1E1C1A; font-weight: 900; font-size: 13.5px; padding: 13px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(169, 124, 21, 0.14);">
           🔓 Pay US$9.99 · Unlock the Full 10-Page Report →
         </button>
-        <button onclick="closePaywall(); document.getElementById('free-tools-heading').scrollIntoView({behavior: 'smooth'});" style="background: linear-gradient(135deg, #C99A1E, #B07A12); border: none; color: #1E1C1A; font-weight: 900; font-size: 13px; padding: 12px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(169, 124, 21, 0.14);">
+        <button onclick="closePaywall(); document.getElementById('fp-home-menu').scrollIntoView({behavior: 'smooth'});" style="background: linear-gradient(135deg, #C99A1E, #B07A12); border: none; color: #1E1C1A; font-weight: 900; font-size: 13px; padding: 12px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(169, 124, 21, 0.14);">
           Explore the free readings →
         </button>
         <button onclick="closePaywall(); openSamplePreview();" style="background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(120, 100, 66, 0.2); color: #1E1C1A; font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 25px; cursor: pointer;">
@@ -60817,7 +60764,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
   var CAT_CLASSES = ["fp-cat-all", "fp-cat-full", "fp-cat-love", "fp-cat-money", "fp-cat-y2027", "fp-cat-free"];
   var NOTES = {
-    all: "<b>Every reading on one shelf.</b> Pick a lane above, or keep scrolling.",
+    all: "<b>Every reading is in the menu above.</b> Pick a lane, or scroll on to the full reading.",
     full: "<b>The full 6-chapter reading \u2014 $9.99 once.</b> Best for a first full read of your own chart.",
     love: "<b>Love, chemistry and the partner seat.</b> For anyone who keeps asking \u201care we actually compatible?\u201d",
     money: "<b>Money structure and the years it moves.</b> For the person who earns fine but never sees where it goes.",
