@@ -54050,7 +54050,11 @@ function fpvLoveReport() {
         n: "KEEP", title: "The type that is built for you",
         body: (function () {
           const dropped = partners.excluded || [];
-          return "The partner your chart can actually rest beside carries one of these in their birth chart: " + partners.bestPhrase + ". A partner who carries one of those does not fix you; they make the ordinary week cheaper to live. " +
+          const alone = partners.bestEls.length === 1;
+          return "The partner your chart can actually rest beside " + (alone
+            ? "carries " + partners.bestPhrase + "."
+            : "carries one of these in their birth chart: " + partners.bestPhrase + ".") +
+            " A partner who carries " + (alone ? "it" : "one of those") + " does not fix you; they make the ordinary week cheaper to live. " +
             (dropped.length ? fpvList(dropped.map(function (d) { return d.el; })) + " is left off this list on purpose: at " + fpvList(dropped.map(function (d) { return d.pct + "%"; })) + " it is already the loudest part of your chart, and more of it would repeat the pattern rather than balance it. " : "") +
             "The day animals that suit you best are " + (partners.bestBranches.length ? fpvList(partners.bestBranches.map(fpvBranchName)) : "any animal that sits naturally with the " + fpvBranchName(x.dayZhi)) + ", which sit naturally with your " + fpvBranchName(x.dayZhi) + " instead of colliding with it.";
         })(),
