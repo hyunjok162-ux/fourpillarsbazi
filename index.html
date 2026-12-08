@@ -5623,7 +5623,6 @@ body.fp-freeone .fp-free-index { display: none !important; }
   box-shadow: 0 6px 18px rgba(169, 124, 21, 0.122);
 }
 body.fp-barb { padding-bottom: 172px !important; }
-body.fp-barb #fp-analytics-badge { bottom: 88px; }
 body.fp-barb #saju-toast { bottom: 92px !important; }
 body.fp-bb-hidden #fp-buy-bar { display: none !important; }
 </style>
@@ -49136,41 +49135,61 @@ function fprvFloatJump() {
        its own body (22% vs 0%), so every strength is expressed as a step:
        Dominant, Strong, Moderate, Present, Scarce, Absent. */
     function fpQual(pct) {
+      /* one scale for the whole site: the canonical layer owns the edges */
+      if (typeof window.fpBand7 === "function") return window.fpBand7(pct);
       const n = Number(pct) || 0;
       if (n <= 0) return "Absent";
-      if (n < 7) return "Scarce";
-      if (n < 14) return "Present";
-      if (n < 22) return "Moderate";
-      if (n < 30) return "Strong";
+      if (n < 6) return "Faint";
+      if (n < 12) return "Scarce";
+      if (n < 20) return "Present";
+      if (n < 28) return "Moderate";
+      if (n < 38) return "Strong";
       return "Dominant";
     }
+    /* "runs scarce" / "is present" — a sentence, not a capitalised label */
+    function fpBandVerb(pct) {
+      const i = (typeof window.fpBandIndex === "function") ? window.fpBandIndex(pct) : 3;
+      return ["is absent", "is barely present", "runs scarce", "is present", "is moderate", "runs strong", "is dominant"][Math.max(0, Math.min(6, i))];
+    }
+    window.fpBandVerb = fpBandVerb;
     /* a share of the chart read as a phrase, so “You share … with others”
        keeps its grammar: a strong portion, a scarce portion, or none */
     function fpQualPortion(pct) {
       const n = Number(pct) || 0;
       if (n <= 0) return "none";
-      if (n < 7) return "a scarce portion";
-      if (n < 14) return "a modest portion";
-      if (n < 22) return "a moderate portion";
-      if (n < 30) return "a strong portion";
+      if (n < 6) return "a faint portion";
+      if (n < 12) return "a scarce portion";
+      if (n < 20) return "a modest portion";
+      if (n < 28) return "a moderate portion";
+      if (n < 38) return "a strong portion";
       return "a large portion";
     }
     window.fpQualPortion = fpQualPortion;
+    /* Seven steps, not five: a five-step scale put “Medium” on both the first
+       and the second ranked channel, so the reader could not tell why one won.
+       Both scales live in the canonical layer; these wrappers keep older blocks
+       on the same vocabulary. */
     function fpQualScore(v) {
+      if (typeof window.fpScore7 === "function") return window.fpScore7(v);
       const n = Number(v) || 0;
-      if (n >= 78) return "Very high";
-      if (n >= 62) return "High";
-      if (n >= 46) return "Medium";
-      if (n >= 30) return "Low";
+      if (n >= 82) return "Very high";
+      if (n >= 70) return "High";
+      if (n >= 55) return "Above average";
+      if (n >= 40) return "Medium";
+      if (n >= 30) return "Below average";
+      if (n >= 20) return "Low";
       return "Very low";
     }
     /* the same steps in lower case, for a sentence that carries the word */
     function fpHundred(v) {
+      if (typeof window.fpScore7Lower === "function") return window.fpScore7Lower(v);
       const n = Number(v) || 0;
-      if (n >= 78) return "very high";
-      if (n >= 62) return "high";
-      if (n >= 46) return "medium";
-      if (n >= 30) return "low";
+      if (n >= 82) return "very high";
+      if (n >= 70) return "high";
+      if (n >= 55) return "above average";
+      if (n >= 40) return "medium";
+      if (n >= 30) return "below average";
+      if (n >= 20) return "low";
       return "very low";
     }
     window.fpHundred = fpHundred;
@@ -51472,9 +51491,9 @@ function fp27Windows() {
                      : new Date(out[11].start.getFullYear(), out[11].start.getMonth() + 1, out[11].start.getDate() - 1);
     if (i === 11) m.end = new Date(2028, 1, 3);
     m.label = fp27NiceDate(m.start) + " – " + fp27NiceDate(m.end);
-    m.monthsLabel = fp27NiceDateY(m.start) + " – " +
-      (m.end.getFullYear() !== m.start.getFullYear() ? fp27NiceDateY(m.end) : fp27NiceDate(m.end)) +
-      (m.end.getFullYear() !== m.start.getFullYear() ? " (2027 chart year, runs into Jan " + m.end.getFullYear() + ")" : "");
+    /* both ends carry their year: a range that ends “Nov 6” with the year
+       only at the start read as a different date everywhere it was quoted */
+    m.monthsLabel = fp27NiceDateY(m.start) + " – " + fp27NiceDateY(m.end);
     // confirm the month pillar the engine gives for a day inside the window
     try {
       const mid = new Date(m.start.getTime() + Math.round((m.end - m.start) / 2));
@@ -53592,11 +53611,11 @@ function fpvElementProfile(ec) {
 
 const FPV_REL_SCORE = { he: 14, trine: 10, ping: 0, po: -6, hai: -6, xing: -9, chong: -12 };
 const FPV_REL_WORDS = {
-  he: "a natural fitination",
-  trine: "a a natural alliance",
+  he: "a natural fit",
+  trine: "a natural alliance",
   ping: "no direct relation",
-  po: "a 破 break",
-  hai: "a 害 friction",
+  po: "a slow break",
+  hai: "quiet friction",
   xing: "a repeating friction",
   chong: "a head-on clash"
 };
@@ -53888,15 +53907,19 @@ function fpvPartnerTypes(x) {
   });
 
   const stemsOf = function (el) { return FP_EL_ORDER ? Object.keys(FP_EL_OF_STEM).filter(function (s) { return FP_EL_OF_STEM[s] === el; }) : []; };
-  const bestEls = x.yong === x.hee ? [x.yong] : [x.yong, x.hee];
+  /* the day-master table decides who helps and who presses; yong/hee can put
+     the officer element on both sides of one page */
+  const K = (typeof fpDayRules === "function") ? fpDayRules(x.dm) : null;
+  const bestEls = K ? [K.collab, K.deal, K.env].filter(function (el, i, a) { return el && a.indexOf(el) === i; }) : (x.yong === x.hee ? [x.yong] : [x.yong, x.hee]);
   const bestStems = bestEls.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []);
-  const avoidStems = stemsOf(x.offEl);
+  const avoidEl = K ? K.ban : x.offEl;
+  const avoidStems = stemsOf(avoidEl);
 
   return {
     bestBranches: bestBranches,
     avoidBranches: avoidBranches,
     bestEls: bestEls,
-    avoidEl: x.offEl,
+    avoidEl: avoidEl,
     bestStems: bestStems,
     avoidStems: avoidStems,
     bestPillars: bestBranches.map(function (b, i) {
@@ -53905,7 +53928,7 @@ function fpvPartnerTypes(x) {
       return st + b + " (" + fpvStemName(st) + " " + (FP27_BRANCH_PY[b] || b) + ")";
     }),
     avoidPillars: avoidBranches.map(function (b) {
-      const st = fpvStemForBranch(x.offEl, b);
+      const st = fpvStemForBranch(avoidEl, b);
       return st + b + " (" + fpvStemName(st) + " " + (FP27_BRANCH_PY[b] || b) + ")";
     })
   };
@@ -53931,9 +53954,9 @@ function fpvLoveReport() {
   const bLove = FPV_BRANCH_LOVE[x.dayZhi];
   const spousePct = Math.round(x.female ? x.groups.officer : x.groups.wealth);
   const spouseStarLine = (spousePct === 0)
-    ? "Your spouse star is the " + (x.female ? "Officer group (官殺)" : "Wealth group (財星)") + ", and it does not register in your weight at all — 0% of the chart. Classically that is not a missing partner; it is a chart that does not organise its life around partnership. Love arrives as the by-product of something else — work, a shared project, a circle you belong to — and it does best when it is not asked to be the centre."
+    ? "Your spouse star is the " + (x.female ? "Officer group" : "Wealth group") + ", and it does not register in your weight at all — 0% of the chart. Classically that is not a missing partner; it is a chart that does not organise its life around partnership. Love arrives as the by-product of something else — work, a shared project, a circle you belong to — and it does best when it is not asked to be the centre."
     : spousePct < 8
-      ? "Your spouse star is the " + (x.female ? "Officer group (官殺)" : "Wealth group (財星)") + ", but it barely registers — only " + spousePct + "% of your chart. Partnership is not the arena where this chart keeps score, which is why love works best for you when it grows beside a life that already has a centre; it rarely survives being asked to supply one."
+      ? "Your spouse star is the " + (x.female ? "Officer group" : "Wealth group") + ", but it barely registers — only " + spousePct + "% of your chart. Partnership is not the arena where this chart keeps score, which is why love works best for you when it grows beside a life that already has a centre; it rarely survives being asked to supply one."
       : x.female
         ? "Your spouse star is the Officer group (官殺): men who are decisive, established and slightly formal, at " + spousePct + "% of your chart."
         : "Your spouse star is the Wealth group (財星): partners who are practical, warm and good with resources, at " + spousePct + "% of your chart.";
@@ -53969,12 +53992,12 @@ function fpvLoveReport() {
     items: [
       {
         n: "AVOID", title: "The type that drains you",
-        body: "A partner whose birth element is " + x.offEl + " adds the thing your chart already reads as pressure — " + x.offEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful. The same warning applies to a partner whose day animal is " + fpvList(partners.avoidBranches.map(fpvBranchName)) + ", which pulls against your partner seat.",
+        body: "A partner whose birth element is " + partners.avoidEl + " adds the thing your chart already reads as pressure — " + partners.avoidEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful. The same warning applies to a partner whose day animal is " + fpvList(partners.avoidBranches.map(fpvBranchName)) + ", which pulls against your partner seat.",
         note: "Day animals to be careful with: " + (partners.avoidBranches.length ? fpvList(partners.avoidBranches.map(fpvBranchName)) : "none in particular — watch the element instead")
       },
       {
         n: "KEEP", title: "The type that is built for you",
-        body: "The partner your chart can actually rest beside carries " + fpvList(partners.bestEls) + " in their birth chart. " + x.yong + " is what your chart uses to recover, and " + x.hee + " supports it. A person made of that element does not fix you; they make the ordinary week cheaper to live. The day animals that suit you best are " + fpvList(partners.bestBranches.map(fpvBranchName)) + ", which sit naturally with your " + fpvBranchName(x.dayZhi) + " instead of colliding with it.",
+        body: "The partner your chart can actually rest beside carries " + fpvList(partners.bestEls) + " in their birth chart. " + partners.bestEls[0] + " carries your work to market, " + (partners.bestEls[1] || partners.bestEls[0]) + " brings the business, and " + (partners.bestEls[2] || partners.bestEls[0]) + " refills you. A person made of one of those does not fix you; they make the ordinary week cheaper to live. The day animals that suit you best are " + fpvList(partners.bestBranches.map(fpvBranchName)) + ", which sit naturally with your " + fpvBranchName(x.dayZhi) + " instead of colliding with it.",
         note: "Day animals that suit you: " + (partners.bestBranches.length ? fpvList(partners.bestBranches.map(fpvBranchName)) : "any animal that sits naturally with the " + fpvBranchName(x.dayZhi))
       }
     ]
@@ -54127,11 +54150,22 @@ function fpvLoveTiming(x) {
     };
   }
   const cat = R.calendar.cats.filter(function (c) { return c.key === "love"; })[0];
-  const windows = (cat ? cat.windows : []).map(function (w) {
-    return { gz: w.month.gz, label: w.month.monthsLabel, gauge: w.month.gauge, dates: w.dates,
+  /* one month, one job: a meeting month and a commitment month cannot be the
+     same month, and every date carries its year */
+  const seenWin = {};
+  const windows = (cat ? cat.windows : []).filter(function (w) {
+    const k = w.month.gz;
+    if (seenWin[k]) return false;
+    seenWin[k] = 1;
+    return true;
+  }).map(function (w) {
+    return { gz: w.month.gz, label: w.month.monthsLabel, gauge: w.month.gauge,
+             dates: (typeof fpMonthDates === "function" ? fpMonthDates(w.month, 2) : w.dates),
              branch: w.month.branch, stem: w.month.stem };
   });
-  const caution = R.months.filter(function (m) { return m.relDay === "chong" || m.relDay === "xing"; }).slice(0, 2);
+  const caution = R.months.filter(function (m) {
+    return (m.relDay === "chong" || m.relDay === "xing") && !seenWin[m.gz];
+  }).slice(0, 2);
   const items = windows.map(function (w, i) {
     const rel = w.branch ? fp27RelType(x.dayZhi, w.branch) : "he";
     const relLine = rel === "he" ? "sits naturally with your " + fpvBranchName(x.dayZhi) + " partner seat"
@@ -54146,7 +54180,7 @@ function fpvLoveTiming(x) {
       : "A connection that has been slow can be settled here, and a dead relationship asks to be buried in the same weeks. Let the second one happen; the year is a storage year, and it does not keep what has already gone stale.";
     return {
       title: (i === 0 ? "The meeting window" : i === 1 ? "The commitment window" : "The closing window") + (w.branch ? " · the " + fpvBranchName(w.branch) + " month" : ""),
-      body: "From " + w.label + " the month's energy " + relLine + ". The month runs at a " + fpHundred(w.gauge) + " level for your chart" +
+      body: "From " + w.label + " the month's energy " + relLine + ". The month runs " + (typeof fpMonthWord === "function" ? fpMonthWord(w.gauge).toLowerCase().replace(" month", "") : fpHundred(w.gauge)) + " for your chart" +
         (w.dates && w.dates.length ? ", and the calendar amplifies " + w.dates.join(" · ") + "." : ".") + " " + opener + advice,
       note: w.dates && w.dates.length ? "Amplified days: " + w.dates.join(" · ") : ""
     };
@@ -54206,11 +54240,11 @@ function fpvWealthLeaks(x) {
   if (x.w["劫財"] >= 6 || x.groups.peer >= 22) {
     const rwPct = x.wPct["劫財"];
     const rwLead = rwPct > 0
-      ? "Rival (劫財) at " + rwPct + "% is the classical signature"
-      : "Twin energy (比劫) at " + Math.round(x.groups.peer) + "%, with the Rival share at 0%," + " is the same classical signature";
+      ? "Rival at " + rwPct + "% is the classical signature"
+      : "Twin energy at " + Math.round(x.groups.peer) + "%, with the Rival share at 0%," + " is the same classical signature";
     out.push({
       key: "generous", weight: 84, title: "The Generous Leak",
-      body: rwLead + " of money leaving through people. It is not reckless spending; it is funded generosity — the round you buy, the friend's business you invest in, the relative whose emergency becomes your transfer. Your chart makes this feel like loyalty, which is why it survives every budget you set. The leak is not the amount, it is the absence of a ceiling.",
+      body: rwLead + " of money leaving through people. It is not reckless spending; it is funded generosity — the round you buy, the friend's business you invest in, the relative whose emergency becomes your transfer. Your chart makes this feel like loyalty, which is why it survives every budget you set. The leak is not the amount but the absence of a ceiling.",
       fix: "Set a fixed annual \"generosity budget\" and treat every request above it as a decision for next month."
     });
   }
@@ -54245,7 +54279,7 @@ function fpvWealthLeaks(x) {
   if (out.length < 3) {
     out.push({
       key: "paper", weight: 64, title: "The Paper Leak",
-      body: "Your chart's weakest money muscle is not appetite, it is the record: with " + Math.round(x.groups.resource) + "% support and " + Math.round(x.groups.officer) + "% duty, money moves on trust and memory rather than on a written system. The leak is invisible because nothing is stolen — a payment that was never invoiced, a subscription nobody cancelled, a rate that stayed at last year's number because you were busy being reliable. Charts like yours usually find two to five percent of annual income sitting in that gap.",
+      body: "Your chart's weakest money muscle is not appetite but the record: with " + fpQual(x.groups.resource).toLowerCase() + " support and " + fpQual(x.groups.officer).toLowerCase() + " duty, money moves on trust and memory rather than on a written system. The leak is invisible because nothing is stolen — a payment that was never invoiced, a subscription nobody cancelled, a rate that stayed at last year's number because you were busy being reliable.",
       fix: "One page: every recurring charge, every open invoice, every rate you charge. Review it on the first Sunday of the month."
     });
   }
@@ -54260,52 +54294,61 @@ function fpvWealthLeaks(x) {
   return out.slice(0, 3);
 }
 
-function fpvWealthTiming(x) {
-  let R = null;
-  try { R = (typeof fp27Build === "function") ? fp27Build() : null; } catch (e) { R = null; }
-  if (!R) {
+function fpvWealthTiming(x, canon) {
+  const C = canon || (typeof fpCanonical === "function" ? fpCanonical(x) : null);
+  const W = C && C.windows;
+  if (!W || !W.sign || !W.sign.month) {
     return {
-      intro: "The 2027 calendar could not be computed in this browser; the plain year reading still applies: 2027 is Fire over Earth, a year that pays for finished things and overcharges for new ones.",
+      intro: "The 2027 calendar could not be computed in this browser, so this section uses the year's plain structure instead: 2027 is Fire over Earth, a year that pays for finished things and overcharges for new ones.",
       items: [{ title: "General 2027 reading", body: "Finish, invoice and collect in 2027; start fewer things and price them properly.", note: "Open the 2027 Full Forecast for the month-by-month calendar." }],
       steps: [], rule: "In 2027, sign what is finished and postpone what is only exciting."
     };
   }
-  const sign = R.calendar.cats.filter(function (c) { return c.key === "sign"; })[0];
-  const launch = R.calendar.cats.filter(function (c) { return c.key === "launch"; })[0];
-  const light = R.calendar.light || [];
+  const monthName = function (m) { return m.branch ? "the " + fpvBranchName(m.branch) + " month" : m.monthsLabel; };
+  const word = function (m) { return (typeof fpMonthWord === "function" ? fpMonthWord(m.gauge) : fpHundred(m.gauge) + " month").toLowerCase().replace(" month", ""); };
+  const roleLine = function (m) {
+    const tg = String(m.tgEn || "");
+    if (tg === "Earned Money") return "salary, contracts and money on paper";
+    if (tg === "Side Money") return "deals, side income and one-off terms";
+    if (tg === "Easy Talent" || tg === "Sharp Tongue") return "output, visibility and the price of your work";
+    if (tg === "Duty" || tg === "Pressure") return "authority, obligations and other people's deadlines";
+    if (tg === "Support" || tg === "Odd Talent") return "protection, credentials and the room to prepare";
+    return "the month's own theme";
+  };
+  const s = W.sign, l = W.launch, c = W.caution;
   const items = [];
-  if (sign && sign.windows.length) {
-    const w = sign.windows[0];
+  items.push({
+    title: "Sign and price \u00b7 " + monthName(s.month),
+    body: "From " + s.label + " the month's role for your chart is " + s.month.tgEn + " \u2014 " + roleLine(s.month) + ". For your chart that month runs " + word(s.month) + ". " +
+      (s.dates.length ? "The days to put ink on paper: " + s.dates.join(" \u00b7 ") + ". " : "") +
+      "This is the window for the raise, the rewritten scope, the invoice you have been softening, and any agreement that must still be true next year.",
+    note: "Best for: contracts, pricing, deposits, salary conversations."
+  });
+  if (l && l.month) {
     items.push({
-      title: "Sign and price · " + (w.month.branch ? "the " + fpvBranchName(w.month.branch) + " month" : w.month.monthsLabel),
-      body: "From " + w.month.monthsLabel + " the month's role for your chart is " + w.month.tgEn + ", the configuration in which contracts and numbers behave. For your chart that month reads " + fpHundred(w.month.gauge) + ". " + (w.dates.length ? "The days to put ink on paper: " + w.dates.join(" · ") + ". " : "") + "This is the window for the raise, the rewritten scope, the invoice you have been softening, and any agreement that must still be true next year.",
-      note: "Best for: contracts, pricing, deposits, salary conversations."
-    });
-  }
-  if (launch && launch.windows.length) {
-    const w = launch.windows[1] || launch.windows[0];
-    items.push({
-      title: "Launch and sell · " + (w.month.branch ? "the " + fpvBranchName(w.month.branch) + " month" : w.month.monthsLabel),
-      body: "The launch window opens in " + w.month.monthsLabel + ", carried by " + w.month.tgEn + " against your chart at a " + fpHundred(w.month.gauge) + " level. " + (w.dates.length ? "Amplified dates: " + w.dates.join(" · ") + ". " : "") + "Output months convert attention into revenue, which is why a product, a publication or a price change belongs here rather than in a quiet month. Launch once, then spend the rest of the window selling the same thing instead of rebuilding it.",
+      title: "Launch and sell \u00b7 " + monthName(l.month),
+      body: "The launch window opens in " + l.label + ", carried by " + l.month.tgEn + ", and it runs " + word(l.month) + " for your chart. " +
+        (l.dates.length ? "Amplified dates: " + l.dates.join(" \u00b7 ") + ". " : "") +
+        "An output month turns attention into revenue, which is why a product, a publication or a price change belongs here rather than in a quiet month. Launch once, then spend the rest of the window selling the same thing instead of rebuilding it.",
       note: "Best for: launches, publication, raising a price, going visible."
     });
   }
-  const caution = R.months.filter(function (m) { return m.relDay === "chong" || m.gauge <= 42; }).slice(0, 2);
-  items.push({
-    title: "Keep the wallet still · " + (caution.length ? caution.map(function (m) { return m.monthsLabel; }).join(" & ") : "the thinnest months"),
-    body: (caution.length
-      ? caution.map(function (m) { return m.monthsLabel + " (" + fpQualScore(m.gauge) + " pressure)"; }).join(" and ") + (caution.length > 1 ? " are the two windows that press on your chart and score below the year's average. " : " is the window that presses on your chart and scores below the year's average. ")
-      : "The year's thinnest months carry resistance rather than disaster. ") +
-      "Do not sign, do not launch, and do not buy an asset you cannot hold for two years in these windows. " + (light.length ? "The year's light months are " + light.map(function (m) { return m.monthsLabel || m.label || "the thin months"; }).join(", ") + "; schedule maintenance there, not decisions." : ""),
-    note: "Best for: admin, collections, repairs, saying no."
-  });
+  if (c && c.month) {
+    items.push({
+      title: "Keep the wallet still \u00b7 " + monthName(c.month),
+      body: fpvCap(monthName(c.month)) + " (" + c.label + ") runs " + word(c.month) + " for your chart, and its " + c.month.tgEn + " role presses on the part of you that decides. " +
+        (c.dates.length ? "Days to keep administrative: " + c.dates.join(" \u00b7 ") + ". " : "") +
+        "Do not sign, do not launch, and do not buy an asset you cannot hold for two years in this window. Schedule maintenance, collections and repairs instead.",
+      note: "Best for: admin, collections, repairs, saying no."
+    });
+  }
   return {
-    intro: "2027 is the Fire Goat year — a storage year. Money in 2027 behaves like water in a reservoir: what is collected stays, what is promised evaporates. These windows come from the same engine as the paid 2027 forecast, so the dates match the dossier exactly.",
+    intro: "2027 is the Fire Goat year \u2014 a storage year. Money in 2027 behaves like water in a reservoir: what is collected stays, what is promised evaporates. These windows come from the same engine as the paid 2027 forecast, so the dates match the dossier exactly.",
     items: items,
     steps: [
       "Put the sign window and the launch window into your calendar now, with the words INK and LAUNCH beside them.",
       "Move any price increase into the launch window rather than announcing it in a quiet month.",
-      "In the caution window, do the boring work: collect receivables, cancel subscriptions, renegotiate one fixed cost."
+      "In the quiet window, do the boring work: collect receivables, cancel subscriptions, renegotiate one fixed cost."
     ],
     rule: "In 2027 the winning move is not a bigger bet. It is a finished thing, priced correctly, sold twice."
   };
@@ -54314,34 +54357,53 @@ function fpvWealthTiming(x) {
 function fpvWealthReport() {
   const x = fpvChart();
   if (!x) return null;
+  const canon = (typeof fpCanonical === "function") ? fpCanonical(x) : null;
+  const K = canon ? canon.rules : null;
   const type = FPV_WEALTH_TYPES.map(function (t) { return { t: t, v: t.test(x) }; }).sort(function (a, b) { return b.v - a.v; })[0].t;
   const channels = fpvChannelScores(x);
   const leaks = fpvWealthLeaks(x);
-  const timing = fpvWealthTiming(x);
+  const timing = fpvWealthTiming(x, canon);
   const bWealth = FPV_BRANCH_WEALTH[x.dayZhi];
   const wTotal = x.groups.wealth;
-  const direct = x.w["正財"] + x.w["偏財"] ? (x.w["正財"] / (x.w["正財"] + x.w["偏財"])) * 100 : 50;
-  const retention = Math.round(fpvClamp(38 + x.groups.resource * 0.7 + x.w["正財"] * 1.1 - x.groups.peer * 0.45 - x.w["偏財"] * 0.3 + (x.strength === "strong" ? 8 : 0), 20, 96));
-  const earning = Math.round(fpvClamp(40 + x.groups.wealth * 0.8 + x.groups.output * 0.5 + (x.strength === "strong" ? 8 : 0), 28, 97));
-  const leverage = Math.round(fpvClamp(34 + x.w["偏財"] * 0.8 + x.groups.output * 0.5 + x.groups.peer * 0.35, 22, 96));
+  const direct = x.w["\u6b63\u8ca1"] + x.w["\u504f\u8ca1"] ? (x.w["\u6b63\u8ca1"] / (x.w["\u6b63\u8ca1"] + x.w["\u504f\u8ca1"])) * 100 : 50;
+  const retention = Math.round(fpvClamp(38 + x.groups.resource * 0.7 + x.w["\u6b63\u8ca1"] * 1.1 - x.groups.peer * 0.45 - x.w["\u504f\u8ca1"] * 0.3 + (x.strength === "strong" ? 8 : 0), 8, 98));
+  const leverage = Math.round(fpvClamp(34 + x.w["\u504f\u8ca1"] * 0.8 + x.groups.output * 0.5 + x.groups.peer * 0.35, 8, 98));
 
+  /* The three bar items are the numbers. The summary is not a fourth opinion:
+     it is their average, so “Earning power: Medium” can never stand over three
+     “Very low” items again. */
   const axes = [
-    { k: "Direct earnings (salary, contracts)", v: Math.round(fpvClamp(x.wPct["正財"] * 2.2 + x.groups.officer * 0.6 + 10, 10, 96)) },
-    { k: "Deal flow (indirect, opportunistic)", v: Math.round(fpvClamp(x.wPct["偏財"] * 2.2 + x.groups.peer * 0.4 + 8, 10, 96)) },
-    { k: "Output leverage (brand, product)", v: Math.round(fpvClamp(x.groups.output * 1.6 + (x.pcts[x.outEl] || 0) * 0.8, 10, 96)) },
+    { k: "Direct earnings (salary, contracts)", v: Math.round(fpvClamp(x.wPct["\u6b63\u8ca1"] * 2.2 + x.groups.officer * 0.6 + 10, 8, 96)) },
+    { k: "Deal flow (indirect, opportunistic)", v: Math.round(fpvClamp(x.wPct["\u504f\u8ca1"] * 2.2 + x.groups.peer * 0.4 + 8, 8, 96)) },
+    { k: "Output leverage (brand, product)", v: leverage },
     { k: "Retention (assets, savings)", v: retention }
   ];
+  const bi = function (v) { return (typeof window.fpBandIndex === "function") ? window.fpBandIndex(v) : (v >= 38 ? 6 : v >= 28 ? 5 : v >= 20 ? 4 : v >= 12 ? 3 : v >= 6 ? 2 : v > 0 ? 1 : 0); };
+  const outIdx = bi(x.groups.output), resIdx = bi(x.groups.resource), peerIdx = bi(x.groups.peer), wealthIdx = bi(wTotal);
+  const meanOf = function (arr) { return Math.round(arr.reduce(function (n, a) { return n + a.v; }, 0) / arr.length); };
+  const earning = meanOf(axes.slice(0, 3));
+  /* the label a reader sees is the average step of the three items, so it is
+     inside ±1 step of every one of them by construction */
+  const avgStep = Math.round((axes.slice(0, 3).reduce(function (n, a) { return n + (typeof fpScoreIndex === "function" ? fpScoreIndex(a.v) : 3); }, 0)) / 3);
+  const earningDisplay = (typeof fpGradeValue === "function") ? fpGradeValue(avgStep) : earning;
+
+  const collab = K ? K.collab : x.yong;
+  const dealEl = K ? K.deal : x.wealthEl;
+  const banEl = K ? K.ban : x.offEl;
+  const envEl = K ? K.env : x.hee;
+  const phrase = canon ? canon.phrase : collab;
+  const avoidPhrase = canon ? canon.avoidPhrase : banEl;
 
   const sections = [];
   sections.push({
     num: "01", kicker: "CORE PROFILE",
     title: "How your chart is actually built to earn",
-    intro: "Money in this system is not one number. It is the balance between four parts of you: what you control (money), what you produce (output), who you share it with (friends and rivals), and what protects you (support). Your chart's proportions give money a shape — and the shape decides which strategy is cheap for you and which one is expensive.",
+    intro: "Money in this system is not one number. It is the balance between four parts of you: what you control (money), what you produce (output), who you share it with (friends and rivals), and what protects you (support). Your chart's proportions give money a shape \u2014 and the shape decides which strategy is cheap for you and which one is expensive.",
     items: [
-      { n: "WEALTH", title: "Your Wealth star is " + fpQual(wTotal) + " among your ten gods", body: x.groups.wealth === 0 ? "Neither Earned Money (正財) nor Side Money (偏財) registers in your weight, so this chart carries no Wealth star at all. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts — a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wTotal <= 8 ? "Earned Money (正財) and Side Money (偏財) are both faint in your weight, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, the two kinds of money read as " + fpQual(x.wPct["正財"]) + " earned and " + fpQual(x.wPct["偏財"]) + " opportunistic, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you — raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
-      { n: "OUTPUT", title: "Your Output engine is " + fpQual(x.groups.output) + " here", body: "Output (食傷) is what turns your skill into something sellable — the product, the content, the explanation, the taste. " + (x.groups.output === 0 ? "In your chart it does not register at all — 0% of your weight. Nothing here is built to package, publish or sell what you make, so do not try to become the product: the work earns through the structure around it, a named role, a team, a partner or a platform that owns the selling. Buy the packaging, or borrow someone whose chart is output-heavy, and your income turns out steadier than this chart would suggest." : "At this level " + (x.groups.output >= 26 ? "it is your strongest commercial asset and your chart should be putting more of your income through it: a thing you make once and sell many times." : "it is supportive rather than dominant: you are better at doing the work than at packaging it, so you should buy the packaging or borrow a partner whose chart is output-heavy.")) },
-      { n: "COMPANION", title: "You share " + fpQualPortion(x.groups.peer) + " of the chart with others", body: "Companion (比劫) is the sharing star: collaborators, competitors, and the friends who ask. " + (x.groups.peer === 0 ? "In your chart it does not register at all — 0%. There is no default instinct to split, lend or compete over money, which removes the most common leak in BaZi charts but leaves you short on the other thing the star gives: leverage through other people. Build the partnerships deliberately, with written terms, because the chart will not prompt you to." : x.groups.peer >= 22 ? "At this level it is the single largest risk to your retention. Your chart gives generously and calls it investment, and the ledger never gets written. Every strategy below assumes you build one wall around shared money." : "At this level it is a modest strength: you can work with others without your money becoming the group's money.") },
-      { n: "RESOURCE", title: "Your protection is " + fpQual(x.groups.resource) + " here", body: "Resource (印) is protection: credentials, contracts, savings, the safety that lets you take a risk. " + (x.groups.resource >= 22 ? "Your chart has enough of it to hold assets, which is why the retention line below is the thing to optimise rather than the earning line." : x.groups.resource >= 14 ? "It is present but not strong — enough to notice, not enough to lean on, so the transfer out of the spending account has to happen without a decision." : "It is thin, so your chart can earn faster than it protects. The fix is structural, not psychological: automate the transfer out of the spending account on payday.") }
+      { n: "WEALTH", title: "Your Wealth star is " + fpQual(wTotal).toLowerCase() + " among your ten gods", body: wealthIdx === 0 ? "Neither Earned Money nor Side Money registers in your weight, so this chart carries no Wealth star at all. That is not bad luck; it says where money sits for you. Money is not the engine of this chart: it arrives as the by-product of Output (what you make) or as the protection of Resource (what you are owed and what you keep), and it is safer in a structure than in your instincts \u2014 a salary band, a written contract, an automatic transfer, a partner or system that owns the number. The one move not to make is running your finances on a feel for money, because this is the chart that does not have one." : wealthIdx <= 2 ? "Earned Money and Side Money are both faint in your weight, so the Wealth star is thin in this chart rather than absent. Money is not where this chart keeps its confidence: it arrives through the work and the structure around it, and the risk is not greed but neglect, because a thin Wealth star tends to leave the number unexamined. Give the money question a fixed monthly appointment, and let a written system, not a mood, decide it." : "Within it, the two kinds of money read as " + fpQual(x.wPct["正財"]).toLowerCase() + " earned and " + fpQual(x.wPct["偏財"]).toLowerCase() + " opportunistic, so " + (direct >= 58 ? "your chart prefers the earned, contracted, repeatable version of money: salary, retainers, renewals. You are underpaid for reliability because reliable people are hard to notice, and that is the arbitrage available to you \u2014 raise the price of what you already do well." : direct <= 42 ? "your chart prefers the opportunistic version: deals, launches, one-time windows. That is a real advantage in negotiation and a real risk in budgeting, because the same chart that spots the opening has no instinct for the month after." : "your chart is unusually balanced between earned and opportunistic income, which is rare and awkward: you can do either, and you need a rule that decides which one gets your week.") },
+      { n: "OUTPUT", title: "Your Output engine " + fpBandVerb(x.groups.output) + " here", body: "Output is what turns your skill into something sellable \u2014 the product, the content, the explanation, the taste. " + (outIdx === 0 ? "In your chart it does not register at all, so nothing here is built to package, publish or sell what you make. Do not try to become the product: the work earns through the structure around it, a named role, a team, a partner or a platform that owns the selling. Buy the packaging, or bring in a partner whose chart is output-heavy, and your income turns out steadier than this chart would suggest." : outIdx <= 3 ? "At this level it is too faint to sell on its own: you are better at doing the work than at packaging it. Buy the packaging, or bring in a partner whose chart is output-heavy." : outIdx === 4 ? "At this level it carries part of your income but it is not the engine, so price what you already make rather than building a second production line around it." : "At this level it is your strongest commercial asset, and your chart should be putting more of your income through it: a thing you make once and sell many times.") },
+      { n: "COMPANION", title: "You share " + fpQualPortion(x.groups.peer) + " of the chart with others", body: "Companion is the sharing star: collaborators, competitors, and the friends who ask. " + (peerIdx === 0 ? "In your chart it does not register at all. There is no default instinct to split, lend or compete over money, which removes the most common leak in BaZi charts but leaves you short on the other thing the star gives: leverage through other people. Build the partnerships deliberately, with written terms, because the chart will not prompt you to." : peerIdx >= 5 ? "At this level it is the single largest risk to your retention. Your chart gives generously and calls it investment, and the ledger never gets written. Every strategy below assumes you build one wall around shared money." : "At this level it is workable rather than dangerous: you can work with others without your money becoming the group's money.") },
+      { n: "RESOURCE", title: "Your protection " + fpBandVerb(x.groups.resource) + " here", body: "Resource is protection: credentials, contracts, savings, the safety that lets you take a risk. " + (resIdx >= 5 ? "Your chart has enough of it to hold assets, which is why the retention line below is the thing to optimise rather than the earning line." : resIdx >= 3 ? "It is present but not heavy \u2014 enough to notice, not enough to lean on, so the transfer out of the spending account has to happen without a decision." : "It is thin, so your chart can earn faster than it protects. The fix is structural, not psychological: automate the transfer out of the spending account on payday.") }
     ],
     bars: axes,
     block: { title: "The one-sentence diagnosis", body: "You are " + x.dmEn + ". " + fpvCap(FPV_DM[x.dm].money) + ". " + fpvCap(bWealth.text) + ". " + type.short }
@@ -54350,44 +54412,43 @@ function fpvWealthReport() {
   sections.push({
     num: "02", kicker: "MONEY LEAKS",
     title: "The three holes your chart actually has",
-    intro: "Every chart leaks differently. These three are chosen from your own numbers, not from a generic list — the order is how much momentum each one already carries.",
+    intro: "Every chart leaks differently. These three are chosen from your own numbers, not from a generic list \u2014 the order is how much momentum each one already carries.",
     items: leaks.map(function (l, i) { return { n: String(i + 1).padStart(2, "0"), title: l.title, body: l.body, note: "The fix: " + l.fix }; })
   });
 
   sections.push({
     num: "03", kicker: "INCOME CHANNEL & LEVERAGE",
     title: "Where your money should come from, and where it should not",
-    intro: "Four channels, scored against your chart. The scores are not a prediction of income; they are a measure of how much friction each route carries for a chart built like yours.",
+    intro: "Four channels, ranked against your chart. The ratings are not a prediction of income; they measure how much friction each route carries for a chart built like yours. The order is the recommendation; the line under each one says why it sits there.",
     items: channels.map(function (c, i) {
       return {
-        n: (i === 0 ? "BEST" : i === 1 ? "SECOND" : i === 3 ? "WEAKEST" : "THIRD"),
-        title: c.title + " · " + fpHundred(c.score),
+        n: String(i + 1),
+        title: c.title,
         body: c.line,
-        note: i === 0 ? "This is the channel to build the next 24 months around." : i === 3 ? "Keep this small, boring and automated — or outsource it." : ""
+        note: i === 0 ? "Rank 1 \u2014 build the next 24 months around this channel." : i === channels.length - 1 ? "Rank " + (i + 1) + " \u2014 keep this small, boring and automated, or hand it to someone whose chart is built for it." : "Rank " + (i + 1) + " \u2014 a supporting channel, not the main one."
       };
     }),
-    block: { title: "Your leverage formula", body: "Your chart's leverage is " + channels[0].title.toLowerCase() + " multiplied by " + (x.groups.output >= 24 ? "output: one thing made once and sold many times" : "narrow expertise: one problem solved repeatedly for people who cannot solve it") + ". " + ((x.pcts[x.wealthEl] || 0) === 0 ? "With no Wealth element in the chart, the fields that suit your reset element " + x.yong + " are " + FPV_FIELDS[x.yong] : "The fields that suit the " + x.wealthEl + " wealth element in your chart are " + FPV_FIELDS[x.wealthEl]) + ". " + (channels[0].key === "salary" ? "Choose the hierarchy deliberately: a named role, a defined ladder, a budget and a title you control. Your " + x.offEl + " officer energy is high, and it works best inside a structure you have chosen rather than one that chose you." : x.groups.officer >= 26 ? "Do not let a hierarchy own your client relationship; your " + x.offEl + " officer energy is already high, and serving a structure you do not own will cost you more than it pays." : "You can work inside a structure without disappearing into it, which is rarer than it sounds.") }
+    block: { title: "Your leverage formula", body: "Your chart's leverage is " + channels[0].title.toLowerCase() + " multiplied by " + (x.groups.output >= 24 ? "output: one thing made once and sold many times" : "narrow expertise: one problem solved repeatedly for people who cannot solve it") + ". " + ((x.pcts[x.wealthEl] || 0) === 0 ? "With no Wealth element in the chart, the fields that suit your support element " + envEl + " are " + FPV_FIELDS[envEl] : "The fields that suit the " + x.wealthEl + " wealth element in your chart are " + FPV_FIELDS[x.wealthEl]) + ". " + (channels[0].key === "salary" ? "Choose the hierarchy deliberately: a named role, a defined ladder, a budget and a title you control. Your " + x.offEl + " officer energy is high, and it works best inside a structure you have chosen rather than one that chose you." : x.groups.officer >= 26 ? "Do not let a hierarchy own your client relationship; your " + x.offEl + " officer energy is already high, and serving a structure you do not own will cost you more than it pays." : "You can work inside a structure without disappearing into it, which is rarer than it sounds.") }
   });
 
   sections.push({
-    num: "04", kicker: "PARTNERS · ENVIRONMENT · HABITS",
+    num: "04", kicker: "PARTNERS \u00b7 ENVIRONMENT \u00b7 HABITS",
     title: "The people and conditions money sticks to",
-    intro: "Classical practice reads a partner's chart the same way it reads a year: element against element. For money, the useful partner is not the richest person in the room — it is the one whose chart supplies what yours spends.",
+    intro: "Classical practice reads a partner's chart the same way it reads a year: element against element. For money, the useful partner is not the richest person in the room \u2014 it is the one whose chart supplies what yours spends.",
     items: [
-      { n: "PARTNER", title: "Work with " + x.yong + " and " + x.hee + " people", body: "core elements of " + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return x.yong === x.hee ? FP_EL_OF_STEM[s] === x.yong : (FP_EL_OF_STEM[s] === x.yong || FP_EL_OF_STEM[s] === x.hee); }).map(fpvStemName)) + " — " + x.yong + " and " + x.hee + " — are the collaborators whose presence makes your judgement cheaper. They are usually the ones who ask the boring question you skipped. The partner who brings the deal, however, is a " + x.wealthEl + " type: " + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return FP_EL_OF_STEM[s] === x.wealthEl; }).map(fpvStemName)) + ". Keep them close, and keep the contract closer.", note: "Add one " + x.yong + " collaborator before you add another client." },
-      { n: "AVOID", title: "Do not co-sign with " + x.offEl, body: "A partner or relative whose core element is " + x.offEl + " (" + fpvList(Object.keys(FP_EL_OF_STEM).filter(function (s) { return FP_EL_OF_STEM[s] === x.offEl; }).map(fpvStemName)) + ") adds the element your chart already experiences as pressure. In business this shows up as a partner who is certain, senior-sounding, and permanently in charge of the decisions you were supposed to share. Your chart will let them, and call it respect.", note: "Rule: no joint debt with anyone whose chart is " + x.offEl + "-heavy." },
-      { n: "ENVIRONMENT", title: "Set the room for " + x.yong, body: "Your reset element " + x.yong + " is what your chart uses to recover, and it works on money the way it works on energy: " + (FP27_ELEM[x.yong] ? FP27_ELEM[x.yong].colors + " in the space, " + FP27_ELEM[x.yong].dir.toLowerCase() + " for the desk, peak hours " + FP27_ELEM[x.yong].hours + ". " + FP27_ELEM[x.yong].note : "colours and hours that match " + x.yong + ".")
-        , note: "The cheapest change you can make." }
+      { n: "PARTNER", title: "Work with " + fpvList(canon ? canon.recommend : [collab]) + " people", body: "In stem terms those are " + (canon ? canon.phrase : collab) + ". These are the collaborators whose presence makes your judgement cheaper: they carry your output to market and ask the boring commercial question you skipped. The partner who brings the deal is a " + dealEl + " type, " + (K ? elementPhraseOf(K.dealStems) : dealEl) + ". Keep them close, and keep the contract closer.", note: "Add one " + collab + " collaborator before you add another client." },
+      { n: "AVOID", title: "Do not co-sign with " + banEl, body: "A partner or relative whose core element is " + banEl + " (" + avoidPhrase + ") adds the element your chart already experiences as pressure. In business this shows up as a partner who is certain, senior-sounding, and permanently in charge of the decisions you were supposed to share. Your chart will let them, and call it respect.", note: "Rule: no joint debt with anyone whose chart is " + banEl + "-heavy." },
+      { n: "ENVIRONMENT", title: "Set the room for " + envEl, body: "Your support element " + envEl + " is what your chart uses to recover, and it works on money the way it works on energy: " + (FP27_ELEM[envEl] ? FP27_ELEM[envEl].colors + " in the space, " + FP27_ELEM[envEl].dir.toLowerCase() + " for the desk, peak hours " + FP27_ELEM[envEl].hours + ". " + FP27_ELEM[envEl].note : "colours and hours that match " + envEl + "."), note: "The cheapest change you can make." }
     ],
     steps: [
       "Put one fixed transfer to savings on payday, before any discretionary spending exists in the account.",
-      "Keep a single written list of who owes you and whom you owe, reviewed monthly — your chart forgets the first list and remembers the second.",
-      "Give the biggest decision of each quarter a waiting period of seven days and one named advisor made of " + x.yong + "."
+      "Keep a single written list of who owes you and whom you owe, reviewed monthly \u2014 your chart forgets the first list and remembers the second.",
+      "Give the biggest decision of each quarter a waiting period of seven days and one named advisor who works in " + envEl + "."
     ]
   });
 
   sections.push({
-    num: "05", kicker: "2027 · THE FIRE GOAT YEAR",
+    num: "05", kicker: "2027 \u00b7 THE FIRE GOAT YEAR",
     title: "Your 2027 money, contract and investment windows",
     intro: timing.intro,
     items: timing.items.map(function (t, i) { return { n: String(i + 1).padStart(2, "0"), title: t.title, body: t.body, note: t.note }; }),
@@ -54398,21 +54459,28 @@ function fpvWealthReport() {
   sections.push({
     num: "06", kicker: "KEEP IT",
     title: "Your printable summary",
-    intro: "A print-ready version for the wall: the type, the three leaks, the channel ranking and the 2027 windows — set on paper instead of a screenshot. This is a traditional reading for self-reflection, not financial advice.",
+    intro: "A print-ready version for the wall: the type, the three leaks, the channel ranking and the 2027 windows \u2014 set on paper instead of a screenshot. This is a traditional reading for self-reflection, not financial advice.",
     items: [], print: true
   });
 
-  return {
-    tool: "wealth", x: x, type: type, channels: channels, leaks: leaks,
-    gauges: [{ k: "Earning power", v: earning, tone: "good" }, { k: "Retention", v: retention, tone: retention >= 55 ? "mid" : "bad" }, { k: "Leverage", v: leverage, tone: "mid" }],
+  const R = {
+    tool: "wealth", x: x, canon: canon, type: type, channels: channels, leaks: leaks,
+    gauges: [{ k: "Earning power", v: earningDisplay, tone: "good" }, { k: "Retention", v: retention, tone: retention >= 55 ? "mid" : "bad" }, { k: "Leverage", v: leverage, tone: "mid" }],
     axes: axes, direct: Math.round(direct), timing: timing,
     // One-line cliffhanger bound to the core element, the wealth element and the
     // first real leak this chart carries.
     teaser: (x.pcts[x.wealthEl] || 0) === 0
-      ? "Your " + x.dm + " core element carries no " + x.wealthEl + " in the chart at all — money reaches this one through structure, and \u201c" + (leaks[0] ? leaks[0].title : "The Comfort Leak") + "\u201d is what quietly drains it."
-      : "Your " + x.dmEn + " chart earns through " + x.wealthEl + " — and \u201c" + (leaks[0] ? leaks[0].title : "The Generous Leak") + "\u201d is what quietly drains it before the month is over.",
+      ? "Your " + x.dm + " core element carries no " + x.wealthEl + " in the chart at all \u2014 money reaches this one through structure, and \u201c" + (leaks[0] ? leaks[0].title : "The Comfort Leak") + "\u201d is what quietly drains it."
+      : "Your " + x.dmEn + " chart earns through " + x.wealthEl + " \u2014 and \u201c" + (leaks[0] ? leaks[0].title : "The Generous Leak") + "\u201d is what quietly drains it before the month is over.",
     oneLine: type.short, sections: sections, generated: new Date()
   };
+  if (typeof fpCanonicalGuard === "function") R.guard = fpCanonicalGuard("wealth", R);
+  return R;
+}
+
+function elementPhraseOf(stems) {
+  if (!stems || !stems.length) return "";
+  return stems.map(function (s) { return (FP27_STEM_EN[s] || s); }).join(" and ");
 }
 
 /* ==========================================================================
@@ -54696,12 +54764,23 @@ function fpvGateHtml(tool, R) {
 function fpvApplyGate(tool) {
   const gate = document.getElementById(tool + "-gate");
   if (!gate) return;
-  const open = fpvHasAccess(tool);
+  /* one verdict for the page: the same global state the bar and the panels
+     read, so no block can stay locked on a device that owns the reading */
+  const st = (typeof fpAccessState === "function") ? fpAccessState() : null;
+  const open = st && typeof st[tool] === "boolean" ? st[tool] : fpvHasAccess(tool);
   gate.classList.toggle("is-unlocked", open);
+  gate.setAttribute("data-open", open ? "1" : "0");
+  /* the peek of section 01 is the locked view. Leaving it on top of the full
+     reading printed “01 · CORE PROFILE” twice, with the lock box between. */
+  const teaser = document.getElementById(tool + "-teaser");
+  if (teaser) teaser.style.display = open ? "none" : "block";
+  const bodyEl = document.getElementById(tool + "-gate-body");
+  if (bodyEl) bodyEl.setAttribute("aria-hidden", open ? "false" : "true");
   const veil = document.getElementById(tool + "-veil");
   if (veil) veil.style.display = open ? "none" : "flex";
   const upsell = document.getElementById(tool + "-upsell");
   if (upsell) upsell.style.display = open ? "block" : "none";
+  try { if (typeof window.fpBuyBarSync === "function") window.fpBuyBarSync(); } catch (e) {}
 }
 
 /* ---- LOVE ---------------------------------------------------------------- */
@@ -55172,7 +55251,8 @@ function fpvPdfBuild(R, cfg) {
   doc.y += 16;
   R.gauges.forEach(function (g) {
     doc.text(g.k, M, doc.y + 8, 8.6, false, FP27C.body);
-    doc.textRight(String(g.v), W - M, doc.y + 8, 8.6, true, FP27C.ink);
+    /* the summary speaks in grades, the same seven steps as the screen */
+    doc.textRight((typeof fpScore7 === "function" ? fpScore7(g.v) : String(g.v)), W - M, doc.y + 8, 8.6, true, FP27C.ink);
     doc.bar(M, doc.y + 12, CW, 5, g.v, g.v >= 62 ? FP27C.emerald : g.v >= 45 ? [0.85, 0.62, 0.12] : FP27C.rose);
     doc.y += 24;
   });
@@ -58249,79 +58329,377 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 
 </script>
 <!-- FP27:FPCONV:END -->
+<!-- FP27:FPCANON:START -->
+<script id="fp-canonical">
+/* ==========================================================================
+   ONE CHART, ONE READING  ·  the canonical layer
+   --------------------------------------------------------------------------
+   Every paid block used to ask the engine its own question, so two blocks
+   could describe the same chart differently: Water recommended in PARTNER and
+   avoided three lines later, a summary reading Medium over three Very low
+   items, the same month named as both the contract window and the launch
+   window. This layer computes each of those answers once per chart and hands
+   the same values to every block. Blocks read; they no longer decide.
+
+   fpCanonical(x) returns the one object:
+     dm, dmEl, rules (day-master table), elemPct, godPct, groups,
+     recommend[], avoid[], windows{sign,launch,caution}, monthScores[]
+   fpCanonicalGuard(kind, view) runs the seven checks before anything is drawn.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var STEMS = {
+    Wood: ["\u7532", "\u4e59"], Fire: ["\u4e19", "\u4e01"], Earth: ["\u620a", "\u5df1"],
+    Metal: ["\u5e9a", "\u8f9b"], Water: ["\u58ec", "\u7678"]
+  };
+  var STEM_EN = {
+    "\u7532": "Jia", "\u4e59": "Yi", "\u4e19": "Bing", "\u4e01": "Ding", "\u620a": "Wu",
+    "\u5df1": "Ji", "\u5e9a": "Geng", "\u8f9b": "Xin", "\u58ec": "Ren", "\u7678": "Gui"
+  };
+  var ELEMENT_OF = {
+    "\u7532": "Wood", "\u4e59": "Wood", "\u4e19": "Fire", "\u4e01": "Fire", "\u620a": "Earth",
+    "\u5df1": "Earth", "\u5e9a": "Metal", "\u8f9b": "Metal", "\u58ec": "Water", "\u7678": "Water"
+  };
+  var MAKES = { Wood: "Fire", Fire: "Earth", Earth: "Metal", Metal: "Water", Water: "Wood" };
+  var CONTROLS = { Wood: "Earth", Fire: "Metal", Earth: "Water", Metal: "Wood", Water: "Fire" };
+  var OFFICER = { Wood: "Metal", Fire: "Water", Earth: "Wood", Metal: "Fire", Water: "Earth" };
+  var RESOURCE = { Wood: "Water", Fire: "Wood", Earth: "Fire", Metal: "Earth", Water: "Metal" };
+
+  function stemsOf(el) { return (STEMS[el] || []).slice(); }
+  function stemNames(stems) {
+    var n = stems.map(function (s) { return STEM_EN[s] || s; });
+    return n.length <= 1 ? n.join("") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+  }
+  function elementPhrase(el) {
+    return stemNames(stemsOf(el)) + " (" + el + ")";
+  }
+  function phraseFor(els) {
+    return els.map(elementPhrase).join("; ");
+  }
+  /* the AVOID line already names the element, so it carries stems only */
+  function avoiceStems(els) {
+    return els.map(function (el) { return stemNames(stemsOf(el)); }).join("; ");
+  }
+
+  /* ---- the fixed table: one row per day master -------------------------
+     collaborator = Output (what carries your work to market) · deal = Wealth
+     (who brings the business) · never co-sign = Officer (the element your
+     chart already reads as pressure) · environment = Resource (what refills
+     you). The four never overlap, so no block can recommend what another
+     block warns against. */
+  var DM_RULES = {};
+  Object.keys(ELEMENT_OF).forEach(function (dm) {
+    var el = ELEMENT_OF[dm];
+    DM_RULES[dm] = {
+      dm: dm, element: el,
+      collab: MAKES[el], deal: CONTROLS[el], ban: OFFICER[el], env: RESOURCE[el],
+      collabStems: stemsOf(MAKES[el]), dealStems: stemsOf(CONTROLS[el]),
+      banStems: stemsOf(OFFICER[el]), envStems: stemsOf(RESOURCE[el])
+    };
+  });
+
+  function fpDayRules(dm) {
+    return DM_RULES[dm] || DM_RULES["\u58ec"];
+  }
+  window.fpDayRules = fpDayRules;
+
+  /* ---- grade vocabulary: seven steps, so neighbours differ ------------- */
+  var PROPORTION = [
+    { max: 0, label: "Absent" },
+    { max: 5, label: "Faint" },
+    { max: 11, label: "Scarce" },
+    { max: 19, label: "Present" },
+    { max: 27, label: "Moderate" },
+    { max: 37, label: "Strong" },
+    { max: Infinity, label: "Dominant" }
+  ];
+  var SCORE = [
+    { max: 20, label: "Very low" },
+    { max: 30, label: "Low" },
+    { max: 40, label: "Below average" },
+    { max: 55, label: "Medium" },
+    { max: 70, label: "Above average" },
+    { max: 82, label: "High" },
+    { max: Infinity, label: "Very high" }
+  ];
+  function bandIndex(list, v) {
+    var n = Number(v) || 0;
+    for (var i = 0; i < list.length; i++) if (n < list[i].max) return i;
+    return list.length - 1;
+  }
+  function fpBand7(pct) { return PROPORTION[bandIndex(PROPORTION, pct)].label; }
+  function fpBandLower(pct) { return fpBand7(pct).toLowerCase(); }
+  function fpScore7(v) { return SCORE[bandIndex(SCORE, v)].label; }
+  function fpScore7Lower(v) { return fpScore7(v).toLowerCase(); }
+  function fpScoreIndex(v) { return bandIndex(SCORE, v); }
+  function fpGradeValue(index) { return [12, 26, 35, 47, 62, 76, 92][Math.max(0, Math.min(6, Math.round(index)))]; }
+
+  window.fpBand7 = fpBand7;
+  window.fpBandIndex = function (pct) { return bandIndex(PROPORTION, pct); };
+  window.fpBandLower = fpBandLower;
+  window.fpScore7 = fpScore7;
+  window.fpScore7Lower = fpScore7Lower;
+
+  /* direction words for a month, not an amount of "pressure" */
+  function fpMonthWord(v) {
+    var n = Number(v) || 0;
+    if (n < 20) return "Very weak month";
+    if (n < 32) return "Weak month";
+    if (n < 44) return "Soft month";
+    if (n < 56) return "Steady month";
+    if (n < 68) return "Firm month";
+    if (n < 80) return "Strong month";
+    return "Very strong month";
+  }
+  window.fpMonthWord = fpMonthWord;
+
+  /* ---- the one object --------------------------------------------------- */
+  function normalize(obj, order) {
+    var out = {}, sum = 0;
+    order.forEach(function (k) { var v = Math.max(0, Math.round(Number(obj[k]) || 0)); out[k] = v; sum += v; });
+    if (sum && sum !== 100) {
+      var top = order.slice().sort(function (a, b) { return out[b] - out[a]; })[0];
+      out[top] += (100 - sum);
+      if (out[top] < 0) out[top] = 0;
+    }
+    return out;
+  }
+
+  function powerDates(month, limit) {
+    if (!month || !month.days) return [];
+    var pick = month.days.filter(function (d) { return d.info && d.info.level === "power"; });
+    if (!pick.length) pick = month.days.filter(function (d) { return d.info && d.info.level === "good"; });
+    if (!pick.length) pick = month.days.slice(0, 2);
+    return pick.slice(0, limit || 2).map(function (d) {
+      var dt = d.dt;
+      return FP_MONTH_AB[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear() +
+        " (" + FP_WD[dt.getDay()] + ")";
+    });
+  }
+
+  window.fpMonthDates = powerDates;
+
+  function pickWindows(R) {
+    if (!R || !R.months || R.months.length < 3) return null;
+    var months = R.months;
+    var used = {};
+    function key(m) { return m.gz + "|" + (m.start ? m.start.getTime() : m.index); }
+    function take(cat) {
+      if (!cat || !cat.windows) return null;
+      for (var i = 0; i < cat.windows.length; i++) {
+        var m = cat.windows[i].month;
+        if (!m || used[key(m)]) continue;
+        used[key(m)] = 1;
+        return m;
+      }
+      return null;
+    }
+    function cat(k) {
+      return (R.calendar && R.calendar.cats) ? R.calendar.cats.filter(function (c) { return c.key === k; })[0] : null;
+    }
+    var signM = take(cat("sign"));
+    var launchM = take(cat("launch"));
+    if (!launchM) {
+      var ranked = months.slice().sort(function (a, b) { return b.gauge - a.gauge; });
+      for (var i = 0; i < ranked.length; i++) {
+        if (!used[key(ranked[i])]) { launchM = ranked[i]; used[key(ranked[i])] = 1; break; }
+      }
+    }
+    var thin = months.filter(function (m) { return !used[key(m)]; })
+      .sort(function (a, b) { return a.gauge - b.gauge; });
+    var cautionM = thin[0] || null;
+    if (signM && launchM && signM.gz === launchM.gz) return null;
+    return {
+      sign: { month: signM, dates: powerDates(signM), label: signM.monthsLabel },
+      launch: { month: launchM, dates: powerDates(launchM), label: launchM.monthsLabel },
+      caution: { month: cautionM, dates: cautionM ? powerDates(cautionM) : [], label: cautionM ? cautionM.monthsLabel : "" }
+    };
+  }
+
+  function fpCanonical(x) {
+    if (!x) {
+      try { x = (typeof window.fpvChart === "function") ? window.fpvChart() : null; } catch (e) { x = null; }
+    }
+    if (!x) return null;
+    if (x.__canon) return x.__canon;
+    var K = fpDayRules(x.dm);
+    var order = (typeof FP_EL_ORDER !== "undefined") ? FP_EL_ORDER : ["Wood", "Fire", "Earth", "Metal", "Water"];
+    var elemPct = normalize(x.pcts || {}, order);
+    var godPct = normalize(x.wPct || {}, Object.keys(x.wPct || {}));
+
+    var recommend = [];
+    [K.collab, K.deal, K.env].forEach(function (el) { if (el && recommend.indexOf(el) < 0) recommend.push(el); });
+    var avoid = [K.ban].filter(function (el) { return el && recommend.indexOf(el) < 0; });
+
+    var R = null;
+    try { R = (typeof window.fp27Build === "function") ? window.fp27Build() : null; } catch (e) { R = null; }
+    var windows = pickWindows(R);
+    var monthScores = R && R.months ? R.months.map(function (m) {
+      return { gz: m.gz, label: m.monthsLabel, gauge: m.gauge, tg: m.tg, tgEn: m.tgEn, branch: m.branch };
+    }) : [];
+
+    var support = (typeof x.support === "number") ? x.support : 0;
+    var canon = {
+      dm: x.dm, dmEl: x.dmEl || K.element, K: K, rules: K,
+      elemPct: elemPct, godPct: godPct, groups: x.groups || {},
+      recommend: recommend, avoid: avoid,
+      recommendStems: recommend.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []),
+      avoidStems: avoid.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []),
+      phrase: phraseFor(recommend), avoidPhrase: avoiceStems(avoid),
+      windows: windows, monthScores: monthScores,
+      strength: x.strength, support: support,
+      engine: R || null
+    };
+    try { x.__canon = canon; } catch (e) {}
+    return canon;
+  }
+  window.fpCanonical = fpCanonical;
+
+  /* ---- the seven checks ------------------------------------------------- */
+  var CJK_ALLOWED = "\u7532\u4e59\u4e19\u4e01\u620a\u5df1\u5e9a\u8f9b\u58ec\u7678\u5b50\u4e11\u5bc5\u536f\u8fb0\u5df3\u5348\u672a\u7533\u9149\u620c\u4ea5";
+  var MONTH_RE = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*";
+  var DATE_RE = new RegExp(MONTH_RE + "\\s+\\d{1,2}", "g");
+  var YEAR_RE = /(19|20)\d{2}/;
+
+  function collectStrings(v, out, seen) {
+    if (v == null) return out;
+    if (typeof v === "string") { out.push(v); return out; }
+    if (typeof v === "number" || typeof v === "boolean") return out;
+    if (Array.isArray(v)) { v.forEach(function (x) { collectStrings(x, out, seen); }); return out; }
+    if (typeof v === "object") {
+      if (seen.indexOf(v) >= 0) return out;
+      seen.push(v);
+      Object.keys(v).forEach(function (k) {
+        if (k === "x" || k === "canon" || k === "engine" || k === "generated") return;
+        collectStrings(v[k], out, seen);
+      });
+    }
+    return out;
+  }
+
+  function checkText(text) {
+    var issues = [];
+    if (!text) return issues;
+    if (/\{[a-zA-Z_$][\w.$]*\}/.test(text)) issues.push("unreplaced variable: " + text.slice(0, 90));
+    if (/\b(undefined|NaN|\[object Object\])\b/.test(text)) issues.push("empty value in copy: " + text.slice(0, 90));
+    if (/\s+\.(\s|$)/.test(text)) issues.push("dangling punctuation: " + text.slice(0, 90));
+    var cjk = text.replace(new RegExp("[" + CJK_ALLOWED + "]", "g"), "");
+    if (/[\u3400-\u9fff\u3040-\u30ff]/.test(cjk)) issues.push("stray hanja: " + cjk.slice(0, 60));
+    var m;
+    DATE_RE.lastIndex = 0;
+    while ((m = DATE_RE.exec(text))) {
+      var tail = text.slice(m.index, m.index + 40);
+      if (!YEAR_RE.test(tail)) { issues.push("date without a year: " + tail.slice(0, 34)); break; }
+    }
+    return issues;
+  }
+
+  function fpCanonicalGuard(kind, view) {
+    var issues = [];
+    var c = view && view.canon;
+    if (!c) return ["canonical object missing"];
+
+    /* 1. recommended and avoided elements never intersect */
+    var both = c.recommend.filter(function (el) { return c.avoid.indexOf(el) >= 0; });
+    if (both.length) issues.push("element both recommended and avoided: " + both.join(", "));
+
+    /* 2. the three windows sit in three different months */
+    var w = c.windows;
+    if (w && w.sign && w.launch) {
+      var gz = [w.sign.month && w.sign.month.gz, w.launch.month && w.launch.month.gz, w.caution.month && w.caution.month.gz];
+      if (gz[0] === gz[1] || gz[0] === gz[2] || gz[1] === gz[2]) issues.push("windows share a month: " + gz.join(" / "));
+    }
+
+    /* 3. a summary grade sits within one step of its own items */
+    if (view.gauges && view.axes && view.axes.length) {
+      /* each summary is checked against the items it actually summarises:
+         earning power over the three income lines, retention and leverage
+         over their own line */
+      var groups = {
+        "Earning power": [0, 1, 2],
+        "Retention": [3],
+        "Leverage": [2]
+      };
+      view.gauges.forEach(function (g) {
+        var ids = groups[g.k];
+        if (!ids) return;
+        var vals = ids.map(function (i) { return view.axes[i]; }).filter(Boolean).map(function (a) { return fpScoreIndex(a.v); });
+        if (!vals.length) return;
+        var meanIdx = vals.reduce(function (n, i) { return n + i; }, 0) / vals.length;
+        var gi = fpScoreIndex(g.v);
+        if (Math.abs(gi - meanIdx) > 1) issues.push("summary " + g.k + " (" + fpScore7(g.v) + ") is " + Math.round(Math.abs(gi - meanIdx)) + " steps from its items");
+      });
+    }
+
+    /* 4. every share of one chart adds up to 100 */
+    [["elements", c.elemPct], ["ten gods", c.godPct]].forEach(function (pair) {
+      var sum = Object.keys(pair[1]).reduce(function (n, k) { return n + (Number(pair[1][k]) || 0); }, 0);
+      if (sum && Math.abs(sum - 100) > 1) issues.push(pair[0] + " add up to " + sum);
+    });
+
+    /* 5. ranked items carry rank numbers, not repeated grade labels */
+    (view.sections || []).forEach(function (s) {
+      var items = s.items || [];
+      if (!items.length) return;
+      var ranked = items.filter(function (it) { return /^[1-4]$|^RANK\s*[1-4]$/i.test(String(it.n || "")); });
+      if (ranked.length >= 2) {
+        var labels = ranked.map(function (it) { return String(it.title).split(" \u00b7 ").pop().toLowerCase(); });
+        var same = labels.every(function (l) { return l === labels[0] && /^(very low|low|below average|medium|above average|high|very high)$/.test(l); });
+        if (same) issues.push("ranked items carry the same grade label: " + labels[0]);
+      }
+    });
+
+    /* 6 and 7. text: no leftovers, no year-less dates */
+    collectStrings(view.sections || [], [], []).forEach(function (t) { checkText(t).forEach(function (i) { issues.push(i); }); });
+    collectStrings((view.gauges || []).concat(view.axes || []), [], []).forEach(function (t) {
+      checkText(t).forEach(function (i) { issues.push(i); });
+    });
+
+    if (issues.length) {
+      try { console.warn("[FP GUARD] " + kind + ": " + issues.length + " issue(s)", issues); } catch (e) {}
+      if (window.__FP_STRICT__) throw new Error("[FP GUARD] " + kind + ": " + issues.join(" | "));
+    }
+    return issues;
+  }
+  window.fpCanonicalGuard = fpCanonicalGuard;
+
+  /* ---- one payment state for the whole page ---------------------------- */
+  function fpAccessState() {
+    function has(k) {
+      try { var v = localStorage.getItem(k); return v === "1" || v === "true"; } catch (e) { return false; }
+    }
+    var owner = false;
+    try { owner = (typeof window.isOwner === "function") && window.isOwner(); } catch (e) {}
+    return {
+      owner: owner,
+      full: owner || has("the_four_pillars_paid"),
+      y2027: owner || has("the_four_pillars_2027_paid"),
+      love: owner || has("the_four_pillars_love_paid"),
+      wealth: owner || has("the_four_pillars_wealth_paid"),
+      compat: owner || has("the_four_pillars_couple_paid") || has("the_four_pillars_compat_paid"),
+      health: owner || has("the_four_pillars_health_paid")
+    };
+  }
+  window.fpAccessState = fpAccessState;
+})();
+
+</script>
+<!-- FP27:FPCANON:END -->
 <!-- FP27:FPUXANALYTICS:START -->
 <!-- (generated from saju_work/src — edit there and re-run build.py) -->
 
-<style id="fpux-analytics-styles">
-/* ===== OWNER-ONLY VISITOR BADGE (master pass only) ======================
-   Nothing here is visible to a visitor: the badge is display:none until the
-   analytics module confirms this device holds the master pass. */
-#fp-analytics-badge {
-  display: none;
-  position: fixed;
-  left: 8px;
-  bottom: 8px;
-  z-index: 99990;
-  min-width: 118px;
-  max-width: 158px;
-  padding: 7px 9px 6px;
-  background: rgba(238, 242, 246, 0.94);
-  border: 1px solid rgba(169, 124, 21, 0.42);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(96, 78, 46, 0.303);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 10.5px;
-  line-height: 1.4;
-  color: #3A342C;
-  text-align: left;
-  pointer-events: auto;
-}
-#fp-analytics-badge.fp-ab-on { display: block; }
-#fp-analytics-badge[hidden] { display: none !important; }
-#fp-analytics-badge .fp-ab-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  white-space: nowrap;
-}
-#fp-analytics-badge .fp-ab-label { color: #6A6154; letter-spacing: 0.01em; }
-#fp-analytics-badge b {
-  color: #8A6410;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-#fp-analytics-badge .fp-ab-ga {
-  display: block;
-  margin-top: 4px;
-  padding-top: 4px;
-  border-top: 1px solid rgba(148, 163, 184, 0.22);
-  color: #2A5EA8;
-  font-size: 10px;
-  font-weight: 600;
-  text-decoration: none;
-}
-#fp-analytics-badge .fp-ab-ga:hover { color: #0F6D82; }
-@media (max-height: 500px) {
-  #fp-analytics-badge { bottom: 4px; left: 4px; }
-}
-
-</style>
-<!-- Owner-only visitor badge. Hidden for every visitor; the analytics module
-     unlocks it only on a device that holds the master pass. -->
-<div id="fp-analytics-badge" aria-hidden="true">
-  <div class="fp-ab-row"><span class="fp-ab-label">👁 방문 누적</span><b id="fp-ab-total">—</b></div>
+<!-- the owner visitor badge was removed: it covered content, spoke Windows-1252 Korean and showed a raw page-load count -->
+<!-- FP:ANALYTICS-BADGE:REMOVED -->
   <div class="fp-ab-row"><span class="fp-ab-label">오늘</span><b id="fp-ab-today">—</b></div>
   <a class="fp-ab-ga" id="fp-ab-ga" href="https://analytics.google.com/analytics/web/#/a417638929p566122546/reports/intelligenthome" target="_blank" rel="noopener">📊 Google Analytics</a>
 </div>
 
 <script id="fpux-analytics">
 /* ==========================================================================
-   ANALYTICS · GA4 conversion events + the owner-only visitor badge
+   ANALYTICS · GA4 conversion events
 
-   Two things live here, and both stay invisible to a normal visitor:
+   One thing lives here, and it stays invisible to a normal visitor:
 
    1. GA4 (measurement ID G-7TG8FK14WP, property "The Four Pillars Web").
       The standard Google tag is in <head>.  It is configured with
@@ -58332,15 +58710,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
          begin_checkout   one of the four Gumroad products was opened
          unlock_reading   a license key was accepted on this device
 
-   2. The owner's visitor badge.  Two free counters live in one Abacus
-      namespace (namespace = the site's domain):
-         pageviews       cumulative page loads
-         dYYYYMMDD       page loads on that KST day
-      A visitor's page load increments both with /hit.  The master device only
-      calls /get, so opening the site as the owner never inflates the numbers,
-      and the badge itself is display:none until the master pass is present.
-
-   No personal data is sent anywhere: the counter calls carry a key name only.
+   No personal data is sent anywhere: the events carry a product name only.
    ========================================================================== */
 (function () {
   "use strict";
@@ -58348,11 +58718,10 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   var GA_ID = "G-7TG8FK14WP";
   var GA_DASH = "https://analytics.google.com/analytics/web/#/a417638929p566122546/reports/intelligenthome";
 
-  var COUNTER_API = "https://abacus.jasoncameron.dev";
-  var COUNTER_NS = "fourpillarsbazi.com";
-  var KEY_TOTAL = "views";
   var REAL_HOST = "fourpillarsbazi.com";
-  var REFRESH_MS = 60000;          /* the badge refreshes itself once a minute */
+  /* The Abacus page-load counters and the owner badge are gone: the badge sat
+     over the reading, printed in Korean on an English site, and counted page
+     loads rather than people. GA4 is now the only source of traffic numbers. */
 
   var MASTER_FLAG = "the_four_pillars_master";
   var MASTER_KEYS = [
@@ -58435,98 +58804,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     })();
   }
 
-  /* ---- counter --------------------------------------------------------- */
-
-  function apiGet(key) {
-    return fetch(COUNTER_API + "/get/" + COUNTER_NS + "/" + encodeURIComponent(key), {
-      method: "GET", mode: "cors", credentials: "omit", cache: "no-store"
-    }).then(function (r) {
-      if (r.status === 404) return 0;    /* the key is created by the first hit */
-      if (!r.ok) return null;
-      return r.json();
-    }).then(function (j) {
-      return j && typeof j.value === "number" ? j.value : null;
-    }).catch(function () { return null; });
-  }
-
-  function apiHit(key) {
-    return fetch(COUNTER_API + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(key), {
-      method: "GET", mode: "cors", credentials: "omit", cache: "no-store", keepalive: true
-    }).then(function (r) {
-      if (!r.ok) return null;
-      return r.json();
-    }).then(function (j) {
-      return j && typeof j.value === "number" ? j.value : null;
-    }).catch(function () { return null; });
-  }
-
-  function todayKey() {
-    /* the owner reads the numbers in Seoul, so "today" is a KST day */
-    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    return "day-" + d.toISOString().slice(0, 10);
-  }
-
-  function fmt(n) {
-    if (typeof n !== "number" || !isFinite(n)) return "—";
-    try { return n.toLocaleString("en-US"); } catch (e) { return String(n); }
-  }
-
-  function badgeEls() {
-    return {
-      box: document.getElementById("fp-analytics-badge"),
-      total: document.getElementById("fp-ab-total"),
-      today: document.getElementById("fp-ab-today"),
-      ga: document.getElementById("fp-ab-ga")
-    };
-  }
-
-  function refreshBadge() {
-    var el = badgeEls();
-    if (!el.box) return;
-    if (!isMaster()) { hideBadge(); return; }
-    if (el.ga) el.ga.href = GA_DASH;
-    el.box.hidden = false;
-    el.box.classList.add("fp-ab-on");
-    el.box.setAttribute("aria-hidden", "false");
-    Promise.all([apiGet(KEY_TOTAL), apiGet(todayKey())]).then(function (v) {
-      if (!isMaster()) { hideBadge(); return; }
-      if (el.total) el.total.textContent = fmt(v[0]);
-      if (el.today) el.today.textContent = fmt(v[1]);
-    });
-  }
-
-  function hideBadge() {
-    var el = badgeEls();
-    if (!el.box) return;
-    el.box.classList.remove("fp-ab-on");
-    el.box.hidden = true;
-    el.box.setAttribute("aria-hidden", "true");
-    if (el.total) el.total.textContent = "—";
-    if (el.today) el.today.textContent = "—";
-  }
-
-  var refreshTimer = null;
-
-  function startBadgeRefresh() {
-    if (refreshTimer) return;
-    refreshTimer = setInterval(function () {
-      if (document.hidden) return;
-      if (isMaster()) refreshBadge();
-    }, REFRESH_MS);
-  }
-
-  function initCounter() {
-    if (!isLiveSite()) { hideBadge(); return; }
-    if (isMaster()) {
-      refreshBadge();
-      startBadgeRefresh();
-      return;
-    }
-    /* a real visitor: count the page load, both totals, and never render */
-    hideBadge();
-    apiHit(KEY_TOTAL);
-    apiHit(todayKey());
-  }
+  /* ---- counter: removed with the badge --------------------------------- */
 
   /* ---- funnel events --------------------------------------------------- */
 
@@ -58630,19 +58908,9 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function boot() {
     whenMasterSettled(function () {
       sendPageView();
-      initCounter();
       installHooks();
       /* the page defines its globals a tick after DOMContentLoaded */
       setTimeout(installHooks, 1200);
-    });
-
-    /* the master pass can be granted or revoked while the page is open */
-    window.addEventListener("fpmasterchange", function () {
-      if (isMaster()) { refreshBadge(); startBadgeRefresh(); }
-      else hideBadge();
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && isMaster()) refreshBadge();
     });
   }
 
@@ -60427,7 +60695,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
 <div id="fp-buy-bar" role="region" aria-label="Full reading offer">
   <div class="fp-bb-in">
     <div class="fp-bb-left">
-      <div class="fp-bb-price"><b>$9.99</b></div>
+      <div class="fp-bb-price"><b id="fp-bb-price">$9.99</b></div>
       <div class="fp-bb-sub" id="fp-bb-sub">Instant on screen · 10-page PDF</div>
       <div class="fp-bb-note">Entertainment and self-reflection only — not financial, legal or medical advice.</div>
     </div>
@@ -60706,26 +60974,69 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     if (document.documentElement.classList.contains("fps-share-mode")) return true;
     return false;
   }
-  function tick() {
-    /* the old bar ran a clock that reset at midnight, so the same "limited
-       time" came back every day. A buyer is told what is inside instead. */
-    document.body.classList.toggle("fp-bb-hidden", blocked());
+  /* ---- the bar follows the reading on screen ----------------------------
+     One bar used to sell the $9.99 reading on every screen, so a visitor
+     reading the $2.99 wealth dossier was offered the wrong product and the
+     wrong price. The open view now names its product and the bar follows it. */
+  var PRODUCTS = {
+    full:   { price: "$9.99", sub: "6 chapters + 365-day calendar \u00b7 PDF", cta: "Unlock Full Reading \u2192", owned: "Open My Full Reading \u2192", target: null, buy: function () { if (typeof startCheckout === "function") startCheckout(); } },
+    y2027:  { price: "$2.99", sub: "12 months \u00b7 13-page PDF", cta: "Unlock 2027 Forecast \u2192", owned: "Open My 2027 Forecast \u2192", target: "fp-conv-col-2027", buy: function () { if (typeof start2027Checkout === "function") start2027Checkout(); } },
+    love:   { price: "$2.99", sub: "Love dossier \u00b7 6 sections \u00b7 PDF", cta: "Unlock Love Reading \u2192", owned: "Open My Love Reading \u2192", target: "love-live", buy: function () { if (typeof fpvStartCheckout === "function") fpvStartCheckout("love"); } },
+    wealth: { price: "$2.99", sub: "Wealth dossier \u00b7 6 sections \u00b7 PDF", cta: "Unlock Wealth Reading \u2192", owned: "Open My Wealth Reading \u2192", target: "wealth-live", buy: function () { if (typeof fpvStartCheckout === "function") fpvStartCheckout("wealth"); } },
+    compat: { price: "$2.99", sub: "Couple dossier \u00b7 7 parts \u00b7 PDF", cta: "Unlock Couple Dossier \u2192", owned: "Open My Couple Dossier \u2192", target: "compat-live", buy: function () { if (typeof fpcStartCheckout === "function") fpcStartCheckout(); } },
+    health: { price: "$2.99", sub: "Health reading \u00b7 5 chapters", cta: "Unlock Health Reading \u2192", owned: "Open My Health Reading \u2192", target: "fp-health-card", buy: function () { if (typeof fhStartCheckout === "function") fhStartCheckout(); } }
+  };
+  var ORDER = ["full", "y2027", "love", "wealth", "compat", "health"];
+
+  function currentProduct() {
+    var key = null;
+    try { key = document.body.getAttribute("data-fp-menu"); } catch (e) {}
+    if (key && PRODUCTS[key]) return key;
+    return "full";
+  }
+
+  function owned(key) {
     try {
-      var paid = (typeof isPaidCustomer === "function") && isPaidCustomer();
-      if (cta) cta.textContent = paid ? "Open My Full Reading \u2192" : "Unlock Full Reading \u2192";
+      var st = (typeof fpAccessState === "function") ? fpAccessState() : null;
+      if (st && typeof st[key] === "boolean") return st[key];
+      if (key === "full" && typeof isPaidCustomer === "function") return isPaidCustomer();
+      if (key === "y2027" && typeof has2027Access === "function") return has2027Access();
+      if ((key === "love" || key === "wealth") && typeof fpvHasAccess === "function") return fpvHasAccess(key);
+      if (key === "compat" && typeof fpcHasAccess === "function") return fpcHasAccess();
+      if (key === "health" && typeof fhHasAccess === "function") return fhHasAccess();
     } catch (e) {}
+    return false;
+  }
+
+  function sync() {
+    var key = currentProduct();
+    var p = PRODUCTS[key] || PRODUCTS.full;
+    var priceEl = document.getElementById("fp-bb-price");
+    var subEl = document.getElementById("fp-bb-sub");
+    var mine = owned(key);
+    if (priceEl) priceEl.textContent = p.price;
+    if (subEl) subEl.textContent = p.sub;
+    if (cta) cta.textContent = mine ? p.owned : p.cta;
+    barEl.setAttribute("data-product", key);
+    window.__FP_BUY_PRODUCT = key;
+  }
+  window.fpBuyBarSync = sync;
+
+  function tick() {
+    document.body.classList.toggle("fp-bb-hidden", blocked());
+    sync();
   }
 
   window.fpBuyBarClick = function () {
-    try { if (typeof gtag === "function") gtag("event", "fp_buy_bar_click", { product: "full" }); } catch (e) {}
-    try {
-      if (typeof isPaidCustomer === "function" && isPaidCustomer() && typeof openFullDossier === "function") {
-        openFullDossier();
-        return;
-      }
-    } catch (e) {}
-    if (typeof startCheckout === "function") startCheckout();
-    else window.location.href = "https://hyunjok.gumroad.com/l/the-four-pillars-bazi-reading";
+    var key = currentProduct();
+    var p = PRODUCTS[key] || PRODUCTS.full;
+    try { if (typeof gtag === "function") gtag("event", "fp_buy_bar_click", { product: key }); } catch (e) {}
+    if (owned(key)) {
+      var t = p.target ? document.getElementById(p.target) : null;
+      if (key === "full" && typeof openFullDossier === "function") { try { openFullDossier(); return; } catch (e) {} }
+      if (t) { try { t.scrollIntoView({ behavior: "smooth", block: "start" }); return; } catch (e) {} }
+    }
+    try { p.buy(); } catch (e) {}
   };
 
   document.body.classList.add("fp-barb");
@@ -61076,6 +61387,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     }
 
     current = key;
+    try { body().setAttribute("data-fp-menu", key); } catch (e) {}
     if (fromHistory) ours = true;
     pushView(key);
     var nm = el("fp-vb-name");
@@ -61117,6 +61429,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     clearHide();
     unmountGate();
     body().classList.remove("fp-view", "fp-chart", "fp-panel-health", "fp-panel-dream");
+    try { body().removeAttribute("data-fp-menu"); } catch (e) {}
     current = null;
     ours = false;
     pushed = false;
@@ -62953,10 +63266,14 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
   function applyGate() {
     var paid = el("fh-paid");
     if (!paid) return;
-    var open = hasAccess();
+    var st = (typeof fpAccessState === "function") ? fpAccessState() : null;
+    var open = st && typeof st.health === "boolean" ? st.health : hasAccess();
     paid.classList.toggle("is-unlocked", !!open);
     var veil = el("fh-veil");
     if (veil) veil.style.display = open ? "none" : "flex";
+    /* the free peek repeats part 1 of the paid chapters; keep exactly one */
+    var free = document.querySelector(".fh-sec-free");
+    if (free) free.style.display = open ? "none" : "";
   }
 
   function grant(keyVal) {
