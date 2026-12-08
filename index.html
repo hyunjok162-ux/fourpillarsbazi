@@ -53481,6 +53481,11 @@ function fpvList(a) {
   if (a.length <= 1) return a.join("");
   return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 }
+/* two day animals are alternatives, not a pair: one person cannot have both */
+function fpvOrList(a) {
+  if (a.length <= 1) return a.join("");
+  return a.slice(0, -1).join(", ") + " or " + a[a.length - 1];
+}
 function fpvGz(z) { return (FP27_BRANCH_PY[z] || z) + ""; }
 function fpvAn(word) { return (/^[AEIOU]/i.test(String(word || "")) ? "an " : "a ") + word; }
 const FPV_YANG_BRANCH = "子寅辰午申戌";
@@ -53788,7 +53793,7 @@ function fpvGreenCandidates(x) {
   if (x.dayTrine.length) {
     out.push({
       key: "trine", weight: 72, title: "Loyalty Circuit",
-      body: "A natural alliance forms between your " + fpvBranchName(x.dayZhi) + " partner seat and " + fpvList(x.dayTrine.map(fpvBranchName)) + ". It is the quietest kind of connection: no fireworks, just a current that keeps three points moving the same way. In practical terms you keep people for a long time — school friends, an ex you are still civil with, a partner who knows your family. The gift is continuity; the trap is staying in a configuration because it is long-running rather than because it is alive.",
+      body: "A natural alliance forms between your " + fpvBranchName(x.dayZhi) + " partner seat and " + fpvList(x.dayTrine.map(fpvBranchName)) + ". It is the quietest kind of connection: no fireworks, just a current that keeps three points moving the same way. In practical terms you keep people for a long time — school friends, an ex you are still civil with, a partner who knows your family. The gift is continuity; the trap is staying in a relationship because it is long-running rather than because it is alive.",
       land: "They feel like they have known you longer than the calendar says."
     });
   }
@@ -53830,6 +53835,7 @@ function fpvRedCandidates(x) {
   if (seatHit.length) {
     out.push({
       key: "storm", weight: 86 + seatHit.length * 4, title: "The Repeating Storm",
+      cause: "Your " + fpvBranchName(x.dayZhi) + " partner seat, already in " + (x.dayClash.length ? "a head-on clash" : "a repeating friction") + " with " + fpvList(seatHit.map(fpvBranchName)),
       body: "Your partner seat " + x.dayZhi + " is already in " + (x.dayClash.length ? "a head-on clash" : "a repeating friction") + " with " + fpvList(seatHit) + " inside your own four pillars. In classical reading the day animal is the seat of the partner, so this is not a warning about other people — it is a warning that the same collision is built into the house. It shows up as a relationship that starts calm and then, around month four or year two, meets the exact issue you thought you had already resolved. The mechanism is repetition, not bad luck: a seat under pressure keeps producing the same tenant.",
       fix: "Before the next conflict, write down the two issues that have repeated in your last three relationships. You will find they are one issue."
     });
@@ -53837,13 +53843,15 @@ function fpvRedCandidates(x) {
   if (x.groups.peer >= 26) {
     out.push({
       key: "rivals", weight: 82, title: "Rival Shadows",
-      body: "Friends-and-rivals energy at " + Math.round(x.groups.peer) + "% is the part of your chart that treats love as a field with other players on it. It makes you generous and competitive in the same breath: you will help a partner win and then quietly measure whether you are winning too. It also attracts triangles — an ex who stays close, a friend who is a little too interested, a colleague who is always available. The chart is not telling you that your partner will betray you. It is telling you that you scan for rivals, and that the scanning is what wears the relationship out.",
+      cause: "The friends-and-rivals side of your chart at " + Math.round(x.groups.peer) + "%",
+      body: "The friends-and-rivals side of your chart runs at " + Math.round(x.groups.peer) + "%, and it is the part that treats love as a field with other players on it. It makes you generous and competitive in the same breath: you will help a partner win and then quietly measure whether you are winning too. It also attracts triangles — an ex who stays close, a friend who is a little too interested, a colleague who is always available. The chart is not telling you that your partner will betray you. It is telling you that you scan for rivals, and that the scanning is what wears the relationship out.",
       fix: "When you feel the comparison start, say the insecure sentence out loud instead of managing the room."
     });
   }
   if (x.w["傷官"] >= 7 && x.groups.officer >= 18) {
     out.push({
       key: "tongue", weight: 78, title: "The Sharp Tongue",
+      cause: "The sharp-tongued side of your chart",
       body: "A sharp tongue beside a strong sense of duty is the oldest tension in the book: the one who says the true thing against the part of you that wants it said properly. In love it reads as accuracy under pressure: during an argument you find the sentence that lands, and you use it, because being right feels like the only available safety. Partners do not remember the issue; they remember the sentence. It is the single fastest way in your chart to convert a disagreement into a permanent scar.",
       fix: "One sentence per round. If it did not land, ask a question instead of adding evidence."
     });
@@ -53851,13 +53859,15 @@ function fpvRedCandidates(x) {
   if (x.groups.resource >= 26) {
     out.push({
       key: "vanish", weight: 74, title: "The Vanishing Act",
-      body: "Support energy at " + Math.round(x.groups.resource) + "% gives you a rich inner life and a very convincing ability to withdraw into it. When something hurts, you go quiet, think it through, and reappear three days later with a conclusion — while the other person has been living in the silence. It looks like maturity from inside and abandonment from outside. Because you genuinely do need solitude, the people who love you learn to give it, and then give too much of it, and the distance becomes the relationship.",
+      cause: "The support-and-care side of your chart at " + Math.round(x.groups.resource) + "%",
+      body: "The support-and-care side of your chart runs at " + Math.round(x.groups.resource) + "%, which gives you a rich inner life and a very convincing ability to withdraw into it. When something hurts, you go quiet, think it through, and reappear three days later with a conclusion — while the other person has been living in the silence. It looks like maturity from inside and abandonment from outside. Because you genuinely do need solitude, the people who love you learn to give it, and then give too much of it, and the distance becomes the relationship.",
       fix: "Never leave without a timestamp. \"I need tonight; I will come back to this tomorrow\" is the whole fix."
     });
   }
   if (x.peach.length >= 2 || (x.peach.length && x.hongYan)) {
     out.push({
       key: "opendoor", weight: 72, title: "Open Door Policy",
+      cause: "The attention your chart attracts",
       body: "You carry more than one attraction marker — a Peach Blossom" + (x.hongYan ? " and the one the old books call Red Beauty" : "") + " — which multiplies attention without multiplying intention. Options keep arriving, and options make it easy to stay in a relationship at 70% while checking the room. The problem is not temptation; it is that you rarely have to choose, so you rarely choose. Partners feel the half-open door long before anything happens.",
       fix: "Decide what you are choosing this season, and make one visible act of closing the door."
     });
@@ -53865,6 +53875,7 @@ function fpvRedCandidates(x) {
   if (x.strength === "weak" && (x.pcts[x.offEl] >= 28 || x.pcts[x.wealthEl] >= 28)) {
     out.push({
       key: "imprint", weight: 76, title: "The Imprint",
+      cause: "A light engine carrying other people's force",
       body: "With a light engine (" + x.support + "% backing) and " + fpvList([
         x.pcts[x.offEl] >= 28 ? x.offEl + " at " + x.pcts[x.offEl] + "% pressing on it" : null,
         x.pcts[x.wealthEl] >= 28 ? x.wealthEl + " at " + x.pcts[x.wealthEl] + "% to carry" : null
@@ -53875,14 +53886,16 @@ function fpvRedCandidates(x) {
   if (x.groups.wealth >= 26 && x.strength !== "strong") {
     out.push({
       key: "give", weight: 66, title: "The Generous Advance",
-      body: "Money energy at " + Math.round(x.groups.wealth) + "% on a chart that is not strongly supported means you give materially before you are asked: the dinner, the trip, the loan that is really a gift. In love this reads as devotion, and it buys you a certain kind of gratitude that feels like being needed. But the chart is also showing a pattern where you overpay early and then cannot say what you wanted, because you have already made the relationship a transaction you funded.",
+      cause: "The generous money side of your chart at " + Math.round(x.groups.wealth) + "%",
+      body: "The generous money side of your chart runs at " + Math.round(x.groups.wealth) + "% on a chart that is not strongly supported, which means you give materially before you are asked: the dinner, the trip, the loan that is really a gift. In love this reads as devotion, and it buys you a certain kind of gratitude that feels like being needed. But the chart is also showing a pattern where you overpay early and then cannot say what you wanted, because you have already made the relationship a transaction you funded.",
       fix: "Let the second date be split. Not because of the money — because of the precedent."
     });
   }
   if (out.length < 3) {
     out.push({
       key: "guarded", weight: 55, title: "The Guarded Gate",
-      body: "Your day animal is the " + fpvBranchName(x.dayZhi) + ", and " + FPV_BRANCH_LOVE[x.dayZhi].text + ". That is a good seat to live in and a slow one to open. The red flag is not cruelty or chaos; it is time — you keep the gate closed long enough that some of the right people stop knocking, and you interpret their leaving as proof that the gate was right.",
+      cause: "Your " + fpvBranchName(x.dayZhi) + " partner seat",
+      body: fpvCap(FPV_BRANCH_LOVE[x.dayZhi].text) + ". That is a good seat to live in and a slow one to open. The red flag is not cruelty or chaos; it is time — you keep the gate closed long enough that some of the right people stop knocking, and you interpret their leaving as proof that the gate was right.",
       fix: "Let one person see one unfinished thing about you this month."
     });
   }
@@ -53914,7 +53927,13 @@ function fpvPartnerTypes(x) {
   /* the day-master table decides who helps and who presses; yong/hee can put
      the officer element on both sides of one page */
   const K = (typeof fpDayRules === "function") ? fpDayRules(x.dm) : null;
-  const bestEls = K ? [K.collab, K.deal, K.env].filter(function (el, i, a) { return el && a.indexOf(el) === i; }) : (x.yong === x.hee ? [x.yong] : [x.yong, x.hee]);
+  /* the canonical object already drops any rule-table element the chart
+     carries at Strong or Dominant level, so 03 cannot recommend the element
+     the rest of the reading calls the problem */
+  const canon = (typeof fpCanonical === "function") ? fpCanonical(x) : null;
+  const bestEls = (canon && canon.recommend && canon.recommend.length)
+    ? canon.recommend.slice(0, 3)
+    : (K ? [K.collab, K.deal, K.env].filter(function (el, i, a) { return el && a.indexOf(el) === i; }) : (x.yong === x.hee ? [x.yong] : [x.yong, x.hee]));
   const bestStems = bestEls.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []);
   const avoidEl = K ? K.ban : x.offEl;
   const avoidStems = stemsOf(avoidEl);
@@ -53923,6 +53942,26 @@ function fpvPartnerTypes(x) {
     bestBranches: bestBranches,
     avoidBranches: avoidBranches,
     bestEls: bestEls,
+    /* what each kept element does for this day master, in plain English */
+    bestRoles: bestEls.map(function (el) {
+      if (K && el === K.collab) return "carries your work out into the world";
+      if (K && el === K.deal) return "brings the practical side — money, plans, the ordinary week";
+      return "refills the part of you that runs low";
+    }),
+    /* one grammatical phrase for the KEEP line, built from the elements
+       that survived the chart's own load filter */
+    bestPhrase: (function () {
+      const clauses = bestEls.map(function (el, i) {
+        const role = (K && el === K.collab) ? "carries your work out into the world"
+          : (K && el === K.deal) ? "brings the practical side — money, plans, the ordinary week"
+          : "refills the part of you that runs low";
+        return el + ", which " + role;
+      });
+      if (clauses.length <= 1) return clauses.join("");
+      if (clauses.length === 2) return clauses[0] + ", or " + clauses[1];
+      return clauses.slice(0, -1).join("; ") + "; or " + clauses[clauses.length - 1];
+    })(),
+    excluded: (canon && canon.excluded) ? canon.excluded : [],
     avoidEl: avoidEl,
     bestStems: bestStems,
     avoidStems: avoidStems,
@@ -53956,6 +53995,10 @@ function fpvLoveReport() {
   const readiness = Math.round(fpvClamp(44 + x.groups.resource * 0.45 + (x.cleanShare > x.darkShare ? 10 : 0) + (x.strength === "balanced" ? 8 : 0) - Math.max(0, x.groups.peer - 26) * 0.8, 30, 95));
 
   const bLove = FPV_BRANCH_LOVE[x.dayZhi];
+  /* the risk bar reads as risk, not as another score: one look says whether
+     this level is good or bad news */
+  const riskWord = risk >= 65 ? "Elevated" : risk >= 48 ? "Moderate" : "Low";
+  const riskTone = risk >= 65 ? "bad" : risk >= 48 ? "mid" : "good";
   const spousePct = Math.round(x.female ? x.groups.officer : x.groups.wealth);
   const spouseStarLine = (spousePct === 0)
     ? "Your spouse star is the " + (x.female ? "Officer group" : "Wealth group") + ", and it does not register in your weight at all — 0% of the chart. Classically that is not a missing partner; it is a chart that does not organise its life around partnership. Love arrives as the by-product of something else — work, a shared project, a circle you belong to — and it does best when it is not asked to be the centre."
@@ -53970,20 +54013,24 @@ function fpvLoveReport() {
 
   const sections = [];
 
+  const greenShown = greens.slice(0, 3);
+  const redShown = reds.slice(0, 3);
+  const countWord = function (n) { return ["no", "one", "two", "three", "four"][Math.min(4, Math.max(0, n))]; };
+
   sections.push({
     num: "01", kicker: "GREEN FLAGS · YOUR REAL ATTRACTIONS",
-    title: "The three things that make people stay",
+    title: "The " + countWord(greenShown.length) + " things that make people stay",
     intro: "These are not compliments. Each one is a mechanism your chart produces, and each one has a cost attached to it. Read the cost line — that is where the paid value is.",
-    items: greens.slice(0, 3).map(function (g, i) {
+    items: greenShown.map(function (g, i) {
       return { n: String(i + 1).padStart(2, "0"), title: g.title, body: g.body, note: "How it lands: " + g.land };
     })
   });
 
   sections.push({
     num: "02", kicker: "RED FLAGS · THE PATTERN THAT REPEATS",
-    title: "Your fatal red flags, and why the same heartbreak returns",
-    intro: "Your chart does not predict a villain. It predicts a loop: a trigger, a story, a behaviour, and a partner response that confirms the story. Here are the three loops your structure runs most often — and the one that has been running on repeat.",
-    items: reds.slice(0, 3).map(function (r, i) {
+    title: "The patterns that keep repeating, and why the same heartbreak returns",
+    intro: "Your chart does not predict a villain. It predicts a loop: a trigger, a story, a behaviour, a partner response, and the proof that closes the loop. Here " + (redShown.length === 1 ? "is the loop" : "are the " + countWord(redShown.length) + " loops") + " your chart runs most often — and the one that has been running on repeat.",
+    items: redShown.map(function (r, i) {
       return { n: String(i + 1).padStart(2, "0"), title: r.title, body: r.body, note: "The correction: " + r.fix };
     }),
     block: loop
@@ -53996,12 +54043,17 @@ function fpvLoveReport() {
     items: [
       {
         n: "AVOID", title: "The type that drains you",
-        body: "A partner whose birth element is " + partners.avoidEl + " adds the thing your chart already reads as pressure — " + partners.avoidEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful. The same warning applies to a partner whose day animal is " + fpvList(partners.avoidBranches.map(fpvBranchName)) + ", which pulls against your partner seat.",
-        note: "Day animals to be careful with: " + (partners.avoidBranches.length ? fpvList(partners.avoidBranches.map(fpvBranchName)) : "none in particular — watch the element instead")
+        body: "A partner whose birth element is " + partners.avoidEl + " adds the thing your chart already reads as pressure — " + partners.avoidEl + " is the duty-and-being-managed element here" + (x.groups.officer >= 24 ? ", and at " + Math.round(x.groups.officer) + "% you already carry a lot of it" : "") + ". It feels like being taken care of at first, because decisiveness reads as safety. It becomes a life where every decision is theirs and your job is to be grateful." + (partners.avoidBranches.length ? " The same warning applies to a partner whose day animal is " + fpvOrList(partners.avoidBranches.map(fpvBranchName)) + ", which pulls against your partner seat." : ""),
+        note: "Day animals to be careful with: " + (partners.avoidBranches.length ? fpvOrList(partners.avoidBranches.map(fpvBranchName)) : "none in particular — watch the element instead")
       },
       {
         n: "KEEP", title: "The type that is built for you",
-        body: "The partner your chart can actually rest beside carries " + fpvList(partners.bestEls) + " in their birth chart. " + partners.bestEls[0] + " carries your work to market, " + (partners.bestEls[1] || partners.bestEls[0]) + " brings the business, and " + (partners.bestEls[2] || partners.bestEls[0]) + " refills you. A person made of one of those does not fix you; they make the ordinary week cheaper to live. The day animals that suit you best are " + fpvList(partners.bestBranches.map(fpvBranchName)) + ", which sit naturally with your " + fpvBranchName(x.dayZhi) + " instead of colliding with it.",
+        body: (function () {
+          const dropped = partners.excluded || [];
+          return "The partner your chart can actually rest beside carries one of these in their birth chart: " + partners.bestPhrase + ". A partner who carries one of those does not fix you; they make the ordinary week cheaper to live. " +
+            (dropped.length ? fpvList(dropped.map(function (d) { return d.el; })) + " is left off this list on purpose: at " + fpvList(dropped.map(function (d) { return d.pct + "%"; })) + " it is already the loudest part of your chart, and more of it would repeat the pattern rather than balance it. " : "") +
+            "The day animals that suit you best are " + (partners.bestBranches.length ? fpvList(partners.bestBranches.map(fpvBranchName)) : "any animal that sits naturally with the " + fpvBranchName(x.dayZhi)) + ", which sit naturally with your " + fpvBranchName(x.dayZhi) + " instead of colliding with it.";
+        })(),
         note: "Day animals that suit you: " + (partners.bestBranches.length ? fpvList(partners.bestBranches.map(fpvBranchName)) : "any animal that sits naturally with the " + fpvBranchName(x.dayZhi))
       }
     ]
@@ -54011,26 +54063,26 @@ function fpvLoveReport() {
   sections.push({
     num: "04", kicker: "CONFLICT & BREAKUP MANUAL",
     title: "What you do when it goes wrong, and the correction",
-    intro: "Read this before the next argument, not after. Your conflict style is " + style.name + ". It comes from the loudest thing in your chart — " + ({officer:"duty and pressure", output:"making and saying", peer:"friends and rivals", wealth:"money and appetite", resource:"support and thinking"}[x.dominant] || x.dominant) + ", at " + Math.round(x.groups[x.dominant]) + "%.",
+    intro: "Read this before the next argument, not after. Your conflict style is " + style.name + ". It comes from the loudest thing in your chart — " + ({ officer: "duty and pressure", output: "making and saying", peer: "friends and rivals", wealth: "money and appetite", resource: "being looked after and thinking things through" }[x.dominant] || x.dominant) + ", at " + Math.round(x.groups[x.dominant]) + "%.",
     items: [{
       n: "STYLE", title: style.name, body: style.body,
       note: "The sentence to stop using: " + style.dont
     }],
     steps: [
-      "Name the flood in one sentence before the facts: \"I am at an 8 out of 10 right now.\" That single number does more than twenty minutes of explanation.",
-      "Put a hard twenty-minute gap between the trigger and the reply. Not to punish — to let the " + x.dominant + " reflex pass its peak.",
+      "Say the number out loud before the facts: \"I am at an 8 out of 10 right now.\" That single number does more than twenty minutes of explanation.",
+      "Put a hard twenty-minute gap between the trigger and the reply. Not to punish anyone — it lets the first surge pass its peak.",
       "Make one request, not a case: \"Tonight I need you to listen for ten minutes and not solve it.\" Requests can be met; cases have to be won.",
       "Close the loop within 24 hours with a repair ritual you both know: a walk, a meal, one sentence that means we are still us. " + style.fix
     ],
     block: {
       title: "Your post-fight reset sentence",
-      body: "Say this verbatim the next time: \"I am not trying to win this. I am trying to stay. Can we take twenty minutes and come back to one thing?\" For a chart with " + x.dominant + " this strong, the second half of that sentence is the whole work."
+      body: "Say this verbatim the next time: \"I am not trying to win this. I am trying to stay. Can we take twenty minutes and come back to one thing?\" Because " + ({ officer: "duty", output: "output", peer: "friendship", wealth: "money", resource: "being looked after" }[x.dominant] || x.dominant) + " runs so strongly in your chart, the second half of that sentence is the whole work."
     }
   });
 
   sections.push({
     num: "05", kicker: "2027 · THE FIRE GOAT YEAR",
-    title: "Your 2027 love, meeting and commitment timing",
+    title: "Your 2027 love timing — meeting, commitment, closing",
     intro: timing.intro,
     items: timing.items.map(function (t, i) { return { n: String(i + 1).padStart(2, "0"), title: t.title, body: t.body, note: t.note }; }),
     steps: timing.steps,
@@ -54047,18 +54099,21 @@ function fpvLoveReport() {
 
   return {
     tool: "love", x: x, archetype: archetype, greens: greens, reds: reds, partners: partners,
-    gauges: [{ k: "Love magnetism", v: magnetism, tone: "good" }, { k: "Repetition risk", v: risk, tone: "bad" }, { k: "Commitment readiness", v: readiness, tone: "mid" }],
-    freeGreen: greens.slice(0, 2),
-    // One-line cliffhanger, bound to this visitor's own letters: the spouse
-    // seat, the branch it clashes with, and the name of the pattern.
+    gauges: [{ k: "Love magnetism", v: magnetism, tone: "good" }, { k: "Repetition risk", v: risk, tone: riskTone, word: riskWord }, { k: "Commitment readiness", v: readiness, tone: "mid" }],
+    freeGreen: greenShown,
+    // One-line cliffhanger, bound to this visitor's own letters: the cause the
+    // full reading actually names for the loop, and the name of the pattern.
     teaser: (function () {
+      const top = reds[0] || null;
+      const name = top ? top.title : "The Repeating Storm";
       const hits = (x.dayClash || []).concat(x.dayPunish || []);
-      const kind = (x.dayClash || []).length ? "head-on pull" : "repeating friction";
-      const name = reds[0] ? reds[0].title : "The Repeating Storm";
-      return ((hits.length
-        ? "Your " + fpvBranchName(x.dayZhi) + " partner seat is already in a " + kind + " with " + fpvList(hits) + " — and that is exactly where "
-        : "Your " + fpvBranchName(x.dayZhi) + " partner seat is where ")
-        + "\u201c" + name + "\u201d keeps repeating the same heartbreak.");
+      if (top && top.key === "storm" && hits.length) {
+        const kind = (x.dayClash || []).length ? "head-on pull" : "repeating friction";
+        return "Your " + fpvBranchName(x.dayZhi) + " partner seat is already in a " + kind + " with " + fpvList(hits.map(fpvBranchName)) + " — and that is exactly where " +
+          "\u201c" + name + "\u201d keeps repeating the same heartbreak.";
+      }
+      const cause = (top && top.cause) ? top.cause : "Your " + fpvBranchName(x.dayZhi) + " partner seat";
+      return fpvCap(cause) + " is where \u201c" + name + "\u201d keeps repeating the same heartbreak.";
     })(),
     spouseStarLine: spouseStarLine, sections: sections, timing: timing,
     generated: new Date()
@@ -54104,7 +54159,7 @@ function fpvRepetitionLoop(x, red) {
       story: "\"I need to think before I speak, or I will make it worse.\"",
       behavior: "You withdraw for two or three days and return with a conclusion instead of a feeling.",
       partner: "They live inside the silence, and learn not to ask too much.",
-      result: "You are loved carefully and known partially — which is exactly the loneliness you were trying to avoid."
+      result: "The care is real, and so is the distance — a combination that tends to feel like loneliness from the inside."
     },
     opendoor: {
       trigger: "Attention arrives from somewhere new while the relationship is ordinary.",
@@ -54139,7 +54194,7 @@ function fpvRepetitionLoop(x, red) {
       { k: "THEIR RESPONSE", v: m.partner },
       { k: "THE PROOF", v: m.result }
     ],
-    close: "Because " + branchText.text + ", the interruption point is step three: the behaviour is the only part you can change without needing the other person to change first."
+    close: "The part that feeds it is small and human: " + String(branchText.shadow || "").replace(/^and /, "").replace(/\.?$/, ".") + " The interruption point is step three: the behaviour is the only part you can change without needing the other person to change first."
   };
 }
 
@@ -54164,9 +54219,28 @@ function fpvLoveTiming(x) {
     return true;
   }).map(function (w) {
     return { gz: w.month.gz, label: w.month.monthsLabel, gauge: w.month.gauge,
+             start: w.month.start, index: (typeof w.month.index === "number" ? w.month.index : 0),
              dates: (typeof fpMonthDates === "function" ? fpMonthDates(w.month, 2) : w.dates),
              branch: w.month.branch, stem: w.month.stem };
   });
+  /* a reader planning 2027 walks the year forward: the July window is 01, the
+     October window 02, the November window 03 — never the other way round */
+  windows.sort(function (a, b) {
+    const av = (a.start instanceof Date) ? a.start.getTime() : a.label;
+    const bv = (b.start instanceof Date) ? b.start.getTime() : b.label;
+    if (typeof av === "number" && typeof bv === "number") return av - bv;
+    return String(av).localeCompare(String(bv));
+  });
+  /* every window has its own strength word, so three bars can never carry the
+     same label and stop carrying information */
+  const rankOrder = windows.map(function (w, i) { return i; }).sort(function (a, b) {
+    return (windows[b].gauge - windows[a].gauge) || (a - b);
+  });
+  const rankAt = {};
+  rankOrder.forEach(function (idx, pos) { rankAt[idx] = pos; });
+  const rankWord = ["the strongest", "the second strongest", "the third strongest"];
+  const numWord = function (n) { return ["no", "one", "two", "three", "four"][Math.min(4, Math.max(0, n))]; };
+  const rankOf = function (i) { return rankWord[rankAt[i] || 0] || "one of your windows"; };
   const caution = R.months.filter(function (m) {
     return (m.relDay === "chong" || m.relDay === "xing") && !seenWin[m.gz];
   }).slice(0, 2);
@@ -54176,30 +54250,50 @@ function fpvLoveTiming(x) {
       : rel === "trine" ? "forms a natural alliance with your " + fpvBranchName(x.dayZhi) + " partner seat"
       : rel === "ping" ? "leaves your " + fpvBranchName(x.dayZhi) + " partner seat untouched"
       : "pulls hard against your " + fpvBranchName(x.dayZhi) + " partner seat";
-    const opener = i === 0 ? "This is the window where the year first becomes social: "
-      : i === 1 ? "This is the window where words carry further than usual: "
-      : "This is the window where a slow-burn connection finally has enough pressure to become a decision: ";
-    const advice = i === 0 ? "Use it to be introduced, to accept the invitation you would normally decline, and to be visible in the rooms where the right person could see you. It is a meeting window, not a deciding window."
-      : i === 1 ? "In this window a relationship that already exists can be given a name: exclusivity, a shared plan, an introduction to family. Say the sentence here that you have been rehearsing, and expect a plain answer rather than a poetic one."
-      : "A connection that has been slow can be settled here, and a dead relationship asks to be buried in the same weeks. Let the second one happen; the year is a storage year, and it does not keep what has already gone stale.";
+    const opener = i === 0 ? "This is the window where the year first becomes social."
+      : i === 1 ? "This is the window where words carry further than usual."
+      : "This is the window where a slow-burn connection reaches a clear point.";
+    const advice = i === 0 ? "Use it to be introduced, to accept the invitation you would normally decline, and to be visible in the rooms where the right person could see you. It is a meeting window, not a deciding one."
+      : i === 1 ? "A relationship that already exists can be given a name here: exclusivity, a shared plan, an introduction to family. Say the sentence you have been rehearsing, and expect a plain answer rather than a poetic one."
+      : "A connection that has been slow tends to settle in these weeks, and a relationship that has already ended tends to become obvious in the same stretch. That clarity is information rather than an instruction — what to do with it stays your decision.";
     return {
       title: (i === 0 ? "The meeting window" : i === 1 ? "The commitment window" : "The closing window") + (w.branch ? " · the " + fpvBranchName(w.branch) + " month" : ""),
-      body: "From " + w.label + " the month's energy " + relLine + ". The month runs " + (typeof fpMonthWord === "function" ? fpMonthWord(w.gauge).toLowerCase().replace(" month", "") : fpHundred(w.gauge)) + " for your chart" +
-        (w.dates && w.dates.length ? ", and the calendar amplifies " + w.dates.join(" · ") + "." : ".") + " " + opener + advice,
+      body: "From " + w.label + " the month's energy " + relLine + ". The month runs " +
+        (typeof fpMonthWord === "function" ? fpMonthWord(w.gauge).toLowerCase().replace(" month", "") : fpHundred(w.gauge)) +
+        " for your chart — " + rankOf(i) + " of your " + numWord(windows.length) + " windows this year" +
+        (w.dates && w.dates.length ? ", with the calendar amplifying " + w.dates.join(" · ") + "." : ".") + " " + opener + " " + advice,
       note: w.dates && w.dates.length ? "Amplified days: " + w.dates.join(" · ") : ""
     };
   });
+  const monthOf = function (w) { return w && w.branch ? "the " + fpvBranchName(w.branch) + " month" : (w ? w.label : "its own month"); };
+  const bare = function (w) { return w && w.branch ? fpvBranchName(w.branch) + " month" : (w ? w.label : "window"); };
+  const w1 = windows[0], w2 = windows[1], w3 = windows[2];
   const steps = [
-    "Meet in the opening window, decide in the commitment window, and never let one month do both jobs.",
+    "Meet in the meeting window, name it in the commitment window, and close in the closing window — one kind of decision per window.",
     caution.length ? "Keep " + caution.map(function (m) { return m.monthsLabel; }).join(" and ") + " administrative: those months press on your partner seat, and conversations there tend to be remembered wrongly." : "Keep the year's hardest months administrative rather than decisive.",
-    "Write down the 2027 dates in your calendar with the word MEET or DECIDE beside them — the calendar only works if it is somewhere you look."
+    "Write down the 2027 dates in your calendar with the word MEET, DECIDE or CLOSE beside them — the calendar only works if it is somewhere you look."
   ];
+  /* the rule is built from the windows the chart actually has, so it can never
+     tell the reader to do the opposite of the dates above it */
+  let rule;
+  if (windows.length >= 3) {
+    const gap = function (a, b) {
+      return (a && b && a.start instanceof Date && b.start instanceof Date)
+        ? Math.round((b.start.getTime() - a.start.getTime()) / 86400000) : 999;
+    };
+    const backToBack = gap(w1, w2) <= 40 ? [w1, w2] : (gap(w2, w3) <= 40 ? [w2, w3] : null);
+    rule = "In 2027, one window, one job: meet in " + monthOf(w1) + ", name it in " + monthOf(w2) + ", and let " + monthOf(w3) + " close what has already ended. " +
+      (backToBack ? "The " + (backToBack[0].branch ? fpvBranchName(backToBack[0].branch) : bare(backToBack[0])) + " and " + (backToBack[1].branch ? fpvBranchName(backToBack[1].branch) : bare(backToBack[1])) + " windows sit back to back on purpose — an introduction made in the " + bare(backToBack[0]) + " can reach its decision in the " + bare(backToBack[1]) + " without rushing the year. " : "") +
+      "Nothing moves faster than that, and nothing needs to.";
+  } else {
+    rule = "In 2027, give each window one job: a meeting stays a meeting until the commitment window, and no month does both.";
+  }
   return {
     intro: "2027 is the Fire Goat year — a year that rewards what is already warm and exposes what is kept warm artificially. Your love life is read through the " + fpvBranchName(x.dayZhi) + " seat and the months that meet it. The windows below come from the same engine as the paid 2027 forecast, so the dates agree with the dossier.",
     items: items.length ? items : [{ title: "No amplified window", body: "No month forms a clean combination with your partner seat this year; the calendar asks you to work with ordinary months and your own introductions.", note: "The 2027 dossier lists every month's love score." }],
     caution: caution.map(function (m) { return m.monthsLabel; }),
     steps: steps,
-    rule: "In 2027, do not begin and commit in the same season. Fire makes beginnings easy; Earth is what decides whether anything is kept."
+    rule: rule
   };
 }
 
@@ -54397,6 +54491,13 @@ function fpvWealthReport() {
   const envEl = K ? K.env : x.hee;
   const phrase = canon ? canon.phrase : collab;
   const avoidPhrase = canon ? canon.avoidPhrase : banEl;
+  /* the canonical object drops any element the chart is already full of, so
+     04 cannot sell the same element 01 calls an overload */
+  const recEls = (canon && canon.recommend && canon.recommend.length) ? canon.recommend : [collab];
+  const recFirst = recEls[0] || collab;
+  const excludedEls = (canon && canon.excluded) ? canon.excluded : [];
+  const envHeavy = excludedEls.some(function (d) { return d.el === envEl; });
+  const envUse = envHeavy ? recFirst : envEl;
 
   const sections = [];
   sections.push({
@@ -54440,14 +54541,14 @@ function fpvWealthReport() {
     title: "The people and conditions money sticks to",
     intro: "Classical practice reads a partner's chart the same way it reads a year: element against element. For money, the useful partner is not the richest person in the room \u2014 it is the one whose chart supplies what yours spends.",
     items: [
-      { n: "PARTNER", title: "Work with " + fpvList(canon ? canon.recommend : [collab]) + " people", body: "In stem terms those are " + (canon ? canon.phrase : collab) + ". These are the collaborators whose presence makes your judgement cheaper: they carry your output to market and ask the boring commercial question you skipped. The partner who brings the deal is a " + dealEl + " type, " + (K ? elementPhraseOf(K.dealStems) : dealEl) + ". Keep them close, and keep the contract closer.", note: "Add one " + collab + " collaborator before you add another client." },
+      { n: "PARTNER", title: "Work with " + fpvList(recEls) + " people", body: "In stem terms those are " + (canon ? canon.phrase : collab) + ". Between them they cover the gaps this chart spends too fast: carrying your work out into the world, bringing the deal and the boring commercial question you skipped, and refilling the energy the work costs." + (excludedEls.length ? " " + fpvList(excludedEls.map(function (d) { return d.el; })) + " is left off this list on purpose — at " + fpvList(excludedEls.map(function (d) { return d.pct + "%"; })) + " it is already the loudest element in your chart, and more of it would sharpen the reflex rather than balance it." : "") + (recEls.indexOf(dealEl) >= 0 ? " The partner who brings the deal is a " + dealEl + " type, " + (K ? elementPhraseOf(K.dealStems) : dealEl) + "." : "") + " Keep them close, and keep the contract closer.", note: "Add one " + recFirst + " collaborator before you add another client." },
       { n: "AVOID", title: "Do not co-sign with " + banEl, body: "A partner or relative whose core element is " + banEl + " (" + avoidPhrase + ") adds the element your chart already experiences as pressure. In business this shows up as a partner who is certain, senior-sounding, and permanently in charge of the decisions you were supposed to share. Your chart will let them, and call it respect.", note: "Rule: no joint debt with anyone whose chart is " + banEl + "-heavy." },
-      { n: "ENVIRONMENT", title: "Set the room for " + envEl, body: "Your support element " + envEl + " is what your chart uses to recover, and it works on money the way it works on energy: " + (FP27_ELEM[envEl] ? FP27_ELEM[envEl].colors + " in the space, " + FP27_ELEM[envEl].dir.toLowerCase() + " for the desk, peak hours " + FP27_ELEM[envEl].hours + ". " + FP27_ELEM[envEl].note : "colours and hours that match " + envEl + "."), note: "The cheapest change you can make." }
+      { n: "ENVIRONMENT", title: "Set the room for " + envUse, body: (envUse !== envEl ? "Your chart already carries " + envEl + " at " + (x.pcts[envEl] || 0) + "%, so adding more of it would repeat what is already overgrown. The element that actually rebalances you is " + envUse + ". " : "Your support element " + envEl + " is what your chart uses to recover, and it works on money the way it works on energy: ") + (FP27_ELEM[envUse] ? FP27_ELEM[envUse].colors + " in the space, " + FP27_ELEM[envUse].dir.toLowerCase() + " for the desk, peak hours " + FP27_ELEM[envUse].hours + ". " + FP27_ELEM[envUse].note : "colours and hours that match " + envUse + "."), note: "The cheapest change you can make." }
     ],
     steps: [
       "Put one fixed transfer to savings on payday, before any discretionary spending exists in the account.",
       "Keep a single written list of who owes you and whom you owe, reviewed monthly \u2014 your chart forgets the first list and remembers the second.",
-      "Give the biggest decision of each quarter a waiting period of seven days and one named advisor who works in " + envEl + "."
+      "Give the biggest decision of each quarter a waiting period of seven days and one named advisor who works in " + envUse + "."
     ]
   });
 
@@ -54517,9 +54618,9 @@ function fpvSetText(id, text) {
   if (el) el.textContent = text;
 }
 
-function fpvGaugeHtml(k, v, tone) {
+function fpvGaugeHtml(k, v, tone, word) {
   const col = tone === "bad" ? "#A83E4C" : tone === "mid" ? "#8A6410" : "#1F7A5C";
-  return '<div class="fpv-gauge"><div class="fpv-gauge-top"><span>' + fpvEsc(k) + "</span><b>" + fpQualScore(v) + '</b></div><div class="fpv-gauge-bar"><i style="width:' + fpvClamp(v, 3, 100) + "%;background:" + col + ';"></i></div></div>';
+  return '<div class="fpv-gauge"><div class="fpv-gauge-top"><span>' + fpvEsc(k) + "</span><b>" + fpvEsc(word || fpQualScore(v)) + '</b></div><div class="fpv-gauge-bar"><i style="width:' + fpvClamp(v, 3, 100) + "%;background:" + col + ';"></i></div></div>';
 }
 
 function fpvRadarSvg(bars) {
@@ -54655,7 +54756,7 @@ function fpvSectionHtml(s, tool) {
     const fn = tool === "wealth" ? "fpvDownloadWealthPdf()" : "fpvDownloadLovePdf()";
     h += '<div class="fpv-print">' +
       '<div class="fpv-print-t">3-page summary PDF</div>' +
-      '<p>Every number and every window in this reading, set on white paper with the sections you will actually re-read. Built in your browser — nothing is uploaded.</p>' +
+      '<p>Every window and every date in this reading, set on white paper with the sections you will actually re-read. Built in your browser — nothing is uploaded.</p>' +
       '<button type="button" class="fpv-btn gold" onclick="' + fn + '">⬇ Save the 3-page summary PDF</button>' +
       '<div class="fpv-print-note">' + PRICE_199_LABEL + ' one-time · license key on your receipt</div>' +
       "</div>";
@@ -54687,18 +54788,26 @@ function fpvInsightRows(tool, R) {
   if (tool === "love") {
     const hits = (x.dayClash || []).concat(x.dayPunish || []);
     const kind = (x.dayClash || []).length ? "head-on clash" : "repeating friction";
+    /* the locked rows must agree with 03: the element that balances the chart
+       comes from the same filtered recommendation, and the element it never
+       names twice is the one the chart is told to avoid */
+    const rec = (R.partners && R.partners.bestEls) || [];
+    const drainEl = (R.partners && R.partners.avoidEl) || x.offEl;
+    let keepEl = rec[0] || x.yong;
+    if (keepEl === drainEl) keepEl = rec[1] || x.hee || keepEl;
+    const animal = (typeof fpvBranchName === "function") ? fpvBranchName(x.dayZhi) : x.dayZhi;
+    const caution = (R.timing && R.timing.caution) || [];
     return [
       { k: "Your True Compatibility Element",
-        v: "not " + (x.offEl || "the draining element") + " — that drains your " + (x.dm || "") + " " + (x.dmEn || "")
-          + " energy — but " + (x.yong || "your reset element") + ", the element that refills you, and the kind of person who actually carries it." },
+        v: "not " + drainEl + " — the element that presses on your " + (x.dm || "") + " " + (x.dmEn || "") + " chart — but " + keepEl + ", the element that balances it, and the kind of person who actually carries it." },
       { k: "Red-Flag Warning",
         v: (hits.length
-          ? "the " + fpvList(hits) + " " + kind + " on your " + (x.dayZhi || "day") + " partner seat: "
-          : "the " + (x.dayZhi || "day") + " spouse-seat trap: ")
+          ? "the " + fpvList(hits.map(function (b) { return fpvBranchName(b); })) + " " + kind + " on your " + animal + " partner seat: "
+          : "the " + animal + " partner-seat trap: ")
           + "it repeats the same fight until you spot this one early sign." },
       { k: "2027 Love & Turning Point",
-        v: (gz ? gz + " is the month 2027 first meets your " + (x.dayZhi || "day") + " partner seat" : "one month of 2027 meets your " + (x.dayZhi || "day") + " partner seat")
-          + " — meeting and committing are two different months, and the clash months are where it gets misread." }
+        v: (gz ? gz + " is the month 2027 first meets your " + animal + " partner seat" : "one month of 2027 meets your " + animal + " partner seat")
+          + (caution.length ? " — and the months that press on it (" + caution.join(" and ") + ") are where it gets misread." : " — meeting and committing are two different months, and that is where it gets misread.") }
     ];
   }
   const leaks = R.leaks || [];
@@ -54805,7 +54914,7 @@ function fpvRenderLove() {
     ? '<div class="fpv-free-green-line">💚 <b>Your green flags:</b> ' + R.freeGreen.map(function (g) { return fpvEsc(g.title); }).join(" · ") + "</div>"
     : "");
   fpvSetText("love-teaser", R.teaser);
-  fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone); }).join(""));
+  fpvSet("love-gauges", R.gauges.map(function (g) { return fpvGaugeHtml(g.k, g.v, g.tone, g.word); }).join(""));
   fpvSet("love-chips", '<span class="fpv-chip">' + fpvEsc(x.dmEn) + '</span><span class="fpv-chip dim">Partner seat · ' + fpvEsc(fpvBranchName(x.dayZhi)) + '</span><span class="fpv-chip dim">' + fpvEsc(R.archetype.title) + "</span>");
   fpvSet("love-gate-host", fpvGateHtml("love", R));
   fpvSet("love-upsell", '<div class="fpv-upsell"><div class="fpv-upsell-k">2027 · THE FIRE GOAT YEAR</div><div class="fpv-upsell-t">' + fpvEsc(FPV_COPY.loveUpsell) + '</div><button type="button" class="fpv-btn ghost" onclick="start2027Checkout()">Unlock 2027 Full Forecast — $2.99</button></div>');
@@ -55257,8 +55366,9 @@ function fpvPdfBuild(R, cfg) {
   doc.y += 16;
   R.gauges.forEach(function (g) {
     doc.text(g.k, M, doc.y + 8, 8.6, false, FP27C.body);
-    /* the summary speaks in grades, the same seven steps as the screen */
-    doc.textRight((typeof fpScore7 === "function" ? fpScore7(g.v) : String(g.v)), W - M, doc.y + 8, 8.6, true, FP27C.ink);
+    /* the summary speaks in grades, the same seven steps as the screen —
+       except a risk bar, which carries its own plain word */
+    doc.textRight((g.word || (typeof fpScore7 === "function" ? fpScore7(g.v) : String(g.v))), W - M, doc.y + 8, 8.6, true, FP27C.ink);
     doc.bar(M, doc.y + 12, CW, 5, g.v, g.v >= 62 ? FP27C.emerald : g.v >= 45 ? [0.85, 0.62, 0.12] : FP27C.rose);
     doc.y += 24;
   });
@@ -58535,7 +58645,22 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
     var godPct = normalize(x.wPct || {}, Object.keys(x.wPct || {}));
 
     var recommend = [];
-    [K.collab, K.deal, K.env].forEach(function (el) { if (el && recommend.indexOf(el) < 0) recommend.push(el); });
+    var rawRec = [];
+    [K.collab, K.deal, K.env].forEach(function (el) { if (el && rawRec.indexOf(el) < 0) rawRec.push(el); });
+    /* An element the chart already carries at Strong or Dominant level is not
+       a gift: recommending it is the “Wood refills you” contradiction Love and
+       Wealth both shipped. Keep the elements the chart is actually short of. */
+    var heavyOf = function (el) {
+      var b = (typeof fpBand7 === "function") ? fpBand7(elemPct[el] || 0) : "";
+      return b === "Strong" || b === "Dominant";
+    };
+    recommend = rawRec.filter(function (el) { return !heavyOf(el); });
+    if (!recommend.length) {
+      recommend = rawRec.slice().sort(function (a, b) { return (elemPct[a] || 0) - (elemPct[b] || 0); }).slice(0, 1);
+    }
+    var excluded = rawRec.filter(function (el) { return recommend.indexOf(el) < 0; }).map(function (el) {
+      return { el: el, pct: elemPct[el] || 0, share: (typeof fpBand7 === "function") ? fpBand7(elemPct[el] || 0) : "" };
+    });
     var avoid = [K.ban].filter(function (el) { return el && recommend.indexOf(el) < 0; });
 
     var R = null;
@@ -58550,6 +58675,7 @@ window.addEventListener("hashchange", function () { try { fpuxToolStart(); } cat
       dm: x.dm, dmEl: x.dmEl || K.element, K: K, rules: K,
       elemPct: elemPct, godPct: godPct, groups: x.groups || {},
       recommend: recommend, avoid: avoid,
+      excluded: excluded,
       recommendStems: recommend.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []),
       avoidStems: avoid.reduce(function (a, el) { return a.concat(stemsOf(el)); }, []),
       phrase: phraseFor(recommend), avoidPhrase: avoiceStems(avoid),
