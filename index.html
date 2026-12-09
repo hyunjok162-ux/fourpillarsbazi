@@ -9754,23 +9754,41 @@ function fprvFloatJump() {
       <p style="margin-top: 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;" id="fp-owner-key">© 2026 The Four Pillars. All rights reserved.</p>
     </footer>
     <script>
-    /* The owner door: five quick taps on the copyright line, or Ctrl+Alt+Shift+O.
-       It only opens the secret prompt — without the secret it grants nothing. */
+    /* The owner door, three quiet ways in: add #owner to the address, tap the
+       copyright line five times, or press Ctrl+Alt+Shift+O. Each one only opens
+       the secret prompt — without the secret it grants nothing. */
     (function () {
       "use strict";
-      var el = document.getElementById('fp-owner-key');
-      if (!el) return;
-      function ask() { if (typeof promptAdminLogin === 'function') promptAdminLogin(); }
+      function ask() {
+        if (typeof promptAdminLogin === 'function') { promptAdminLogin(); }
+        else { setTimeout(ask, 300); }
+      }
+      function fromHash() {
+        if (String(location.hash || "").toLowerCase() !== "#owner") return;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        ask();
+      }
+      function isOwnerKey(node) {
+        while (node && node.nodeType === 1) {
+          if (node.id === "fp-owner-key") return true;
+          node = node.parentNode;
+        }
+        return false;
+      }
       var taps = 0, timer = 0;
-      el.addEventListener('click', function () {
+      document.addEventListener("click", function (e) {
+        if (!isOwnerKey(e.target)) return;
         taps++;
         clearTimeout(timer);
-        timer = setTimeout(function () { taps = 0; }, 3000);
+        timer = setTimeout(function () { taps = 0; }, 4000);
         if (taps >= 5) { taps = 0; clearTimeout(timer); ask(); }
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && e.altKey && e.shiftKey && (e.key === "O" || e.key === "o")) { e.preventDefault(); ask(); }
       });
-      document.addEventListener('keydown', function (e) {
-        if (e.ctrlKey && e.altKey && e.shiftKey && (e.key === 'O' || e.key === 'o')) { e.preventDefault(); ask(); }
-      });
+      if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fromHash); }
+      else { fromHash(); }
+      window.addEventListener("hashchange", fromHash);
     })();
     </script>
 
