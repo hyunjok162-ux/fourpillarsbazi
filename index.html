@@ -6572,19 +6572,8 @@ body.fp-view #fprv-float { display: none !important; }
       </div>
     </div>
 
-    <!-- Owner Quick Pass Banner -->
-    <div class="owner-quick-pass" id="owner-banner" style="display: none; background: linear-gradient(135deg, rgba(169, 124, 21, 0.25), rgba(31, 122, 92, 0.2)); border: 2px solid #B07A12; border-radius: 14px; padding: 16px 14px; text-align: center; margin: 12px 0 16px; box-shadow: 0 4px 20px rgba(169, 124, 21, 0.122);">
-      <div class="oqp-tag" style="font-size: 11px; font-weight: 900; color: #8A6410; letter-spacing: 1px;">👑 OWNER VIP MASTER ACCESS ACTIVE</div>
-      <div class="oqp-desc" style="font-size: 12.5px; color: #1E1C1A; margin: 6px 0 12px; font-weight: 700; line-height: 1.5;">Owner Mode: Unlimited full access to all 6 chapters (10-page master report).</div>
-      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-        <button class="btn-owner-open" onclick="openFullDossier()" style="background: linear-gradient(135deg, #B07A12, #8A6410); color: #1E1C1A; font-size: 13.5px; font-weight: 900; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(169, 124, 21, 0.14);">
-          📖 Open Full 10-Page Report →
-        </button>
-        <button onclick="exitOwnerMode()" style="background: rgba(255, 255, 255, 0.55); color: #4A4237; font-size: 12px; font-weight: 700; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(120, 100, 66, 0.2); cursor: pointer;">
-          Switch to Regular Mode
-        </button>
-      </div>
-    </div>
+    <!-- Owner Quick Pass Banner · filled in only when owner mode is on (see checkOwnerStatus) -->
+    <div class="owner-quick-pass" id="owner-banner"></div>
 
     <!-- Paid Customer Full-Access Banner ($9.99 edition) -->
     <div class="paid-quick-pass" id="paid-banner" style="display: none; background: linear-gradient(135deg, rgba(31, 122, 92, 0.22), rgba(15, 109, 130, 0.18)); border: 2px solid #6FBFA2; border-radius: 14px; padding: 16px 14px; text-align: center; margin: 12px 0 16px; box-shadow: 0 4px 20px rgba(31, 122, 92, 0.122);">
@@ -9761,10 +9750,29 @@ function fprvFloatJump() {
         <a href="javascript:void(0)" onclick="openPolicyModal('business')">Business & Support</a>
       </div>
       <p style="margin-top: 8px; font-size: 10.5px; line-height: 1.6; color: #6A6154;">Free Four Pillars chart &amp; summary · Full 6-chapter reading + 365-day calendar US$9.99 one-time (no subscription) · 30-day refund · <a href="mailto:hyunjok162@gmail.com" style="color: #6A6154; text-decoration: underline;">hyunjok162@gmail.com</a></p>
-      <p style="margin-top: 6px; font-size: 10px; color: #7A7161;"><a href="javascript:void(0)" onclick="promptAdminLogin()" style="color: #7A7161; text-decoration: none;">Owner access</a></p>
       <p><strong>Disclaimer:</strong> The Four Pillars system, algorithms, and cosmic interpretations are provided strictly for entertainment, personal insight, and self-reflection purposes. They do not constitute licensed medical, legal, psychological, or financial advice. All life decisions remain the sole responsibility of the user.</p>
-      <p style="margin-top: 8px;">© 2026 The Four Pillars. All rights reserved.</p>
+      <p style="margin-top: 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;" id="fp-owner-key">© 2026 The Four Pillars. All rights reserved.</p>
     </footer>
+    <script>
+    /* The owner door: five quick taps on the copyright line, or Ctrl+Alt+Shift+O.
+       It only opens the secret prompt — without the secret it grants nothing. */
+    (function () {
+      "use strict";
+      var el = document.getElementById('fp-owner-key');
+      if (!el) return;
+      function ask() { if (typeof promptAdminLogin === 'function') promptAdminLogin(); }
+      var taps = 0, timer = 0;
+      el.addEventListener('click', function () {
+        taps++;
+        clearTimeout(timer);
+        timer = setTimeout(function () { taps = 0; }, 3000);
+        if (taps >= 5) { taps = 0; clearTimeout(timer); ask(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey && e.altKey && e.shiftKey && (e.key === 'O' || e.key === 'o')) { e.preventDefault(); ask(); }
+      });
+    })();
+    </script>
 
   <!-- Unified Reading Modal -->
   <div id="report-modal">
@@ -49586,7 +49594,7 @@ function fillDemoData() {
       if (typeof window.fpCalInit === "function") { window.fpCalInit(); }
     }
 
-    /* READ IN-DEPTH 6-CHAPTER READING (FREE OWNER PASS) */
+    /* READ IN-DEPTH 6-CHAPTER READING (owner pass) */
     // Owner vs Visitor Authentication (single definition below)
     // Second getDynamicChapters removed
     // Owner mode opens only from the secret entered in promptAdminLogin().
@@ -50432,13 +50440,30 @@ function fillDemoData() {
       window.location.href = window.location.pathname;
     }
 
+    /* the owner banner exists only while owner mode is on: a visitor's page
+       carries neither its text nor its buttons */
+    const FP_OWNER_BANNER_HTML = [
+      '<div class="oqp-tag" style="font-size: 11px; font-weight: 900; color: #8A6410; letter-spacing: 1px;">👑 Owner mode</div>',
+      '<div class="oqp-desc" style="font-size: 12.5px; color: #1E1C1A; margin: 6px 0 12px; font-weight: 700; line-height: 1.5;">All six chapters and the 365-day calendar are open on this device.</div>',
+      '<div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">',
+      '<button class="btn-owner-open" onclick="openFullDossier()" style="background: linear-gradient(135deg, #B07A12, #8A6410); color: #1E1C1A; font-size: 13.5px; font-weight: 900; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(169, 124, 21, 0.14);">📖 Open Full 10-Page Report →</button>',
+      '<button onclick="exitOwnerMode()" style="background: rgba(255, 255, 255, 0.55); color: #4A4237; font-size: 12px; font-weight: 700; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(120, 100, 66, 0.2); cursor: pointer;">Switch to Regular Mode</button>',
+      '</div>'
+    ].join('');
+
     function checkOwnerStatus() {
       const banner = document.getElementById('owner-banner');
+      if (!banner) return;
       if (isOwner()) {
-        if (banner) banner.style.display = 'block';
-        console.log("Owner VIP Access Active.");
+        if (!banner.dataset.fpReady) {
+          banner.style.cssText = 'display: block; background: linear-gradient(135deg, rgba(169, 124, 21, 0.25), rgba(31, 122, 92, 0.2)); border: 2px solid #B07A12; border-radius: 14px; padding: 16px 14px; text-align: center; margin: 12px 0 16px; box-shadow: 0 4px 20px rgba(169, 124, 21, 0.122);';
+          banner.innerHTML = FP_OWNER_BANNER_HTML;
+          banner.dataset.fpReady = '1';
+        }
+        banner.style.display = 'block';
       } else {
-        if (banner) banner.style.display = 'none';
+        if (banner.dataset.fpReady) { banner.innerHTML = ''; delete banner.dataset.fpReady; }
+        banner.style.display = 'none';
       }
     }
 
@@ -50944,7 +50969,7 @@ function request2027Pdf() {
 }
 
 
-/* Owner access is granted only through the admin secret, never by tapping the artwork. */
+/* Owner mode is granted only by the admin secret, entered from the hidden owner door. */
 
 </script>
 
